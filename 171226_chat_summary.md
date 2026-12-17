@@ -983,7 +983,7 @@ The approved Stage04 primary logo SVG and symbol geometry were reused in visual 
 
 ### Supplemental editable SVG screen artboards
 
-Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards plus six composite SVG atlas files were saved directly to the GitHub repository under **design/stage-08/**. The atlases contain 18 separately grouped editable screen views. They are vector source, not flattened screenshots, and have not been imported into the Figma file.
+Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards plus nine composite SVG atlas files were saved directly to the GitHub repository under **design/stage-08/**. The atlases contain 33 separately grouped editable screen views. They are vector source, not flattened screenshots, and have not been imported into the Figma file.
 
 **Owner / Agent**
 - Owner dashboard — desktop and tablet.
@@ -1010,19 +1010,22 @@ Because the Figma Starter MCP call cap remained active, 27 additional standalone
 - Investor investments and investment detail — desktop.
 - Investor transactions, distributions and documents — desktop.
 
-**Additional grouped SVG atlas views — 18 screens across six files**
+**Additional grouped SVG atlas views — 33 screens across nine files**
 - [Account states atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/account-states-atlas.svg): Register, Forgot password, Verify account and Account type.
 - [Owner wizard steps atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-wizard-steps-atlas.svg): Steps 1, 3, 4, 5 and 7; Steps 2 and 6 remain as standalone artboards. All seven core step layouts now have a visual example.
 - [Investor gate and settings atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/investor-gate-settings-atlas.svg): signed-out Portfolio gate and Investor Settings.
 - [Owner profile and verification atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-profile-verification-atlas.svg): Owner Profile and Verification.
 - [Admin settings and user detail atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-settings-user-detail-atlas.svg): Admin Settings and User Detail.
 - [Mobile responsive atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-responsive-atlas.svg): Property Detail, Investment Review, Owner changes-requested status and Investor records (transactions/distributions/documents).
+- [Owner route details atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-route-details-atlas.svg): Owner property detail/status, submission history, edit/resubmission, activity and account settings (5 views).
+- [Admin route details and review decisions atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-route-details-and-review-atlas.svg): Admin Owner profile, SPV detail, Property review, Approve/Request changes/Reject dialog variants, Investment record detail and Property role assignment (6 views).
+- [Mobile Owner/Admin records atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-owner-admin-records-atlas.svg): mobile Owner property status, Submission history, Admin Owner detail and Admin Investment record detail (4 views).
 
 All 27 standalone SVG files were fetched from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. The six new composite atlas SVGs were also fetched and checked for valid roots, explicit dimensions, balanced XML nesting and no image/foreignObject flattening. This is not a rendered visual QA pass.
 
 ### Source-level SVG layout QA — latest pass
 
-All 33 SVG source files (27 standalone artboards + six atlases) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
+All 36 SVG source files (27 standalone artboards + nine atlases) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
 - `owner-dashboard-tablet.svg`: corrected an invalid negative-width action panel and reorganised the tablet content into stacked cards.
 - `owner-property-wizard-tablet.svg`: narrowed two-column fields to fit the tablet content panel.
 - `marketplace-mobile.svg`: wrapped the empty-state heading/body into mobile-width lines.
@@ -1030,16 +1033,25 @@ All 33 SVG source files (27 standalone artboards + six atlases) were read back f
 
 The post-fix audit found no remaining negative-size/out-of-viewport rectangles or estimated text-bound overflows. This is source-level/approximate geometry validation only. It is **not** a rendered browser/Figma visual inspection, and does not prove exact font metrics, overlap, contrast or presentation quality.
 
+### Owner/Admin route-detail atlas delivery
+
+Three further composite SVG atlases were added to `design/stage-08/` and saved to the GitHub `main` branch:
+- [Owner route details](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-route-details-atlas.svg): Owner property detail/status, submission history, edit/resubmission, activity and account settings (5 grouped views).
+- [Admin route details and review decisions](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-route-details-and-review-atlas.svg): Admin Owner profile, SPV details, Property review detail, separate approve/request changes/reject dialog patterns, investment record detail and property role assignment (6 grouped views).
+- [Mobile Owner/Admin records](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-owner-admin-records-atlas.svg): mobile Owner property status, submission history, Admin Owner detail and Admin investment record detail (4 grouped views).
+
+All three new SVGs passed read-back checks for balanced structure, explicit dimensions, positive/in-bounds rectangles and approximate text extents. This is source-level validation, not rendered visual inspection.
+
 ### Remaining work / tool limitations
 
 - The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
-- Remaining route-specific screens and state treatments include Owner detail/history/edit/activity/settings details, Admin owner/SPV/property/token detail and review dialogs, additional mobile/tablet layouts, and per-step validation/upload/confirmation/error variants. The new atlases now include Register/Forgot password/Verify account/Account type, Portfolio sign-in gate, Investor Settings, Owner Profile/Verification, Admin Settings/User Detail and five additional wizard step layouts.
+- The new route-detail atlases now include Owner property detail/history/edit/activity/settings, Admin Owner/SPV/Property/Investment/Role detail, review decision dialogs and mobile Owner/Admin records. Remaining work is primarily permission/restricted-data variants, full component-state treatments, additional less-central route screens, wizard upload/validation/confirmation/error states and rendered visual QA.
 - Complete per-artboard visual inspection, rendered QA, spacing/clipping corrections and all component/state variants remain outstanding.
 - Figma account is on Starter tier; the Figma MCP tool call cap blocked further file reads/writes after the first pass. A new session did not clear the cap. Do not claim the SVGs have been imported into Figma.
-- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files and six atlases passed structural checks only; none of the SVG source has completed rendered visual inspection.
+- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files and nine atlases passed structural/source bounds checks only; none of the SVG source has completed rendered visual inspection.
 - No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
 
-The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards and six composite atlases containing 18 grouped views. The decision register now contains UI17–UI30 and W08.
+The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards and nine composite atlases containing 33 grouped views. The decision register now contains UI17–UI33 and W08.
 
 ### Important design/content guardrails while resuming Stage 08
 
@@ -1056,8 +1068,8 @@ The exact status, route map, tokens, component rules, asset inventory and comple
 
 ### Next work required to finish Stage 08
 
-1. Import the 27 standalone SVG artboards and six composite SVG atlases into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
-2. Complete the remaining route-specific Owner/Admin details, review dialogs and other settings screens not yet represented; the account states, Portfolio gate, Investor Settings, Owner Profile/Verification, Admin Settings and User Detail now have grouped atlas views.
+1. Import the 27 standalone SVG artboards and nine composite SVG atlases into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
+2. Complete any remaining less-central route screens and permission-specific variants after checking the current route map; the main Owner/Admin detail, review-dialog and property-role screens now have editable SVG views.
 3. Review the seven owner wizard layouts individually and add missing per-step validation, upload, save-draft, declaration, confirmation and error states.
 4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
 5. Complete component variants and visual treatments for focus, loading, empty, validation, error, success, permission and decision-confirmation states.
@@ -1095,6 +1107,7 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
+- b8be1bfd60dddb887f9f48f774f5a2a3a25eb6c9 — design: add Stage 08 Owner and Admin route detail atlases.
 - 5845e85a0550f049e57b4c6d654921ff3939c6be — design: fix mobile investment atlas viewport bounds.
 - 3bbfc99c1808ce3de1f34ea2f038bfd378338e3e — design: wrap mobile marketplace empty-state text.
 - fc82c150aeaa5f6d038f692d0628dc3c1eb62d5f — design: fit tablet property wizard fields within content panel.
