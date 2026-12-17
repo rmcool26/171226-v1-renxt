@@ -1,0 +1,14 @@
+:root {
+  --ink: #15233B;
+  --paper: #FFFFFF;
+  --mist: #F3F5F8;
+  --slate: #51607A;
+  --share: #F2B705;
+  --line: #D5DCE5;
+  --control-border: #7A8699;
+  --risk: #A8321F;
+  --link: #1F5FBF;
+  --font: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 48px; --space-6: 80px;
+  --radius: 4px;
+}
