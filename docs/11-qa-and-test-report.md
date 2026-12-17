@@ -28,6 +28,7 @@ The project is not a production investment service. Authentication, property dat
 | Source checks | GitHub Actions: install, lint, production build, TypeScript |
 | Successful source CI after contrast patch | [Run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999), commit `ec18ade...` |
 | Latest source CI after QA-script updates | [Run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113), commit `59af428...` |
+| Latest repository CI at report completion | [Run 50003957036](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003957036), commit `fe167995682c8165e507416809b328878b56adf3` — install, lint, build and typecheck passed |
 | First completed deployed browser run | [Run 50001037051](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001037051) |
 | Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
 | Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
@@ -244,7 +245,7 @@ This was a targeted source/runtime check, not a professional penetration test, d
 
 ## 12. Next action required for this QA stage
 
-In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest commit `59af428fc6772fc67189b7dc1955c3c200679830` (which includes the CSS correction committed in `ec18ade90275e1642aaebd229feb909912953674`). After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
+In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest `main` commit (`fe167995682c8165e507416809b328878b56adf3` at this report update); it includes the source CSS correction committed in `ec18ade90275e1642aaebd229feb909912953674`. After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
 
 1. The homepage hero label, footer small copy and footer labels compute to `rgb(83, 100, 90)`.
 2. The strict axe scan returns zero violations on all seven representative pages.
