@@ -26,7 +26,7 @@ export default function HomePage() {
                 <p className="hero-record__title">Property information</p>
                 <p className="hero-record__sub">A clearer place to begin</p>
               </div>
-              <div className="hero-record__stamp" aria-hidden="true">R</div>
+              <div className="hero-record__stamp" aria-hidden="true">↗</div>
             </div>
             <div className="hero-record__body">
               <div className="hero-record__placeholder">
