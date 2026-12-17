@@ -983,7 +983,7 @@ The approved Stage04 primary logo SVG and symbol geometry were reused in visual 
 
 ### Supplemental editable SVG screen artboards
 
-Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards were saved directly to the GitHub repository under **design/stage-08/**. They are editable vector source, not flattened screenshots, and have not been imported into the Figma file.
+Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards plus six composite SVG atlas files were saved directly to the GitHub repository under **design/stage-08/**. The atlases contain 18 separately grouped editable screen views. They are vector source, not flattened screenshots, and have not been imported into the Figma file.
 
 **Owner / Agent**
 - Owner dashboard — desktop and tablet.
@@ -1010,18 +1010,26 @@ Because the Figma Starter MCP call cap remained active, 27 additional standalone
 - Investor investments and investment detail — desktop.
 - Investor transactions, distributions and documents — desktop.
 
-All 27 SVG files were fetched again from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. This is not a rendered visual QA pass.
+**Additional grouped SVG atlas views — 18 screens across six files**
+- Register, Forgot password, Verify account and Account type.
+- Owner wizard Steps 1, 3, 4, 5 and 7 (Steps 2 and 6 remain standalone artboards; all seven core steps now have a visual example).
+- Investor Portfolio signed-out gate and Investor Settings.
+- Owner Profile and Verification.
+- Admin Settings and User Detail.
+- Mobile Property Detail, Investment Review, Owner changes-requested status and Investor records (transactions/distributions/documents).
+
+All 27 standalone SVG files were fetched from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. The six new composite atlas SVGs were also fetched and checked for valid roots, explicit dimensions, balanced XML nesting and no image/foreignObject flattening. This is not a rendered visual QA pass.
 
 ### Remaining work / tool limitations
 
 - The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
-- Several dedicated route screens remain outstanding: Register, Forgot Password, Verify Account, Account Type, public Portfolio sign-in gate, Investor Settings, all seven wizard step-specific variants, route-specific Owner/Admin detail/settings pages and further mobile/tablet layouts.
+- Remaining route-specific screens and state treatments include Owner detail/history/edit/activity/settings details, Admin owner/SPV/property/token detail and review dialogs, additional mobile/tablet layouts, and per-step validation/upload/confirmation/error variants. The new atlases now include Register/Forgot password/Verify account/Account type, Portfolio sign-in gate, Investor Settings, Owner Profile/Verification, Admin Settings/User Detail and five additional wizard step layouts.
 - Complete per-artboard visual inspection, rendered QA, spacing/clipping corrections and all component/state variants remain outstanding.
 - Figma account is on Starter tier; the Figma MCP tool call cap blocked further file reads/writes after the first pass. A new session did not clear the cap. Do not claim the SVGs have been imported into Figma.
-- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The SVG files passed structural checks only.
+- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files and six atlases passed structural checks only; none of the SVG source has completed rendered visual inspection.
 - No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
 
-The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md. The decision register now contains UI17–UI26 and W08.
+The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards and six composite atlases containing 18 grouped views. The decision register now contains UI17–UI30 and W08.
 
 ### Important design/content guardrails while resuming Stage 08
 
@@ -1038,9 +1046,9 @@ The exact status, route map, tokens, component rules, asset inventory and comple
 
 ### Next work required to finish Stage 08
 
-1. Import the 27 SVG artboards into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
-2. Complete the remaining account routes, Portfolio sign-in gate, Investor Settings and dedicated Owner/Admin details/settings screens.
-3. Review all seven owner wizard steps individually, including declarations, review, confirmation, upload and validation states.
+1. Import the 27 standalone SVG artboards and six composite SVG atlases into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
+2. Complete the remaining route-specific Owner/Admin details, review dialogs and other settings screens not yet represented; the account states, Portfolio gate, Investor Settings, Owner Profile/Verification, Admin Settings and User Detail now have grouped atlas views.
+3. Review the seven owner wizard layouts individually and add missing per-step validation, upload, save-draft, declaration, confirmation and error states.
 4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
 5. Complete component variants and visual treatments for focus, loading, empty, validation, error, success, permission and decision-confirmation states.
 6. Render and inspect all Figma frames and SVG artboards at presentation scale; fix clipping, overlap, spacing, typography and contrast issues.
@@ -1077,6 +1085,7 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
+- 3edd5efb4bc72662c1dc9fd2fde9bc15f2106e81 — design: add Stage 08 account wizard and role portal screen atlases.
 - b41f923c94fc99573f6b85958088ccd0729505fc — docs: update Renxt handoff with Stage 08 vector artboards.
 - 926b22548f99b51c48f28e61c149ef6d58bdc60d — docs: record Renxt Stage 08 vector design delivery.
 - 325ad5b6a49bc9c8e98e1c37f48b5a0ea44df3d6 — design: document Stage 08 supplemental vector screen artboards.
