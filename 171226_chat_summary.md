@@ -1021,11 +1021,11 @@ Because the Figma Starter MCP call cap remained active, 27 additional standalone
 - [Admin route details and review decisions atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-route-details-and-review-atlas.svg): Admin Owner profile, SPV detail, Property review, Approve/Request changes/Reject dialog variants, Investment record detail and Property role assignment (6 views).
 - [Mobile Owner/Admin records atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-owner-admin-records-atlas.svg): mobile Owner property status, Submission history, Admin Owner detail and Admin Investment record detail (4 views).
 
-All 27 standalone SVG files were fetched from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. The six new composite atlas SVGs were also fetched and checked for valid roots, explicit dimensions, balanced XML nesting and no image/foreignObject flattening. This is not a rendered visual QA pass.
+All 39 SVG files were fetched from GitHub and passed structural/source-bound checks: valid SVG roots, balanced element nesting, explicit viewport dimensions, positive/in-bounds rectangles and no estimated text-bound overflow after the four layout fixes. This is not a rendered visual QA pass.
 
 ### Source-level SVG layout QA — latest pass
 
-All 36 SVG source files (27 standalone artboards + nine atlases) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
+All 39 SVG source files (27 standalone artboards + nine route atlases + three state boards) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
 - `owner-dashboard-tablet.svg`: corrected an invalid negative-width action panel and reorganised the tablet content into stacked cards.
 - `owner-property-wizard-tablet.svg`: narrowed two-column fields to fit the tablet content panel.
 - `marketplace-mobile.svg`: wrapped the empty-state heading/body into mobile-width lines.
@@ -1042,16 +1042,25 @@ Three further composite SVG atlases were added to `design/stage-08/` and saved t
 
 All three new SVGs passed read-back checks for balanced structure, explicit dimensions, positive/in-bounds rectangles and approximate text extents. This is source-level validation, not rendered visual inspection.
 
+### Component and workflow state boards — 49 specimens
+
+Three editable SVG specimen boards were added to `design/stage-08/` and saved to the GitHub `main` branch:
+- [Control states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/component-control-states-atlas.svg): buttons, fields, statuses and upload states (23 specimens).
+- [Workflow feedback states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/workflow-feedback-states-atlas.svg): marketplace loading/empty/error, owner submission statuses, save-draft feedback and investment processing states (17 specimens).
+- [Transaction lookup states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/transaction-lookup-states-atlas.svg): initial, loading, found/confirmed, pending, failed, reversed/cancelled, not found, restricted and unavailable (9 specimens).
+
+All three files passed structural/source-bounds checks. These are editable vector specimens, not interactive component code or rendered Figma variants.
+
 ### Remaining work / tool limitations
 
 - The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
-- The new route-detail atlases now include Owner property detail/history/edit/activity/settings, Admin Owner/SPV/Property/Investment/Role detail, review decision dialogs and mobile Owner/Admin records. Remaining work is primarily permission/restricted-data variants, full component-state treatments, additional less-central route screens, wizard upload/validation/confirmation/error states and rendered visual QA.
+- The nine route atlases now include Owner property detail/history/edit/activity/settings, Admin Owner/SPV/Property/Investment/Role detail, review decision dialogs and mobile Owner/Admin records. Three state boards add 49 specimens: reusable controls and upload states; marketplace, owner submission, save-draft and investment feedback; and public Transaction ID lookup states. Remaining work is primarily permission/restricted-data variants, full component-state variants, additional less-central routes, wizard upload/validation/confirmation/error states and rendered visual QA.
 - Complete per-artboard visual inspection, rendered QA, spacing/clipping corrections and all component/state variants remain outstanding.
 - Figma account is on Starter tier; the Figma MCP tool call cap blocked further file reads/writes after the first pass. A new session did not clear the cap. Do not claim the SVGs have been imported into Figma.
-- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files and nine atlases passed structural/source bounds checks only; none of the SVG source has completed rendered visual inspection.
+- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files, nine route atlases and three component/workflow state boards passed structural/source bounds checks only; none of the SVG source has completed rendered visual inspection.
 - No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
 
-The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards and nine composite atlases containing 33 grouped views. The decision register now contains UI17–UI33 and W08.
+The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards, nine route atlases containing 33 grouped views and three state boards containing 49 specimens (39 SVG files total). The decision register now contains UI17–UI36 and W08.
 
 ### Important design/content guardrails while resuming Stage 08
 
@@ -1068,11 +1077,11 @@ The exact status, route map, tokens, component rules, asset inventory and comple
 
 ### Next work required to finish Stage 08
 
-1. Import the 27 standalone SVG artboards and nine composite SVG atlases into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
+1. Import the 27 standalone SVG artboards, nine route atlases and three state boards into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
 2. Complete any remaining less-central route screens and permission-specific variants after checking the current route map; the main Owner/Admin detail, review-dialog and property-role screens now have editable SVG views.
 3. Review the seven owner wizard layouts individually and add missing per-step validation, upload, save-draft, declaration, confirmation and error states.
 4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
-5. Complete component variants and visual treatments for focus, loading, empty, validation, error, success, permission and decision-confirmation states.
+5. Complete permission/restricted-data variants and expand the representative control/workflow state specimens into a full component-state variant library for focus, loading, empty, validation, upload failure, error, success and decision confirmation.
 6. Render and inspect all Figma frames and SVG artboards at presentation scale; the source-level bounds audit is now clean, but actual clipping, overlap, spacing, typography and contrast still need rendered inspection.
 7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
 8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
@@ -1107,6 +1116,12 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
+- fb f0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
+- e3fe83bf4d693057cff50ff307399b81fe0d9b0d — docs: add Stage 08 component and workflow state coverage.
+- e948cf6b846ec583b6c1806aafd5b773a2eb8df8 — design: add Stage 08 control and workflow state atlases.
+- 82b15c1050532fa82843e8019368310702b76cfd — docs: reconcile Stage 08 SVG atlas and QA decision records.
+- 6b40ed7c76c4e48b1b43b0d7671df77503b852dc — docs: complete Stage 08 atlas index and remaining QA checklist.
+- c0b0a14355b3fccd9b0f49d4d22ff1bc6467ebf7 — docs: correct Stage 08 SVG source counts and stop point.
 - b8be1bfd60dddb887f9f48f774f5a2a3a25eb6c9 — design: add Stage 08 Owner and Admin route detail atlases.
 - 5845e85a0550f049e57b4c6d654921ff3939c6be — design: fix mobile investment atlas viewport bounds.
 - 3bbfc99c1808ce3de1f34ea2f038bfd378338e3e — design: wrap mobile marketplace empty-state text.
