@@ -1,6 +1,6 @@
 # Renxt frontend
 
-A frontend-only Next.js preview for the Renxt property marketplace and its investor, owner/agent and admin workspaces. The latest GitHub Actions run passed install, lint, production build and TypeScript checks; rendered browser and accessibility QA are still pending.
+A frontend-only Next.js preview for the Renxt property marketplace and its investor, owner/agent and admin workspaces. The source build checks pass in GitHub Actions. Deployed browser QA is partially complete; see the [Stage 12 QA report](docs/11-qa-and-test-report.md) for the results and open issues.
 
 ## Requirements
 
@@ -39,7 +39,7 @@ No fabricated property listings, investor accounts, financial values, yields, te
 
 ## Implementation status
 
-The current UI covers the public site, property detail and investment-review templates, public Transaction ID lookup, account entry, investor views, owner/agent listing wizard and admin review templates. See [Stage 11 implementation notes](docs/11-implementation-notes.md) for route coverage, preview boundaries, CI results and remaining QA.
+The current UI covers the public site, property detail and investment-review templates, public Transaction ID lookup, account entry, investor views, owner/agent listing wizard and admin review templates. See [Stage 11 implementation notes](docs/11-implementation-notes.md) and the [Stage 12 QA report](docs/11-qa-and-test-report.md) for route coverage, preview boundaries, CI results and remaining QA.
 
 ## Brand assets
 
@@ -51,7 +51,7 @@ Copy `.env.example` to `.env.local` only after the public domain is confirmed. N
 
 ## Deployment
 
-No deployment target or domain is configured. A commercial deployment requires a client-owned account and approval of the host's applicable plan and usage costs. Do not deploy this preview as a live investment service.
+Staging preview supplied by the project owner: https://v1-171226stage.vercel.app/. The source repository's latest contrast correction is not yet visible on this URL; see the QA report. The canonical production domain and production deployment approval remain unconfirmed. A production deployment requires an approved client-owned account and the host plan/cost decision. Do not treat this frontend preview as a live investment service.
 
 ## Project references
 
@@ -61,4 +61,5 @@ No deployment target or domain is configured. A commercial deployment requires a
 - `docs/08-ui-design-system.md`
 - `docs/09-motion-specification.md`
 - `docs/10-technical-architecture.md`
-- `docs/11-implementation-notes.md` (added after implementation checks)
+- `docs/11-implementation-notes.md`
+- `docs/11-qa-and-test-report.md` (Stage 12 QA, evidence and issue log)
