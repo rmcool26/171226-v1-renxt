@@ -90,7 +90,33 @@ async function openPage(context, route, checkDocument = true) {
 async function main() {
   const browser = await chromium.launch({ headless: true });
   try {
-    const desktop = await browser.newContext({ viewport: { width: 1440, height: 960 } });
+    const desktop = await browser.newContext({ viewport: { width: 1440, height: 960 }, extraHTTPHeaders: { "Cache-Control": "no-cache" } });
+
+    // Wait for the Vercel alias to serve the latest source CSS before running contrast checks.
+    const stylePage = await desktop.newPage();
+    let expectedStyles = false;
+    let observedStyles = {};
+    for (let attempt = 0; attempt < 36; attempt += 1) {
+      await stylePage.goto(absolute("/"), { waitUntil: "domcontentloaded", timeout: 30000 });
+      observedStyles = await stylePage.evaluate(() => {
+        const read = (selector) => {
+          const node = document.querySelector(selector);
+          return node ? getComputedStyle(node).color : "not found";
+        };
+        return {
+          heroLabel: read(".hero-record__row span"),
+          footerSmall: read(".site-footer__small"),
+          footerLabel: read(".footer-label"),
+        };
+      });
+      if (Object.values(observedStyles).every((value) => value === "rgb(83, 100, 90)")) {
+        expectedStyles = true;
+        break;
+      }
+      await stylePage.waitForTimeout(5000);
+    }
+    record("latest contrast CSS is deployed", expectedStyles, JSON.stringify(observedStyles));
+    await stylePage.close();
 
     for (const route of ROUTES) {
       const opened = await openPage(desktop, route);
