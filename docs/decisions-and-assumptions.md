@@ -228,3 +228,21 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Added three additional route atlases containing 15 grouped Owner/Admin detail, review-dialog and mobile record views; all three passed structural/source bounds checks. |
 | 17 Dec 2026 | Added three component/workflow state boards containing 49 specimens for controls, workflow feedback and public Transaction ID lookup; all passed structural/source bounds checks. |
 
+
+
+## 16. Stage 09 motion and interaction decisions
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| M01 | Motion direction | Use restrained, functional motion that supports navigation, disclosure and feedback. Keep the property, evidence, legal/investment information and transaction record ahead of decoration. | Specified in docs/09-motion-specification.md |
+| M02 | Motion tokens | Use a shared 0/100/140/180/220/280 ms duration scale, two controlled easing curves, 4/12/16 px maximum movement and no default stagger. | Specified; reserved for Stage 11 implementation |
+| M03 | Reduced motion | Respect the system reduced-motion preference. Remove non-essential transitions while retaining state text, focus, validation and status announcements. | Specified; implementation and browser QA outstanding |
+| M04 | High-consequence feedback | Do not animate or optimistically show investment, transaction, listing approval/publication, reviewer decision or role-change success before an authoritative response. | Required interaction guardrail |
+| W09 | Stage 09 result | Motion and interaction specification is complete in docs/09-motion-specification.md. It includes 19 interaction patterns, motion tokens, interruption behavior, keyboard/touch parity and reduced-motion rules. No frontend code or animation dependency was added. Stage 08 remains partially delivered; its Figma import and rendered visual QA are deferred. | Complete — specification only |
+
+### Stage 09 change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Created the Stage 09 motion and interaction specification from the approved brand, UX, design-system and state inventories. |
+| 17 Dec 2026 | Recorded the shared motion scale, 19 interaction patterns, reduced-motion behavior and the no-optimistic-success rule for high-consequence actions. |
