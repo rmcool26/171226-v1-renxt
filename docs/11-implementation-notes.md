@@ -166,7 +166,7 @@ Optional environment variable:
 - Added a GitHub Actions workflow at `.github/workflows/frontend-checks.yml` to run install, lint, production build and TypeScript checks on Node 22.18.0.
 - Corrected the CSS token import to resolve the existing `public/brand/renxt-tokens.css` file during the Next.js/Turbopack build.
 - Updated `tsconfig.json` to the `react-jsx` setting applied automatically by Next.js 16.5.3 during the successful build.
-- GitHub Actions run **49998698752** on commit `ee4358ec555cd14207445274661ce311dcaefcb8` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
+- GitHub Actions [run 49998698752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/49998698752) on commit `86fb7e12fc855117856e26e675486ea71bcd62d7` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
 
 ### Not verified
 
