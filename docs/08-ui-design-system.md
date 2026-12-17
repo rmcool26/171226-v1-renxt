@@ -633,7 +633,7 @@ No framework, state library, API contract or backend architecture is selected in
 
 ### 11.1 Supplemental editable SVG artboards
 
-The repository contains **27 standalone SVG artboards plus nine composite SVG atlas files** under [`design/stage-08/`](../design/stage-08/README.md). The composite atlases contain 33 grouped screen views; they are one SVG source file each, not 18 additional files. All are editable vector source and are not flattened screenshots.
+The repository contains **27 standalone SVG artboards plus nine composite SVG atlas files** under [`design/stage-08/`](../design/stage-08/README.md). The composite atlases contain 33 grouped screen views; they are one SVG source file each, not 33 additional files. All are editable vector source and are not flattened screenshots.
 
 **27 standalone SVG artboards**
 See [the full standalone artboard index](../design/stage-08/README.md) for:
@@ -685,8 +685,8 @@ These gaps must not be filled with demo values, guesses or generic legal copy.
 | Website-specific colour, spacing, typography, radii, borders and layout tokens | Documented and created as Figma variables/styles |
 | Reusable components and variants | Foundation subset created; complete role/page component inventory remains |
 | High-fidelity public and investor screens | Partial; 11 Figma frames plus supplemental account, List Your Property, investor-record and mobile public SVG artboards |
-| High-fidelity owner/agent screens | Partial; nine relevant SVG artboards cover the principal tasks, but not all route/state variants |
-| High-fidelity admin/reviewer screens | Partial; eight SVG artboards cover principal queues, decisions and record modules, but route-specific details remain |
+| High-fidelity owner/agent screens | Partial; standalone SVGs and the route-detail atlas cover the seven-step wizard, status/history, edit/resubmission, activity and settings, but remaining modules/states need full visual review |
+| High-fidelity admin/reviewer screens | Partial; standalone SVGs and the route-detail atlas cover Owner/SPV/Property/Investment/Role details and decision dialogs; permission variants and complete route/state review remain |
 | Desktop, tablet and mobile coverage | Partial; Figma desktop/selected mobile plus repository SVGs for selected desktop, tablet and mobile templates |
 | Applicable visual states | Specified; only a subset represented as Figma examples |
 | Approved copy and factual asset use | Followed in authored public frames; real property assets remain unavailable |
@@ -696,8 +696,8 @@ These gaps must not be filled with demo values, guesses or generic legal copy.
 
 ### Stage 08 stop point
 
-Foundations and 11 initial Public/Investor frames are saved in the Figma file. A further 27 standalone SVG vector artboards and six composite SVG atlases (18 grouped views) are saved in `design/stage-08/` for the public/account, investor, Owner/Agent and Admin/Reviewer workflows, including selected tablet/mobile layouts. These SVGs have passed structural read-back checks but have not been imported into Figma or visually inspected in a rendered canvas.
+Foundations and 11 initial Public/Investor frames are saved in the Figma file. A further 27 standalone SVG vector artboards and nine composite SVG atlases (33 grouped screen views) are saved in `design/stage-08/` for public/account, investor, Owner/Agent and Admin/Reviewer workflows, including selected tablet/mobile layouts. The repository therefore contains 36 SVG source files. These SVGs have passed structural read-back checks but have not been imported into Figma or visually inspected in a rendered canvas.
 
-The Figma Starter plan MCP call limit still prevents further Figma edits. Outstanding work includes remaining account and investor routes, route-specific Owner/Admin details, per-step wizard states, more mobile/tablet layouts, full component-state coverage and screen-by-screen visual QA. Do not mark Stage 08 complete or move to Stage 09 until these checks pass.
+The Figma Starter plan MCP call limit still prevents further Figma edits. Outstanding work includes remaining route and document-detail coverage, permission/restricted-data variants, per-step wizard validation/upload/confirmation/error states, full component-state coverage, importing the SVG sources into Figma and screen-by-screen rendered visual QA. Do not mark Stage 08 complete or move to Stage 09 until these checks pass.
 
 **Next authorised work within Stage 08:** complete the outstanding frames and validations listed in Section 11. Do not start a later stage in this pass.
