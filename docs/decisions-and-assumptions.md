@@ -282,8 +282,8 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | I07 | Private-route metadata | Account and workspace areas are noindex; robots disallows portal/account routes. Public sitemap URLs are emitted only after NEXT_PUBLIC_SITE_URL is configured. | Implemented in source; domain not supplied |
 | I08 | Motion and responsive foundation | Applied the Stage 09 reduced-motion baseline, restrained transitions, responsive route shells, keyboard-operable controls and active workspace navigation. | Implemented in source; rendered/browser QA pending |
 | I09 | Dependency discipline | Added only Next.js, React, TypeScript, ESLint and type packages. No UI kit, animation dependency, backend, analytics, CMS or integration SDK was added. | Implemented; npm lockfile still needs generation |
-| I10 | Build checks | Added .github/workflows/frontend-checks.yml for install, lint, build and type-check. No Actions run or commit status was returned during implementation. | Workflow committed; execution not verified |
-| W11 | Stage 11 result | Frontend application source, public/account/workspace route templates, preview interactions, setup README and docs/11-implementation-notes.md are committed. Build, browser, responsive, accessibility and CI verification are not yet complete. | Partially delivered — verification pending |
+| I10 | Build checks | GitHub Actions run 49998250014 on commit ee4358ec555cd14207445274661ce311dcaefcb8 passed npm install, lint, production build and TypeScript check using Node 22.18.0 / npm 10.9.3. The dependency audit reported zero vulnerabilities. | Verified 17 Dec 2026; browser/accessibility QA remains pending |
+| W11 | Stage 11 result | Frontend application source, public/account/workspace route templates, preview interactions, setup README and docs/11-implementation-notes.md are committed. GitHub Actions install, lint, production build and type-check passed in run 49998250014. Browser rendering, visual/responsive review, accessibility audit and end-to-end interaction QA remain incomplete. | Partially delivered — CI verified; Stage 12 QA pending |
 
 ### Stage 11 change log
 
@@ -293,3 +293,4 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Added public marketplace, property/investment templates, transaction lookup, account entry, investor/owner/admin workspace templates and the local seven-step owner wizard. |
 | 17 Dec 2026 | Added preview-mode boundaries, responsive CSS, reduced-motion handling, SEO/private-route metadata, README setup instructions and a GitHub Actions checks workflow. |
 | 17 Dec 2026 | Recorded that local install/build and browser QA could not be verified; added docs/11-implementation-notes.md with implementation coverage and known limitations. |
+| 17 Dec 2026 | GitHub Actions run 49998250014 passed install, lint, production build and type-check. Updated implementation notes, README and handoff; browser, visual and accessibility QA remain for Stage 12. |
