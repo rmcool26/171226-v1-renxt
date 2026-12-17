@@ -63,7 +63,15 @@ Each atlas is one editable SVG source file containing separately grouped screen 
 - [Admin route details and review decisions — Owner profile, SPV details, Property review, three decision dialog patterns, Investment record detail and Property role assignment](admin-route-details-and-review-atlas.svg) — 6 grouped screens / dialog board.
 - [Mobile Owner/Admin record views — Owner property status, Submission history, Admin owner detail and Admin investment record detail](mobile-owner-admin-records-atlas.svg) — 4 grouped screens.
 
-**Total:** 27 standalone SVG artboards + 9 composite atlas files containing 33 grouped screen views. This is 36 SVG source files in the repository, not 60 separate files.
+## Component and workflow state boards — 3 files / 49 specimens
+
+These are editable SVG specimen boards for component variants and workflow feedback states. They are not interactive components.
+
+- [Control states](component-control-states-atlas.svg) — primary/secondary/destructive/disabled/focus buttons, text-field states, status labels and document-upload states (23 specimens).
+- [Workflow feedback states](workflow-feedback-states-atlas.svg) — marketplace loading/empty/error, owner submission statuses, save-draft feedback and investment processing states (17 specimens).
+- [Transaction lookup states](transaction-lookup-states-atlas.svg) — initial lookup, loading, found, pending, failed, reversed/cancelled, not found, restricted and unavailable (9 specimens).
+
+**Total:** 27 standalone SVG artboards + 9 route atlases containing 33 grouped screens + 3 component/workflow state boards containing 49 specimens = **39 SVG source files** in the repository.
 
 ## Design rules
 
@@ -85,4 +93,4 @@ The SVG files were read back from GitHub and checked for:
 - Balanced XML element nesting.
 - Editable vector text/shape groups; no flattened screenshot or image element in the six new atlases.
 
-All 36 SVG files were also re-read and checked for negative-size or out-of-viewport rectangles and approximate text extents. Four source layout issues were corrected: tablet dashboard panel geometry, tablet wizard field widths, mobile marketplace empty-state wrapping, and mobile investment-atlas intro/CTA bounds. The three new route-detail atlases also passed the same structural and approximate bounds checks. The source audit found no remaining rectangle or estimated text-bound overflows. This remains source-level validation only; actual browser/Figma rendering and detailed visual inspection have **not** been completed. The supplemental SVGs have **not** been imported into the original Figma file because the Figma Starter MCP call limit remains active.
+All 39 SVG files were also re-read and checked for negative-size or out-of-viewport rectangles and approximate text extents. Four source layout issues were corrected: tablet dashboard panel geometry, tablet wizard field widths, mobile marketplace empty-state wrapping, and mobile investment-atlas intro/CTA bounds. The three route-detail atlases and three component/workflow state boards also passed the same structural and approximate bounds checks. The source audit found no remaining rectangle or estimated text-bound overflows. This remains source-level validation only; actual browser/Figma rendering and detailed visual inspection have **not** been completed. The supplemental SVGs have **not** been imported into the original Figma file because the Figma Starter MCP call limit remains active.
