@@ -17,7 +17,7 @@ export default function ListYourPropertyPage() {
           <article className="content-card">
             <span className="content-card__number">02 / AGENT</span>
             <h3>I represent the owner</h3>
-            <p>Submit on behalf of an owner, subject to Renxt's final authority and association requirements.</p>
+            <p>Submit on behalf of an owner, subject to Renxt&apos;s final authority and association requirements.</p>
             <div style={{ marginTop: 22 }}><ButtonLink href="/owner/properties/new" variant="secondary">Preview the listing form</ButtonLink></div>
           </article>
           <article className="content-card">
