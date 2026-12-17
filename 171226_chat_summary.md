@@ -73,7 +73,7 @@ The user follows a staged prompt-pack workflow in the repository. Do only the st
 - Report exact files, decisions, assumptions, blockers and checks.
 - Stop and wait. Do not start the next stage automatically.
 
-Stage 08 was started and remains partially delivered. On 17 December 2026, the user explicitly instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 is now complete as a repository specification. Stage 10 is next, but do not begin it until the user requests it.
+Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source has been committed, but build/browser verification is pending. Stage 12 QA is next.
 
 ---
 
@@ -646,7 +646,7 @@ A new AI must keep these categories separate.
 - The Stage 05 Revision 2 architecture is the current source of truth.
 - Stage 06 is complete as a draft content system.
 - Stage 07 UX wireframes are complete.
-- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 is complete as a specification. Stage 10 is next and has not started.
+- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 frontend implementation is partially delivered with build/browser verification pending. Stage 12 QA is next.
 - The user now wants this handoff file before the next stage.
 
 ## 7.2 Important unknowns — do not guess
@@ -1104,7 +1104,7 @@ The user explicitly chose to proceed to Stage 09 rather than wait for Figma acce
 
 The specification defines the restrained motion language, shared timing/easing/distance tokens, 19 interaction patterns, interruption behavior, keyboard/touch equivalence, reduced-motion alternatives and the high-consequence no-optimistic-success rule. Stage 08 remains partially delivered and is not signed off; the Figma import and rendered visual QA are deferred.
 
-**Next stage:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It is complete; Stage 11 is next.
+**Next stage at that point:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It was subsequently completed; Stage 11 implementation is now partially delivered and its verification is pending. Stage 12 QA is next.
 
 ---
 
@@ -1176,13 +1176,23 @@ Verification limitation:
 | Stage 09 motion specification | docs/09-motion-specification.md |
 | Stage 10 prompt | docs/prompts/10_TECHNICAL_ARCHITECTURE.md |
 | Stage 10 architecture | docs/10-technical-architecture.md |
-| Stage 11 implementation prompt | docs/prompts/11_WEBSITE_IMPLEMENTATION.md |\n| Stage 11 implementation notes | docs/11-implementation-notes.md |\n| Stage 11 frontend source | src/ |\n| Frontend check workflow | .github/workflows/frontend-checks.yml |
+| Stage 11 implementation prompt | docs/prompts/11_WEBSITE_IMPLEMENTATION.md |
+| Stage 11 implementation notes | docs/11-implementation-notes.md |
+| Stage 11 frontend source | src/ |
+| Frontend check workflow | .github/workflows/frontend-checks.yml |
 | Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
 | Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits
 
+- 14c19ceb23f9025dea6d10df8dd252af9ef1a263 — docs: fix Markdown code formatting in README.
+- 1ff3a96042fcb5ee367393b2e3b25ed87cd722f8 — docs: fix Markdown code formatting in Stage 11 implementation notes.
+- f541b56cc7f814f9f0ef51144ac47f163c890bb5 — docs: update Renxt handoff after Stage 11 implementation.
+- bbcea2bee83b77bc1498f58d7bbfae08156c6188 — docs: record Renxt Stage 11 frontend implementation decisions.
+- a437f712c2e89ad1fa4c99725294387bc55f84d2 — docs: update Renxt frontend setup and implementation status.
+- 88adecebe3af0b4a0549ee000b3f8b70ab594d22 — docs: record Renxt Stage 11 frontend implementation and limitations.
+- ff481d5eb668fe94b9f79a1816421813c4e1560a — ci: add Renxt frontend verification workflow.
 - 1d6f466c19bccdbda6e2df810ddc2ec43cc7ac0e — docs: verify Stage 11 implementation prompt reference in Stage 10 architecture.
 - 6446e0bd01d9ac8e5e2610945f1d26847477e303 — docs: record Stage 10 technical architecture decisions.
 - 162604240c53cacfda56ff620101f7508ce6c787 — docs: complete Stage 09 motion and interaction specification.
