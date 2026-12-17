@@ -21,6 +21,7 @@ export function SiteFooter() {
               <Link href="/how-it-works">How it works</Link>
               <Link href="/process">Process</Link>
               <Link href="/trust">Trust</Link>
+              <Link href="/about">About Renxt</Link>
             </div>
             <div>
               <span className="footer-label">Participate</span>
