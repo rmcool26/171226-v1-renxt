@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink, Container, Notice, PageIntro, SectionTitle } from "@/components/ui";
 
 const steps = [
