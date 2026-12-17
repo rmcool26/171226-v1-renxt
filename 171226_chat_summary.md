@@ -6,9 +6,10 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
-**Latest Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
+**Latest Stage 10 deliverable commit:** 1d6f466c19bccdbda6e2df810ddc2ec43cc7ac0e  
+**Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA pending); Stage 09 motion specification complete; Stage 10 technical architecture is next.  
+**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 motion specification complete; Stage 10 technical architecture complete; Stage 11 website implementation is next.  
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -295,7 +296,10 @@ The repository's numbered stages are:
 | 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |
 | 08 — High-fidelity UI and design system | **Partially delivered; deferred** | Figma foundations and 11 Public/Investor frames plus 39 SVG source files are saved. Figma import and rendered visual QA remain open in docs/08-ui-design-system.md. |
 | 09 — Motion and interactions | **Complete (specification only)** | docs/09-motion-specification.md; 19 interaction patterns, motion tokens and reduced-motion rules. No code was implemented. |
-| 10 — Technical architecture | **Next; not started** | Exact prompt: docs/prompts/10_TECHNICAL_ARCHITECTURE.md. |\n| 11 — Website implementation | Not started | Requires Stage 10 build plan and implementation authorization. |\n| 12 — QA and anti-AI-slop audit | Not started | Requires an implemented website. |\n| 13 — Client handoff and launch readiness | Not started | Requires verified implementation and client launch inputs. |
+| 10 — Technical architecture | **Complete (plan only)** | docs/10-technical-architecture.md; recommends Next.js App Router, React, TypeScript and custom CSS tokens; defines frontend routes/components, preview behavior, hosting/cost and implementation milestones. No code/packages/deployment. |
+| 11 — Website implementation | **Next; not started** | Exact prompt verified: docs/prompts/11_WEBSITE_IMPLEMENTATION.md. |
+| 12 — QA and anti-AI-slop audit | Not started | Requires an implemented website. |
+| 13 — Client handoff and launch readiness | Not started | Requires verified implementation and client launch inputs. |
 
 ### Stage 01 remains outstanding
 
@@ -1100,11 +1104,28 @@ The user explicitly chose to proceed to Stage 09 rather than wait for Figma acce
 
 The specification defines the restrained motion language, shared timing/easing/distance tokens, 19 interaction patterns, interruption behavior, keyboard/touch equivalence, reduced-motion alternatives and the high-consequence no-optimistic-success rule. Stage 08 remains partially delivered and is not signed off; the Figma import and rendered visual QA are deferred.
 
-**Next stage:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It has not started.
+**Next stage:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It is complete; Stage 11 is next.
 
 ---
 
-# 15. Repository reference index
+# 15. Stage 10 — Technical Architecture and Build Plan (complete)
+
+**Prompt:** docs/prompts/10_TECHNICAL_ARCHITECTURE.md  
+**Architecture:** docs/10-technical-architecture.md  
+**Decision register:** docs/decisions-and-assumptions.md (T01–T06 and W10)  
+**Status:** Complete — recommendation and build plan only. No frontend implementation, dependencies, API/backend services, accounts or deployment were created.
+
+The live repository was checked and no existing framework, package manifest, lockfile, app routes or deployment setup was present. The recommended frontend is one Next.js App Router application with React, TypeScript, npm and custom CSS using the approved Renxt tokens. Public, account, investor, owner/agent and admin experiences use separate route layouts. The data-provider layer remains a future integration boundary; no fake records or service outcomes are to be used in the preview.
+
+The two-day priority is a navigable frontend demonstration: public marketplace and property journey first, followed by investor, owner/agent and admin review templates, then responsive and interaction checks. It must remain explicitly preview-only. Login, uploads, listing submissions, investment actions, admin decisions and Transaction ID lookups cannot report real success without their authoritative services.
+
+Vercel Pro is the recommended managed deployment route only with client approval. Vercel Hobby is restricted to non-commercial personal use; the checked Pro price is US$20/month before taxes and any usage beyond included credit. No hosting project, paid plan, domain or deployment has been created.
+
+**Next stage:** Stage 11 — Website Implementation. The exact prompt was verified: docs/prompts/11_WEBSITE_IMPLEMENTATION.md. It has not started.
+
+---
+
+# 16. Repository reference index
 
 | Purpose | File / location |
 |---|---|
@@ -1123,13 +1144,20 @@ The specification defines the restrained motion language, shared timing/easing/d
 | Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
 | Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
 | Stage 08 UI specification / partial handoff | docs/08-ui-design-system.md |
-| Stage 08 vector artboard index | design/stage-08/README.md |\n| Stage 09 prompt | docs/prompts/09_MOTION_AND_INTERACTIONS.md |\n| Stage 09 motion specification | docs/09-motion-specification.md |
+| Stage 08 vector artboard index | design/stage-08/README.md |
+| Stage 09 prompt | docs/prompts/09_MOTION_AND_INTERACTIONS.md |
+| Stage 09 motion specification | docs/09-motion-specification.md |
+| Stage 10 prompt | docs/prompts/10_TECHNICAL_ARCHITECTURE.md |
+| Stage 10 architecture | docs/10-technical-architecture.md |
+| Stage 11 implementation prompt | docs/prompts/11_WEBSITE_IMPLEMENTATION.md |
 | Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
 | Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits
 
+- 1d6f466c19bccdbda6e2df810ddc2ec43cc7ac0e — docs: verify Stage 11 implementation prompt reference in Stage 10 architecture.
+- 6446e0bd01d9ac8e5e2610945f1d26847477e303 — docs: record Stage 10 technical architecture decisions.
 - 162604240c53cacfda56ff620101f7508ce6c787 — docs: complete Stage 09 motion and interaction specification.
 - fbf0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
 - e3fe83bf4d693057cff50ff307399b81fe0d9b0d — docs: add Stage 08 component and workflow state coverage.
@@ -1156,11 +1184,11 @@ The specification defines the restrained motion language, shared timing/easing/d
 - 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt Stage 08 handoff with initial Figma progress.
 ---
 
-# 16. Suggested opening instruction for a new AI chat
+# 17. Suggested opening instruction for a new AI chat
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is complete as draft; Stage 07 is complete. Stage 08 is only partially delivered: Figma foundations and 11 Public/Investor frames plus 39 editable SVG source files are saved, but Figma import and rendered visual QA remain outstanding. The user explicitly instructed us to proceed without waiting for the Figma MCP seven-day reset. Stage 09 is now complete as a motion/interaction specification in docs/09-motion-specification.md; no code has been implemented. Stage 10 — Technical Architecture and Build Plan — is next, but has not started. Read docs/09-motion-specification.md and docs/prompts/10_TECHNICAL_ARCHITECTURE.md before continuing. Never invent legal, financial, property, contact or company facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is complete as draft; Stage 07 is complete. Stage 08 is only partially delivered: Figma foundations and 11 Public/Investor frames plus 39 editable SVG source files are saved, but Figma import and rendered visual QA are deferred. Stage 09 is complete as a motion/interaction specification in docs/09-motion-specification.md. Stage 10 technical architecture is complete in docs/10-technical-architecture.md; it recommends Next.js App Router, React, TypeScript and custom CSS tokens, and maintains a frontend-only preview boundary with no fake data or backend. Stage 11 is now next. The exact prompt is docs/prompts/11_WEBSITE_IMPLEMENTATION.md. Before implementation, read all prior stage documents, preserve docs/, public/brand/ and design/, and follow the two-day client-demonstration priorities in the Stage 10 plan. Do not claim login, uploads, investment, approvals or Transaction ID verification work without authoritative services. Never invent legal, financial, property, contact or company facts.
 
 ---
 
