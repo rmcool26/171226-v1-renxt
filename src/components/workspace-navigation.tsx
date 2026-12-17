@@ -10,7 +10,8 @@ export function WorkspaceNavigation({ items }: { items: WorkspaceNavItem[] }) {
   return (
     <nav className="workspace-nav" aria-label="Workspace navigation">
       {items.map((item) => {
-        const active = pathname === item.href || (item.href !== "/portfolio" && pathname.startsWith(item.href + "/"));
+        const target = item.href === "/portfolio" ? "/portfolio/overview" : item.href;
+        const active = pathname === target || pathname.startsWith(target + "/");
         return (
           <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={active ? "is-active" : undefined}>
             {item.label}
