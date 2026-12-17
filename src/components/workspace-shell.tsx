@@ -8,7 +8,7 @@ type Workspace = "portfolio" | "owner" | "admin";
 
 const navigation: Record<Workspace, { label: string; href: string }[]> = {
   portfolio: [
-    { label: "Overview", href: "/portfolio" },
+    { label: "Overview", href: "/portfolio/overview" },
     { label: "My investments", href: "/portfolio/investments" },
     { label: "Transactions", href: "/portfolio/transactions" },
     { label: "Distributions", href: "/portfolio/distributions" },
