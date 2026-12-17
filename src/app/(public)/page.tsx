@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ButtonLink, Container, Eyebrow, Notice, SectionTitle } from "@/components/ui";
+import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
 const reviewPoints = [
   {
