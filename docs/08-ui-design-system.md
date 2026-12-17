@@ -623,19 +623,17 @@ No framework, state library, API contract or backend architecture is selected in
 ### Still required to pass Stage 08
 - [ ] Import the 27 standalone SVG artboards, nine route atlases and three component/workflow state boards into Figma when the MCP call limit permits; retain the repository files as source masters.
 - [ ] Render and visually inspect all 27 standalone SVGs, nine route atlases, three state boards and 11 Figma frames at presentation scale; the source-level bounds audit is clean, but rendered clipping, overlap, typography, spacing and alignment still need visual confirmation.
-- [ ] Complete route-specific owner detail/history/edit/activity/settings screens rather than relying on combined patterns.
-- [ ] Complete route-specific admin owner/SPV/property/token detail variants, including review reason and confirmation dialogs, and validate the decision panel at desktop/mobile.
 - [ ] Review each wizard step's validation, upload, save-draft, declaration, confirmation and error states; the seven core step layouts are now represented.
-- [ ] Add remaining mobile/tablet layouts for account, investor settings/records, owner detail and admin record modules.
-- [ ] Full component-state coverage for focus, loading, error, success, validation, permission and empty/no-results states.
-- [ ] Full state/variant review for focus, loading, error, success, validation, permission and empty cases.
+- [ ] Add remaining mobile/tablet layouts for account, investor settings/records, owner documents/profile and additional admin queues/details.
+- [ ] Complete permission/restricted-data and read-only variants for Owner/Admin details, decision dialogs and role assignment.
+- [ ] Complete component-state coverage for focus, loading, error, success, validation, upload failure, permission and empty/no-results states; the three specimen boards are representative, not a full design-system variant library.
 - [ ] Real approved Renxt property photography and documents added after receipt.
 - [ ] Contrast, keyboard, screen-reader and responsive QA of the completed visual screens.
 
 
 ### 11.1 Supplemental editable SVG artboards
 
-The repository contains **27 standalone SVG artboards plus nine composite SVG atlas files** under [`design/stage-08/`](../design/stage-08/README.md). The composite atlases contain 33 grouped screen views; they are one SVG source file each, not 33 additional files. All are editable vector source and are not flattened screenshots.
+The repository contains **27 standalone SVG artboards, nine composite route atlases and three component/workflow state boards** under [`design/stage-08/`](../design/stage-08/README.md). The route atlases contain 33 grouped screen views and the state boards contain 49 specimens; the grouped views/specimens remain inside their nine/three respective files. All are editable vector source and are not flattened screenshots.
 
 **27 standalone SVG artboards**
 See [the full standalone artboard index](../design/stage-08/README.md) for:
@@ -651,6 +649,14 @@ See [the full standalone artboard index](../design/stage-08/README.md) for:
 - [Owner profile and verification](../design/stage-08/owner-profile-verification-atlas.svg) — one grouped view.
 - [Admin settings and user detail](../design/stage-08/admin-settings-user-detail-atlas.svg) — two grouped views.
 - [Mobile responsive screens](../design/stage-08/mobile-responsive-atlas.svg) — property detail, investment review, owner changes-requested status and investor records (4 views).
+- [Owner route details](../design/stage-08/owner-route-details-atlas.svg) — property detail/status, history, edit/resubmission, activity and account settings (5 views).
+- [Admin route details and review decisions](../design/stage-08/admin-route-details-and-review-atlas.svg) — Owner profile, SPV detail, Property review, decision dialogs, Investment record detail and Property role assignment (6 views).
+- [Mobile Owner/Admin records](../design/stage-08/mobile-owner-admin-records-atlas.svg) — mobile Owner status/history and Admin owner/investment detail (4 views).
+
+**Three component/workflow state boards / 49 specimens**
+- [Control states](../design/stage-08/component-control-states-atlas.svg) — button, field, status and upload variants (23 specimens).
+- [Workflow feedback states](../design/stage-08/workflow-feedback-states-atlas.svg) — marketplace, owner submission, save-draft and investment processing feedback (17 specimens).
+- [Transaction lookup states](../design/stage-08/transaction-lookup-states-atlas.svg) — initial, loading, found, pending, failed, reversed/cancelled, not found, restricted and unavailable (9 specimens).
 
 **Validation performed:** all 39 SVG files were read back from GitHub and checked for valid SVG roots, explicit dimensions and balanced element nesting. A source-level geometry audit checked every rectangle for negative dimensions and viewport overflow, and estimated text extents using authored font sizes and a conservative average character-width approximation. Four layout issues were found and corrected: the tablet dashboard contained an invalid negative-width action panel; the tablet wizard's two-column inputs extended outside the content panel; the mobile marketplace empty-state heading/body ran beyond their text measure; and the mobile investment atlas intro and bottom CTA exceeded the intended mobile frame. The post-fix audit found no remaining negative-size/out-of-viewport rectangles or estimated text-bound overflows.
 
