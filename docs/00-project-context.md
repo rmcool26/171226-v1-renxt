@@ -25,8 +25,9 @@ The description is treated as client-provided wording, not independent verificat
 - Connected GitHub identity has admin/maintain/push permissions.
 - Initial commit: `dbd71bdbff643b5c02b02232c12bf282f5444a92` (“first commit”).
 - Repository tree contains project documentation only: `docs/AGENTS.md`, `docs/MASTER_ORCHESTRATOR.md`, `docs/START_HERE.md`, `docs/prompts/00–13`, and reference prompt documents.
+- The instructions currently live at `docs/AGENTS.md`, not the repository root as recommended by `docs/START_HERE.md`; this path discrepancy is recorded, not silently changed.
 - No application source, framework manifest, package scripts, routes, public assets, tests, deployment config or website implementation were present in the inspected tree.
-- No repository changes were made before this Stage 00 deliverable.
+- No application files or user implementation were present to preserve. The GitHub API was used for remote inspection; a local clone/status check was not available, so no claim is made about a local working tree.
 
 ### Instructions reviewed
 - `docs/AGENTS.md`
@@ -50,7 +51,7 @@ These are planning observations for later prompts, not work completed in this st
 
 ## 4. Initial external reference notes (limited, not a competitor audit)
 
-The supplied PRYPCO Mint page was inspected on 17 December 2026. Its public page presents tokenized Dubai real estate and gold, an explainer for tokenization, a buy/earn/sell journey, asset sourcing and management steps, marketplace/exit information, FAQs and risk/return caveats. Some property listing data returned visible “Error” states in the page extraction. These are observations about that page, not evidence that Renxt offers equivalent capabilities.
+The supplied PRYPCO Mint page was retrieved for review on 17 December 2026 (the indexed page indicated it had last been crawled approximately four months earlier, so dynamic page content may have changed). Its published content presents tokenized Dubai real estate and gold, a Buy/Earn/Sell journey, property sourcing, funding, tokenization, property management, rental distributions and exit information. It also describes a marketplace with a three-month lock-in rule and says rental distributions are monthly. The hero includes an 8–12% projected net annual ROI claim accompanied by a non-guarantee disclaimer. Some property-listing data returned visible “Error” states in the page extraction. Treat all vendor claims as claims made by the site, not independently verified facts and not evidence that Renxt offers equivalent capabilities. The client's supplied Renxt description says quarterly yield; do not change this to monthly.
 
 Relevant public sources reviewed:
 - PRYPCO Mint: https://prypco.com/mint
