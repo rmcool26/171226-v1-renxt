@@ -39,6 +39,7 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 | W03 | Brand strategy approval | Client approved Territory A — Clarity before commitment — and the line “Know the asset. Understand the interest.” on 17 Dec 2026. Legal/business facts remain unconfirmed. | Approved strategic direction; conditional details remain pending |
 | W04 | Stage 05 information architecture | Initial IA was revised after the client clarified the frontend marketplace and role-based portal requirements. Current Stage 05 includes public marketplace, owner/agent, investor, admin and transaction verification interfaces. | Revised and documented in docs/05-sitemap-and-ux-architecture.md, 17 Dec 2026 |
 | W05 | Repository instructions path | The active instruction file is at docs/AGENTS.md rather than the root recommended by START_HERE. It was not moved to avoid unrequested restructuring. | Observed |
+| W06 | Stage 06 content strategy and copy | Draft copy, page outlines, interface microcopy, metadata, reusable content requirements and client-input dependencies are recorded in docs/06-content-strategy-and-copy.md. | Completed as a draft; factual and legal review remains open |
 
 ## 3. Business-model and legal inputs
 
@@ -144,3 +145,22 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Recorded user approval of Territory A and the strategic line; recorded Stage 04 logo, palette, typography, SVG assets and tokens. |
 | 17 Dec 2026 | Recorded initial Stage 05 sitemap and education/enquiry assumptions. |
 | 17 Dec 2026 | Client clarified frontend marketplace and owner/agent/admin/investor requirements, /properties route and public Transaction ID lookup. Stage 05 revised and prior enquiry-only assumption superseded. |
+
+
+## 11. Stage 06 content decisions
+
+| ID | Decision / item | Record | Status |
+|---|---|---|---|
+| C10 | Working public product description | Describe Renxt as a property marketplace with owner/agent submissions, Renxt review before publication, approved public listings and Transaction ID lookup. Do not frame it as enquiry-only. | Based on client-confirmed frontend scope; documented in Stage 06 |
+| C11 | Legal terminology | Use “investment interest” only as temporary neutral wording. The exact legal instrument, title holder and investor rights remain unknown. | Working copy guardrail; [CLIENT INPUT REQUIRED] |
+| C12 | Token terminology | “Token Requests” and “Token Management” remain internal working labels derived from the walkthrough. Do not present tokenization as Renxt's legal product until confirmed. | Pending legal/product confirmation |
+| C13 | Listing approval language | Public copy says “approved for publication by Renxt”; it does not equate this status with legal/title verification, valuation assurance or investment approval. | Content guardrail |
+| C14 | Transaction lookup privacy | Public Transaction ID copy is limited to approved public attributes and excludes investor identity, KYC documents, contact details, bank details and private account information. | Required privacy boundary; final public field list needs approval |
+| C15 | Returns, fees and eligibility | Do not publish yield, distribution frequency, fees, minimum investment, returns, holding period, exit terms or investor eligibility until supported by approved records and legal/product input. | [CLIENT INPUT REQUIRED] |
+| C16 | Stage 06 readiness | Page-level content framework is complete for the approved sitemap; legal and commercial pages remain blocked from publication pending client and counsel input. | Draft complete; launch copy not yet fully approved |
+
+## 12. Change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Added Stage 06 content strategy, page copy, interface microcopy, SEO metadata, content inventory and client-input requirements. |
