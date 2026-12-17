@@ -6,11 +6,12 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
-**Stage 11 CI-verified source commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
+**Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
+**Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend implemented and CI install/lint/build/type-check passed; browser/accessibility QA pending; Stage 12 QA is next.  
+**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend source implemented and CI checks pass; Stage 12 QA partially delivered (52 routes and preview interactions passed, but the supplied Vercel URL still serves the old contrast CSS; manual accessibility/SEO/performance checks remain). See docs/11-qa-and-test-report.md. Stage 13 is not started.  
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -74,7 +75,7 @@ The user follows a staged prompt-pack workflow in the repository. Do only the st
 - Report exact files, decisions, assumptions, blockers and checks.
 - Stop and wait. Do not start the next stage automatically.
 
-Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source is committed and CI install/lint/build/type-check passed; browser, visual and accessibility QA are pending. Stage 12 QA is next.
+Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source is committed and CI install/lint/build/type-check passed. Stage 12 QA is partially delivered; 52 deployed routes and preview safeguards pass, but the Vercel URL still serves old muted colours despite a source CSS fix. Manual accessibility, SEO and performance checks remain open. Read docs/11-qa-and-test-report.md. Do not start Stage 13 until the user instructs it.
 
 ---
 
@@ -1186,6 +1187,8 @@ Still outstanding:
 | Stage 10 architecture | docs/10-technical-architecture.md |
 | Stage 11 implementation prompt | docs/prompts/11_WEBSITE_IMPLEMENTATION.md |
 | Stage 11 implementation notes | docs/11-implementation-notes.md |
+| Stage 12 QA report and issue log | docs/11-qa-and-test-report.md |
+| Stage 12 deployed browser QA | scripts/qa/deployed-browser.mjs; .github/workflows/deployed-browser-qa.yml |
 | Stage 11 frontend source | src/ |
 | Frontend check workflow | .github/workflows/frontend-checks.yml |
 | Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
@@ -1241,7 +1244,7 @@ Still outstanding:
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md. GitHub Actions run 49998698752 passed npm install, lint, production build and TypeScript checking on Node 22.18.0 / Next.js 16.5.3; npm audit reported zero vulnerabilities. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Browser rendering, responsive/device, visual and accessibility QA remain outstanding; package-lock.json still needs to be committed. Next step is Stage 12 QA. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md and docs/11-qa-and-test-report.md. GitHub Actions source checks pass. The deployed browser suite checked 52 routes, with selected responsive and preview-interaction checks passing. However, Vercel still serves old muted text colours: the #53645a contrast correction is committed but has not appeared on the supplied URL after the no-cache wait. Redeploy the latest main commit 59af428fc6772fc67189b7dc1955c3c200679830 (includes CSS fix ec18ade90275e1642aaebd229feb909912953674) and rerun the strict axe test. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Manual screen-reader/keyboard/zoom, full SEO/performance QA and package-lock.json remain outstanding. Stage 12 is partially complete; do not start Stage 13 without user instruction. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
 
 ---
 
