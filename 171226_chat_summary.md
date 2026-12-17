@@ -6,8 +6,9 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
-**Latest Stage 07 wireframe deliverable commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** Stage 07 completed; Stage 08 is next but has NOT been started.  
+**Latest Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
+**Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
+**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA pending); Stage 09 motion specification complete; Stage 10 technical architecture is next.  
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -71,7 +72,7 @@ The user follows a staged prompt-pack workflow in the repository. Do only the st
 - Report exact files, decisions, assumptions, blockers and checks.
 - Stop and wait. Do not start the next stage automatically.
 
-Stage 07 has now been completed after the user instructed us to proceed. Stage 08 has NOT been started. Wait for the user's explicit instruction before beginning Stage 08.
+Stage 08 was started and remains partially delivered. On 17 December 2026, the user explicitly instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 is now complete as a repository specification. Stage 10 is next, but do not begin it until the user requests it.
 
 ---
 
@@ -292,9 +293,9 @@ The repository's numbered stages are:
 | 05 — Sitemap and UX architecture | Complete, Revision 2 | First informational-only version was corrected and rewritten for the full marketplace and role-based frontend scope. |
 | 06 — Content strategy and copy | Complete as a draft | Public pages, investor, owner/agent and admin portal copy, UI microcopy, SEO metadata and client-input inventory created. Legal/financial copy is not launch-ready. |
 | 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |
-| 08 — High-fidelity UI and design system | **Next; not started** | Exact prompt: docs/prompts/08_UI_DESIGN_SYSTEM.md. |
-| 09–13 | Not started | Do not begin until the user requests the relevant stage. |
-| 08–13 | Not started | Do not begin until the user requests the relevant stage. |
+| 08 — High-fidelity UI and design system | **Partially delivered; deferred** | Figma foundations and 11 Public/Investor frames plus 39 SVG source files are saved. Figma import and rendered visual QA remain open in docs/08-ui-design-system.md. |
+| 09 — Motion and interactions | **Complete (specification only)** | docs/09-motion-specification.md; 19 interaction patterns, motion tokens and reduced-motion rules. No code was implemented. |
+| 10 — Technical architecture | **Next; not started** | Exact prompt: docs/prompts/10_TECHNICAL_ARCHITECTURE.md. |\n| 11 — Website implementation | Not started | Requires Stage 10 build plan and implementation authorization. |\n| 12 — QA and anti-AI-slop audit | Not started | Requires an implemented website. |\n| 13 — Client handoff and launch readiness | Not started | Requires verified implementation and client launch inputs. |
 
 ### Stage 01 remains outstanding
 
@@ -641,7 +642,7 @@ A new AI must keep these categories separate.
 - The Stage 05 Revision 2 architecture is the current source of truth.
 - Stage 06 is complete as a draft content system.
 - Stage 07 UX wireframes are complete.
-- Stage 08 is next but has not been started; wait for explicit user instruction.
+- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 is complete as a specification. Stage 10 is next and has not started.
 - The user now wants this handoff file before the next stage.
 
 ## 7.2 Important unknowns — do not guess
@@ -941,7 +942,7 @@ The user explicitly authorised Stage 08 by saying: “ok proceed to next step ..
 
 **Stage 08 prompt:** docs/prompts/08_UI_DESIGN_SYSTEM.md  
 **Stage 08 spec/handoff:** docs/08-ui-design-system.md  
-**Status:** **In progress — not complete.** Do not start Stage 09 or later.
+**Status:** **Partially delivered — not complete.** The user explicitly chose to proceed to Stage 09 while Figma MCP access is unavailable; Stage 09 has since been completed. Stage 08 must not be represented as complete.
 
 ### Figma design file
 
@@ -1086,11 +1087,24 @@ The exact status, route map, tokens, component rules, asset inventory and comple
 7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
 8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
 
-Do not start Stage09 or later. Finish the authorised Stage08 work first.
+The user explicitly chose to proceed to Stage 09 rather than wait for Figma access. Do not claim Stage 08 complete. Revisit these remaining items when Figma MCP access resets or in a later agreed design-QA pass.
 
 ---
 
-# 14. Repository reference index
+# 14. Stage 09 — Motion and interaction design (complete)
+
+**Prompt:** docs/prompts/09_MOTION_AND_INTERACTIONS.md  
+**Specification:** docs/09-motion-specification.md  
+**Decision register:** docs/decisions-and-assumptions.md (M01–M04 and W09)  
+**Status:** Complete — specification only. No implementation code, animation dependency, Figma edits or backend work were performed.
+
+The specification defines the restrained motion language, shared timing/easing/distance tokens, 19 interaction patterns, interruption behavior, keyboard/touch equivalence, reduced-motion alternatives and the high-consequence no-optimistic-success rule. Stage 08 remains partially delivered and is not signed off; the Figma import and rendered visual QA are deferred.
+
+**Next stage:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It has not started.
+
+---
+
+# 15. Repository reference index
 
 | Purpose | File / location |
 |---|---|
@@ -1109,13 +1123,14 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 | Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
 | Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
 | Stage 08 UI specification / partial handoff | docs/08-ui-design-system.md |
-| Stage 08 vector artboard index | design/stage-08/README.md |
+| Stage 08 vector artboard index | design/stage-08/README.md |\n| Stage 09 prompt | docs/prompts/09_MOTION_AND_INTERACTIONS.md |\n| Stage 09 motion specification | docs/09-motion-specification.md |
 | Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
 | Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits
 
+- 162604240c53cacfda56ff620101f7508ce6c787 — docs: complete Stage 09 motion and interaction specification.
 - fbf0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
 - e3fe83bf4d693057cff50ff307399b81fe0d9b0d — docs: add Stage 08 component and workflow state coverage.
 - e948cf6b846ec583b6c1806aafd5b773a2eb8df8 — design: add Stage 08 control and workflow state atlases.
@@ -1141,11 +1156,11 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 - 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt Stage 08 handoff with initial Figma progress.
 ---
 
-# 15. Suggested opening instruction for a new AI chat
+# 16. Suggested opening instruction for a new AI chat
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage05 Revision2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage06 is complete as draft; Stage07 is complete. Stage01 still has outstanding legal/commercial facts. Stage08 is authorised but only partially delivered. Open the Figma file at https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH and read docs/08-ui-design-system.md before continuing. The foundations and initial Public/Investor frames are saved. Owner/Agent, Admin/Reviewer, tablet screens, remaining route frames, component/state variants and full visual QA are still outstanding. Figma Starter page/tool limits interrupted the work; do not claim those missing screens exist. Resume Stage08 only, update the design spec and decision register after verification, and do not start Stage09. Never invent legal, financial, property, contact or company facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is complete as draft; Stage 07 is complete. Stage 08 is only partially delivered: Figma foundations and 11 Public/Investor frames plus 39 editable SVG source files are saved, but Figma import and rendered visual QA remain outstanding. The user explicitly instructed us to proceed without waiting for the Figma MCP seven-day reset. Stage 09 is now complete as a motion/interaction specification in docs/09-motion-specification.md; no code has been implemented. Stage 10 — Technical Architecture and Build Plan — is next, but has not started. Read docs/09-motion-specification.md and docs/prompts/10_TECHNICAL_ARCHITECTURE.md before continuing. Never invent legal, financial, property, contact or company facts.
 
 ---
 
