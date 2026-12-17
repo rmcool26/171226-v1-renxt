@@ -252,3 +252,29 @@ In the Vercel project, confirm that the connected GitHub repository is `rmcool26
 3. The 320px and 768px tests and representative internal-link crawl pass.
 
 Do not close Stage 12 until the deployed contrast retest and the remaining manual checks are either completed or explicitly accepted as deferred.
+
+
+## 8. Homepage redesign follow-up — 17 December 2026
+
+A visual and content presentation update was implemented in a separate review branch after the user reported that the existing homepage did not feel intuitive, appealing or trustworthy for a prospective investor.
+
+### Changes made (not yet browser-verified)
+
+| Area | Change | QA status |
+|---|---|---|
+| Hero | Replaced the blank/disconnected property-record mock panel with a custom architectural line illustration, clearly labelled as illustrative. Kept approved brand line and direct marketplace CTAs. | Source updated; rendered screenshot review pending |
+| Investor decision path | Added property, legal interest, numbers and exit review rows with source/date guidance. | Source updated; content/legal review still required |
+| Marketplace lifecycle | Presents submission, Renxt review, publication and investor review as distinct steps. | Source updated; test links and responsive flow pending |
+| Web/mobile access | Added separate web and mobile panels. Web sign-in remains a preview; mobile download route waits for official store links. | Source updated; actual URLs not supplied |
+| Trust and transaction | Clarified the limits of publication approval and public Transaction ID lookup. | Source updated; legal review and backend source remain unavailable |
+| Responsive design | Added dedicated CSS for tablet/mobile stacking and compact content rows. | CSS source updated; 320px/390px/768px/desktop rendered checks pending |
+
+### Open verification work for this redesign
+
+- Run GitHub Actions install, lint, production build and TypeScript check on the feature branch.
+- Capture and inspect desktop, tablet and mobile screenshots for / and check layout/overflow at 320px, 390px, 768px, 1024px and 1440px.
+- Run axe on the refreshed homepage and verify text contrast, heading order, SVG accessible name and keyboard focus.
+- Check all homepage links and confirm that the mobile CTA and web sign-in labels accurately describe the preview limitations.
+- Compare final rendering against the approved brand and Stage 08 design guidance. Do not close the prior deployment/contrast issue solely because source styles have changed.
+
+**Status:** Follow-up design implementation exists on feature/homepage-investor-trust-refresh. All the above browser checks are still pending; no accessibility, responsive or visual pass is claimed for the new revision.

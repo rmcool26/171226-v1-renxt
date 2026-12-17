@@ -215,3 +215,30 @@ Optional environment variable:
 | Production integrations or deployment available. | No; outside frontend preview scope |
 
 **Stage 11 result:** **Implementation source committed and CI build checks passed. Stage 12 deployed browser checks have been run, but accessibility and manual QA remain partially open.** Do not describe the preview as production-ready. Stage 12 QA is still required.
+
+
+## 9. Homepage presentation refinement — 17 December 2026
+
+A targeted investor-first homepage redesign has been added on branch feature/homepage-investor-trust-refresh, based on the approved Territory A design direction and the Stage 02/06 trust and content rules.
+
+### Files changed in this follow-up
+
+- src/app/(public)/page.tsx — replaced the blank/disconnected property-record hero panel with an architectural illustration and a clearer investor decision journey. Added four review areas (property, legal interest, numbers and exit), four marketplace lifecycle steps, distinct web/mobile access panels, Transaction ID context, publication-status caveat and the owner/agent route.
+- src/app/globals.css — added responsive presentation rules for the homepage sections and CSS-only device illustrations. Existing site-wide styles, brand tokens and reduced-motion rules remain in place.
+
+### Product and content boundary
+
+- The building illustration is original and clearly labelled as illustrative; it is not a live Renxt property image.
+- Web and mobile are presented as product access routes, per the client instruction. The web sign-in destination is still a frontend preview and authentication is not connected. The mobile app route currently goes to Contact because official Android/iOS store links have not been supplied.
+- No property listing, value, yield, minimum investment, legal ownership, regulatory status, investor eligibility, fees, testimonials, security certification or past performance have been invented.
+- The homepage describes publication approval separately from legal diligence, title verification, investment approval and suitability.
+- Public transaction lookup remains a disconnected preview and does not verify a real record.
+
+### Source branch and validation
+
+- Branch: feature/homepage-investor-trust-refresh
+- Base: latest main at the start of the task.
+- The homepage implementation and styling are committed on the branch; the main branch has not been changed or deployed.
+- Local package installation/build/lint could not be performed in the working environment because the repository could not be cloned from GitHub (network name resolution failed). A GitHub Actions run via a draft pull request is required for source-level validation; rendered desktop/mobile QA remains outstanding.
+
+**Implementation status:** Homepage design and code updated in a review branch. Do not call it deployed, production-ready or visually QA-approved until CI and rendered browser checks pass.

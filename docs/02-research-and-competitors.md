@@ -318,3 +318,26 @@ These questions are not answered by competitor research. They remain client inpu
 **Stage result:** Stage 02 research report prepared and ready for stakeholder review, but its application to Renxt's final competitive set and market position remains conditional on Stage 01 business discovery. No visual identity, sitemap, wireframe, design or implementation work was started.
 
 **Next prompt in the normal sequence:** docs/prompts/01_DISCOVERY_AND_SCOPE.md (still outstanding). Stage 03 should not begin until Stage 01 is completed or explicitly waived by the client.
+
+
+## 13. Additional product-experience references — 17 December 2026
+
+The following platforms were reviewed as cross-category interface and experience references, not as direct real-estate competitors and not as evidence about Renxt's legal model. Their own product, security, regulatory and performance statements remain platform-published claims.
+
+| Reference | Current public pattern observed | Transferable lesson for Renxt | What not to transfer |
+|---|---|---|---|
+| [Groww](https://groww.in/) and [Trust & Safety](https://groww.in/trust-and-safety) | Investor-facing product paths are separated from a dedicated trust/safety destination. The Trust & Safety page puts fee transparency and risk/return caveats alongside platform information. [Accessed 17 Dec 2026] | Give investors a visible route to trust, fees, risk and help information. Keep product discovery distinct from account access. | Do not copy Groww's brokerage claims, user metrics, service scope or regulatory wording. These do not describe Renxt. |
+| [CoinDCX](https://coindcx.com/) — [Security](https://coindcx.com/security/) and [About](https://coindcx.com/about-us/) | Its public information separates product types, security practices, learning content and company information. Its security page groups account protection, security-by-design, bug bounty and its own Proof of Reserves explanation. [Accessed 17 Dec 2026] | Make security/privacy information findable; keep education, product access and risk information as distinct destinations. Present evidence in a dated, inspectable format when Renxt has approved evidence. | Do not import crypto-specific controls such as cold-wallet/MPC/Proof-of-Reserves language into a property platform, or repeat CoinDCX's own security and scale claims. |
+| [Zerodha Kite](https://zerodha.com/products/kite/) and [Zerodha Products](https://zerodha.com/products/) | Kite is presented as a product across devices, with a focused feature hierarchy, a related mobile experience and a risk-warning/Nudge feature. The broader product family distinguishes trading, account reporting and learning. [Accessed 17 Dec 2026] | Treat web and mobile as one coherent product, explain what each route is for, and put relevant warnings near consequential actions rather than only in the footer. | Do not import trading-specific tools, intraday-market conventions or Zerodha's brokerage terms. |
+| PRYPCO Mint (client-supplied six-page PDF) | The supplied homepage sequence introduces the proposition, app access, a short Buy/Earn/Sell explanation, a property-funding/management process, marketplace cards, FAQs and a detailed policy footer. | Use a compact product journey and make app access and supporting information visible without overwhelming the homepage. | Do not copy its token/crypto visual language, jurisdiction-specific ownership or regulatory claims, yield statements, property cards, app badges or brand assets. |
+
+### Application to the Renxt homepage refinement
+
+- Keep Renxt's approved editorial identity: Pine, Ink, Paper, Chalk, Sage and Clay; Inter; restrained borders and architectural linework.
+- Replace the earlier blank property-record hero panel with a purposeful architectural illustration, explicitly labelled as illustrative rather than a live asset.
+- Add a four-part investor review lens: property, legal interest, numbers and exit conditions. This is an educational checklist, not a claim that the missing evidence is currently available.
+- Explain submission, review, publication and investor review as separate steps. Publication approval is not represented as legal due diligence or investment approval.
+- Give web and mobile access their own section. Do not add store badges or app-store destinations until official URLs and supported platforms are supplied.
+- Preserve explicit boundaries around live inventory, account authentication and transaction lookup while the repository remains a frontend preview.
+
+**Evidence boundary:** no competitor user count, returns, registration, certification or security claim has been adopted as a Renxt claim. Renxt's own legal structure, operating geography, live status, audience eligibility, offer terms and proof remain [CLIENT INPUT REQUIRED] as recorded in Stage 00/03.

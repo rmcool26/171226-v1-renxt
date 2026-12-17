@@ -709,3 +709,29 @@ Foundations and 11 initial Public/Investor frames are saved in the Figma file. A
 The Figma Starter plan MCP call limit still prevents further Figma edits. Outstanding work includes remaining route and document-detail coverage, permission/restricted-data variants, per-step wizard validation/upload/confirmation/error states, full component-state coverage, importing the SVG sources into Figma and screen-by-screen rendered visual QA. The user explicitly chose to proceed to Stage 09 while this limitation remains because client delivery is time-constrained. Stage 08 remains partial and must not be marked complete; the remaining visual/Figma QA is deferred until MCP access resets or a later agreed QA pass. Stage 09's motion specification is recorded separately in docs/09-motion-specification.md.
 
 **Deferred Stage 08 work:** resume the outstanding frames and validations listed in Section 11 when Figma MCP access is available or a later agreed QA pass is scheduled. Stage 09 is complete; Stage 10 is the next stage when the user authorizes it.
+
+
+## 14. Homepage presentation refinement — 17 December 2026
+
+A targeted homepage refinement has been implemented on branch feature/homepage-investor-trust-refresh. It refines the Stage 08 presentation without changing the approved identity, product architecture or frontend-only boundary.
+
+### 14.1 Layout and visual direction
+
+- **Hero:** split editorial layout on desktop, stacked on mobile. The left side contains the approved strategic line and two clear routes; the right side uses an original architectural line illustration.
+- **Illustration:** inline, accessible SVG in approved brand colours. The art is explicitly labelled illustrative and is not presented as a Renxt asset, photo or live application screen.
+- **Investor review:** four structured, numbered rows for property, legal interest, numbers and exit. The format supports scanning and avoids interchangeable feature-card patterns.
+- **Marketplace process:** four ordered stages from submission through investor review, with publication approval caveat adjacent to the sequence.
+- **Platform access:** distinct Web Application and Mobile App panels with restrained CSS device illustrations. No app-store badge or external download destination is shown until official links are supplied.
+- **Records and trust:** separate sections for public Transaction ID checks and the limits of publication-review status.
+- **Owner/agent route:** a restrained Pine closing section that directs property submitters to the existing flow.
+
+### 14.2 Design implementation constraints
+
+- Reuse the existing Pine/Ink/Paper/Chalk/Sage/Clay palette, Inter typography, 4px spacing foundation, thin dividers and restrained corners.
+- Keep the design light/editorial, property-led and information-first. Do not use token coins, crypto gradients, gold-black styling, fake app screenshots, made-up properties, fake performance charts, testimonials or certification marks.
+- Use responsive layout transitions: split desktop hero to stacked mobile; three-column review rows to a compact two-column mobile row; web/mobile access panels to one column on narrow screens.
+- No new packages, icon libraries, animation engines or imagery services are required. Motion remains limited to the existing CSS baseline and respects prefers-reduced-motion.
+
+### 14.3 Outstanding visual validation
+
+The new markup and CSS are committed to a feature branch, but no browser screenshot, Figma import or real-device visual inspection has yet been completed for this revision. The GitHub Actions source checks must pass and desktop/mobile rendered QA must be completed before this homepage is accepted. The existing Stage 12 contrast retest on the supplied Vercel deployment remains separate and unresolved.
