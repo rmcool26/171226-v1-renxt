@@ -319,3 +319,29 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Tightened the test runner to fail on any axe violation; added 320px/768px responsive checks, internal-link crawling and a check for the expected deployed CSS. |
 | 17 Dec 2026 | Created docs/11-qa-and-test-report.md and updated the implementation notes/README with the deployed QA status and blockers. |
 
+
+
+## 20. Homepage investor-trust presentation refinement — 17 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| H01 | Homepage purpose | Lead with the property marketplace and a clear investor review path; do not use a blank/disconnected data panel as the main hero visual. | Implemented on feature branch |
+| H02 | Visual treatment | Use an original architectural line illustration in the approved Renxt palette. Label it as illustrative, not as a live property asset. | Implemented on feature branch |
+| H03 | Investor information hierarchy | Put the property, legal interest, numbers and exit conditions in an easy-to-scan review sequence. This is a due-diligence checklist, not evidence that Renxt currently publishes every field. | Implemented on feature branch |
+| H04 | Marketplace process | Present submission, Renxt review, publication and investor review as separate steps. Keep the publication-approval limitation visible. | Implemented on feature branch |
+| H05 | Web and mobile | Present distinct web and mobile access routes. Do not fabricate app screenshots, store badges or store links. The web sign-in is a preview; mobile app links are awaiting client input. | Implemented on feature branch; URLs outstanding |
+| H06 | Cross-category experience references | Review Groww, CoinDCX and Zerodha Kite as product/UX references only. Take information hierarchy, separate trust/security/education destinations, unified device access and contextual risk cues as principles; do not copy claims, branding or asset-specific practices. See new Section 13 in docs/02-research-and-competitors.md. | Recorded |
+| H07 | Reference PDF | Use the six-page PRYPCO Mint PDF supplied by the client for information architecture observations (app routes, journey/process, marketplace explanation, FAQs and policy footer); do not copy crypto/token styling or unverified Dubai/legal claims. | Recorded |
+| H08 | Branch safety | Make the homepage changes on feature/homepage-investor-trust-refresh; leave main unchanged until review/approval. | Branch created |
+| H09 | No new packages | Do not install additional npm dependencies or irrelevant Figma/Adobe skills for this Next.js source change. The available skill catalogue was inspected (67 entries); none of the plugin-specific skills were required for the code edits. | Followed |
+
+### Still required from the client
+
+- Confirm operating entity and property jurisdictions.
+- Confirm the actual investor instrument, title holder, investor rights and applicable regulatory status.
+- Confirm live/pre-launch status and target investor eligibility.
+- Provide approved property imagery and supporting property data/documents.
+- Provide official web application URL and Android/iOS app-store links, with supported platforms.
+- Confirm fees, minimum investment, distribution model, holding/transfer/exit terms and counsel-approved disclosures.
+
+These inputs remain necessary before the homepage can be converted from an honest frontend preview into a live investment acquisition experience.
