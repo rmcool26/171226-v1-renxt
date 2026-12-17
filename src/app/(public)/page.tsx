@@ -234,9 +234,9 @@ export default function HomePage() {
               <div className="home-access__icon"><DeviceMark type="web" /></div>
               <div className="home-access__content">
                 <span className="home-access__label">01 / WEB APPLICATION</span>
-                <h3>Use the full web experience.</h3>
-                <p>Open the Renxt web application to sign in and access your account.</p>
-                <Link href="/login" className="home-access__link">Open web app <span aria-hidden="true">↗</span></Link>
+                <h3>Continue on the web.</h3>
+                <p>Open the Renxt web sign-in. Account access is shown as a preview here; authentication is not connected.</p>
+                <Link href="/login" className="home-access__link">View web sign-in <span aria-hidden="true">↗</span></Link>
               </div>
               <div className="home-access__visual home-access__visual--web" aria-hidden="true">
                 <div className="home-access__browser">
@@ -252,9 +252,9 @@ export default function HomePage() {
               <div className="home-access__icon"><DeviceMark type="mobile" /></div>
               <div className="home-access__content">
                 <span className="home-access__label">02 / MOBILE APP</span>
-                <h3>Keep Renxt close at hand.</h3>
-                <p>Use the Renxt mobile app. Contact the team for the official download link and device information.</p>
-                <Link href="/contact" className="home-access__link">Mobile app information <span aria-hidden="true">↗</span></Link>
+                <h3>Use the Renxt mobile app.</h3>
+                <p>Get the official app download and device information from the Renxt team. Store links have not been added to this preview.</p>
+                <Link href="/contact" className="home-access__link">Ask about the mobile app <span aria-hidden="true">↗</span></Link>
               </div>
               <div className="home-access__visual home-access__visual--mobile" aria-hidden="true">
                 <div className="home-access__phone">
