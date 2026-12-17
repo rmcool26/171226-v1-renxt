@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { PropertyWizard } from "@/components/preview-forms";
 import {
   ButtonLink,
@@ -181,6 +181,11 @@ export default async function WorkspaceRoute({
 }) {
   const { workspace: rawWorkspace, segments = [] } = await params;
   if (!["portfolio", "owner", "admin"].includes(rawWorkspace)) notFound();
+  if (segments.length === 0) {
+    if (rawWorkspace === "owner") redirect("/owner/dashboard");
+    if (rawWorkspace === "admin") redirect("/admin/dashboard");
+    redirect("/portfolio/overview");
+  }
   const workspace = rawWorkspace as Workspace;
   const path = [workspace, ...segments].join("/");
   const route = titles[path];
