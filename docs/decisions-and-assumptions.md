@@ -184,3 +184,27 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | Date | Change |
 |---|---|
 | 17 Dec 2026 | Added Stage 07 low-fidelity wireframes, responsive behavior, interactions, state inventory and accessibility requirements. |
+
+
+## 15. Stage 08 UI design decisions and delivery status
+
+| ID | Decision / item | Record | Status |
+|---|---|---|---|
+| UI17 | UI visual direction | Translate Territory A — Clarity before commitment — into one restrained editorial, architectural and information-first website system. Keep the property, evidence, source/date and status hierarchy ahead of decoration. | Working Stage 08 direction; follows approved Stage 03/04 |
+| UI18 | Figma design file | Create one Figma file, “Renxt — High-Fidelity UI & Design System”, with three pages to fit the current Starter plan limit: Foundations & Components, Public & Investor, Owner & Admin. | Created; file: https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
+| UI19 | Foundations | Create 31 editable variables across colour, spacing and radius collections, 10 Inter text styles and a reusable starter component set for buttons, status tags, text fields and property listing cards. | Saved and foundations specimen visually inspected |
+| UI20 | Figma typeface fallback | Inter Display was not present in the available Figma font catalogue. Use Inter consistently for the editable Figma type styles; keep the approved master SVG wordmark unchanged. | Environment limitation; actual website font setup remains per Stage 04 |
+| UI21 | Public / investor frames | Save 11 editable high-fidelity frames: desktop and mobile home; desktop marketplace, property detail, investment review, How It Works, Trust, Transaction verification, supporting public templates, and desktop/mobile investor portfolio. | Saved; full frame-by-frame visual QA remains |
+| UI22 | Property and transaction content | Keep unknown property, pricing, legal, investment and transaction values dynamic or marked [CLIENT INPUT REQUIRED]. Use explicit client-image slots; do not represent stock or demo imagery/data as Renxt inventory. | Required content/design guardrail |
+| UI23 | Owner/Admin high-fidelity coverage | Owner/Agent and Admin/Reviewer frames are still outstanding. A Figma tool helper error stopped the composition attempt; the subsequent Figma MCP Starter call limit prevented a verified retry. | Not complete |
+| UI24 | Tablet and route coverage | Tablet-specific frames and several account, investor, owner and admin route screens are still outstanding. Responsive behavior is specified in docs/08-ui-design-system.md. | Not complete |
+| W08 | Stage 08 result | Stage 08 is partially delivered only. Foundations and initial Public/Investor screens are saved; Owner/Admin frames, tablet frames, component/state coverage and full visual QA remain. | In progress; acceptance not passed |
+
+### Stage 08 change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Created the Renxt Figma design file, foundations variables/styles/components and initial Public/Investor high-fidelity frames. |
+| 17 Dec 2026 | Recorded the Figma Starter three-page limit and MCP call cap; documented outstanding Owner/Admin, tablet and visual-QA work. |
+| 17 Dec 2026 | Added docs/08-ui-design-system.md as a partial Stage 08 design-system specification and delivery checklist. |
+
