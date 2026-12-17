@@ -1,8 +1,8 @@
 /* eslint-disable */
-const fs = require("node:fs");
-const path = require("node:path");
-const { chromium } = require("playwright");
-const AxeBuilder = require("@axe-core/playwright").default;
+import fs from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
 
 const BASE_URL = (process.env.RENXT_BASE_URL || "https://v1-171226stage.vercel.app").replace(/\/$/, "");
 const OUTPUT_DIR = path.join(process.cwd(), "artifacts");
@@ -97,7 +97,7 @@ async function main() {
       result.routeCount += 1;
       if (opened) {
         const status = opened.response ? opened.response.status() : "no response";
-        record("route " + route, typeof status === " "number" && status >= 200 && status < 400, String(status));
+        record("route " + route, typeof status === "number" && status >= 200 && status < 400, String(status));
         await opened.page.close();
       } else {
         record("route " + route, false, "navigation failed");
