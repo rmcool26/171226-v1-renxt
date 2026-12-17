@@ -6,8 +6,8 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
-**Latest main commit before this handoff file:** 1459045db0bfbf7823925826c3fc6756dd09a911  
-**Current project status:** Stage 06 completed; Stage 07 is next but has NOT been started.  
+**Latest Stage 07 wireframe deliverable commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
+**Current project status:** Stage 07 completed; Stage 08 is next but has NOT been started.  
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -71,7 +71,7 @@ The user follows a staged prompt-pack workflow in the repository. Do only the st
 - Report exact files, decisions, assumptions, blockers and checks.
 - Stop and wait. Do not start the next stage automatically.
 
-The user has NOT authorised Stage 07 yet. They asked for this handoff summary before proceeding. Complete this file, report it, and wait for the user's next instruction.
+Stage 07 has now been completed after the user instructed us to proceed. Stage 08 has NOT been started. Wait for the user's explicit instruction before beginning Stage 08.
 
 ---
 
@@ -291,7 +291,7 @@ The repository's numbered stages are:
 | 04 — Visual identity | Complete | Logo system, colour tokens, guidelines and vector assets created. |
 | 05 — Sitemap and UX architecture | Complete, Revision 2 | First informational-only version was corrected and rewritten for the full marketplace and role-based frontend scope. |
 | 06 — Content strategy and copy | Complete as a draft | Public pages, investor, owner/agent and admin portal copy, UI microcopy, SEO metadata and client-input inventory created. Legal/financial copy is not launch-ready. |
-| 07 — UX wireframes | **Next; not started** | Prompt exists. User has not yet instructed the next stage after requesting this handoff summary. |
+| 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |\n| 08 — High-fidelity UI and design system | **Next; not started** | Exact prompt: docs/prompts/08_UI_DESIGN_SYSTEM.md. |\n| 09–13 | Not started | Do not begin until the user requests the relevant stage. |
 | 08–13 | Not started | Do not begin until the user requests the relevant stage. |
 
 ### Stage 01 remains outstanding
@@ -587,6 +587,35 @@ Main content document details:
 
 Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/06-content-strategy-and-copy.md
 
+## 6.7 Stage 07 — UX wireframes and interaction specification
+
+File:
+- docs/07-ux-wireframes-and-states.md
+
+Stage 07 was completed after the user instructed us to proceed.
+
+Deliverable details:
+- Editable Markdown wireframes using labelled text layouts, route maps, interaction tables and Mermaid journey diagrams.
+- Approximately 15,930 words and 2,704 lines at final read-back.
+- Covers shared public/authenticated shells, desktop/mobile and tablet behaviors.
+- Covers the full public site, marketplace, property detail, investment journey, transaction lookup/result, account entry, investor portal, owner/agent portal and admin/reviewer portal.
+- Includes the seven-step property wizard, admin review workspace, SPV/owner/property/user/role/transaction/investment/distribution records.
+- Includes interaction behavior, state inventory, accessibility, responsive matrix, content mapping and unresolved dependencies.
+
+Important UX decisions:
+- Keep owner-facing wizard step 6 labelled “Investment / Allocation Details” until tokenization is confirmed as the correct legal/product term.
+- Prefer labelled record cards on mobile rather than compressed wide tables.
+- Approve for publication, Request Changes and Reject are deliberate, permission-dependent admin actions with confirmation.
+- Investment outcomes are only displayed from authoritative service responses.
+- Public Transaction ID lookup excludes investor identity, KYC, contact, bank and other private account information.
+- No Figma file, high-fidelity screens, HTML prototype, backend design or production code was created in Stage 07.
+
+The exact next prompt was checked:
+- docs/prompts/08_UI_DESIGN_SYSTEM.md — “Prompt 08 — High-Fidelity UI and Design System”.
+
+Link:
+https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/07-ux-wireframes-and-states.md
+
 ---
 
 # 7. Current confirmed requirements vs pending inputs
@@ -608,7 +637,7 @@ A new AI must keep these categories separate.
 - Brand Territory A — Clarity before commitment — is approved.
 - Brand line “Know the asset. Understand the interest.” is approved.
 - The Stage 05 Revision 2 architecture is the current source of truth.
-- The user has asked to complete Stage 06, which is done.
+- Stage 06 is complete as a draft content system.\n- Stage 07 UX wireframes are complete.\n- Stage 08 is next but has not been started; wait for explicit user instruction.
 - The user now wants this handoff file before the next stage.
 
 ## 7.2 Important unknowns — do not guess
@@ -902,47 +931,29 @@ Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/decisions-and-a
 
 ---
 
-# 13. Next step — Stage 07 (not yet authorised)
+# 13. Next step — Stage 08 (not yet authorised)
 
-The next prompt file exists:
+Stage 07 UX wireframes are complete. The next prompt file exists and was verified:
 
-**docs/prompts/07_UX_WIREFRAMES.md**
+**docs/prompts/08_UI_DESIGN_SYSTEM.md — Prompt 08: High-Fidelity UI and Design System**
 
-Expected deliverable:
-- docs/07-ux-wireframes-and-states.md
-- Low-fidelity wireframes for every approved page or unique template.
-- Desktop and mobile structure; tablet behavior when materially different.
-- Section hierarchy, navigation, content mapping, CTA placement and cross-links.
-- Interaction specifications for controls, forms, menus, tabs, drawers/dialogs and other approved components.
-- Component state inventory: default, hover, focus, active, selected, disabled, loading, empty, no-results, validation, success, error, offline or permission as applicable.
-- Keyboard/touch behavior, accessible labels, visible focus, error recovery and reduced-motion requirements.
-- Content-density, scanability and mobile ergonomics review.
+Expected Stage 08 work:
+- docs/08-ui-design-system.md.
+- Translate the approved Stage 04 identity into a practical website UI system.
+- Create one coherent recommended visual direction.
+- Design the approved public, investor, owner/agent and admin pages at high fidelity.
+- Cover desktop, tablet and mobile.
+- Define design tokens and reusable components/variants for applicable screens and states.
+- Use approved Stage 06 copy and Stage 07 wireframes.
+- Use actual client-provided or properly licensed property imagery; do not use demo/generic property images as Renxt inventory.
+- Preserve the restrained, editorial, architectural Renxt direction and anti-AI-slop rules.
+- Do not invent legal, financial, property, operational or company facts.
+- Legal model, investment terms, property intake fields and permissions remain pending.
+- Do not start Stage 09 or later.
 
-Stage 07 must use:
-- Stage 05 Revision 2.
-- Stage 06 content strategy and copy.
-- Stage 04 brand guidelines.
-- The user-confirmed full marketplace and portal scope.
-- The video workflow notes in Stage 05.
+Before Stage 08, read docs/AGENTS.md, docs/04-brand-guidelines.md, docs/05-sitemap-and-ux-architecture.md (Revision 2), docs/06-content-strategy-and-copy.md, docs/07-ux-wireframes-and-states.md, docs/decisions-and-assumptions.md and this handoff summary.
 
-Do not produce final high-fidelity UI, final visual styling or production code in Stage 07. Those belong to later stages.
-
-### Stage 07 design coverage must include
-
-1. Public homepage and navigation.
-2. Marketplace listing, filters and property cards.
-3. Property detail and investment entry.
-4. Investment review/confirmation states (clearly gated by missing legal/product facts).
-5. How It Works, Process and Trust.
-6. Transaction ID lookup and all relevant result states.
-7. List Your Property and the seven-step listing wizard.
-8. Shared login/register/recovery/account-type screens.
-9. Investor portfolio and its child routes.
-10. Owner/agent dashboard and property management.
-11. Admin dashboard, review queues, property/SPV/owner/user/role/token/distribution screens.
-12. Public vs private information boundaries and role-based navigation.
-
-The user has requested this summary **before proceeding**. Therefore, after creating and verifying this handoff file, stop. Do not automatically start Stage 07.
+The user has not yet authorised Stage 08. Stop after this handoff update and wait for the user's instruction.
 
 ---
 
@@ -961,7 +972,7 @@ The user has requested this summary **before proceeding**. Therefore, after crea
 | Stage 05 sitemap / UX architecture (Revision 2) | docs/05-sitemap-and-ux-architecture.md |
 | Stage 06 content strategy and copy | docs/06-content-strategy-and-copy.md |
 | Running decisions and assumptions | docs/decisions-and-assumptions.md |
-| Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |
+| Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |\n| Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |\n| Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits before this handoff file
@@ -978,7 +989,7 @@ The user has requested this summary **before proceeding**. Therefore, after crea
 
 Copy this into the next conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then read docs/AGENTS.md and the linked current stage documents. This file is the handoff summary and captures the user's approved Renxt direction. Do not ask me to repeat the confirmed scope or brand decisions. We are building the frontend for a real-estate marketplace with the public /properties route, owner/agent listing submission, Renxt admin approval before publication, investor browsing/investment frontend, public Transaction ID verification, and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the first enquiry-only architecture was wrong and has been superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Use the Stage 04 identity and the anti-AI-slop rules. Stage 06 is complete. Stage 01 remains outstanding for legal/commercial facts. The next stage is Stage 07 using docs/prompts/07_UX_WIREFRAMES.md, but do not begin it until I explicitly instruct you. Work one stage at a time, save changes to GitHub, read files back to verify, and never invent legal, financial, property or business facts.
+> Read 171226_chat_summary.md first, then read docs/AGENTS.md and the linked current stage documents. This file is the handoff summary and captures the user's approved Renxt direction. Do not ask me to repeat the confirmed scope or brand decisions. We are building the frontend for a real-estate marketplace with the public /properties route, owner/agent listing submission, Renxt admin approval before publication, investor browsing/investment frontend, public Transaction ID verification, and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the first enquiry-only architecture was wrong and has been superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Use the Stage 04 identity and the anti-AI-slop rules. Stage 06 is complete as a draft. Stage 07 is complete. Stage 01 remains outstanding for legal/commercial facts. The next stage is Stage 08 using docs/prompts/08_UI_DESIGN_SYSTEM.md, but do not begin it until I explicitly instruct you. Work one stage at a time, save changes to GitHub, read files back to verify, and never invent legal, financial, property or business facts.
 
 ---
 
