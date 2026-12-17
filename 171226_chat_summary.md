@@ -981,18 +981,47 @@ On 01 — Public & Investor, 11 editable high-fidelity frames:
 
 The approved Stage04 primary logo SVG and symbol geometry were reused in visual screens. Property photography is marked [CLIENT ASSET REQUIRED]; there is no fabricated property image, property address, pricing, yield, performance metric, transaction ID or investor record. The investment and transaction views are data-boundary templates, not fake operational flows.
 
-### Incomplete work / tool limitations
+### Supplemental editable SVG screen artboards
 
-- Owner/Agent high-fidelity screens are **not complete**.
-- Admin/Reviewer high-fidelity screens are **not complete**.
-- Tablet frames are **not authored**.
-- Some account routes, public Portfolio gate, List Your Property and detailed investor routes are not separate high-fidelity frames yet.
-- Complete per-frame visual inspection and all component/state variants remain outstanding.
-- Figma account is on Starter tier; this file is subject to a 3-page cap. The Figma MCP Starter call limit was reached during Owner/Admin composition, and a read-only retry was blocked. The Owner/Admin design write stopped before a verified saved result; do not claim these frames exist.
-- The Figma foundation specimen was visually inspected; Public/Investor frames were saved but not all individually inspected.
+Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards were saved directly to the GitHub repository under **design/stage-08/**. They are editable vector source, not flattened screenshots, and have not been imported into the Figma file.
+
+**Owner / Agent**
+- Owner dashboard — desktop and tablet.
+- My properties — desktop.
+- Property wizard — desktop Step 2, desktop Step 6 / Investment allocation, mobile and tablet.
+- Submission status and history — desktop.
+- Account, profile, verification and documents — combined desktop pattern.
+- Edit, activity and settings — combined desktop pattern.
+
+**Admin / Reviewer**
+- Admin dashboard — desktop.
+- Property review queue and decision detail — desktop, plus mobile review and tablet queue.
+- Owner and SPV management — desktop.
+- SPV review queue — desktop.
+- User and property-role management — desktop.
+- Investment and distribution management — desktop.
+- Shared record-management patterns — desktop.
+
+**Public / Account / Investor**
+- Account entry / Login — desktop.
+- List Your Property — desktop.
+- Marketplace — mobile.
+- Transaction ID verification — mobile.
+- Investor investments and investment detail — desktop.
+- Investor transactions, distributions and documents — desktop.
+
+All 27 SVG files were fetched again from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. This is not a rendered visual QA pass.
+
+### Remaining work / tool limitations
+
+- The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
+- Several dedicated route screens remain outstanding: Register, Forgot Password, Verify Account, Account Type, public Portfolio sign-in gate, Investor Settings, all seven wizard step-specific variants, route-specific Owner/Admin detail/settings pages and further mobile/tablet layouts.
+- Complete per-artboard visual inspection, rendered QA, spacing/clipping corrections and all component/state variants remain outstanding.
+- Figma account is on Starter tier; the Figma MCP tool call cap blocked further file reads/writes after the first pass. A new session did not clear the cap. Do not claim the SVGs have been imported into Figma.
+- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The SVG files passed structural checks only.
 - No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
 
-The exact current status, token tables, responsive recommendations, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The decision register now contains UI17–UI24 and W08.
+The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md. The decision register now contains UI17–UI26 and W08.
 
 ### Important design/content guardrails while resuming Stage 08
 
@@ -1009,12 +1038,12 @@ The exact current status, token tables, responsive recommendations, component ru
 
 ### Next work required to finish Stage 08
 
-1. Complete desktop and mobile Owner/Agent portal screens, including the seven-step property wizard, edit/changes requested, history, profile, verification, documents, activity and settings.
-2. Complete Admin/Reviewer dashboard, owners, SPVs, properties, review queues/details, role/user management, investment records, distributions and settings.
-3. Create tablet-specific high-fidelity layouts for representative public, investor, owner and admin templates.
-4. Add separate visual frames for remaining public/account/investor routes.
-5. Complete component variants and visual treatments for loading, empty, validation, error, success, permission and decision-confirmation states.
-6. Inspect every saved frame at presentation size; fix any clipping, overlap, spacing or contrast issues.
+1. Import the 27 SVG artboards into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
+2. Complete the remaining account routes, Portfolio sign-in gate, Investor Settings and dedicated Owner/Admin details/settings screens.
+3. Review all seven owner wizard steps individually, including declarations, review, confirmation, upload and validation states.
+4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
+5. Complete component variants and visual treatments for focus, loading, empty, validation, error, success, permission and decision-confirmation states.
+6. Render and inspect all Figma frames and SVG artboards at presentation scale; fix clipping, overlap, spacing, typography and contrast issues.
 7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
 8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
 
@@ -1041,15 +1070,19 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 | Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
 | Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
 | Stage 08 UI specification / partial handoff | docs/08-ui-design-system.md |
+| Stage 08 vector artboard index | design/stage-08/README.md |
+| Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
 | Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits
 
+- 325ad5b6a49bc9c8e98e1c37f48b5a0ea44df3d6 — design: document Stage 08 supplemental vector screen artboards.
+- 926b22548f99b51c48f28e61c149ef6d58bdc60d — docs: record Renxt Stage 08 vector design delivery.
+- cbdd1712a2ba6b284b83443ee5f9bca8be5c0709 — docs: expand Stage 08 vector artboard index.
+- b864602c09c7385f2e94701574df506224d08b9f — latest SVG artboard: verify-transaction-mobile.svg.
 - b5d6a294414e56c0007ae92439a3ca0428af9a2a — docs: fix Stage 08 markdown code formatting.
-- 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt handoff with Stage 08 progress.
-- cdbcb9a7e7f2cad037b4dd4015a06075d2589d3c — docs: record Renxt Stage 08 UI design decisions.
-- 442d38b3d237de623d005c665348d42bc2b6ce66 — design: add Renxt Stage 08 UI design system handoff.
+- 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt Stage 08 handoff with initial Figma progress.
 ---
 
 # 15. Suggested opening instruction for a new AI chat
