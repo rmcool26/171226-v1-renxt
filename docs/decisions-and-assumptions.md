@@ -196,9 +196,11 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | UI20 | Figma typeface fallback | Inter Display was not present in the available Figma font catalogue. Use Inter consistently for the editable Figma type styles; keep the approved master SVG wordmark unchanged. | Environment limitation; actual website font setup remains per Stage 04 |
 | UI21 | Public / investor frames | Save 11 editable high-fidelity frames: desktop and mobile home; desktop marketplace, property detail, investment review, How It Works, Trust, Transaction verification, supporting public templates, and desktop/mobile investor portfolio. | Saved; full frame-by-frame visual QA remains |
 | UI22 | Property and transaction content | Keep unknown property, pricing, legal, investment and transaction values dynamic or marked [CLIENT INPUT REQUIRED]. Use explicit client-image slots; do not represent stock or demo imagery/data as Renxt inventory. | Required content/design guardrail |
-| UI23 | Owner/Admin high-fidelity coverage | Owner/Agent and Admin/Reviewer frames are still outstanding. A Figma tool helper error stopped the composition attempt; the subsequent Figma MCP Starter call limit prevented a verified retry. | Not complete |
-| UI24 | Tablet and route coverage | Tablet-specific frames and several account, investor, owner and admin route screens are still outstanding. Responsive behavior is specified in docs/08-ui-design-system.md. | Not complete |
-| W08 | Stage 08 result | Stage 08 is partially delivered only. Foundations and initial Public/Investor screens are saved; Owner/Admin frames, tablet frames, component/state coverage and full visual QA remain. | In progress; acceptance not passed |
+| UI23 | Owner/Admin high-fidelity coverage | 27 standalone SVG vector artboards were added under design/stage-08/ to extend public/account, investor, Owner/Agent and Admin/Reviewer coverage after Figma MCP access was blocked. These are editable vectors in GitHub, not imported Figma pages. | Partial coverage saved; route/state and rendered QA remain |
+| UI24 | Tablet and route coverage | Selected tablet/mobile SVGs and further account/investor/public route artboards were saved. Remaining routes, per-step wizard screens and dedicated settings/detail states are listed in docs/08-ui-design-system.md. | Partial; not complete |
+| UI25 | Figma tool-limit fallback | Keep the original Figma design file intact. Save additional screens as standalone SVG artboards in the repository rather than claiming the blocked Figma writes succeeded. SVGs are source masters and can be imported later. | Implemented; Figma Starter MCP cap remains active |
+| UI26 | SVG validation | Read back all 27 SVG artboards from GitHub and check root tags, balanced element nesting and viewport dimensions. This is structural validation only; it is not rendered visual QA. | Structural checks passed; visual inspection outstanding |
+| W08 | Stage 08 result | Stage 08 remains partially delivered. Figma foundations and 11 initial Public/Investor frames remain saved; 27 supplementary vector artboards extend the other routes and roles. Remaining route/state work and full visual QA prevent acceptance sign-off. | In progress; acceptance not passed |
 
 ### Stage 08 change log
 
@@ -207,4 +209,6 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Created the Renxt Figma design file, foundations variables/styles/components and initial Public/Investor high-fidelity frames. |
 | 17 Dec 2026 | Recorded the Figma Starter three-page limit and MCP call cap; documented outstanding Owner/Admin, tablet and visual-QA work. |
 | 17 Dec 2026 | Added docs/08-ui-design-system.md as a partial Stage 08 design-system specification and delivery checklist. |
+| 17 Dec 2026 | Added 27 standalone editable SVG screen artboards under design/stage-08/ to extend account, investor, Owner/Agent, Admin/Reviewer, mobile and tablet coverage. |
+| 17 Dec 2026 | Read back all SVG artboards and confirmed valid SVG roots, balanced tags and explicit viewport dimensions; rendered visual QA remains outstanding. |
 
