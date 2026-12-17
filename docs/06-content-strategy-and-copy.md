@@ -249,60 +249,81 @@ Use exact backend or integration feedback only where it is safe to display. Do n
 
 ## 4.1 Home — /
 
-**Purpose:** Explain the marketplace and move each visitor to the right next step.  
+**Purpose:** Explain the Renxt property marketplace, make the investor's review path understandable and route each visitor to the appropriate product area.  
 **Audience:** Public visitors, prospective investors, property owners and agents.  
 **Primary CTA:** Explore properties.  
-**Secondary CTA:** Verify a transaction / List your property.
+**Secondary CTA:** How Renxt works.  
+**Supporting routes:** Verify a transaction, web sign-in, mobile app information and property submission.
 
-### Section outline and copy
+### Homepage presentation revision — 17 December 2026
+
+The original approved brand line remains unchanged. The homepage presentation is refined to feel more complete and product-led while staying within the verified frontend and factual boundaries.
 
 **Hero**
 - Eyebrow: PROPERTY MARKETPLACE
 - H1: “Know the asset. Understand the interest.”
-- Body: “Explore property listings reviewed by Renxt. Read the information provided for each property, understand the next steps and check public transaction records by Transaction ID.”
+- Body: “Explore property listings reviewed for publication by Renxt. Examine the information available for each property and the terms that matter before you consider an investment.”
 - Primary CTA: “Explore properties”
-- Secondary CTA: “How it works”
-- Utility link: “Verify a transaction”
+- Secondary CTA: “How Renxt works”
+- Utility link: “Check a Transaction ID”
+- Visual: Original architectural line illustration with explicit “Illustrative view / Not a live property listing” labels. Do not present this illustration as a Renxt asset or as a property photograph.
 
-**Marketplace introduction**
-- H2: “Start with the property.”
-- Body: “Every listing should give you a clear place to begin: the property, its location, the information available and its current status. Open a listing to review the details before deciding whether to continue.”
-- CTA: “Browse properties”
-- Proof needed: Approved and published listing records; property photography and factual listing fields.
-- Asset need: Real property photography supplied or licensed for Renxt. Do not use generic stock photographs as if they are Renxt assets.
+**Investor decision information**
+- H2: “Four parts of the decision deserve a closer look.”
+- 01 — The property: asset identity, location, current condition/use, dated information, photographs and supporting records.
+- 02 — The legal interest: title holder, legal instrument, investor rights and restrictions as stated in approved documents.
+- 03 — The numbers: costs, fees and any income information, with historical actuals, current figures, assumptions and projections distinguished by source and date.
+- 04 — The way out: holding, transfer and exit conditions, relevant fees and the possibility that a buyer may not be available.
+- Supporting note: terms depend on the specific property and its approved documents. No actual returns, minimums, price, costs or exit terms are invented.
 
-**How the marketplace works**
-- H2: “From submission to public listing.”
-- Step 1 — “A property is submitted” / “An owner or an agent submits the property information and supporting material.”
-- Step 2 — “Renxt reviews the submission” / “The Renxt team reviews the submission before it can be published.”
-- Step 3 — “An approved listing is published” / “Only listings approved by Renxt appear in the public marketplace.”
-- Step 4 — “Visitors review the information” / “Explore the property details and the investment information made available for that listing.”
-- CTA: “See the full process”
-- Note: “Approval for publication is not, by itself, a guarantee of title, valuation, investment performance or suitability.”
+**Marketplace lifecycle**
+- H2: “A clear route from property submission to public listing.”
+- 01 — A property is submitted: an owner or agent provides details and supporting material for review.
+- 02 — Renxt reviews the submission: a property moves through the Renxt review process before publication.
+- 03 — An approved listing is published: only properties approved for publication by Renxt should appear in the public marketplace.
+- 04 — You review the available information: examine the listing details and terms made available before deciding what to do next.
+- Caveat: publication approval is not a guarantee of title, valuation, legal compliance, investment performance or suitability.
+- CTA: “See the full process”.
 
-**Transaction record section**
+**Web and mobile access**
+- H2: “Use Renxt on web or mobile.”
+- Body: “Renxt is available through a web application and a mobile app. Choose the access route that works for you.”
+- Web card: “Continue on the web.” The current repository's sign-in is a preview; authentication is not connected. CTA: “View web sign-in”.
+- Mobile card: “Use the Renxt mobile app.” Direct users to contact Renxt for official download/device information until store links are provided. CTA: “Ask about the mobile app”.
+- Visuals: simple decorative web/mobile device illustrations, explicitly labelled as not being live application screenshots.
+- [CLIENT INPUT REQUIRED]: production web-app URL, official Android/iOS store URLs, mobile OS support and final app availability wording.
+
+**Transaction records**
 - H2: “Have a Transaction ID?”
-- Body: “Enter the Transaction ID to check the public record and its available status.”
-- CTA: “Verify a transaction”
-- Proof needed: Confirmed ID format, lookup source, public field list and status definitions.
+- Body: “Check the public information and status associated with a Transaction ID, where an authoritative record is available.”
+- CTA: “Check a transaction”.
+- Caveat: a public record does not, by itself, prove identity, title, ownership or settlement.
+- [CLIENT INPUT REQUIRED]: ID format, authoritative lookup source, public field whitelist and status definitions. Current lookup is a disconnected preview.
 
-**For owners and agents**
-- H2: “Have a property to submit?”
-- Body: “Owners and agents can submit a property for Renxt review. You can track the submission and respond if more information is requested.”
-- CTA: “List your property”
-- Asset need: Approved property submission checklist and owner/agent eligibility wording.
+**Trust and publication review**
+- H2: “Know what a status confirms—and what it does not.”
+- Body: a listing marked approved for publication has passed Renxt's publication review. It is not a guarantee of title, valuation, legal compliance, future income or investment suitability.
+- CTA: “Read how listing and transaction records work”.
+- Do not add a generic security badge, regulator logo, third-party certification, or trust metric without verified evidence and publication approval.
 
-**Closing CTA**
-- H2: “Review the details before you decide.”
-- Body: “Explore the current property listings or check a transaction record.”
-- CTAs: “Explore properties” / “Verify a transaction”
+**For property owners and agents**
+- H2: “Have a property to put forward?”
+- Body: “Start a property submission for Renxt review. Publication follows the review process; submitting a property does not guarantee that it will be listed.”
+- CTA: “Submit a property”.
+
+### Visual and interaction guidance
+- Use a split editorial hero on desktop and a stacked hierarchy on mobile. Keep the architectural illustration in a bounded frame rather than a generic dashboard mockup.
+- Use ruled, numbered rows for the decision checklist and a linear four-step process rather than interchangeable feature cards.
+- Give web and mobile their own access panels; do not show fictitious app-store badges, screenshots or destinations.
+- Keep the Transaction ID and publication caveats adjacent to their relevant actions.
+- All sections must remain readable at 320px, 390px, 768px and desktop widths. Reduced-motion behavior remains governed by Stage 09.
 
 ### SEO
 - Title: “Renxt | Property Marketplace and Transaction Records”
 - Meta description: “Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.”
-- H1: Know the asset. Understand the interest.
+- H1: “Know the asset. Understand the interest.”
 
-**Status:** Draft ready for factual review. Publish only when marketplace functionality, listing inventory and public transaction lookup are available.
+**Status:** Homepage copy and presentation updated in the frontend branch. Property inventory, property evidence, legal instrument, geography, eligibility, offer terms, official app-store links and live service integrations remain client input / not connected. Do not publish the preview as a live investment service.
 
 ---
 
