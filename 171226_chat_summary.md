@@ -1116,7 +1116,7 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
-- fb f0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
+- fbf0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
 - e3fe83bf4d693057cff50ff307399b81fe0d9b0d — docs: add Stage 08 component and workflow state coverage.
 - e948cf6b846ec583b6c1806aafd5b773a2eb8df8 — design: add Stage 08 control and workflow state atlases.
 - 82b15c1050532fa82843e8019368310702b76cfd — docs: reconcile Stage 08 SVG atlas and QA decision records.
