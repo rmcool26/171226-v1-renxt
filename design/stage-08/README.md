@@ -1,11 +1,11 @@
 # Renxt Stage 08 — Editable vector screen artboards
 
-These are standalone, editable SVG source artboards created to continue high-fidelity design work after the Figma Starter MCP call cap prevented further edits to the original Figma file. They are vector source, not flattened screenshots. Import an SVG into Figma as a separate frame/artboard when editing access is available.
+These are editable SVG source artboards created to extend the high-fidelity design while the Figma Starter MCP call cap prevents further edits to the original Figma file. They are vector source, not flattened screenshots. Import the source files into Figma as frames/artboards when editing access is available.
 
 The original Figma file remains:
 https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH
 
-## Artboards
+## Standalone artboards — 27 files
 
 ### Public and account entry
 - [Account entry / Login — desktop](account-entry-desktop.svg)
@@ -42,7 +42,23 @@ https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH
 - [Property review — mobile](admin-review-mobile.svg)
 - [Property review queue — tablet](admin-review-queue-tablet.svg)
 
-**Total:** 27 standalone SVG artboards.
+## Composite screen atlases — 6 files / 18 grouped views
+
+Each atlas is one editable SVG source file containing separately grouped screen vectors. These are useful for review/overview; the source elements remain vector and editable, but the individual grouped views have not been split into single-screen files.
+
+### Account and wizard
+- [Account states — Register, Forgot password, Verify account and Account type](account-states-atlas.svg) — 4 grouped screens.
+- [Owner property wizard — Steps 1, 3, 4, 5 and 7](owner-wizard-steps-atlas.svg) — 5 grouped screens. Steps 2 and 6 are in the standalone artboards above.
+
+### Investor, owner and admin
+- [Investor portfolio gate and settings](investor-gate-settings-atlas.svg) — 2 grouped screens.
+- [Owner profile and verification](owner-profile-verification-atlas.svg) — 1 grouped screen.
+- [Admin settings and user detail](admin-settings-user-detail-atlas.svg) — 2 grouped screens.
+
+### Mobile responsive views
+- [Mobile responsive screens — Property detail, Investment review, Owner status and Investor records](mobile-responsive-atlas.svg) — 4 grouped screens.
+
+**Total:** 27 standalone SVG artboards + 6 composite atlas files containing 18 grouped screen views. This is 33 SVG source files in the repository, not 45 separate files.
 
 ## Design rules
 
@@ -55,8 +71,13 @@ https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH
 - Public transaction lookup must exclude private identity, KYC, contact and bank/account information.
 - Approve for publication, Request changes and Reject are deliberate admin actions; actual outcomes must be confirmed by the authoritative record.
 
-## Scope note
+## Scope and validation note
 
-These vector artboards extend the Owner/Agent, Admin/Reviewer, account and investor coverage beyond the initial Figma screens. They do not implement backend behavior, permissions, authentication, file storage, KYC, payments or record validation. Not every route or state has a dedicated artboard; see [docs/08-ui-design-system.md](../../docs/08-ui-design-system.md) for the precise route/state coverage and remaining checks.
+These SVGs extend the public/account, investor, owner/agent and admin/reviewer route coverage. They do not implement backend behavior, permissions, authentication, file storage, KYC, payments or record validation. Not every route or state has a dedicated screen. See [docs/08-ui-design-system.md](../../docs/08-ui-design-system.md) for exact route/state coverage and remaining checks.
 
-The Figma file still contains the foundations and initial Public/Investor designs. The supplemental SVGs have been saved in the repository but **have not been imported into the Figma file** because the Figma MCP Starter call limit remains active.
+The SVG files were read back from GitHub and checked for:
+- A valid SVG root with explicit width and height.
+- Balanced XML element nesting.
+- Editable vector text/shape groups; no flattened screenshot or image element in the six new atlases.
+
+This is structural validation only. The 27 standalone artboards and six new atlases have **not** completed rendered visual QA. The supplemental SVGs have **not** been imported into the original Figma file because the Figma Starter MCP call limit remains active.
