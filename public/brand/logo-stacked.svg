@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="168" viewBox="0 0 440 168" role="img" aria-labelledby="title desc">
+  <title id="title">Renxt stacked logo</title><desc id="desc">Renxt symbol and wordmark with the line Know the asset. Understand the interest.</desc>
+  <g transform="translate(188 5)">
+    <path d="M13 52V12H32.5C43.2 12 49 18.1 49 26.7C49 35.1 43.2 41 32.5 41H13" fill="none" stroke="#244B40" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M31 41L50 52" fill="none" stroke="#82442F" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+  <text x="220" y="112" text-anchor="middle" font-family="Inter Display, Inter, Arial, sans-serif" font-size="49" font-weight="650" letter-spacing="-2.5" fill="#172723">Renxt</text>
+  <text x="220" y="143" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500" letter-spacing="1.15" fill="#596C63">KNOW THE ASSET. UNDERSTAND THE INTEREST.</text>
+</svg>
