@@ -1077,8 +1077,9 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
-- 325ad5b6a49bc9c8e98e1c37f48b5a0ea44df3d6 — design: document Stage 08 supplemental vector screen artboards.
+- b41f923c94fc99573f6b85958088ccd0729505fc — docs: update Renxt handoff with Stage 08 vector artboards.
 - 926b22548f99b51c48f28e61c149ef6d58bdc60d — docs: record Renxt Stage 08 vector design delivery.
+- 325ad5b6a49bc9c8e98e1c37f48b5a0ea44df3d6 — design: document Stage 08 supplemental vector screen artboards.
 - cbdd1712a2ba6b284b83443ee5f9bca8be5c0709 — docs: expand Stage 08 vector artboard index.
 - b864602c09c7385f2e94701574df506224d08b9f — latest SVG artboard: verify-transaction-mobile.svg.
 - b5d6a294414e56c0007ae92439a3ca0428af9a2a — docs: fix Stage 08 markdown code formatting.
