@@ -19,24 +19,24 @@ The repository now contains the first frontend application scaffold and a naviga
 
 Implemented routes:
 
-- \`/\` — editorial homepage using the approved brand line and preview record panel.
-- \`/properties\` — marketplace entry with an honest disconnected-inventory state.
-- \`/properties/[propertySlug]\` — property detail template with no fabricated property facts.
-- \`/properties/[propertySlug]/invest\` — gated investment review template; no investment can be placed.
-- \`/how-it-works\` and \`/process\` — owner/agent submission, Renxt review, publication and transaction-record journey.
-- \`/trust\` — explains publication approval limits and public/private transaction information boundaries.
-- \`/verify-transaction\` and \`/verify-transaction/[transactionId]\` — public lookup UI and disconnected result template; no real lookup is made.
-- \`/list-your-property\` — owner/agent entry.
-- \`/faqs\`, \`/about\`, \`/contact\`.
-- \`/risk-disclosure\`, \`/terms\`, \`/privacy\` — intentionally gated pending counsel-approved content.
+- `/` — editorial homepage using the approved brand line and preview record panel.
+- `/properties` — marketplace entry with an honest disconnected-inventory state.
+- `/properties/[propertySlug]` — property detail template with no fabricated property facts.
+- `/properties/[propertySlug]/invest` — gated investment review template; no investment can be placed.
+- `/how-it-works` and `/process` — owner/agent submission, Renxt review, publication and transaction-record journey.
+- `/trust` — explains publication approval limits and public/private transaction information boundaries.
+- `/verify-transaction` and `/verify-transaction/[transactionId]` — public lookup UI and disconnected result template; no real lookup is made.
+- `/list-your-property` — owner/agent entry.
+- `/faqs`, `/about`, `/contact`.
+- `/risk-disclosure`, `/terms`, `/privacy` — intentionally gated pending counsel-approved content.
 
 ### Account entry
 
-- \`/login\`
-- \`/register\`
-- \`/forgot-password\`
-- \`/verify-account\`
-- \`/account-type\`
+- `/login`
+- `/register`
+- `/forgot-password`
+- `/verify-account`
+- `/account-type`
 
 These pages are preview-only. Inputs are not sent to a service, and no account is created, authenticated, verified or recovered.
 
@@ -74,37 +74,37 @@ No animation library, UI framework, database, API, authentication provider, stor
 
 ### Root application setup
 
-- \`package.json\`
-- \`next.config.ts\`
-- \`tsconfig.json\`
-- \`eslint.config.mjs\`
-- \`.gitignore\`
-- \`.env.example\`
-- \`README.md\`
+- `package.json`
+- `next.config.ts`
+- `tsconfig.json`
+- `eslint.config.mjs`
+- `.gitignore`
+- `.env.example`
+- `README.md`
 
 ### App and shared components
 
-- \`src/app/layout.tsx\`
-- \`src/app/globals.css\`
-- \`src/app/not-found.tsx\`
-- \`src/app/robots.ts\`
-- \`src/app/sitemap.ts\`
-- \`src/components/ui.tsx\`
-- \`src/components/site-header.tsx\`
-- \`src/components/site-footer.tsx\`
-- \`src/components/workspace-shell.tsx\`
-- \`src/components/workspace-navigation.tsx\`
-- \`src/components/preview-forms.tsx\`
-- \`src/components/account-preview.tsx\`
-- \`src/lib/site.ts\`
+- `src/app/layout.tsx`
+- `src/app/globals.css`
+- `src/app/not-found.tsx`
+- `src/app/robots.ts`
+- `src/app/sitemap.ts`
+- `src/components/ui.tsx`
+- `src/components/site-header.tsx`
+- `src/components/site-footer.tsx`
+- `src/components/workspace-shell.tsx`
+- `src/components/workspace-navigation.tsx`
+- `src/components/preview-forms.tsx`
+- `src/components/account-preview.tsx`
+- `src/lib/site.ts`
 
 ### Route groups
 
-- \`src/app/(public)/\` — public pages and property/transaction dynamic routes.
-- \`src/app/(account)/\` — account entry and recovery pages.
-- \`src/app/(workspace)/\` — investor, owner/agent and admin preview workspaces.
+- `src/app/(public)/` — public pages and property/transaction dynamic routes.
+- `src/app/(account)/` — account entry and recovery pages.
+- `src/app/(workspace)/` — investor, owner/agent and admin preview workspaces.
 
-Existing \`docs/\`, \`public/brand/\` and \`design/stage-08/\` files were preserved. The approved SVG logo and token file are used as the visual source.
+Existing `docs/`, `public/brand/` and `design/stage-08/` files were preserved. The approved SVG logo and token file are used as the visual source.
 
 ---
 
@@ -130,26 +130,26 @@ This is not a live property marketplace or investment service.
 
 Requirements: Node.js 20.9 or newer and npm.
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Open http://localhost:3000.
 
 Available checks:
 
-\`\`\`bash
+```bash
 npm run lint
 npm run typecheck
 npm run build
-\`\`\`
+```
 
-A lockfile is not committed yet. Run \`npm install\` and commit the generated \`package-lock.json\` before treating the dependency tree as reproducible.
+A lockfile is not committed yet. Run `npm install` and commit the generated `package-lock.json` before treating the dependency tree as reproducible.
 
 Optional environment variable:
 
-- \`NEXT_PUBLIC_SITE_URL\` — set only after the client confirms the canonical public domain. Until then, the sitemap route intentionally returns no URLs.
+- `NEXT_PUBLIC_SITE_URL` — set only after the client confirms the canonical public domain. Until then, the sitemap route intentionally returns no URLs.
 
 ---
 
@@ -162,12 +162,12 @@ Optional environment variable:
 - Committed the application scaffold and route/component source directly to GitHub main.
 - Fetched the important root configuration, layout, public route, dynamic route, preview form, workspace route, navigation and SEO files back from GitHub to confirm the saved content.
 - Checked the source route map against the Stage 05 public, account, investor, owner/agent and admin route inventory.
-- Corrected the overlapping optional workspace-root route; \`/owner\`, \`/admin\` and \`/portfolio\` now redirect through the shared optional catch-all.
-- Added a GitHub Actions workflow at \`.github/workflows/frontend-checks.yml\` to run install, lint, production build and TypeScript checks on Node 22.18.0.
+- Corrected the overlapping optional workspace-root route; `/owner`, `/admin` and `/portfolio` now redirect through the shared optional catch-all.
+- Added a GitHub Actions workflow at `.github/workflows/frontend-checks.yml` to run install, lint, production build and TypeScript checks on Node 22.18.0.
 
 ### Not verified
 
-- \`npm install\`, \`npm run lint\`, \`npm run typecheck\` and \`npm run build\` have **not** been run successfully in this working environment.
+- `npm install`, `npm run lint`, `npm run typecheck` and `npm run build` have **not** been run successfully in this working environment.
 - A local clone was attempted, but the environment could not resolve github.com. The repository source could therefore not be materialized locally for a browser build.
 - GitHub returned no workflow run and no commit status for the workflow commit at the time of this read-back. The workflow's execution result is unknown; do not mark CI as passed.
 - No browser rendering or visual screenshot review has been completed.
