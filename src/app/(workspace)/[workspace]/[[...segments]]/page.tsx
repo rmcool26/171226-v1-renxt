@@ -253,7 +253,7 @@ export default async function WorkspaceRoute({
       <section className="page-section page-section--tight">
         <EmptyState
           title={detail.emptyTitle}
-          icon={workspace === "admin" ? "⌘" : workspace === "owner" ? "⌂" : "—"}
+          icon="—"
           action={
             workspace === "owner"
               ? <ButtonLink href="/owner/properties/new" variant="secondary">Preview property listing</ButtonLink>
