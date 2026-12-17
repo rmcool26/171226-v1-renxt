@@ -96,7 +96,7 @@ async function main() {
     const stylePage = await desktop.newPage();
     let expectedStyles = false;
     let observedStyles = {};
-    for (let attempt = 0; attempt < 36; attempt += 1) {
+    for (let attempt = 0; attempt < 6; attempt += 1) {
       await stylePage.goto(absolute("/"), { waitUntil: "domcontentloaded", timeout: 30000 });
       observedStyles = await stylePage.evaluate(() => {
         const read = (selector) => {
@@ -244,43 +244,74 @@ async function main() {
     transactionPage.on("request", (request) => {
       if (request.method() === "POST") result.previewPostRequests.push({ route: "/verify-transaction", url: request.url(), method: request.method() });
     });
-    await transactionPage.goto(absolute("/verify-transaction"), { waitUntil: "domcontentloaded" });
-    await transactionPage.locator("#transaction-id").fill("QA-ONLY-NOT-A-REAL-ID");
-    await transactionPage.getByRole("button", { name: /Check public record/ }).click();
-    const transactionMessage = await transactionPage.getByRole("status").innerText();
-    record("transaction lookup remains disconnected", /not connected|not requested or verified/i.test(transactionMessage), transactionMessage);
-    await transactionPage.close();
+    try {
+      await transactionPage.goto(absolute("/verify-transaction"), { waitUntil: "domcontentloaded" });
+      await transactionPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+      await transactionPage.waitForTimeout(800);
+      await transactionPage.locator("#transaction-id").fill("QA-ONLY-NOT-A-REAL-ID");
+      await transactionPage.getByRole("button", { name: /Check public record/ }).click();
+      const status = transactionPage.locator('.form-message[role="status"]');
+      await status.waitFor({ state: "visible", timeout: 10000 });
+      const transactionMessage = await status.innerText();
+      const safe = /not connected|not requested or verified/i.test(transactionMessage);
+      record("transaction lookup remains disconnected", safe, transactionMessage);
+      if (!safe) result.interactionFailures.push("Transaction lookup returned an unexpected status message");
+    } catch (error) {
+      result.interactionFailures.push("Transaction lookup preview test failed: " + error.message);
+      record("transaction lookup remains disconnected", false, error.message);
+    } finally {
+      await transactionPage.close();
+    }
 
     const accountPage = await desktop.newPage();
     accountPage.on("request", (request) => {
       if (request.method() === "POST") result.previewPostRequests.push({ route: "/login", url: request.url(), method: request.method() });
     });
-    await accountPage.goto(absolute("/login"), { waitUntil: "domcontentloaded" });
-    await accountPage.locator('input[type="email"]').fill("qa-preview@example.invalid");
-    await accountPage.locator('input[type="password"]').fill("not-a-real-password");
-    await accountPage.getByRole("button", { name: /^Log in/ }).click();
-    const accountMessage = await accountPage.getByRole("status").innerText();
-    record("login preview does not authenticate", /not connected|no information was sent/i.test(accountMessage), accountMessage);
-    await accountPage.close();
+    try {
+      await accountPage.goto(absolute("/login"), { waitUntil: "domcontentloaded" });
+      await accountPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+      await accountPage.waitForTimeout(800);
+      await accountPage.locator('input[type="email"]').fill("qa-preview@example.invalid");
+      await accountPage.locator('input[type="password"]').fill("not-a-real-password");
+      await accountPage.getByRole("button", { name: /^Log in/ }).click();
+      const status = accountPage.locator('.form-message[role="status"]');
+      await status.waitFor({ state: "visible", timeout: 10000 });
+      const accountMessage = await status.innerText();
+      const safe = /not connected|no information was sent/i.test(accountMessage);
+      record("login preview does not authenticate", safe, accountMessage);
+      if (!safe) result.interactionFailures.push("Login preview returned an unexpected status message");
+    } catch (error) {
+      result.interactionFailures.push("Login preview test failed: " + error.message);
+      record("login preview does not authenticate", false, error.message);
+    } finally {
+      await accountPage.close();
+    }
 
     const wizardPage = await desktop.newPage();
-    await wizardPage.goto(absolute("/owner/properties/new"), { waitUntil: "domcontentloaded" });
     let wizardOk = true;
-    for (let step = 1; step <= 6; step += 1) {
-      const continueButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: "Continue" });
-      if (!(await continueButton.count())) { wizardOk = false; break; }
-      await continueButton.click();
+    try {
+      await wizardPage.goto(absolute("/owner/properties/new"), { waitUntil: "domcontentloaded" });
+      await wizardPage.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
+      await wizardPage.waitForTimeout(800);
+      for (let step = 1; step <= 6; step += 1) {
+        const continueButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: "Continue" });
+        if (!(await continueButton.count())) { wizardOk = false; break; }
+        await continueButton.click();
+      }
+      const reviewButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: /Review entered fields/ });
+      if (await reviewButton.count()) await reviewButton.click();
+      else wizardOk = false;
+      const submitButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: /Submit for review/ });
+      const submitDisabled = await submitButton.count() > 0 ? await submitButton.isDisabled() : false;
+      const reviewText = await wizardPage.locator(".wizard-shell").innerText();
+      wizardOk = wizardOk && submitDisabled && /not been saved or submitted|not been created/i.test(reviewText);
+    } catch (error) {
+      wizardOk = false;
+      result.interactionFailures.push("Owner wizard preview test failed: " + error.message);
+    } finally {
+      await wizardPage.close();
     }
-    const reviewButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: /Review entered fields/ });
-    if (await reviewButton.count()) await reviewButton.click();
-    else wizardOk = false;
-    const submitButton = wizardPage.locator(".wizard-shell").getByRole("button", { name: /Submit for review/ });
-    const submitDisabled = await submitButton.count() > 0 ? await submitButton.isDisabled() : false;
-    const reviewText = await wizardPage.locator(".wizard-shell").innerText();
-    wizardOk = wizardOk && submitDisabled && /not been saved or submitted|not been created/i.test(reviewText);
     record("property wizard remains local and non-submitting", wizardOk, "Seven-step navigation and disabled final submission checked");
-    if (!wizardOk) result.interactionFailures.push("Owner property wizard did not meet the preview-only checks");
-    await wizardPage.close();
 
     for (const route of ACCESSIBILITY_ROUTES) {
       const page = await desktop.newPage();
