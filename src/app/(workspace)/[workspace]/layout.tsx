@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WorkspaceShell } from "@/components/workspace-shell";
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 const allowedWorkspaces = ["portfolio", "owner", "admin"] as const;
 type Workspace = (typeof allowedWorkspaces)[number];
