@@ -1,0 +1,1251 @@
+# Renxt — Complete Project Chat Summary and Handoff
+
+**Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
+
+**Prepared:** 17 December 2026  
+**Repository:** https://github.com/rmcool26/171226-v1-renxt  
+**Branch:** main  
+**Repository owner/name:** rmcool26/171226-v1-renxt  
+**Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
+**Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
+**Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
+**Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
+**Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
+**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend source implemented and CI checks pass; Stage 12 QA partially delivered (52 routes and preview interactions passed, but the supplied Vercel URL still serves the old contrast CSS; manual accessibility/SEO/performance checks remain). See docs/11-qa-and-test-report.md. Stage 13 is not started.  
+**Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
+
+---
+
+# 1. Read this first — non-negotiable handoff instructions
+
+The next AI must preserve the product scope and the user's latest design direction. The most important correction in this project is that **Renxt is a real-estate marketplace with multiple frontend portals, not an informational website or an enquiry-only lead-generation site.**
+
+## 1.1 What we are building
+
+We are designing and implementing the **frontend experience** for a Renxt property marketplace and its connected role-based portals:
+
+- Public company website.
+- Public property marketplace at **/properties**.
+- Public property detail and investment journey.
+- Public Transaction ID verification.
+- Investor account and portfolio.
+- Property owner and agent portal to submit and manage listings.
+- Renxt admin/reviewer portal for owners, SPVs, properties, users, roles, review requests, investment/token records and distributions.
+
+The client explicitly said: **“we are designing the frontend here so ignore the backend work.”**
+
+Therefore:
+- Focus on visible frontend screens, page structure, interaction design, user journeys, states, UI copy, responsiveness and frontend implementation in the stages that request them.
+- Do not switch this into a backend/API/database/smart-contract/payment-system architecture project.
+- Do not silently design or implement backend services, integrations, databases, blockchain infrastructure, KYC provider connections, payment rails, email/SMS providers or automated review services.
+- Do not pretend those backend services exist or fake transaction success, admin approvals, KYC outcomes or real property data.
+- Where the frontend needs to represent data or service outcomes not yet confirmed, mark them as pending, use clearly labelled placeholders only where appropriate, or define the interface boundary without inventing facts.
+
+## 1.2 Confirmed property marketplace workflow
+
+The user explicitly clarified the business model and frontend workflow:
+
+1. Renxt has a public Property Listing / Marketplace route: **/properties**.
+2. A property owner or an agent acting for an owner can submit a property listing.
+3. Renxt admin reviews the submission.
+4. **Only listings approved by Renxt admin are published in the public marketplace.**
+5. Visitors/investors can browse approved listings, review the information and proceed through the investment frontend.
+6. Anyone should be able to enter a Transaction ID and check the corresponding public transaction record.
+7. The experience should make the listing, review, investment and transaction-record journey transparent.
+
+Do not replace this with a brochure site, enquiry funnel or waitlist-only concept. Do not hide the marketplace under a generic opportunities label. The user specifically identified **/properties** as the marketplace route.
+
+## 1.3 Public Transaction ID privacy boundary
+
+Public transaction lookup is intended to be accessible to anyone, but it must expose only approved public transaction attributes. It must not expose:
+- Investor identity or personal profile.
+- Email address or phone number.
+- KYC documents or identity documents.
+- Bank information or source-of-funds details.
+- Private account details, wallet balances or other sensitive personal data.
+
+A public Transaction ID lookup does not automatically prove legal ownership, investor identity, investment suitability or future performance. Do not call it “blockchain verified” unless Renxt confirms a public chain/network and the frontend can validate the corresponding on-chain record.
+
+## 1.4 Work one stage at a time
+
+The user follows a staged prompt-pack workflow in the repository. Do only the stage the user explicitly requests. At the end of each stage:
+- Save the requested deliverables to the repository.
+- Update the decision register when material decisions change.
+- Read the committed files back to verify them.
+- Report exact files, decisions, assumptions, blockers and checks.
+- Stop and wait. Do not start the next stage automatically.
+
+Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source is committed and CI install/lint/build/type-check passed. Stage 12 QA is partially delivered. Deployed browser run 50003313276 passed 52 routes, selected 320/390/768px responsive checks, 38 same-origin links and preview-only safeguards. Strict axe found six serious contrast violations and zero critical findings. Source CSS fix #53645a is committed, but the Vercel URL still serves old colours after a no-cache wait. Ask the user to confirm Vercel is connected to repo rmcool26/171226-v1-renxt on main and redeploy the latest main commit; then rerun strict axe. Manual keyboard/screen-reader/zoom, full SEO/performance checks and package-lock.json remain open. Read docs/11-qa-and-test-report.md. Do not start Stage 13 without user instruction.
+
+---
+
+# 2. Original business brief and project starting point
+
+## 2.1 Client-provided business description
+
+The original wording supplied in the project brief is:
+
+> “ReNxt breaks exceptional residential, hospitality, and commercial assets into titled fractional shares. You invest, we steward the deed, and rental yield flows back to you every quarter.”
+
+This is **client-provided wording**, not independently verified legal or operational fact. Do not turn it into public claims until the precise legal model and evidence are supplied.
+
+In particular, these parts remain unverified:
+- “titled fractional shares” — the exact legal interest is unknown.
+- “we steward the deed” — the responsible legal entity and actual contractual duties are unknown.
+- “rental yield flows back to you every quarter” — distribution terms, deductions, contractual status and actual payment history are unknown.
+- Residential, hospitality and commercial are categories in the supplied description, not proof of current Renxt property inventory.
+
+## 2.2 Supplied references
+
+- Existing client website: http://122.176.104.244:3016/
+- Named competitor/reference: https://prypco.com/mint
+- Repository: https://github.com/rmcool26/171226-v1-renxt
+
+The initial website could not be reliably inspected through the retrieval method available during Stage 00. It should be opened directly in a browser if a later stage requires a fresh review.
+
+## 2.3 Starting repository state
+
+At the initial Stage 00 inspection, the repository contained documentation and prompt files but no application source, framework manifest, package scripts, routes, tests or deployed frontend implementation. Stage 04 subsequently added brand SVG assets and Stage 00–06 added/updated documentation. **No production frontend application, working portal or website implementation has been created by the completed stages so far.**
+
+Before implementation starts, re-inspect the live repository and preserve any user work that may have been added since the initial audit.
+
+---
+
+# 3. User's working preferences and project rules
+
+## 3.1 Communication and collaboration
+
+- Be direct, clear and practical.
+- Avoid long generic AI-sounding explanations.
+- Ask a clarifying question only when the missing answer materially changes the result.
+- Do not ask the user to repeat information already present in this file, the repository or the conversation.
+- If enough information exists, proceed with a best effort and clearly mark unknowns.
+- Work in small, understandable stages and explain what is completed.
+- The user expects deliverables saved in the GitHub repository, not only advice in chat.
+- Do not silently move to later stages or change previously approved decisions.
+
+## 3.2 Anti-AI-slop writing direction
+
+The user supplied anti-AI-slop guidance and the repository's docs/AGENTS.md applies it across brand, content, UI and implementation. Copy must feel specific, human and grounded in actual business facts.
+
+Avoid generic buzzwords and empty phrases, including:
+- seamless
+- elevate
+- unlock
+- empower
+- cutting-edge
+- world-class
+- innovative / innovation-led where unsupported
+- game-changing
+- next-generation
+- robust
+- dynamic
+- holistic
+- transformative
+- revolutionary
+- “your trusted partner”
+- “in today's fast-paced world”
+- “where innovation meets excellence”
+- “take your business to the next level”
+- “we bring your vision to life”
+
+Also avoid:
+- Fake urgency, invented scarcity and manipulative conversion copy.
+- Unsubstantiated superlatives and claims.
+- Repeated headline/paragraph/three-card structures on every page.
+- Generic luxury real-estate language.
+- Repetitive use of “clarity”, “transparency” or “confidence” without saying what users can actually inspect or do.
+- Fake testimonials, invented statistics, fake customers, awards, certifications, property inventory, partner marks or performance records.
+
+Use concrete nouns and active verbs. Prefer short sentences that explain the real task or information. Add caveats next to the claim they qualify.
+
+## 3.3 Project governance
+
+The active project instruction file is **docs/AGENTS.md**. A repository-root AGENTS.md was not found during inspection. docs/START_HERE.md recommends a root AGENTS.md, but the path discrepancy was recorded rather than silently moving or duplicating the instruction file.
+
+Also relevant:
+- docs/START_HERE.md
+- docs/MASTER_ORCHESTRATOR.md
+- docs/decisions-and-assumptions.md
+- docs/prompts/ (numbered stage prompt pack)
+
+Read docs/AGENTS.md before making future repository changes. It contains scope control, source integrity, anti-slop rules, approval requirements, accessibility, development constraints, testing and the required final reporting format.
+
+---
+
+# 4. The most important product correction — Stage 05 was revised
+
+This correction must never be lost in a new chat.
+
+## 4.1 What went wrong initially
+
+The first version of Stage 05 treated Renxt as an informational/enquiry-only website and omitted the owner, agent, investor and admin portal frontends. That was incorrect and too narrow.
+
+The user corrected the direction after providing a meeting recording and explaining the actual portal workflow. The user said the portal video explains the workflow for owner, SVP/SPV and admin roles and explicitly clarified that the work is frontend-only.
+
+## 4.2 User's correction, captured as the current source of truth
+
+- Renxt is a property marketplace.
+- Public listing route is /properties.
+- Owners and agents can submit listings.
+- Renxt admin reviews and approves submissions.
+- Only approved listings become visible publicly.
+- Investors browse approved opportunities and proceed through the investment frontend.
+- Any visitor can check a transaction by entering its Transaction ID.
+- The frontend should represent the visible user experience for all these roles.
+- Backend work is not part of this frontend scope.
+
+The initial enquiry-only information architecture was superseded by **Revision 2** of docs/05-sitemap-and-ux-architecture.md. Always use Revision 2.
+
+## 4.3 Supplied portal recording
+
+The user supplied a meeting recording named:
+
+**Abhishek Meeting Renxt 15.12.2026_15.25.12_REC.mp4**
+
+Recording details from the available file review:
+- Duration: approximately 39 minutes 18 seconds.
+- Resolution: 1280 × 692.
+- The recording was visually reviewed at multiple intervals.
+- The audio was not transcribed; conclusions below are based on visible screens and user explanations.
+
+The video showed the current ReNxt public site and a separate AstonGreens-branded portal/demo. The latter was used as a workflow and module reference only.
+
+### Visible UI/workflow areas
+
+- Login / account entry.
+- Owner identity and KYC-style profile form.
+- Owner dashboard and property management.
+- Register Property multi-step form.
+- SPV management and detail view with owner information/review status.
+- Property Role Management.
+- User Management.
+- Review Requests.
+- Token Management list/detail/create screens.
+- Distribution section.
+- Public ReNxt site navigation and account/opportunity CTAs.
+
+### Seven-step property registration sequence visible
+
+1. Owner Identity.
+2. Property Identification.
+3. Property Details.
+4. Legal & Encumbrance.
+5. Property Valuation.
+6. Tokenization.
+7. Declarations.
+
+Stage 05 renamed Step 6 provisionally to **Investment / Tokenization Details** to avoid assuming that tokenization is the final legal instrument. Exact fields, required documents, validation and mandatory/optional rules still need Renxt's approved intake checklist.
+
+### Admin modules visible in the walkthrough
+
+- Dashboard.
+- Owner Management.
+- SPV Management.
+- Property Role Management.
+- User Management.
+- Review Requests:
+  - Properties
+  - Token Requests
+  - SPV Requests
+- Settings.
+- Also visible elsewhere in the demo: Property Management, Token Management and Distribution interfaces.
+
+### Important demo/reference warning
+
+Do not copy or transplant:
+- AstonGreens branding or logo.
+- AstonGreens colours or demo visual language.
+- Demo property names, addresses, user names, amounts, yields, token counts, IDs or sample data.
+- Demo legal assumptions or implied backend rules.
+
+Use the recording for task sequence, screen coverage, module relationships and status visibility. Use the approved Renxt brand identity described below for the visual treatment.
+
+The public ReNxt site shown in the recording included navigation labels similar to Flow, Portfolio, Marketplace, Process and Trust, along with account/opportunity CTAs. These are visual/source observations, not all approved final navigation labels. Stage 05's recommended navigation is the current IA source of truth.
+
+---
+
+# 5. Stage history and status
+
+The repository's numbered stages are:
+
+00. Project setup and context
+01. Business discovery and scope
+02. Market, audience and competitor research
+03. Brand strategy and positioning
+04. Visual identity and logo system
+05. Sitemap, navigation and UX architecture
+06. Content strategy and website copy
+07. UX wireframes and interaction specification
+08. UI design system
+09. Motion and interactions
+10. Technical architecture and build plan
+11. Website implementation
+12. QA and anti-AI-slop audit
+13. Client handoff and launch readiness
+
+### Actual progress
+
+| Stage | Status | What happened |
+|---|---|---|
+| 00 — Project setup | Complete | Project context, initial repository audit, client brief, source notes, caveats and unanswered business questions saved. |
+| 01 — Business discovery | **Not completed** | User explicitly requested Stage 02 before Stage 01. No docs/01-project-brief.md exists. It remains an outstanding dependency for legal/commercial facts. |
+| 02 — Market and competitor research | Complete | Research report created before Stage 01, with the sequencing limitation and unconfirmed geography/legal model recorded. |
+| 03 — Brand strategy | Complete and approved | User approved Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” |
+| 04 — Visual identity | Complete | Logo system, colour tokens, guidelines and vector assets created. |
+| 05 — Sitemap and UX architecture | Complete, Revision 2 | First informational-only version was corrected and rewritten for the full marketplace and role-based frontend scope. |
+| 06 — Content strategy and copy | Complete as a draft | Public pages, investor, owner/agent and admin portal copy, UI microcopy, SEO metadata and client-input inventory created. Legal/financial copy is not launch-ready. |
+| 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |
+| 08 — High-fidelity UI and design system | **Partially delivered; deferred** | Figma foundations and 11 Public/Investor frames plus 39 SVG source files are saved. Figma import and rendered visual QA remain open in docs/08-ui-design-system.md. |
+| 09 — Motion and interactions | **Complete (specification only)** | docs/09-motion-specification.md; 19 interaction patterns, motion tokens and reduced-motion rules. No code was implemented. |
+| 10 — Technical architecture | **Complete (plan only)** | docs/10-technical-architecture.md; recommends Next.js App Router, React, TypeScript and custom CSS tokens; defines frontend routes/components, preview behavior, hosting/cost and implementation milestones. No code/packages/deployment. |
+| 11 — Website implementation | **Partially delivered — CI verified** | Next.js/React/TypeScript frontend, public marketplace, account entry, investor/owner/admin preview workspaces and local wizard/lookup interactions committed. GitHub Actions install/lint/production build/type-check passed (run 49998698752). Browser, visual, accessibility and end-to-end QA remain outstanding in docs/11-implementation-notes.md. |
+| 12 — QA and anti-AI-slop audit | **Next; not started** | Requires npm install, production build and browser rendering, then accessibility/SEO/performance and content review. |
+| 13 — Client handoff and launch readiness | Not started | Requires verified implementation, approved client data/legal copy and launch approval. |
+
+### Stage 01 remains outstanding
+
+Do not present Stage 01 as completed or as resolved by the Stage 02 research. Its absence is deliberate in the history because the user asked to proceed with Stage 02 first. The known product scope has since been clarified, but many material legal and commercial questions remain.
+
+---
+
+# 6. Completed stage details and repository deliverables
+
+## 6.1 Stage 00 — Project context
+
+File:
+- docs/00-project-context.md
+
+Contains:
+- Client-provided company and business description.
+- Supplied website and competitor reference.
+- Initial repository audit and instruction-file path discrepancy.
+- Business-model and category implications.
+- External source notes from the initial reference review.
+- Critical questions on jurisdictions, investor legal interest, eligibility, business status and intended transaction functionality.
+- Safe working assumptions and staged workflow.
+
+Important note: Stage 00's initial assumption that the website might be informational/lead-generation only was superseded by the later user clarification and Stage 05 Revision 2.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/00-project-context.md
+
+## 6.2 Stage 02 — Market, audience and competitor research
+
+File:
+- docs/02-research-and-competitors.md
+
+Research set includes:
+- Property Share / PropShare — India.
+- hBits — India.
+- Alt DRX — India.
+- PRYPCO Mint — UAE.
+- SmartCrowd — UAE.
+- Stake — UAE.
+
+Research explored:
+- Direct co-ownership / title interest.
+- SPV shareholding.
+- SM-REIT units.
+- Tokenized interests.
+- Other private pooled or contractual investment instruments.
+- Website explanation patterns for asset selection, ownership, fees, income, disclosures, risks, transfer and exits.
+- Public verification/trust content and the need to distinguish a legal interest from marketing wording.
+
+Important limitations:
+- India was a provisional research lens, not confirmation that Renxt is Indian-incorporated or India-regulated.
+- UAE examples were comparators because PRYPCO Mint was supplied as a reference, not proof Renxt operates in the UAE.
+- Competitor claims are attributed to those platforms, not treated as verified performance.
+- No Renxt customer interviews, verified audience research or business metrics were available.
+- The report flags current legal/regulatory facts for rechecking with authoritative sources and qualified counsel before launch.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/02-research-and-competitors.md
+
+## 6.3 Stage 03 — Brand strategy
+
+File:
+- docs/03-brand-strategy.md
+
+User-approved direction:
+- **Territory A — Clarity before commitment.**
+- **Strategic line — “Know the asset. Understand the interest.”**
+
+The strategy recommends making the property, legal interest, responsible entities, evidence, costs and risks understandable before a user commits. It avoids leading with return promises, token technology or luxury-property aspiration.
+
+Brand voice:
+- Clear-minded.
+- Measured.
+- Grounded.
+- Responsible.
+- Approachable.
+
+The audience is still a category-level hypothesis until Stage 01 confirms investor segment, geography and eligibility. No verified Renxt differentiator, track record or performance was claimed.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/03-brand-strategy.md
+
+## 6.4 Stage 04 — Visual identity and logo system
+
+Files:
+- docs/04-brand-guidelines.md
+- public/brand/README.md
+- public/brand/renxt-tokens.css
+- public/brand/logo-primary.svg
+- public/brand/logo-stacked.svg
+- public/brand/logo-mono.svg
+- public/brand/logo-reversed.svg
+- public/brand/symbol.svg
+- public/brand/favicon.svg
+- public/brand/social-avatar.svg
+
+### Approved visual direction
+
+- Open-boundary geometric R monogram.
+- Clay-accented diagonal.
+- Architectural, precise and editorial.
+- Calm, readable and property-led rather than crypto/technology-led.
+- Restrained graphic language, strong information hierarchy and clear document-like presentation.
+- No roof, house, key, coin, blockchain node or financial-chart motif in the logo.
+- Logo accent is visual only; it does not represent legal transfer, title registration, return, token, deed or financial outcome.
+
+### Approved palette
+
+| Token | HEX | Intended use |
+|---|---|---|
+| Pine | #244B40 | Primary brand colour and primary action surfaces |
+| Ink | #172723 | Main text, headings and wordmark |
+| Paper | #F5F3EC | Main warm background |
+| Chalk | #FCFBF7 | Secondary surface and document panels |
+| Sage | #D9E3DA | Secondary section/surface contrast |
+| Muted Green | #596C63 | Secondary text on Paper/Chalk |
+| Clay | #82442F | Limited accent and secondary emphasis |
+| Border | #D7DED6 | Dividers and subtle boundaries |
+| White | #FFFFFF | Utility contrast and reversed text on Pine |
+
+Contrast calculations in the brand guide are palette checks only, not a full WCAG audit. Muted Green on Sage fails AA for normal text and must not be used for small text.
+
+### Typography and design principles
+
+- Inter / Inter Display.
+- Inter is documented as SIL Open Font License 1.1.
+- Font files were not bundled in the repo.
+- 4 px spacing base; 8 px common rhythm.
+- Micro spacing: 4 / 8 px.
+- Component spacing: 12 / 16 / 24 px.
+- Section spacing: 32 / 48 / 64 px.
+- Restrained control/panel corners around 3–6 px.
+- Simple alignment, clear left edges, restrained asymmetry, thin dividers.
+- Shadows rare and subtle.
+- Simple line icons with consistent stroke weight.
+
+Avoid decorative gradients, bevels, glow, excessive rounding, glass effects, random shadows and unrelated icon styles. Do not lean on gold/black luxury clichés, house-key imagery, money/coin graphics, floating buildings, generic futuristic dashboards or token imagery that implies blockchain.
+
+### Photography and asset direction
+
+- Use real Renxt property photography supplied by the client or properly licensed.
+- Editorial/documentary approach: honest perspective, natural light, architectural details and accurate captions.
+- Never present generic stock imagery as Renxt property inventory.
+- Use actual people/team photographs only with approval and usage permission.
+- Use line diagrams only to explain a verified process/legal structure and only after the source facts are confirmed.
+- No title-ownership diagram until the actual entities and investor interests are known.
+
+### Pending identity inputs
+
+- Official spelling: Renxt or ReNxt.
+- Pronunciation.
+- Registered legal entity name and jurisdiction.
+- Trademark/company-name/domain/social-handle clearance.
+- Approved property and team imagery.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/04-brand-guidelines.md  
+Assets: https://github.com/rmcool26/171226-v1-renxt/tree/main/public/brand
+
+## 6.5 Stage 05 — Sitemap and UX architecture (Revision 2 is authoritative)
+
+File:
+- docs/05-sitemap-and-ux-architecture.md
+
+Current status: Revision 2, revised after the user's marketplace clarification and portal walkthrough. This version supersedes the initial enquiry-only architecture.
+
+### Scope included
+
+- Public website and marketplace.
+- Property detail and investment journey.
+- Public Transaction ID lookup.
+- Investor portal.
+- Owner/agent portal.
+- Renxt admin/reviewer portal.
+- SPV, property, owner, role, user, token and distribution management screens based on the workflow reference.
+
+### Public sitemap
+
+- Home: /
+- Marketplace: /properties
+- Property detail: /properties/:propertySlug
+- Investment / allocation: /properties/:propertySlug/invest
+- How It Works: /how-it-works
+- Process: /process
+- Trust: /trust
+- Verify a Transaction: /verify-transaction
+- Transaction result: /verify-transaction/:transactionId
+- Portfolio entry: /portfolio
+- List Your Property: /list-your-property
+- About: /about
+- FAQs: /faqs
+- Contact: /contact
+- Legal: risk disclosure, terms and privacy
+
+### Shared account routes
+
+- /login
+- /register
+- /forgot-password
+- /verify-account
+- /account-type
+
+### Investor portal routes
+
+- /portfolio
+- /portfolio/investments
+- /portfolio/investments/:investmentId
+- /portfolio/transactions
+- /portfolio/distributions
+- /portfolio/documents
+- /portfolio/settings
+
+### Owner / agent portal routes
+
+- /owner/dashboard
+- /owner/properties
+- /owner/properties/new
+- /owner/properties/:propertyId/edit
+- /owner/properties/:propertyId
+- /owner/properties/:propertyId/history
+- /owner/profile
+- /owner/verification
+- /owner/documents
+- /owner/activity
+- /owner/settings
+
+### Admin / reviewer portal routes
+
+- /admin/dashboard
+- /admin/owners
+- /admin/owners/:ownerId
+- /admin/spvs
+- /admin/spvs/:spvId
+- /admin/properties
+- /admin/properties/:propertyId
+- /admin/reviews/properties
+- /admin/reviews/tokens
+- /admin/reviews/spvs
+- /admin/roles
+- /admin/users
+- /admin/users/:userId
+- /admin/tokens
+- /admin/tokens/:tokenId
+- /admin/distributions
+- /admin/settings
+
+### Important sitemap and workflow principles
+
+- The public header recommendation is Properties, How It Works, Trust, Verify Transaction, Portfolio, List Your Property and Log in.
+- The homepage should prominently link to Explore Properties.
+- Public marketplace cards show only approved/published listings and only data supported by the source record.
+- Draft, submitted, changes-requested and rejected listings must never appear in the public marketplace.
+- Property details must distinguish operator-supplied statements, independently sourced reports, historic facts and projections, with date/source for key figures.
+- The owner/agent registration journey uses the seven-step sequence from the recording.
+- An agent's identity and role must be distinguished from the property's owner.
+- Submission does not equal approval or publication.
+- Owner/agent states include draft, submitted, under review, changes requested, resubmitted, approved, published/live, rejected and closed/unpublished, subject to final status mapping.
+- Investor flow should show property, legal interest, amount, unit/quantity, fees, terms and disclosures before commitment, but all exact product rules remain pending.
+- Do not show an investment CTA for closed/unavailable properties.
+- Public Transaction ID lookup is separate from private portfolio history.
+- Public lookup must not disclose private investor information.
+- Admin approval actions require proper permission, confirmation and decision/comment capture in the frontend design.
+- Token naming in the admin portal remains provisional because the legal product is unknown.
+- Distribution UI may show gross, deductions, net, period and status only from authoritative records; no calculations or payment claims are invented.
+- Role-based navigation and route behavior must reflect permissions; hiding a nav link is not a security mechanism.
+
+### Backend exclusions from Stage 05
+
+Stage 05 is a frontend information architecture, not backend architecture. APIs, databases, smart contracts, wallets, payments, KYC vendors, email/SMS, storage, access-control services and automated review are excluded.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/05-sitemap-and-ux-architecture.md
+
+## 6.6 Stage 06 — Content strategy and website copy
+
+Files:
+- docs/06-content-strategy-and-copy.md
+- docs/decisions-and-assumptions.md (updated with Stage 06 decisions)
+
+Main content document details:
+- Approximately 14,261 words and 1,734 lines at final read-back.
+- Covers all approved public routes, shared account entry, investor portal, owner/agent portal and admin/reviewer portal.
+- Includes section outlines, headings, body copy, CTAs, labels, helper text, validation messages, loading/error/success/empty states and SEO metadata.
+- Includes reusable content/data requirements, asset inventory, exact client-input list and page-by-page anti-slop review.
+- The copy is a working draft, not all launch-ready public copy.
+
+### Stage 06 key content decisions
+
+- Describe the current product as a property marketplace with owner/agent submission, Renxt review before publication, approved public listings and Transaction ID lookup.
+- Use “investment interest” as neutral temporary wording only; legal terminology is unresolved.
+- “Token Requests” and “Token Management” are provisional internal labels from the demo walkthrough, not proof of a tokenized product.
+- Say “approved for publication by Renxt”, not “legally verified”, unless a separate verified review scope supports it.
+- Do not publish yields, distribution frequency, fees, minimum investment, returns, holding period, exit terms or investor eligibility without approved facts and documents.
+- Public Transaction ID lookup remains privacy-limited.
+- Legal pages are blocked from publication until jurisdiction-specific, counsel-approved documents are supplied.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/06-content-strategy-and-copy.md
+
+## 6.7 Stage 07 — UX wireframes and interaction specification
+
+File:
+- docs/07-ux-wireframes-and-states.md
+
+Stage 07 was completed after the user instructed us to proceed.
+
+Deliverable details:
+- Editable Markdown wireframes using labelled text layouts, route maps, interaction tables and Mermaid journey diagrams.
+- Approximately 15,930 words and 2,704 lines at final read-back.
+- Covers shared public/authenticated shells, desktop/mobile and tablet behaviors.
+- Covers the full public site, marketplace, property detail, investment journey, transaction lookup/result, account entry, investor portal, owner/agent portal and admin/reviewer portal.
+- Includes the seven-step property wizard, admin review workspace, SPV/owner/property/user/role/transaction/investment/distribution records.
+- Includes interaction behavior, state inventory, accessibility, responsive matrix, content mapping and unresolved dependencies.
+
+Important UX decisions:
+- Keep owner-facing wizard step 6 labelled “Investment / Allocation Details” until tokenization is confirmed as the correct legal/product term.
+- Prefer labelled record cards on mobile rather than compressed wide tables.
+- Approve for publication, Request Changes and Reject are deliberate, permission-dependent admin actions with confirmation.
+- Investment outcomes are only displayed from authoritative service responses.
+- Public Transaction ID lookup excludes investor identity, KYC, contact, bank and other private account information.
+- No Figma file, high-fidelity screens, HTML prototype, backend design or production code was created in Stage 07.
+
+The exact next prompt was checked:
+- docs/prompts/08_UI_DESIGN_SYSTEM.md — “Prompt 08 — High-Fidelity UI and Design System”.
+
+Link:
+https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/07-ux-wireframes-and-states.md
+
+---
+
+# 7. Current confirmed requirements vs pending inputs
+
+A new AI must keep these categories separate.
+
+## 7.1 Confirmed by the user
+
+- Working project name is Renxt (official spelling still pending).
+- The project is a property marketplace.
+- Public marketplace route is /properties.
+- Owners or agents can submit property listings.
+- Renxt admin reviews submissions.
+- Only admin-approved listings appear publicly.
+- Visitors/investors can browse approved listings and proceed through the investment frontend.
+- Anyone can check a public transaction record using a Transaction ID.
+- Frontend is the current scope; ignore backend implementation.
+- The supplied portal recording is a workflow/UI reference.
+- Brand Territory A — Clarity before commitment — is approved.
+- Brand line “Know the asset. Understand the interest.” is approved.
+- The Stage 05 Revision 2 architecture is the current source of truth.
+- Stage 06 is complete as a draft content system.
+- Stage 07 UX wireframes are complete.
+- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 frontend implementation is partially delivered with CI build checks passed. Browser, visual and accessibility QA remain pending; Stage 12 QA is next.
+- The user now wants this handoff file before the next stage.
+
+## 7.2 Important unknowns — do not guess
+
+### Company and geography
+1. Official brand spelling and pronunciation.
+2. Legal entity name.
+3. Country/state of incorporation.
+4. Property jurisdictions.
+5. Registered business address and verified public contact details.
+6. Current business status: concept, pre-launch, pilot or operating.
+7. Founders, team, approved bios and actual responsibilities.
+
+### Ownership and legal structure
+8. Exact legal interest received by an investor.
+9. Entity or person recorded as property title holder.
+10. Whether a property uses an SPV, trust, REIT, company, LLP, direct co-ownership or another structure.
+11. Relationship among Renxt, issuer, title holder, trustee, custodian, property manager and other entities.
+12. Exact meaning and evidence for “we steward the deed”.
+13. Approved terminology for shares, units, tokens, ownership and investor rights.
+14. Regulatory status and activity-specific licence/registration, if any.
+
+### Investment product and commercial terms
+15. Whether launch flow accepts live investments/payments or only provides information and a frontend review journey.
+16. Investor types, countries/residency, age and other eligibility requirements.
+17. Minimum investment, price per unit/interest, quantity increment and allocation rules.
+18. All fees, taxes, deductions and recipients.
+19. Holding period, lock-in, transfer, resale, redemption and exit rules.
+20. Whether distributions currently occur; their frequency and contractual status.
+21. Calculation basis, rent collection, costs, reserves, deductions, taxes and payment method.
+22. Actual performance, properties, rental income or distribution records and what can be published.
+
+### Property submission and review
+23. Exact property intake checklist with mandatory/optional fields.
+24. Documents required by property type and jurisdiction.
+25. Upload file types, file-size limits, expiry and version rules.
+26. Owner and agent eligibility and authority/mandate evidence.
+27. Renxt review scope: what gets checked and what does not.
+28. Reviewer roles and approval authority.
+29. Status taxonomy, change-request/rejection rules and appeal/resubmission policy.
+30. Review timing only if there is an approved service-level commitment.
+
+### Transaction record and privacy
+31. Transaction ID format and how it is generated.
+32. Source-of-truth system for transaction records.
+33. Whether any public blockchain is used; if so, network and validation method.
+34. Meaning of pending, confirmed, failed, reversed, cancelled and unavailable.
+35. Exact public fields allowed on the no-login Transaction ID page.
+36. Data that must remain private, retention rules and legal/privacy sign-off.
+
+### Support, legal and proof
+37. Verified email, phone, address, business hours and support routing.
+38. Counsel-approved terms, privacy notice and risk disclosure.
+39. Actual property photography and publication rights.
+40. Publicly usable title, valuation and due-diligence documents.
+41. Approved partner identities/logos and relationship descriptions.
+42. Real testimonials/metrics/case studies with evidence and publication permission.
+
+Stage 06 contains a more detailed numbered checklist. Read it before asking the user for information.
+
+---
+
+# 8. Core product UX requirements and guardrails
+
+These are not optional stylistic preferences; they are part of the approved product direction.
+
+## 8.1 Public marketplace
+
+- Public route: /properties.
+- Show only approved/published listings.
+- Search and filters must use actual available property fields.
+- Cards must not contain invented names, images, locations, availability, price, valuation, yield, occupancy or funding progress.
+- Empty, no-results, loading and error states must be designed.
+- Closed or fully allocated listings must not show an active invest action.
+- The no-inventory state should still allow owners/agents to find the listing submission route.
+
+## 8.2 Property detail
+
+Recommended information order:
+1. Gallery and identity.
+2. Location, category and public status.
+3. Property facts.
+4. Legal interest and title holder.
+5. Valuation and diligence evidence.
+6. Investment amount/units and availability.
+7. Income/expenses/distributions if substantiated.
+8. Fees, risks, restrictions and exit.
+9. Documents and transaction references.
+10. Investment CTA and support route.
+
+The content must make source/date distinctions clear. An admin publication approval must not be confused with legal/title validation, an independent valuation or an investment recommendation.
+
+## 8.3 Owner and agent journey
+
+- Role choice: owner or agent.
+- Shared account entry and profile/verification.
+- Seven-step property listing wizard.
+- Review summary before submission.
+- Submission reference only if the platform supplies one.
+- Track status and review comments.
+- Edit/resubmit only when the record status and permissions allow it.
+- Make owner and submitting agent distinct.
+- Submission does not equal approval or public publication.
+
+## 8.4 Investor journey and portal
+
+- Browse approved property.
+- Review property evidence, legal structure, price, fees, terms and risks.
+- Sign-in / registration and eligibility only as defined by approved rules.
+- Review amount/units and calculation.
+- Review disclosures.
+- Confirm only after explicit review.
+- Show pending/success/failure states only based on authoritative transaction outcomes.
+- Show Transaction ID and verification link if the platform supplies them.
+- Investor-only holdings, account documents and personal information stay behind authenticated, authorised access.
+
+## 8.5 Admin/reviewer frontend
+
+- Dashboard.
+- Owner management.
+- SPV management.
+- Property management.
+- Property review queue.
+- Token/investment-structure request queue.
+- SPV request queue.
+- Property role management.
+- User management.
+- Token/investment record management.
+- Distribution records.
+- Settings.
+
+Review actions include approve for publication, request changes and reject, where authorised. Decisions should require confirmation and a reason/comment where relevant. The exact permission matrix and approval authority are still client inputs.
+
+## 8.6 Transaction verification
+
+- No-login public lookup.
+- Clear input label and ID-format guidance once supplied.
+- Loading, invalid, not found, pending, confirmed, failed, reversed/cancelled, restricted and service-unavailable states where relevant.
+- Public information only.
+- Do not reveal the existence of a restricted record if that itself is private.
+- Do not conflate a Renxt application status, an internal transaction ID and an external blockchain transaction hash.
+
+---
+
+# 9. Design direction — preserve this in all later UX/UI work
+
+## 9.1 Strategic and visual principle
+
+**Clarity before commitment.**  
+**“Know the asset. Understand the interest.”**
+
+The future frontend should make the property, legal interest, document evidence, status and transaction record easier to understand. It should feel measured and property-led, not hype-led, crypto-led or like a generic real-estate investment template.
+
+## 9.2 Approved identity to use
+
+Use Stage 04 assets and tokens:
+- Logo family in public/brand/.
+- Primary colours and semantic roles listed in docs/04-brand-guidelines.md.
+- Inter / Inter Display.
+- Open-boundary geometric R symbol with Clay accent.
+
+Do not create a new logo route, palette or brand direction without the user's request/approval.
+
+## 9.3 Frontend visual characteristics
+
+- Modern, minimal, premium through restraint and craft rather than luxury clichés.
+- Editorial and architectural.
+- Strong information hierarchy.
+- Readable typography and comfortable line lengths.
+- Clear tables, labels, timestamps, source notes and document hierarchy.
+- Controlled use of Pine; warm Paper/Chalk surfaces; Ink text; occasional Sage surface and Clay accent.
+- Precise alignment, thin dividers and consistent spacing.
+- Corners restrained; avoid excessive pill/rounded UI.
+- Shadows rare and subtle.
+- Use simple line icons consistently.
+- Use data visualisation only when actual data and user task justify it.
+- Marketplace should prioritise actual property photography and clear property facts.
+- Investor/admin screens should prioritise clarity of numbers, statuses, audit/history and document handling.
+
+## 9.4 Do not use by default
+
+Unless there is a clear task-based reason and approval:
+- Generic AI-generated gradients.
+- Glassmorphism.
+- Floating blobs.
+- Excessive bento-card layouts.
+- Random shadows and excessive rounded corners.
+- Gold/black luxury styling.
+- Generic skyscraper/key/handshake/coin images.
+- Crypto tokens or blockchain visuals that imply an unconfirmed product.
+- Futuristic dashboard tropes.
+- Heavy parallax or scroll hijacking.
+- Perpetual animations or decoration that makes data harder to read.
+- Stock photography presented as actual Renxt assets.
+- Demo portal branding or sample values from AstonGreens.
+
+The design should not simply look like the AstonGreens demo or PRYPCO Mint. Those are references for workflow/category understanding, not templates to copy.
+
+## 9.5 UX writing and design must work together
+
+- Design for the actual user role and task, not one generic page template.
+- Make role and property ownership responsibilities clear.
+- Show meaningful status labels.
+- Put important fees/risks/terms near the relevant investment action.
+- Clearly differentiate public information from authenticated/private information.
+- Make errors actionable and recovery obvious.
+- Make mobile layouts purposeful, not just compressed desktop.
+- Accessible focus, keyboard and touch behavior are required in later wireframe/UI/build work.
+- Respect reduced-motion preferences.
+
+---
+
+# 10. Research context and external comparison
+
+Stage 02 reviewed different real-estate fractional product structures and platform patterns. It did not establish which model Renxt uses.
+
+### Competitors/reference platforms in Stage 02
+
+- Property Share / PropShare.
+- hBits.
+- Alt DRX.
+- PRYPCO Mint.
+- SmartCrowd.
+- Stake.
+
+Useful cross-category observations recorded in docs/02-research-and-competitors.md:
+- “Fractional real estate” is an umbrella phrase; direct title co-ownership, SPV shares, SM-REIT units, tokenized interests and other contractual instruments are not interchangeable.
+- Property evidence, title holder, legal interest, fees, income handling, risks, governance and exits need clear explanation.
+- Competitor marketing claims, yields and testimonials are not proof of Renxt's outcomes.
+- Renxt's geography and legal instrument determine which comparator is truly direct.
+- Regulatory language must be checked against the exact company, product, jurisdiction and current law.
+- Do not reuse competitor copy, legal language, brand identity, sample figures or visual assets.
+
+Use the report's source log for any source-backed statement. If a later stage requires current legal or market claims, conduct fresh research and get qualified legal review for the Renxt-specific implications.
+
+---
+
+# 11. Stage 06 copy and content status
+
+The main copy document is a complete working draft for the approved sitemap and portal scope. It contains:
+- Editorial direction and terminology rules.
+- Public header/footer.
+- Homepage copy.
+- Marketplace copy and states.
+- Property detail.
+- Investment/allocation flow.
+- How It Works and Process.
+- Trust page.
+- Transaction verification and result.
+- Portfolio entry.
+- List Your Property.
+- About, FAQs, Contact and legal content placeholders.
+- Login, register, forgot-password, account verification and account type.
+- Investor portal pages.
+- Owner/agent dashboard, properties, seven-step wizard, edit, status, history, profile, verification, documents, activity and settings.
+- Admin dashboard, owner management, SPV management, property management/review, review queues, role management, user management, investment/token records, distributions and settings.
+- SEO metadata.
+- Reusable content requirements.
+- Content/asset inventory.
+- Exact client-input requirements.
+- Anti-slop and claim review.
+
+**Important:** “Draft complete” does not mean “ready to publish”. Legal terms, investment claims, financial figures, entity responsibilities, company details and property evidence are still blocked pending client input and professional review.
+
+---
+
+# 12. Current decision register
+
+The running register is:
+- docs/decisions-and-assumptions.md
+
+The latest recorded Stage 06 entries include:
+- C10 — Working public product description.
+- C11 — Neutral legal terminology.
+- C12 — Token labels are provisional.
+- C13 — Listing approval language.
+- C14 — Transaction lookup privacy.
+- C15 — Returns, fees and eligibility must not be invented.
+- C16 — Stage 06 draft vs launch readiness.
+- W06 — Stage 06 content strategy and copy completed as draft.
+
+Earlier confirmed entries include:
+- C07 — Frontend product model.
+- C08 — Public route /properties.
+- C09 — Portal walkthrough.
+- U01–U09 — Stage 05 frontend scope, listing approval, investor journey, transaction lookup, privacy, wizard and pending Stage 01 inputs.
+
+Always update the decision register when a new material user decision changes the product, design, copy or scope. Do not silently change confirmed entries.
+
+Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/decisions-and-assumptions.md
+
+---
+
+# 13. Current stage — Stage 08 (authorised; partially delivered)
+
+The user explicitly authorised Stage 08 by saying: “ok proceed to next step ..”
+
+**Stage 08 prompt:** docs/prompts/08_UI_DESIGN_SYSTEM.md  
+**Stage 08 spec/handoff:** docs/08-ui-design-system.md  
+**Status:** **Partially delivered — not complete.** The user explicitly chose to proceed to Stage 09 while Figma MCP access is unavailable; Stage 09 has since been completed. Stage 08 must not be represented as complete.
+
+### Figma design file
+
+- File name: **Renxt — High-Fidelity UI & Design System**
+- URL: https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH
+- Three pages, constrained by the Figma Starter plan limit:
+  1. 00 — Foundations & Components
+  2. 01 — Public & Investor
+  3. 02 — Owner & Admin
+
+### Saved Figma foundations
+
+On 00 — Foundations & Components:
+- 31 editable Figma variables across Renxt / Color, Renxt / Spacing and Renxt / Radius collections.
+- 10 Inter text styles.
+- Button component set: Primary, Secondary, Tertiary.
+- Status tag component set: Approved, Under review, Changes requested, Closed.
+- Text field / Default component.
+- Property listing card component.
+- Foundations specimen frame ID 3:124, 1440×1540; screenshot reviewed visually.
+- Inter Display was not available in the Figma font catalogue, so the Figma text styles use Inter consistently. Preserve the approved master logo SVG; do not re-typeset the wordmark.
+
+### Saved Public & Investor frames
+
+On 01 — Public & Investor, 11 editable high-fidelity frames:
+1. 01 Home — Desktop 1440 — 4:20
+2. 02 Home — Mobile 390 — 4:89
+3. 03 Explore properties — Desktop 1440 — 4:119
+4. 04 Property detail — Desktop 1440 — 4:167
+5. 05 Investment review — Desktop 1440 — 4:224
+6. 06 How it works — Desktop 1440 — 4:292
+7. 07 Trust — Desktop 1440 — 4:333
+8. 08 Verify transaction — Desktop 1440 — 4:373
+9. 09 Supporting public page templates — Desktop 1440 — 4:425
+10. 10 Investor portfolio — Desktop 1440 — 4:469
+11. 11 Investor portfolio — Mobile 390 — 4:515
+
+The approved Stage04 primary logo SVG and symbol geometry were reused in visual screens. Property photography is marked [CLIENT ASSET REQUIRED]; there is no fabricated property image, property address, pricing, yield, performance metric, transaction ID or investor record. The investment and transaction views are data-boundary templates, not fake operational flows.
+
+### Supplemental editable SVG screen artboards
+
+Because the Figma Starter MCP call cap remained active, 27 additional standalone SVG artboards plus nine composite SVG atlas files were saved directly to the GitHub repository under **design/stage-08/**. The atlases contain 33 separately grouped editable screen views. They are vector source, not flattened screenshots, and have not been imported into the Figma file.
+
+**Owner / Agent**
+- Owner dashboard — desktop and tablet.
+- My properties — desktop.
+- Property wizard — desktop Step 2, desktop Step 6 / Investment allocation, mobile and tablet.
+- Submission status and history — desktop.
+- Account, profile, verification and documents — combined desktop pattern.
+- Edit, activity and settings — combined desktop pattern.
+
+**Admin / Reviewer**
+- Admin dashboard — desktop.
+- Property review queue and decision detail — desktop, plus mobile review and tablet queue.
+- Owner and SPV management — desktop.
+- SPV review queue — desktop.
+- User and property-role management — desktop.
+- Investment and distribution management — desktop.
+- Shared record-management patterns — desktop.
+
+**Public / Account / Investor**
+- Account entry / Login — desktop.
+- List Your Property — desktop.
+- Marketplace — mobile.
+- Transaction ID verification — mobile.
+- Investor investments and investment detail — desktop.
+- Investor transactions, distributions and documents — desktop.
+
+**Additional grouped SVG atlas views — 33 screens across nine files**
+- [Account states atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/account-states-atlas.svg): Register, Forgot password, Verify account and Account type.
+- [Owner wizard steps atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-wizard-steps-atlas.svg): Steps 1, 3, 4, 5 and 7; Steps 2 and 6 remain as standalone artboards. All seven core step layouts now have a visual example.
+- [Investor gate and settings atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/investor-gate-settings-atlas.svg): signed-out Portfolio gate and Investor Settings.
+- [Owner profile and verification atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-profile-verification-atlas.svg): Owner Profile and Verification.
+- [Admin settings and user detail atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-settings-user-detail-atlas.svg): Admin Settings and User Detail.
+- [Mobile responsive atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-responsive-atlas.svg): Property Detail, Investment Review, Owner changes-requested status and Investor records (transactions/distributions/documents).
+- [Owner route details atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-route-details-atlas.svg): Owner property detail/status, submission history, edit/resubmission, activity and account settings (5 views).
+- [Admin route details and review decisions atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-route-details-and-review-atlas.svg): Admin Owner profile, SPV detail, Property review, Approve/Request changes/Reject dialog variants, Investment record detail and Property role assignment (6 views).
+- [Mobile Owner/Admin records atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-owner-admin-records-atlas.svg): mobile Owner property status, Submission history, Admin Owner detail and Admin Investment record detail (4 views).
+
+All 39 SVG files were fetched from GitHub and passed structural/source-bound checks: valid SVG roots, balanced element nesting, explicit viewport dimensions, positive/in-bounds rectangles and no estimated text-bound overflow after the four layout fixes. This is not a rendered visual QA pass.
+
+### Source-level SVG layout QA — latest pass
+
+All 39 SVG source files (27 standalone artboards + nine route atlases + three state boards) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
+- `owner-dashboard-tablet.svg`: corrected an invalid negative-width action panel and reorganised the tablet content into stacked cards.
+- `owner-property-wizard-tablet.svg`: narrowed two-column fields to fit the tablet content panel.
+- `marketplace-mobile.svg`: wrapped the empty-state heading/body into mobile-width lines.
+- `mobile-responsive-atlas.svg`: wrapped the investment-review intro and moved the bottom CTA inside the screen frame.
+
+The post-fix audit found no remaining negative-size/out-of-viewport rectangles or estimated text-bound overflows. This is source-level/approximate geometry validation only. It is **not** a rendered browser/Figma visual inspection, and does not prove exact font metrics, overlap, contrast or presentation quality.
+
+### Owner/Admin route-detail atlas delivery
+
+Three further composite SVG atlases were added to `design/stage-08/` and saved to the GitHub `main` branch:
+- [Owner route details](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-route-details-atlas.svg): Owner property detail/status, submission history, edit/resubmission, activity and account settings (5 grouped views).
+- [Admin route details and review decisions](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-route-details-and-review-atlas.svg): Admin Owner profile, SPV details, Property review detail, separate approve/request changes/reject dialog patterns, investment record detail and property role assignment (6 grouped views).
+- [Mobile Owner/Admin records](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-owner-admin-records-atlas.svg): mobile Owner property status, submission history, Admin Owner detail and Admin investment record detail (4 grouped views).
+
+All three new SVGs passed read-back checks for balanced structure, explicit dimensions, positive/in-bounds rectangles and approximate text extents. This is source-level validation, not rendered visual inspection.
+
+### Component and workflow state boards — 49 specimens
+
+Three editable SVG specimen boards were added to `design/stage-08/` and saved to the GitHub `main` branch:
+- [Control states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/component-control-states-atlas.svg): buttons, fields, statuses and upload states (23 specimens).
+- [Workflow feedback states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/workflow-feedback-states-atlas.svg): marketplace loading/empty/error, owner submission statuses, save-draft feedback and investment processing states (17 specimens).
+- [Transaction lookup states](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/transaction-lookup-states-atlas.svg): initial, loading, found/confirmed, pending, failed, reversed/cancelled, not found, restricted and unavailable (9 specimens).
+
+All three files passed structural/source-bounds checks. These are editable vector specimens, not interactive component code or rendered Figma variants.
+
+### Remaining work / tool limitations
+
+- The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
+- The nine route atlases now include Owner property detail/history/edit/activity/settings, Admin Owner/SPV/Property/Investment/Role detail, review decision dialogs and mobile Owner/Admin records. Three state boards add 49 specimens: reusable controls and upload states; marketplace, owner submission, save-draft and investment feedback; and public Transaction ID lookup states. Remaining work is primarily permission/restricted-data variants, full component-state variants, additional less-central routes, wizard upload/validation/confirmation/error states and rendered visual QA.
+- Complete per-artboard visual inspection, rendered QA, spacing/clipping corrections and all component/state variants remain outstanding.
+- Figma account is on Starter tier; the Figma MCP tool call cap blocked further file reads/writes after the first pass. A new session did not clear the cap. Do not claim the SVGs have been imported into Figma.
+- The original Figma foundations specimen was visually inspected; the 11 Public/Investor frames were saved but not individually inspected. The 27 standalone SVG files, nine route atlases and three component/workflow state boards passed structural/source bounds checks only; none of the SVG source has completed rendered visual inspection.
+- No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
+
+The exact status, route map, tokens, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The vector asset index is design/stage-08/README.md; it lists 27 standalone artboards, nine route atlases containing 33 grouped views and three state boards containing 49 specimens (39 SVG files total). The decision register now contains UI17–UI36 and W08.
+
+### Important design/content guardrails while resuming Stage 08
+
+- Maintain Territory A — Clarity before commitment — and “Know the asset. Understand the interest.”
+- Use the approved Pine/Ink/Paper/Chalk/Sage/Muted Green/Clay/Border/White identity and restrained Inter typography.
+- Use the actual SVG master logo; do not distort or reinterpret the symbol.
+- Use “Investment / Allocation Details” in the owner wizard until the legal instrument is confirmed. “Token Requests”/“Token Management” are provisional internal labels only.
+- Only listings approved for publication by Renxt appear publicly. Approval is not a guarantee of title, valuation, legal compliance, investment performance or suitability.
+- Public Transaction ID lookup may expose only approved public attributes. Never expose private investor identity, contact details, KYC documents, bank/source-of-funds details, wallet balances or private portfolio data.
+- Do not claim blockchain verification without a confirmed network, chain, hash and validation method.
+- Do not invent property assets, property data, pricing, fees, minimum investments, returns, eligibility, distribution terms, exits, contact details or legal copy.
+- Keep Stage01 business/legal inputs outstanding and mark unresolved items [CLIENT INPUT REQUIRED].
+- Frontend design only. No backend work.
+
+### Next work required to finish Stage 08
+
+1. Import the 27 standalone SVG artboards, nine route atlases and three state boards into the Figma file when the MCP call limit permits; keep the GitHub SVGs as editable source masters.
+2. Complete any remaining less-central route screens and permission-specific variants after checking the current route map; the main Owner/Admin detail, review-dialog and property-role screens now have editable SVG views.
+3. Review the seven owner wizard layouts individually and add missing per-step validation, upload, save-draft, declaration, confirmation and error states.
+4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
+5. Complete permission/restricted-data variants and expand the representative control/workflow state specimens into a full component-state variant library for focus, loading, empty, validation, upload failure, error, success and decision confirmation.
+6. Render and inspect all Figma frames and SVG artboards at presentation scale; the source-level bounds audit is now clean, but actual clipping, overlap, spacing, typography and contrast still need rendered inspection.
+7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
+8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
+
+The user explicitly chose to proceed to Stage 09 rather than wait for Figma access. Do not claim Stage 08 complete. Revisit these remaining items when Figma MCP access resets or in a later agreed design-QA pass.
+
+---
+
+# 14. Stage 09 — Motion and interaction design (complete)
+
+**Prompt:** docs/prompts/09_MOTION_AND_INTERACTIONS.md  
+**Specification:** docs/09-motion-specification.md  
+**Decision register:** docs/decisions-and-assumptions.md (M01–M04 and W09)  
+**Status:** Complete — specification only. No implementation code, animation dependency, Figma edits or backend work were performed.
+
+The specification defines the restrained motion language, shared timing/easing/distance tokens, 19 interaction patterns, interruption behavior, keyboard/touch equivalence, reduced-motion alternatives and the high-consequence no-optimistic-success rule. Stage 08 remains partially delivered and is not signed off; the Figma import and rendered visual QA are deferred.
+
+**Next stage at that point:** Stage 10 — Technical Architecture and Build Plan (`docs/prompts/10_TECHNICAL_ARCHITECTURE.md`). It was subsequently completed; Stage 11 implementation is now partially delivered and its verification is pending. Stage 12 QA is next.
+
+---
+
+# 15. Stage 10 — Technical Architecture and Build Plan (complete)
+
+**Prompt:** docs/prompts/10_TECHNICAL_ARCHITECTURE.md  
+**Architecture:** docs/10-technical-architecture.md  
+**Decision register:** docs/decisions-and-assumptions.md (T01–T06 and W10)  
+**Status:** Complete — recommendation and build plan only. No frontend implementation, dependencies, API/backend services, accounts or deployment were created.
+
+The live repository was checked and no existing framework, package manifest, lockfile, app routes or deployment setup was present. The recommended frontend is one Next.js App Router application with React, TypeScript, npm and custom CSS using the approved Renxt tokens. Public, account, investor, owner/agent and admin experiences use separate route layouts. The data-provider layer remains a future integration boundary; no fake records or service outcomes are to be used in the preview.
+
+The two-day priority is a navigable frontend demonstration: public marketplace and property journey first, followed by investor, owner/agent and admin review templates, then responsive and interaction checks. It must remain explicitly preview-only. Login, uploads, listing submissions, investment actions, admin decisions and Transaction ID lookups cannot report real success without their authoritative services.
+
+Vercel Pro is the recommended managed deployment route only with client approval. Vercel Hobby is restricted to non-commercial personal use; the checked Pro price is US$20/month before taxes and any usage beyond included credit. No hosting project, paid plan, domain or deployment has been created.
+
+**Next stage:** Stage 11 — Website Implementation has been partially delivered; source verification and browser QA are still pending.
+
+---
+
+# 16. Stage 11 — Website Implementation (partially delivered)
+
+**Prompt:** docs/prompts/11_WEBSITE_IMPLEMENTATION.md  
+**Implementation notes:** docs/11-implementation-notes.md  
+**Code:** Next.js App Router source under src/ with package.json and root configuration  
+**Decision register:** docs/decisions-and-assumptions.md (I01–I10 and W11)  
+**Status:** Frontend source is committed. GitHub Actions install, lint, production build and TypeScript checks passed in [run 49998698752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/49998698752) on commit 86fb7e12fc855117856e26e675486ea71bcd62d7. Browser, rendered visual, device-responsive, accessibility and end-to-end interaction QA remain outstanding; do not describe it as production-ready.
+
+Implemented:
+- Public home, marketplace, dynamic property detail, gated investment review, How It Works, Process, Trust, public Transaction ID lookup/result, List Your Property, FAQs, About, Contact and gated legal routes.
+- Login, registration, password recovery, account verification and account-type preview routes.
+- Investor, owner/agent and Renxt admin workspace navigation and route templates, including the seven-step owner listing wizard and admin review queue shells.
+- Approved Renxt logo/tokens, responsive CSS, reduced-motion baseline, keyboard-operable navigation, preview-only transaction/account/wizard feedback, and noindex/robots/sitemap foundations.
+- README setup instructions, .env.example, a GitHub Actions check workflow and docs/11-implementation-notes.md.
+
+The preview contains no fabricated property/investor/transaction records. It does not connect authentication, live inventory, uploads, approvals, payment, wallet, KYC, a database, APIs or blockchain. The owner wizard stores values only in local component state and cannot save or submit; file selection does not upload. Transaction ID lookup does not call a service or claim a record is found.
+
+Verification performed:
+- The source/config/layout/route files were fetched back from GitHub and reviewed.
+- GitHub Actions run 49998698752 passed dependency installation, ESLint, optimized production build and TypeScript check on Node 22.18.0 / npm 10.9.3.
+- The production build compiled with Next.js 16.5.3, generated the static page output and retained dynamic property, Transaction ID and workspace routes.
+- npm audited 351 packages and reported 0 vulnerabilities. The install emitted a non-blocking deprecation warning for ESLint 9.39.5.
+- Next.js applied the automatic JSX setting during the successful build; the repository tsconfig was updated to react-jsx afterward.
+
+Still outstanding:
+- The local environment could not resolve github.com, so no local browser session or screenshot review was possible.
+- No browser route smoke test, visual screenshot, device/viewport walk-through, keyboard walkthrough, screen-reader audit, accessibility scan, performance test or SEO crawl has been completed.
+- package-lock.json has not yet been committed; npm install in CI generated the lockfile only in the ephemeral runner.
+- No deployment, domain, real-data integration or backend service is connected.
+
+**Next stage:** Stage 12 — QA and Anti-AI-Slop Audit. Before starting it, generate and commit package-lock.json; then browser-test the public, account and workspace routes; inspect desktop/tablet/mobile rendering; run keyboard, screen-reader and accessibility checks; review SEO and copy; fix defects and record results. The install/lint/build/type-check baseline is already passing in CI. Stage 08 Figma import/rendered review remains deferred until Figma MCP access resets or an agreed design QA pass.
+
+---
+
+# 17. Repository reference index
+
+| Purpose | File / location |
+|---|---|
+| Project-wide instructions | docs/AGENTS.md |
+| Prompt pack overview | docs/START_HERE.md |
+| Orchestrator | docs/MASTER_ORCHESTRATOR.md |
+| Stage 00 project context | docs/00-project-context.md |
+| Stage 02 research | docs/02-research-and-competitors.md |
+| Stage 03 brand strategy | docs/03-brand-strategy.md |
+| Stage 04 brand guidelines | docs/04-brand-guidelines.md |
+| Stage 04 logo and tokens | public/brand/ |
+| Stage 05 sitemap / UX architecture (Revision 2) | docs/05-sitemap-and-ux-architecture.md |
+| Stage 06 content strategy and copy | docs/06-content-strategy-and-copy.md |
+| Running decisions and assumptions | docs/decisions-and-assumptions.md |
+| Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |
+| Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
+| Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
+| Stage 08 UI specification / partial handoff | docs/08-ui-design-system.md |
+| Stage 08 vector artboard index | design/stage-08/README.md |
+| Stage 09 prompt | docs/prompts/09_MOTION_AND_INTERACTIONS.md |
+| Stage 09 motion specification | docs/09-motion-specification.md |
+| Stage 10 prompt | docs/prompts/10_TECHNICAL_ARCHITECTURE.md |
+| Stage 10 architecture | docs/10-technical-architecture.md |
+| Stage 11 implementation prompt | docs/prompts/11_WEBSITE_IMPLEMENTATION.md |
+| Stage 11 implementation notes | docs/11-implementation-notes.md |
+| Stage 12 QA report and issue log | docs/11-qa-and-test-report.md |
+| Stage 12 deployed browser QA | scripts/qa/deployed-browser.mjs; .github/workflows/deployed-browser-qa.yml |
+| Stage 11 frontend source | src/ |
+| Frontend check workflow | .github/workflows/frontend-checks.yml |
+| Stage 08 editable SVG artboards | design/stage-08/*.svg (27 files) |
+| Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
+| This handoff summary | 171226_chat_summary.md |
+
+### Useful recent commits
+
+- ae2ed1ad6ec4d89aaa5bd32f03337aa4a3b6480e — docs: update Renxt README with verified CI status.
+- 450181091b5df14d302d804b7759d4714ce6b3f8 — docs: reconcile Stage 11 decision register CI status.
+- fbdc15b024f7f9e42885e614b2174aa27d466ff2 — docs: update Stage 11 notes with final CI run.
+- 26fb0e3a88b6d49097f902e52174d87fade9ea40 — fix: align TypeScript JSX setting with Next.js.
+- 139e47fa005ea00ff51b634814d049d9d151cf60 — docs: record passing Renxt Stage 11 CI verification.
+- 26fb0e3a88b6d49097f902e52174d87fade9ea40 — fix: align TypeScript JSX setting with Next.js.
+- 91fb38235022b71b6edcb65af2729306efc495e5 — fix: resolve Renxt design tokens in production build.
+- ee4358ec555cd14207445274661ce311dcaefcb8 — feat: direct investor workspace overview to signed-in preview area.
+- 14c19ceb23f9025dea6d10df8dd252af9ef1a263 — docs: fix Markdown code formatting in README.
+- 1ff3a96042fcb5ee367393b2e3b25ed87cd722f8 — docs: fix Markdown code formatting in Stage 11 implementation notes.
+- f541b56cc7f814f9f0ef51144ac47f163c890bb5 — docs: update Renxt handoff after Stage 11 implementation.
+- bbcea2bee83b77bc1498f58d7bbfae08156c6188 — docs: record Renxt Stage 11 frontend implementation decisions.
+- a437f712c2e89ad1fa4c99725294387bc55f84d2 — docs: update Renxt frontend setup and implementation status.
+- 88adecebe3af0b4a0549ee000b3f8b70ab594d22 — docs: record Renxt Stage 11 frontend implementation and limitations.
+- ff481d5eb668fe94b9f79a1816421813c4e1560a — ci: add Renxt frontend verification workflow.
+- 1d6f466c19bccdbda6e2df810ddc2ec43cc7ac0e — docs: verify Stage 11 implementation prompt reference in Stage 10 architecture.
+- 6446e0bd01d9ac8e5e2610945f1d26847477e303 — docs: record Stage 10 technical architecture decisions.
+- 162604240c53cacfda56ff620101f7508ce6c787 — docs: complete Stage 09 motion and interaction specification.
+- fbf0fa62d05e46028ab5e2e2d0958c2afb2cea52 — docs: record Stage 08 reusable control and workflow states.
+- e3fe83bf4d693057cff50ff307399b81fe0d9b0d — docs: add Stage 08 component and workflow state coverage.
+- e948cf6b846ec583b6c1806aafd5b773a2eb8df8 — design: add Stage 08 control and workflow state atlases.
+- 82b15c1050532fa82843e8019368310702b76cfd — docs: reconcile Stage 08 SVG atlas and QA decision records.
+- 6b40ed7c76c4e48b1b43b0d7671df77503b852dc — docs: complete Stage 08 atlas index and remaining QA checklist.
+- c0b0a14355b3fccd9b0f49d4d22ff1bc6467ebf7 — docs: correct Stage 08 SVG source counts and stop point.
+- b8be1bfd60dddb887f9f48f774f5a2a3a25eb6c9 — design: add Stage 08 Owner and Admin route detail atlases.
+- 5845e85a0550f049e57b4c6d654921ff3939c6be — design: fix mobile investment atlas viewport bounds.
+- 3bbfc99c1808ce3de1f34ea2f038bfd378338e3e — design: wrap mobile marketplace empty-state text.
+- fc82c150aeaa5f6d038f692d0628dc3c1eb62d5f — design: fit tablet property wizard fields within content panel.
+- 735075608cce92987568a565797bc57fa823f2f9 — design: fix tablet owner dashboard panel layout.
+- d6d330493454d06989c8105307d67b44064de5ff — docs: update Renxt Stage 08 handoff with six supplemental SVG atlases.
+- 1348e62bf27e2c07f255d5d90c84d419d18abf0e — docs: record six Stage 08 SVG atlases and 18 grouped views.
+- f821b4119f065de0fed41bf64b639993d9af0bf7 — docs: update Stage 08 coverage and remaining screen checklist.
+- eb58af0d71be2ce9d02c580083a16d28cc3b25ef — docs: index Stage 08 supplemental SVG atlases.
+- 3edd5efb4bc72662c1dc9fd2fde9bc15f2106e81 — design: add Stage 08 account wizard and role portal screen atlases.
+- b41f923c94fc99573f6b85958088ccd0729505fc — docs: update Renxt handoff with Stage 08 vector artboards.
+- 926b22548f99b51c48f28e61c149ef6d58bdc60d — docs: record Renxt Stage 08 vector design delivery.
+- 325ad5b6a49bc9c8e98e1c37f48b5a0ea44df3d6 — design: document Stage 08 supplemental vector screen artboards.
+- cbdd1712a2ba6b284b83443ee5f9bca8be5c0709 — docs: expand Stage 08 vector artboard index.
+- b864602c09c7385f2e94701574df506224d08b9f — latest SVG artboard: verify-transaction-mobile.svg.
+- b5d6a294414e56c0007ae92439a3ca0428af9a2a — docs: fix Stage 08 markdown code formatting.
+- 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt Stage 08 handoff with initial Figma progress.
+---
+
+# 18. Suggested opening instruction for a new AI chat
+
+Copy this into a new conversation after attaching/opening the repository:
+
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md and docs/11-qa-and-test-report.md. GitHub Actions source checks pass. The deployed browser suite checked 52 routes, with selected responsive and preview-interaction checks passing. However, Vercel still serves old muted text colours: the #53645a contrast correction is committed but has not appeared on the supplied URL after the no-cache wait. Redeploy the latest main commit 59af428fc6772fc67189b7dc1955c3c200679830 (includes CSS fix ec18ade90275e1642aaebd229feb909912953674) and rerun the strict axe test. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Manual screen-reader/keyboard/zoom, full SEO/performance QA and package-lock.json remain outstanding. Stage 12 is partially complete; do not start Stage 13 without user instruction. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
+
+---
+
+**End of handoff summary.**

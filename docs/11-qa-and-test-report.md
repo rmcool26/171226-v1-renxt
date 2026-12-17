@@ -1,0 +1,254 @@
+# Renxt — Stage 12 QA, Accessibility, SEO and Anti-Slop Report
+
+**Stage:** 12 — QA, accessibility, SEO and anti-AI-slop audit  
+**Prepared:** 17 December 2026  
+**Repository:** https://github.com/rmcool26/171226-v1-renxt  
+**Branch:** main  
+**Staging URL:** https://v1-171226stage.vercel.app/  
+**QA runner commit:** `33c295a76816366dca55b84b35763b23140fef7e`  
+**Result:** **Partial — route, interaction and baseline responsive checks pass; deployed contrast fix is not live; manual and production-readiness checks remain open.**
+
+---
+
+## 1. Executive result
+
+The deployed Renxt preview was opened and exercised through a Chromium browser running in GitHub Actions. The audit confirms that the website responds across the implemented public, account, investor, owner/agent and admin route groups. The main tested interactions remain preview-only and do not submit personal data or claim a real transaction, login or property submission.
+
+The audit found a serious text-contrast issue in muted labels and footer/workspace text. A correction was committed to the source stylesheet at commit `ec18ade90275e1642aaebd229feb909912953674`, using the darker secondary colour `#53645a`. However, the Vercel URL continued to serve the previous colour values after a 180-second no-cache check. The source fix is therefore **not verified on the hosted deployment**. The Vercel project must deploy the latest repository commit before the contrast retest can pass.
+
+The project is not a production investment service. Authentication, property data, uploads, review decisions, investment/payment services and authoritative Transaction ID lookup are intentionally not connected.
+
+## 2. Test environment and evidence
+
+| Item | Evidence |
+|---|---|
+| Deployed site | `https://v1-171226stage.vercel.app/` |
+| Browser runner | GitHub Actions, Playwright with Chromium |
+| Accessibility scanner | axe-core via `@axe-core/playwright` |
+| Source checks | GitHub Actions: install, lint, production build, TypeScript |
+| Successful source CI after contrast patch | [Run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999), commit `ec18ade...` |
+| Latest source CI after QA-script updates | [Run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113), commit `59af428...` |
+| Latest repository CI at report completion | [Run 50003957036](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003957036), commit `fe167995682c8165e507416809b328878b56adf3` — install, lint, build and typecheck passed |
+| First completed deployed browser run | [Run 50001037051](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001037051) |
+| Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
+| Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
+| Stabilized full run | [Run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276) — completed; route, layout, link and preview interactions passed; strict axe failed on six serious contrast findings |
+| Latest screenshots and JSON evidence | [QA artifact — screenshots + qa-report.json](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276/artifacts/17091718260) |
+
+The workflow and browser test are saved as:
+
+- `.github/workflows/deployed-browser-qa.yml`
+- `scripts/qa/deployed-browser.mjs`
+
+The test uses QA-only route references such as `QA-PREVIEW-NOT-A-REAL-ID`; these are not real records.
+
+## 3. Functional route QA
+
+**52 routes** were requested from the deployed URL. All returned HTTP 200 and each page had a document title and at least one H1. No uncaught browser JavaScript errors were recorded.
+
+The checked route inventory:
+
+- Public: `/`, `/properties`, `/properties/qa-preview-property`, `/properties/qa-preview-property/invest`, `/how-it-works`, `/process`, `/trust`, `/verify-transaction`, `/verify-transaction/QA-PREVIEW-NOT-A-REAL-ID`, `/list-your-property`, `/faqs`, `/about`, `/contact`, `/risk-disclosure`, `/terms`, `/privacy`.
+- Account: `/login`, `/register`, `/forgot-password`, `/verify-account`, `/account-type`.
+- Investor: `/portfolio`, `/portfolio/overview`, `/portfolio/investments`, `/portfolio/transactions`, `/portfolio/distributions`, `/portfolio/documents`, `/portfolio/settings`, `/portfolio/investments/QA-ONLY-NOT-A-RECORD`.
+- Owner/agent: `/owner`, `/owner/dashboard`, `/owner/properties`, `/owner/properties/new`, `/owner/profile`, `/owner/verification`, `/owner/documents`, `/owner/activity`, `/owner/settings`.
+- Admin: `/admin`, `/admin/dashboard`, `/admin/reviews/properties`, `/admin/reviews/tokens`, `/admin/reviews/spvs`, `/admin/owners`, `/admin/spvs`, `/admin/properties`, `/admin/users`, `/admin/roles`, `/admin/tokens`, `/admin/distributions`, `/admin/settings`, `/admin/properties/QA-ONLY-NOT-A-RECORD`.
+
+The stabilized deployed browser suite (run 50003313276) reported:
+
+| Check | Result |
+|---|---:|
+| Route responses | 52 / 52 passed |
+| Missing title or H1 | 0 |
+| Uncaught JavaScript errors | 0 |
+| 390px responsive pages tested | 10 / 10 passed |
+| Horizontal overflow at 390px | 0 |
+| Mobile menu opens | Passed |
+| Mobile menu closes with Escape | Passed |
+| Focus returns to menu trigger | Passed |
+| Transaction lookup does not send a request | Passed |
+| Login form does not authenticate or send information | Passed |
+| Seven-step property wizard reaches review | Passed |
+| Property submission control remains disabled | Passed |
+| POST requests from tested preview interactions | 0 |
+
+The expanded tests checked selected routes at 320px and 768px, plus same-origin links gathered from representative public and workspace pages. All five 320px routes and all five 768px routes passed without horizontal overflow; all 38 unique same-origin links sampled resolved. The earlier run 50002419079 stopped at a client-side status wait before the form had hydrated. The runner's wait/catch was corrected, and stabilized run 50003313276 completed all checks.
+
+The route checks establish HTTP availability and basic page structure; they do not prove that every possible link, control, browser, device or real account journey works.
+
+## 4. Responsive and visual QA
+
+### Completed
+
+- Desktop full-page screenshots were captured for the homepage, properties, Transaction ID, owner listing entry, owner listing wizard and admin dashboard.
+- Mobile screenshots were captured for the homepage, properties and owner wizard.
+- Representative desktop, mobile homepage, admin dashboard and owner wizard screenshots were visually inspected.
+- The inspected screens retain the approved editorial, architectural, information-first direction. No redesign was required based on the sampled screenshots.
+- At 390px wide, ten tested pages had no document/body horizontal overflow.
+- At 320px and 768px, five selected routes at each width had no horizontal overflow in run 50002419079.
+- A representative crawl checked 38 unique same-origin links; all resolved.
+- The responsive public navigation behaved as expected with Escape dismissal and focus restoration.
+
+### Not completed
+
+- No full device matrix, browser-engine matrix, 200%/400% zoom and reflow assessment or measured touch-target audit has been completed.
+- No complete comparison against all Figma screens was possible. Stage 08 is still partially delivered and its Figma import/rendered review remains deferred.
+- Screenshots represent selected states only, not every route and workflow state.
+
+## 5. Accessibility
+
+### Automated audit
+
+The stabilized axe-core scan was run on seven representative routes in [run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276):
+
+`/`, `/properties`, `/verify-transaction`, `/list-your-property`, `/login`, `/owner/properties/new`, `/admin/dashboard`.
+
+The completed strict scan reported one serious `color-contrast` violation on six of the seven audited routes (login had no violations):
+
+| Page | Affected nodes reported |
+|---|---:|
+| Homepage | 13 |
+| Properties | 7 |
+| Verify transaction | 7 |
+| List your property | 7 |
+| Login | 0 |
+| Owner property wizard | 2 |
+| Admin dashboard | 2 |
+
+The initial QA runner incorrectly treated serious findings as non-blocking when there were no critical findings. That acceptance logic has been corrected: the current runner fails the accessibility check when axe reports any violation. Do not use the earlier `allChecksPassed` field as accessibility sign-off.
+
+### Source correction and deployment mismatch
+
+The following small-text colours were darkened to `#53645a` in `src/app/globals.css`:
+
+- `.hero-record__row span`
+- `.hero-record__foot`
+- `.workspace-sidebar__label`
+- `.site-footer__small`
+- `.footer-label`
+- `.site-footer__bottom`
+
+The calculated contrast ratios for the updated colour are above 4.5:1 on the relevant sampled surfaces: approximately 4.69:1 on `#d7e1d7`, 6.08:1 on `#fcfbf7` and 5.38:1 on `#eceee7`.
+
+The deployed URL did not yet serve those values during run 50001948339. After waiting 180 seconds with no-cache requests, the browser still measured:
+
+| Selector | Live computed colour | Expected source colour |
+|---|---|---|
+| `.hero-record__row span` | `rgb(98, 115, 106)` / `#62736a` | `#53645a` |
+| `.site-footer__small` | `rgb(120, 134, 125)` / `#78867d` | `#53645a` |
+| `.footer-label` | `rgb(130, 144, 134)` / `#829086` | `#53645a` |
+
+**Status:** fixed in GitHub source; not deployed/verified at the supplied Vercel URL. The completed strict scan found six serious `color-contrast` violations (13 homepage nodes, 7 marketplace, 7 transaction lookup, 7 listing entry and 2 each in owner/admin workspaces; login had zero). The hosted contrast findings remain open until the latest source is deployed and axe returns zero violations.
+
+### Manual accessibility not completed
+
+- Full keyboard walkthrough of all routes and controls.
+- Screen-reader testing with a supported assistive-technology/browser combination.
+- Zoom/reflow and text-spacing checks.
+- Complete form error/validation state review.
+- Full contrast review across every route and component.
+
+This report does not claim WCAG conformance.
+
+## 6. SEO and technical QA
+
+### Verified
+
+- `/robots.txt` returned HTTP 200 and included disallow rules for account and workspace paths.
+- `/sitemap.xml` returned HTTP 200.
+- The shared layout defines a site title template and a default meta description.
+- Account, private workspace and placeholder detail routes are configured as noindex in source where applicable.
+- Sitemap generation is conditional on `NEXT_PUBLIC_SITE_URL`.
+
+### Not verified / blocked
+
+- The canonical production domain has not been confirmed. Do not set `NEXT_PUBLIC_SITE_URL` to the temporary Vercel preview unless Renxt explicitly approves it as canonical.
+- Sitemap URL contents, canonical tags, route-by-route descriptions, Open Graph/social preview metadata and structured data have not received a complete crawl.
+- No Lighthouse, Core Web Vitals, load/performance or bundle-size measurement has been performed.
+- No external-link validation or production search-console submission has been performed.
+
+## 7. Content and visual anti-AI-slop audit
+
+### Copy review
+
+The public homepage, marketplace, process, how-it-works, trust, FAQ, owner submission, about, contact, legal-gated pages, transaction lookup and key portal states were reviewed against the approved voice and factual boundaries.
+
+A targeted repository search found no occurrences of common generic marketing phrases including `seamless`, `elevate`, `unlock`, `empower`, `revolutionary`, `cutting-edge`, `leverage` and `transform`.
+
+The copy is direct and explains what a listing approval, Transaction ID and preview form do and do not establish. Missing entity, legal, contact, property and commercial facts remain explicitly gated or marked `[CLIENT INPUT REQUIRED]`. No testimonials, customer counts, asset values, yields, investment returns or regulatory claims were added.
+
+### Visual review
+
+The sampled screenshots use the approved Paper/Chalk, Pine/Ink and Sage/Clay system with restrained type hierarchy, dividers and purposeful information panels. The review found no arbitrary gradient backgrounds, glassmorphism, decorative blob shapes, meaningless 3D or gratuitous motion. The existing card grids correspond to actual process and role-selection content.
+
+This is a sample visual/content review, not a complete screen-by-screen Figma comparison. Do not treat it as Stage 08 completion.
+
+## 8. Privacy and security boundaries
+
+Targeted repository searches found no `localStorage`, `sessionStorage`, `fetch(`, axios, common analytics SDK references (including gtag, PostHog, Mixpanel or Sentry) or the searched common credential/secret literals. The tested preview interactions issued zero POST requests.
+
+Source inspection confirmed that:
+
+- Transaction ID input is not sent to a service and no record is looked up.
+- Login/register/reset UI does not authenticate an account or send form data.
+- Owner wizard values remain local to the current page; file selection does not upload documents.
+- Admin review and workspace controls do not save decisions or change roles.
+- No property, investor, owner, admin, financial or transaction fixture data is fabricated.
+
+This was a targeted source/runtime check, not a professional penetration test, dependency threat model, secret-scanner certification or legal privacy review. Keep the account warning visible and do not enter real credentials or personal data in this preview.
+
+## 9. Issue log
+
+| ID | Severity | Issue / evidence | Recommended action | Status |
+|---|---|---|---|---|
+| QA-01 | High | Serious text-contrast findings remain on the deployed Vercel URL; live CSS still serves old muted colours. | Redeploy the latest `main` source to Vercel, then rerun the strict axe audit. Confirm the expected `#53645a` computed colour. | Fix committed to source; hosted deployment pending |
+| QA-02 | Medium | The responsive checks cover selected routes, not a full browser/device matrix or touch-target audit. | Extend coverage only if the final device/browser support matrix requires it; complete manual touch-target and zoom/reflow review. | Partial — 320px, 390px and 768px samples passed; full matrix open |
+| QA-03 | Medium | Full keyboard, screen-reader, zoom/reflow and form-error walkthrough not completed. | Complete a human accessibility review using browser keyboard and assistive technology. | Not tested |
+| QA-04 | Medium | Canonical domain, sitemap entries, Open Graph, structured data and full SEO crawl are not confirmed. | Confirm canonical domain and approved public metadata; configure `NEXT_PUBLIC_SITE_URL` only after approval. | Client input / review required |
+| QA-05 | High — launch blocker | Terms, Privacy Notice and Risk Disclosure are intentionally gated pending counsel-approved content. | Obtain approved documents, entity details, jurisdiction, controller and contact information before public launch. | Blocked by client/legal input |
+| QA-06 | High — launch blocker | Authentication, property inventory, file storage, admin permissions/review actions, investment/payment and Transaction ID data source are not connected. | Keep the site labelled as preview. Production functionality requires separately approved service scope and integration design. | Intentionally out of frontend scope |
+| QA-07 | Medium | Inter font files are not bundled; the runtime uses the declared fallback if Inter is unavailable. | Supply the properly licensed Inter family and licence notice before final handoff. | Client asset / licence required |
+| QA-08 | Medium | `package-lock.json` is not committed; CI currently uses `npm install`. | Generate and commit the lockfile before relying on deterministic installs. | Open |
+| QA-09 | Medium | Stage 08 Figma import, complete Owner/Admin high-fidelity coverage and rendered visual review remain partial. | Complete the deferred design-source review before claiming design-system acceptance. | Deferred from Stage 08 |
+| QA-10 | Medium | No measured Lighthouse/Core Web Vitals or broad browser matrix. | Run performance and cross-browser checks on the approved canonical deployment. | Not tested |
+
+## 10. Fixes and repository changes
+
+- Added `scripts/qa/deployed-browser.mjs` for deployed route, navigation, responsive, preview interaction and axe checks.
+- Added `.github/workflows/deployed-browser-qa.yml` to run the tests against the staging URL and retain screenshots/report artifacts.
+- Corrected the QA runner so serious axe findings cannot be misreported as a complete accessibility pass.
+- Added a check that waits for the expected CSS revision to appear on the Vercel URL before treating the hosted style as current.
+- Expanded responsive checks to 320px, 390px and 768px and added a representative same-origin link crawl in the current test script.
+- Updated muted small-text source colours in `src/app/globals.css` to `#53645a`.
+
+## 11. Stage 12 acceptance
+
+| Acceptance area | Result |
+|---|---|
+| 52-route availability and page structure | Passed |
+| Representative public/account/workspace preview interactions | Passed |
+| 390px responsive sample | Passed |
+| Mobile menu Escape and focus return | Passed |
+| No unintended POST requests from tested preview forms | Passed |
+| Screenshot capture and visual sample review | Passed; not a full Figma comparison |
+| Strict axe scan | 6 serious color-contrast violations across 6 audited pages; 0 critical; login passed |
+| Tablet and 320px checks | Passed on five selected routes at each of 320px and 768px in run 50003313276 |
+| Full keyboard and screen-reader audit | Not tested |
+| SEO/canonical/OG/performance audit | Partial / not tested |
+| Anti-AI-slop copy and visual review | Sample review complete; no generic phrases found in targeted search |
+| Privacy/security review | Targeted source/runtime checks complete; no penetration test |
+| Production/launch readiness | Not ready; legal inputs and service integrations remain blockers |
+
+**Stage 12 result: Partially delivered.** The route and preview interaction checks are positive, and the sampled 320px, 390px and 768px layouts plus 38 same-origin links passed. The hosted contrast defect has not cleared; the stabilized interaction/strict axe run completed in run 50003313276 and failed only the deployment-colour check and six serious contrast findings, and manual accessibility and full SEO/performance review remain outstanding. The site must not be described as production-ready or as a live investment service.
+
+---
+
+## 12. Next action required for this QA stage
+
+In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest `main` branch head. Confirm that its `src/app/globals.css` includes the `#53645a` values for the six selectors listed above; the original source correction is committed in `ec18ade90275e1642aaebd229feb909912953674`. After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
+
+1. The homepage hero label, footer small copy and footer labels compute to `rgb(83, 100, 90)`.
+2. The strict axe scan returns zero violations on all seven representative pages.
+3. The 320px and 768px tests and representative internal-link crawl pass.
+
+Do not close Stage 12 until the deployed contrast retest and the remaining manual checks are either completed or explicitly accepted as deferred.

@@ -1,0 +1,51 @@
+name: Renxt deployed browser QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/qa/**"
+      - ".github/workflows/deployed-browser-qa.yml"
+      - "src/**"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deployed-browser-qa:
+    name: Test the live Vercel preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RENXT_BASE_URL: https://v1-171226stage.vercel.app
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install application dependencies
+        run: npm install
+
+      - name: Install browser QA dependencies
+        run: npm install --no-save --no-package-lock playwright @axe-core/playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run deployed browser QA
+        run: node scripts/qa/deployed-browser.mjs
+
+      - name: Upload screenshots and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renxt-deployed-browser-qa
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
