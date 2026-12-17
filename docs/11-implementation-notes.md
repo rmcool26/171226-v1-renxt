@@ -166,7 +166,7 @@ Optional environment variable:
 - Added a GitHub Actions workflow at `.github/workflows/frontend-checks.yml` to run install, lint, production build and TypeScript checks on Node 22.18.0.
 - Corrected the CSS token import to resolve the existing `public/brand/renxt-tokens.css` file during the Next.js/Turbopack build.
 - Updated `tsconfig.json` to the `react-jsx` setting applied automatically by Next.js 16.5.3 during the successful build.
-- GitHub Actions run **49998250014** on commit `ee4358ec555cd14207445274661ce311dcaefcb8` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
+- GitHub Actions run **49998698752** on commit `ee4358ec555cd14207445274661ce311dcaefcb8` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
 
 ### Not verified
 
@@ -206,7 +206,7 @@ Optional environment variable:
 | Key preview interactions implemented without fake successful outcomes. | Implemented |
 | Responsive layouts and reduced-motion baseline added. | Implemented in source; rendered/browser QA outstanding |
 | SEO/private-route boundaries included. | Implemented in source; domain/content-dependent details pending |
-| Install/lint/type-check/production build passed. | **Passed in GitHub Actions run 49998250014** |
+| Install/lint/type-check/production build passed. | **Passed in GitHub Actions run 49998698752** |
 | Browser and accessibility checks passed. | Not run — Stage 12 required |
 | Production integrations or deployment available. | No; outside frontend preview scope |
 
