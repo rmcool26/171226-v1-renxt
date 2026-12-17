@@ -1046,14 +1046,10 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
-- 442d38b3d237de623d005c665348d42bc2b6ce66 — design: add Renxt Stage 08 UI design system handoff.
+- b5d6a294414e56c0007ae92439a3ca0428af9a2a — docs: fix Stage 08 markdown code formatting.
+- 6b089c228fb04c7a83e5123260c8ce2e829406d9 — docs: update Renxt handoff with Stage 08 progress.
 - cdbcb9a7e7f2cad037b4dd4015a06075d2589d3c — docs: record Renxt Stage 08 UI design decisions.
-- b4f905857c834410be3816c8c3c88c868108b43c — docs: fix formatting in Renxt Stage 07 handoff summary.
-- 484cdb100dabd15edc3a59a05301caf2d9efdb5f — Stage07 UX wireframes.
-- c4b0515766dad26474bf8ea0fc0512f9c3be1dce — record Stage07 UX decisions.
-- e981e407c12427d7af07faae453ae7c95f89db11 — Stage06 content strategy and copy.
-- cef9534940ee4e9841e984d57ffd4f14bde7355a — revise Stage05 for marketplace and role-based frontend.
-
+- 442d38b3d237de623d005c665348d42bc2b6ce66 — design: add Renxt Stage 08 UI design system handoff.
 ---
 
 # 15. Suggested opening instruction for a new AI chat
