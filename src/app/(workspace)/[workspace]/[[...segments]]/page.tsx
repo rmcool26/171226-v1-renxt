@@ -184,7 +184,20 @@ export default async function WorkspaceRoute({
   if (segments.length === 0) {
     if (rawWorkspace === "owner") redirect("/owner/dashboard");
     if (rawWorkspace === "admin") redirect("/admin/dashboard");
-    redirect("/portfolio/overview");
+    return (
+      <Container className="page-main">
+        <PageIntro eyebrow="Investor portfolio" title="Your portfolio">
+          <p>Sign in to view the investment, transaction, distribution and document records associated with your account.</p>
+          <div className="button-row page-intro__actions">
+            <ButtonLink href="/login">Log in</ButtonLink>
+            <ButtonLink href="/portfolio/overview" variant="secondary">Open workspace preview</ButtonLink>
+          </div>
+        </PageIntro>
+        <Notice tone="warning" title="Account access is not connected">
+          This preview cannot authenticate an investor or display private portfolio information. The workspace preview contains no investor records or financial values.
+        </Notice>
+      </Container>
+    );
   }
   const workspace = rawWorkspace as Workspace;
   const path = [workspace, ...segments].join("/");
