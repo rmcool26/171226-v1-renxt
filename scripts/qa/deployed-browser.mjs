@@ -159,16 +159,66 @@ async function main() {
         const viewport = opened.details.viewportWidth;
         const overflow = Math.max(width, opened.details.bodyWidth) > viewport + 1;
         if (overflow) result.responsiveFailures.push({ route, viewport, documentWidth: width, bodyWidth: opened.details.bodyWidth });
-        record("mobile layout " + route, !overflow, "viewport " + viewport + "px; document " + width + "px");
+        record("mobile 390px layout " + route, !overflow, "viewport " + viewport + "px; document " + width + "px");
         if (["/", "/properties", "/owner/properties/new"].includes(route)) {
           await opened.page.screenshot({ path: path.join(OUTPUT_DIR, "mobile" + (route === "/" ? "-home" : route.replace(/\//g, "-")) + ".png"), fullPage: true });
         }
         await opened.page.close();
       } else {
         result.responsiveFailures.push({ route, error: "navigation failed" });
-        record("mobile layout " + route, false, "navigation failed");
+        record("mobile 390px layout " + route, false, "navigation failed");
       }
     }
+
+    const additionalViewports = [
+      { label: "narrow 320px", width: 320, height: 760, routes: ["/", "/properties", "/verify-transaction", "/owner/properties/new", "/admin/dashboard"] },
+      { label: "tablet 768px", width: 768, height: 1024, routes: ["/", "/properties", "/list-your-property", "/owner/properties/new", "/admin/dashboard"] },
+    ];
+    for (const spec of additionalViewports) {
+      const context = await browser.newContext({ viewport: { width: spec.width, height: spec.height } });
+      for (const route of spec.routes) {
+        const opened = await openPage(context, route);
+        if (opened) {
+          const width = opened.details.documentWidth;
+          const overflow = Math.max(width, opened.details.bodyWidth) > spec.width + 1;
+          if (overflow) result.responsiveFailures.push({ route, viewport: spec.width, documentWidth: width, bodyWidth: opened.details.bodyWidth });
+          record(spec.label + " layout " + route, !overflow, "viewport " + spec.width + "px; document " + width + "px");
+          await opened.page.close();
+        } else {
+          result.responsiveFailures.push({ route, viewport: spec.width, error: "navigation failed" });
+          record(spec.label + " layout " + route, false, "navigation failed");
+        }
+      }
+      await context.close();
+    }
+
+    // Crawl internal anchors on representative public and workspace pages.
+    const linkTargets = new Set();
+    for (const route of ["/", "/properties", "/list-your-property", "/login", "/owner/dashboard", "/admin/dashboard"]) {
+      const page = await desktop.newPage();
+      try {
+        await page.goto(absolute(route), { waitUntil: "domcontentloaded" });
+        const hrefs = await page.locator("a[href]").evaluateAll((nodes) =>
+          [...new Set(nodes.map((node) => node.href).filter((href) => new URL(href).origin === location.origin))]
+        );
+        for (const href of hrefs) linkTargets.add(href);
+      } catch (error) {
+        result.routeFailures.push({ route, error: "Internal-link crawl failed: " + error.message });
+      } finally {
+        await page.close();
+      }
+    }
+    const brokenLinks = [];
+    for (const href of linkTargets) {
+      try {
+        const response = await desktop.request.get(href, { timeout: 15000 });
+        if (response.status() >= 400) brokenLinks.push({ href, status: response.status() });
+      } catch (error) {
+        brokenLinks.push({ href, error: error.message });
+      }
+    }
+    record("representative internal links resolve", brokenLinks.length === 0, linkTargets.size + " unique same-origin links checked");
+    if (brokenLinks.length) result.routeFailures.push(...brokenLinks);
 
     const menuPage = await mobile.newPage();
     await menuPage.goto(absolute("/"), { waitUntil: "domcontentloaded" });
@@ -247,8 +297,7 @@ async function main() {
           passes: audit.passes.length,
         };
         result.accessibility.push(summary);
-        const critical = summary.violations.filter((v) => v.impact === "critical");
-        record("axe accessibility " + route, critical.length === 0, summary.violations.length + " violation(s); " + critical.length + " critical");
+        record("axe accessibility " + route, summary.violations.length === 0, summary.violations.length + " violation(s) across " + summary.violations.reduce((sum, item) => sum + item.affected, 0) + " affected nodes");
       } catch (error) {
         result.accessibility.push({ route, error: error.message });
         record("axe accessibility " + route, false, error.message);
@@ -265,7 +314,9 @@ async function main() {
       pageErrorPages: result.pageErrors.length,
       responsiveFailures: result.responsiveFailures.length,
       interactionFailures: result.interactionFailures.length,
+      accessibilityViolations: result.accessibility.reduce((sum, item) => sum + (item.violations || []).length, 0),
       criticalAccessibilityViolations: result.accessibility.reduce((sum, item) => sum + (item.violations || []).filter((v) => v.impact === "critical").length, 0),
+      seriousAccessibilityViolations: result.accessibility.reduce((sum, item) => sum + (item.violations || []).filter((v) => v.impact === "serious").length, 0),
       allChecksPassed: result.checks.every((check) => check.passed) &&
         result.routeFailures.length === 0 &&
         result.pageErrors.length === 0 &&
