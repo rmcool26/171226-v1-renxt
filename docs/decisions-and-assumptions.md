@@ -110,7 +110,7 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 
 | ID | Assumption | Why it is safe/reversible | Revisit when |
 |---|---|---|---|
-| A01 | The first public website should be treated as informational/educational until transactional scope is confirmed. | Avoids assuming a regulated or secure investment transaction flow. | Client confirms launch functionality and approvals. |
+| A01 | Frontend scope includes public property marketplace, owner/agent listing screens, investor journey, admin/reviewer portal and public transaction verification. Backend services are outside the frontend design scope. | Directly follows the client's clarification; keeps UI scope separate from backend engineering. | Revisit only if the client changes the frontend scope. |
 | A02 | The primary audience hypothesis is prospective investors interested in fractional property participation. | Directly follows the supplied business description, but does not assume eligibility. | Client confirms investor segments and geography. |
 | A03 | Use “fractional investment interest” as a temporary general term, not a legal description. | Avoids conflating title ownership, units, shares, loans and tokens. | Counsel confirms the instrument and approved terminology. |
 | A04 | Recommend clarity-led positioning before return-led positioning. | Supported by Stage 02 trust barriers; does not require a specific legal model if facts are explained precisely. | Client reviews and approves the territory. |
@@ -124,14 +124,14 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 2. Exact investor legal instrument and the entity that holds title to each property.
 3. Investor eligibility and primary target audience.
 4. Whether Renxt is pre-launch or already operating; whether properties, investors and actual distributions exist.
-5. Initial website functionality: information/lead generation, property listings, onboarding or taking investments/payments.
+5. Exact investment instrument, transaction method, payment/wallet step and investor eligibility requirements for the frontend flow.
 
 ### Brand and identity approvals
 
 6. Official spelling and intended pronunciation: Renxt or ReNxt.
-7. Approval or rejection of Territory A — Clarity before commitment.
-8. Approval or revision of the strategic line: “Know the asset. Understand the interest.”
-9. Confirmation of the role behind “we steward the deed” and evidence that supports a stewardship promise.
+7. Territory A — Clarity before commitment — approved by the client on 17 Dec 2026.
+8. Strategic line “Know the asset. Understand the interest.” — approved by the client on 17 Dec 2026.
+9. Confirm the role behind “we steward the deed” and provide evidence supporting a stewardship promise.
 
 ## 10. Change log
 
