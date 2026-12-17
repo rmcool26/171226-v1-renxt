@@ -1,6 +1,6 @@
 # Renxt frontend
 
-A frontend-only Next.js preview for the Renxt property marketplace and its investor, owner/agent and admin workspaces.
+A frontend-only Next.js preview for the Renxt property marketplace and its investor, owner/agent and admin workspaces. The implementation source is committed; run the setup and checks below before presenting it as build-verified.
 
 ## Requirements
 
@@ -36,6 +36,10 @@ The current build is a navigable UI demonstration. It does not connect to an aut
 - Workspace links are preview navigation only, not authentication or authorization.
 
 No fabricated property listings, investor accounts, financial values, yields, testimonials or transaction records are included.
+
+## Implementation status
+
+The current UI covers the public site, property detail and investment-review templates, public Transaction ID lookup, account entry, investor views, owner/agent listing wizard and admin review templates. See [Stage 11 implementation notes](docs/11-implementation-notes.md) for route coverage, preview boundaries and checks not yet run.
 
 ## Brand assets
 
