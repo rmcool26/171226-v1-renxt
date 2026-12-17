@@ -7,7 +7,7 @@ export default function RiskDisclosurePage() {
   return (
     <Container className="page-main">
       <PageIntro eyebrow="Legal information" title="Risk disclosure">
-        <p>The final risk disclosure must reflect Renxt's actual product, legal instrument and applicable jurisdictions.</p>
+        <p>The final risk disclosure must reflect Renxt&apos;s actual product, legal instrument and applicable jurisdictions.</p>
       </PageIntro>
       <section className="page-section page-section--rule">
         <Notice tone="warning" title="Counsel-approved document required">
