@@ -43,16 +43,20 @@ The Figma file contains three pages, within the current Figma Starter plan's pag
      - Investor portfolio — Mobile 390
 
 3. **02 — Owner & Admin**
-   - Page created, but high-fidelity Owner/Agent and Admin frames are **not confirmed as saved**. Do not treat it as a completed design deliverable.
+   - Page created in the Figma file, but no Owner/Admin frames were successfully saved there because the Starter-tier MCP call limit blocked further edits.
+4. **Supplemental editable SVG artboards in the repository**
+   - 27 standalone SVG screens are saved under `design/stage-08/`.
+   - They extend Owner/Agent, Admin/Reviewer, account, investor and mobile/tablet coverage.
+   - These are editable vector source files, not flattened screenshots, and have not been imported into the Figma file.
 
-The Figma Starter plan's MCP call limit was reached during this work. The Owner/Admin composition stopped before successful completion and could not be inspected or verified. The tablet layouts are specified below but do not yet have separate high-fidelity Figma frames.
+The Figma Starter plan's MCP call limit remains active. The supplemental SVG artboards were authored and saved directly in GitHub as an alternative delivery format. Their SVG structure was read back and validated; a rendered-canvas visual QA pass has not yet been completed.
 
 ### 1.2 What is not complete
 
-- High-fidelity Owner/Agent portal screens.
-- High-fidelity Renxt Admin/Reviewer screens.
-- Tablet-specific high-fidelity frames.
-- Visual review of all 11 Public/Investor frames after composition. The foundations specimen alone was visually inspected.
+- Complete route-by-route high-fidelity coverage for every Owner/Agent and Admin/Reviewer screen. The supplemental SVG set covers the principal dashboard, listing, wizard, status, review and record-management templates, but not every detail route or state.
+- Dedicated Figma frames for Owner/Agent, Admin/Reviewer, tablet and the supplemental account/investor templates. The SVG artboards remain repository source files and have not been imported into Figma.
+- Dedicated designs for every account route, investor settings and all per-step wizard states.
+- Visual inspection of every Figma and SVG artboard at presentation scale. The Figma foundations specimen alone has been screenshot-inspected; the SVGs have passed structural checks only.
 - Complete component states and detailed Figma variants for every interactive state listed in this document.
 - Real property photographs and documents. No approved inventory imagery was provided in the inputs used for the designs.
 - Production code, HTML prototype, APIs, integrations or backend services. None were started.
@@ -391,8 +395,8 @@ The Figma component currently shows Approved, Under review, Changes requested an
 | `/trust` | Desktop high-fidelity frame saved | Includes limits of approval and Transaction ID lookup. |
 | `/verify-transaction` | Desktop high-fidelity frame saved | ID format and public record source remain unconfirmed. |
 | `/verify-transaction/:transactionId` | Result template within verification frame | Dynamic result and privacy states; not an actual transaction. |
-| `/portfolio` signed-out gate | Not separately designed as a dedicated frame | Login gate behavior is covered by Stage 07; visual frame remains outstanding. |
-| `/list-your-property` | Not separately designed as a dedicated frame | Route entry and role distinction remain part of public coverage; visual frame remains outstanding. |
+| `/portfolio` signed-out gate | Not a dedicated frame | Login gate behavior is covered by Stage 07; a route-specific gate visual remains outstanding. |
+| `/list-your-property` | Desktop SVG artboard saved | Owner and agent entry routes are distinct; eligibility and required evidence remain client inputs. |
 | `/about` | Supporting public template frame | Company status/legal entity and team are client inputs. |
 | `/faqs` | Supporting public template frame | Answers requiring legal or commercial facts remain gated. |
 | `/contact` | Supporting public template frame | Verified contact details and consent text remain client inputs. |
@@ -400,67 +404,59 @@ The Figma component currently shows Approved, Under review, Changes requested an
 
 ### 6.2 Account entry
 
-The following Stage 05/07 routes need visual coverage within the shared account template:
-- `/login`
+The account routes are:
+- `/login` — desktop SVG artboard saved.
 - `/register`
 - `/forgot-password`
 - `/verify-account`
 - `/account-type`
 
-They are not separately authored as Figma high-fidelity frames in this partial delivery. Use a narrow centered form on desktop and full-width fields with page padding on mobile. Account types, eligibility and verification meaning remain subject to client inputs.
+The latter four remain shared-template specifications, not separate high-fidelity screen artboards. Use a narrow centered form on desktop and full-width fields with page padding on mobile. Account types, eligibility and verification meaning remain subject to client inputs.
 
 ### 6.3 Investor portal
 
 | Route / template | Figma coverage | Notes |
 |---|---|---|
 | `/portfolio` overview | Desktop + Mobile high-fidelity frames saved | Empty state; totals use em dashes, not fictional metrics. |
-| `/portfolio/investments` | Shared table/list pattern only | Dedicated screen outstanding. |
-| `/portfolio/investments/:investmentId` | Shared detail pattern only | Dedicated screen outstanding. |
-| `/portfolio/transactions` | Shared table/list pattern only | Dedicated screen outstanding. |
-| `/portfolio/distributions` | Shared table/list pattern only | Dedicated screen outstanding. |
-| `/portfolio/documents` | Shared table/list pattern only | Dedicated screen outstanding. |
-| `/portfolio/settings` | Shared account template only | Dedicated screen outstanding. |
+| `/portfolio/investments` | Desktop SVG artboard saved | Empty records state; no fictional totals. |
+| `/portfolio/investments/:investmentId` | Desktop SVG artboard saved | Detail fields remain tied to approved authenticated records. |
+| `/portfolio/transactions` | Desktop SVG artboard saved | Private account records are distinct from public lookup. |
+| `/portfolio/distributions` | Combined desktop SVG pattern saved | No expected payments or assumed frequency. |
+| `/portfolio/documents` | Combined desktop SVG pattern saved | Document access remains service-controlled. |
+| `/portfolio/settings` | Not a dedicated high-fidelity screen | Shared account pattern is documented; route-specific visual remains outstanding. |
 
-### 6.4 Owner and agent portal — not yet high fidelity
+### 6.4 Owner and agent portal — supplemental SVG coverage
 
-Required screens remain outstanding:
-- `/owner/dashboard`
-- `/owner/properties`
-- `/owner/properties/new` — seven-step wizard
-- `/owner/properties/:propertyId/edit`
-- `/owner/properties/:propertyId`
-- `/owner/properties/:propertyId/history`
-- `/owner/profile`
-- `/owner/verification`
-- `/owner/documents`
-- `/owner/activity`
-- `/owner/settings`
+Saved repository artboards cover:
+- `/owner/dashboard` — desktop and tablet.
+- `/owner/properties` — desktop.
+- `/owner/properties/new` — desktop Step 2, desktop Step 6, mobile and tablet. The full seven-step sequence shares this visual structure; Steps 1, 3, 4, 5 and 7 still need their own step-specific field/state review.
+- `/owner/properties/:propertyId` and `/owner/properties/:propertyId/history` — combined desktop status/history pattern.
+- `/owner/properties/:propertyId/edit` — changes-requested pattern within the combined edit/activity/settings artboard.
+- `/owner/profile`, `/owner/verification` and `/owner/documents` — combined account/document artboard.
+- `/owner/activity` and `/owner/settings` — shared pattern within the owner edit/activity/settings artboard.
 
-Use the shared workspace shell and the component rules in this document. Keep property owner and submitting agent distinct. Do not imply that the UI itself performs KYC or verifies identity.
+These vector artboards supplement, not replace, complete route-specific Figma frames and state-level QA. Keep property owner and submitting agent distinct. Do not imply that the UI itself performs KYC or verifies identity.
 
-### 6.5 Renxt admin/reviewer portal — not yet high fidelity
+### 6.5 Renxt admin/reviewer portal — supplemental SVG coverage
 
-Required screens remain outstanding:
-- `/admin/dashboard`
-- `/admin/owners` and `/admin/owners/:ownerId`
-- `/admin/spvs` and `/admin/spvs/:spvId`
-- `/admin/properties` and `/admin/properties/:propertyId`
-- `/admin/reviews/properties`
-- `/admin/reviews/tokens` — provisional internal route/label only
-- `/admin/reviews/spvs`
-- `/admin/roles`
-- `/admin/users` and `/admin/users/:userId`
-- `/admin/tokens` and `/admin/tokens/:tokenId` — provisional internal terminology
-- `/admin/distributions`
-- `/admin/settings`
+Saved repository artboards cover:
+- `/admin/dashboard` — desktop.
+- `/admin/owners`, `/admin/owners/:ownerId`, `/admin/spvs` and `/admin/spvs/:spvId` — combined owner/SPV management and detail pattern.
+- `/admin/properties` — property list schema appears in the shared record-management artboard.
+- `/admin/properties/:propertyId` and `/admin/reviews/properties` — desktop decision-first review detail and queue, plus mobile review and tablet queue.
+- `/admin/reviews/spvs` — desktop queue.
+- `/admin/roles`, `/admin/users` and `/admin/users/:userId` — combined role/user management pattern.
+- `/admin/reviews/tokens`, `/admin/tokens`, `/admin/tokens/:tokenId` and `/admin/distributions` — working patterns appear in investment/distribution management artboards; instrument terminology remains provisional.
+- `/admin/settings` — not a dedicated high-fidelity screen; the route-specific visual remains outstanding.
 
-Admin screens need a decision-first review detail view: submission summary, owner/agent, property data, legal/encumbrance, valuation, investment/allocation data, documents, declarations, review history and the deliberate decision panel. The exact permission matrix is [CLIENT INPUT REQUIRED].
+Admin decisions remain deliberate and permission-gated. The exact permission matrix is [CLIENT INPUT REQUIRED].
 
 ---
 
 ## 7. State and interaction visual specification
 
-Figma has a subset of the states below as examples. The rest are design specifications pending completion of the role-based high-fidelity frames and component variants.
+The Figma frames and supplemental SVG artboards contain selected visual examples. The state rules below remain the source for unrepresented states and require component-level variants and rendered QA.
 
 ### 7.1 Marketplace and property
 
@@ -591,7 +587,7 @@ No framework, state library, API contract or backend architecture is selected in
 
 ## 11. Responsive and state coverage checklist
 
-### Completed in the current design file
+### Completed and saved
 - [x] Three-page Figma structure within Starter plan limit.
 - [x] Core colour, spacing and radius variable collections.
 - [x] Ten text styles using Inter.
@@ -608,26 +604,69 @@ No framework, state library, API contract or backend architecture is selected in
 - [x] Supporting public page template board.
 - [x] Desktop investor portfolio empty-state frame.
 - [x] Mobile investor portfolio empty-state frame.
+- [x] 27 supplemental editable SVG vector artboards saved under `design/stage-08/`.
+- [x] Owner/Agent dashboard, property list, wizard Step 2 and Step 6, status/history, account and document patterns.
+- [x] Admin dashboard, property queue/detail, owner/SPV, SPV queue, role/user, investment and distribution patterns.
+- [x] Account entry and List Your Property desktop patterns.
+- [x] Investor investments, investment detail, transactions/distributions/documents patterns.
+- [x] Mobile owner wizard, admin review, marketplace and Transaction ID lookup artboards.
+- [x] Tablet owner dashboard, owner wizard and admin review queue artboards.
 
 ### Still required to pass Stage 08
-- [ ] Visually inspect each saved Public/Investor frame at presentation scale and correct any spacing, clipping or hierarchy issues.
-- [ ] Desktop and mobile signed-out account entry screens.
-- [ ] Dedicated List Your Property entry page.
-- [ ] Dedicated public Portfolio sign-in gate.
-- [ ] Dedicated Investor investments, detail, transactions, distributions, documents and settings screens.
-- [ ] Owner/Agent dashboard and properties list.
-- [ ] Complete responsive seven-step Owner/Agent property wizard, including review and submission states.
-- [ ] Owner/Agent detail, history, edit, profile, verification, documents, activity and settings screens.
-- [ ] Admin dashboard, owner/SPV/property management and detail screens.
-- [ ] Admin property review queue/detail and deliberate decision dialogs.
-- [ ] Admin investment structure/SPV review queues.
-- [ ] Admin property role and user management screens.
-- [ ] Admin investment records and distributions screens.
-- [ ] Admin settings screen.
-- [ ] Tablet-specific high-fidelity layouts for representative public, investor, owner and admin templates.
+- [ ] Import supplemental SVG artboards into Figma when the Figma MCP call limit permits; retain the repository SVGs as source masters.
+- [ ] Visually inspect all 27 SVGs and all 11 Figma screen frames at presentation scale; fix clipping, overlap, typography, spacing and alignment.
+- [ ] Complete dedicated screen artboards for register, forgot password, verify account and account type.
+- [ ] Design a dedicated signed-out Portfolio gate and Investor settings page.
+- [ ] Review all seven wizard steps individually, including declarations, confirmation, validation and upload/error states.
+- [ ] Complete owner detail/history/edit/profile/verification/documents/activity/settings as route-specific screens rather than combined patterns.
+- [ ] Complete admin settings and route-specific owner/SPV/property/user/token detail variants, including review reason/confirmation dialogs.
+- [ ] Add remaining mobile/tablet layouts for marketplace detail, investment review, investor records, owner status and admin records.
+- [ ] Full component-state coverage for focus, loading, error, success, validation, permission and empty/no-results states.
 - [ ] Full state/variant review for focus, loading, error, success, validation, permission and empty cases.
 - [ ] Real approved Renxt property photography and documents added after receipt.
 - [ ] Contrast, keyboard, screen-reader and responsive QA of the completed visual screens.
+
+
+### 11.1 Supplemental editable SVG artboards
+
+The repository contains **27 standalone SVG artboards** under [`design/stage-08/`](../design/stage-08/README.md). They are editable vector source and are not flattened screenshots. They were created because the Figma Starter MCP call limit blocked further edits. They have been read back from GitHub and passed structural tag/viewport checks; rendered visual inspection is still outstanding.
+
+**Public / account**
+- [Account entry — desktop](../design/stage-08/account-entry-desktop.svg)
+- [List Your Property — desktop](../design/stage-08/list-your-property-desktop.svg)
+- [Marketplace — mobile](../design/stage-08/marketplace-mobile.svg)
+- [Verify Transaction — mobile](../design/stage-08/verify-transaction-mobile.svg)
+
+**Investor**
+- [Investments — desktop](../design/stage-08/investor-investments-desktop.svg)
+- [Investment detail — desktop](../design/stage-08/investor-investment-detail-desktop.svg)
+- [Transactions, distributions and documents — desktop](../design/stage-08/investor-transactions-distributions-documents-desktop.svg)
+
+**Owner / Agent**
+- [Dashboard — desktop](../design/stage-08/owner-dashboard-desktop.svg)
+- [My properties — desktop](../design/stage-08/owner-properties-desktop.svg)
+- [Property wizard — desktop Step 2](../design/stage-08/owner-property-wizard-desktop.svg)
+- [Property wizard — desktop Step 6](../design/stage-08/owner-property-wizard-step-6.svg)
+- [Submission status and history — desktop](../design/stage-08/owner-submission-status-desktop.svg)
+- [Account and documents — desktop](../design/stage-08/owner-account-documents-desktop.svg)
+- [Edit, activity and settings patterns — desktop](../design/stage-08/owner-edit-activity-settings-desktop.svg)
+- [Property wizard — mobile](../design/stage-08/owner-property-wizard-mobile.svg)
+- [Dashboard — tablet](../design/stage-08/owner-dashboard-tablet.svg)
+- [Property wizard — tablet](../design/stage-08/owner-property-wizard-tablet.svg)
+
+**Renxt Admin / Reviewer**
+- [Dashboard — desktop](../design/stage-08/admin-dashboard-desktop.svg)
+- [Property review queue — desktop](../design/stage-08/admin-property-review-queue-desktop.svg)
+- [Property review decision — desktop](../design/stage-08/admin-property-review-detail-desktop.svg)
+- [Owner and SPV management — desktop](../design/stage-08/admin-owner-spv-management-desktop.svg)
+- [SPV review queue — desktop](../design/stage-08/admin-spv-review-queue-desktop.svg)
+- [User and property roles — desktop](../design/stage-08/admin-user-role-management-desktop.svg)
+- [Investment and distribution management — desktop](../design/stage-08/admin-investment-distribution-desktop.svg)
+- [Record management patterns — desktop](../design/stage-08/admin-record-management-desktop.svg)
+- [Property review — mobile](../design/stage-08/admin-review-mobile.svg)
+- [Property review queue — tablet](../design/stage-08/admin-review-queue-tablet.svg)
+
+The exact screen list, design rules and import note are also in [`design/stage-08/README.md`](../design/stage-08/README.md).
 
 ---
 
@@ -658,10 +697,10 @@ These gaps must not be filled with demo values, guesses or generic legal copy.
 | One coherent visual direction based on approved brand | Complete |
 | Website-specific colour, spacing, typography, radii, borders and layout tokens | Documented and created as Figma variables/styles |
 | Reusable components and variants | Foundation subset created; complete role/page component inventory remains |
-| High-fidelity public and investor screens | Partial; 11 editable frames saved, not all routes covered |
-| High-fidelity owner/agent screens | Not completed |
-| High-fidelity admin/reviewer screens | Not completed |
-| Desktop, tablet and mobile coverage | Partial; desktop and selected mobile frames saved, tablet frames not authored |
+| High-fidelity public and investor screens | Partial; 11 Figma frames plus supplemental account, List Your Property, investor-record and mobile public SVG artboards |
+| High-fidelity owner/agent screens | Partial; nine relevant SVG artboards cover the principal tasks, but not all route/state variants |
+| High-fidelity admin/reviewer screens | Partial; eight SVG artboards cover principal queues, decisions and record modules, but route-specific details remain |
+| Desktop, tablet and mobile coverage | Partial; Figma desktop/selected mobile plus repository SVGs for selected desktop, tablet and mobile templates |
 | Applicable visual states | Specified; only a subset represented as Figma examples |
 | Approved copy and factual asset use | Followed in authored public frames; real property assets remain unavailable |
 | Accessibility and responsive rules | Specified; full visual/component QA remains |
@@ -670,8 +709,8 @@ These gaps must not be filled with demo values, guesses or generic legal copy.
 
 ### Stage 08 stop point
 
-Foundations and initial Public/Investor designs are saved in the Figma file. The remaining high-fidelity work is the Owner/Agent and Admin/Reviewer portals, outstanding public/account/investor route templates, tablet layouts, state/component variants and full screen-by-screen visual QA.
+Foundations and 11 initial Public/Investor frames are saved in the Figma file. A further 27 standalone SVG vector artboards are saved in `design/stage-08/` for the public/account, investor, Owner/Agent and Admin/Reviewer workflows, including selected tablet/mobile layouts. These SVGs have passed structural read-back checks but have not been imported into Figma or visually inspected in a rendered canvas.
 
-The current Figma Starter plan MCP call limit prevented finishing and verifying those remaining screens during this pass. Do not mark Stage 08 complete or move to Stage 09 until the outstanding work is delivered and checked.
+The Figma Starter plan MCP call limit still prevents further Figma edits. Outstanding work includes remaining account and investor routes, route-specific Owner/Admin details, per-step wizard states, more mobile/tablet layouts, full component-state coverage and screen-by-screen visual QA. Do not mark Stage 08 complete or move to Stage 09 until these checks pass.
 
 **Next authorised work within Stage 08:** complete the outstanding frames and validations listed in Section 11. Do not start a later stage in this pass.
