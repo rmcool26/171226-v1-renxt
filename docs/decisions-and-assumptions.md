@@ -199,8 +199,13 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | UI23 | Owner/Admin high-fidelity coverage | 27 standalone SVG vector artboards were added under design/stage-08/ to extend public/account, investor, Owner/Agent and Admin/Reviewer coverage after Figma MCP access was blocked. These are editable vectors in GitHub, not imported Figma pages. | Partial coverage saved; route/state and rendered QA remain |
 | UI24 | Tablet and route coverage | Selected tablet/mobile SVGs and further account/investor/public route artboards were saved. Remaining routes, per-step wizard screens and dedicated settings/detail states are listed in docs/08-ui-design-system.md. | Partial; not complete |
 | UI25 | Figma tool-limit fallback | Keep the original Figma design file intact. Save additional screens as standalone SVG artboards in the repository rather than claiming the blocked Figma writes succeeded. SVGs are source masters and can be imported later. | Implemented; Figma Starter MCP cap remains active |
-| UI26 | SVG validation | Read back all 27 SVG artboards from GitHub and check root tags, balanced element nesting and viewport dimensions. This is structural validation only; it is not rendered visual QA. | Structural checks passed; visual inspection outstanding |
-| W08 | Stage 08 result | Stage 08 remains partially delivered. Figma foundations and 11 initial Public/Investor frames remain saved; 27 supplementary vector artboards extend the other routes and roles. Remaining route/state work and full visual QA prevent acceptance sign-off. | In progress; acceptance not passed |
+| UI26 | SVG validation | Read back all 27 standalone SVG artboards and check root tags, balanced element nesting and viewport dimensions. This is structural validation only; it is not rendered visual QA. | Structural checks passed; visual inspection outstanding |
+
+| UI27 | Supplemental composite SVG atlases | Six composite SVG source files were added under `design/stage-08/`, containing 18 separately grouped editable screen views: four account states; five owner wizard steps; investor Portfolio gate and Settings; owner profile/verification; admin Settings/user detail; and four mobile route views. These are repository SVG source, not Figma imports. | Saved to GitHub; rendered QA outstanding |
+| UI28 | Wizard step coverage | The five missing owner wizard layouts (Steps 1, 3, 4, 5 and 7) were added in `owner-wizard-steps-atlas.svg`; existing standalone artboards cover Steps 2 and 6. Field-level validation, upload, save, confirmation and error states remain incomplete. | Seven step designs represented; state coverage incomplete |
+| UI29 | New mobile route coverage | A mobile atlas was added for property detail, investment review, owner changes-requested status and investor transaction/distribution/document views. | Saved to GitHub; rendered QA outstanding |
+| UI30 | SVG atlas validation | All six new atlas files were read back and structurally checked for SVG root, explicit dimensions, balanced XML element nesting and absence of image/foreignObject flattening. | Structural checks passed; no rendered visual QA |
+| W08 | Stage 08 result | Stage 08 remains partially delivered. Figma foundations and 11 initial Public/Investor frames remain saved; 27 standalone SVG artboards plus six composite SVG atlases (18 grouped screen views) extend account, investor, Owner/Agent, Admin/Reviewer and mobile coverage. Figma import, route/state completion and rendered visual QA remain outstanding. | In progress; acceptance not passed |
 
 ### Stage 08 change log
 
@@ -210,5 +215,6 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Recorded the Figma Starter three-page limit and MCP call cap; documented outstanding Owner/Admin, tablet and visual-QA work. |
 | 17 Dec 2026 | Added docs/08-ui-design-system.md as a partial Stage 08 design-system specification and delivery checklist. |
 | 17 Dec 2026 | Added 27 standalone editable SVG screen artboards under design/stage-08/ to extend account, investor, Owner/Agent, Admin/Reviewer, mobile and tablet coverage. |
-| 17 Dec 2026 | Read back all SVG artboards and confirmed valid SVG roots, balanced tags and explicit viewport dimensions; rendered visual QA remains outstanding. |
+| 17 Dec 2026 | Read back all 27 standalone SVG artboards and confirmed valid SVG roots, balanced tags and explicit viewport dimensions; rendered visual QA remains outstanding. |
+| 17 Dec 2026 | Added six composite SVG atlases containing 18 grouped account, wizard, investor, owner/admin and mobile screen views; all six files passed structural read-back checks. |
 
