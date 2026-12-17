@@ -935,29 +935,90 @@ Link: https://github.com/rmcool26/171226-v1-renxt/blob/main/docs/decisions-and-a
 
 ---
 
-# 13. Next step — Stage 08 (not yet authorised)
+# 13. Current stage — Stage 08 (authorised; partially delivered)
 
-Stage 07 UX wireframes are complete. The next prompt file exists and was verified:
+The user explicitly authorised Stage 08 by saying: “ok proceed to next step ..”
 
-**docs/prompts/08_UI_DESIGN_SYSTEM.md — Prompt 08: High-Fidelity UI and Design System**
+**Stage 08 prompt:** docs/prompts/08_UI_DESIGN_SYSTEM.md  
+**Stage 08 spec/handoff:** docs/08-ui-design-system.md  
+**Status:** **In progress — not complete.** Do not start Stage 09 or later.
 
-Expected Stage 08 work:
-- docs/08-ui-design-system.md.
-- Translate the approved Stage 04 identity into a practical website UI system.
-- Create one coherent recommended visual direction.
-- Design the approved public, investor, owner/agent and admin pages at high fidelity.
-- Cover desktop, tablet and mobile.
-- Define design tokens and reusable components/variants for applicable screens and states.
-- Use approved Stage 06 copy and Stage 07 wireframes.
-- Use actual client-provided or properly licensed property imagery; do not use demo/generic property images as Renxt inventory.
-- Preserve the restrained, editorial, architectural Renxt direction and anti-AI-slop rules.
-- Do not invent legal, financial, property, operational or company facts.
-- Legal model, investment terms, property intake fields and permissions remain pending.
-- Do not start Stage 09 or later.
+### Figma design file
 
-Before Stage 08, read docs/AGENTS.md, docs/04-brand-guidelines.md, docs/05-sitemap-and-ux-architecture.md (Revision 2), docs/06-content-strategy-and-copy.md, docs/07-ux-wireframes-and-states.md, docs/decisions-and-assumptions.md and this handoff summary.
+- File name: **Renxt — High-Fidelity UI & Design System**
+- URL: https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH
+- Three pages, constrained by the Figma Starter plan limit:
+  1. 00 — Foundations & Components
+  2. 01 — Public & Investor
+  3. 02 — Owner & Admin
 
-The user has not yet authorised Stage 08. Stop after this handoff update and wait for the user's instruction.
+### Saved Figma foundations
+
+On 00 — Foundations & Components:
+- 31 editable Figma variables across Renxt / Color, Renxt / Spacing and Renxt / Radius collections.
+- 10 Inter text styles.
+- Button component set: Primary, Secondary, Tertiary.
+- Status tag component set: Approved, Under review, Changes requested, Closed.
+- Text field / Default component.
+- Property listing card component.
+- Foundations specimen frame ID 3:124, 1440×1540; screenshot reviewed visually.
+- Inter Display was not available in the Figma font catalogue, so the Figma text styles use Inter consistently. Preserve the approved master logo SVG; do not re-typeset the wordmark.
+
+### Saved Public & Investor frames
+
+On 01 — Public & Investor, 11 editable high-fidelity frames:
+1. 01 Home — Desktop 1440 — 4:20
+2. 02 Home — Mobile 390 — 4:89
+3. 03 Explore properties — Desktop 1440 — 4:119
+4. 04 Property detail — Desktop 1440 — 4:167
+5. 05 Investment review — Desktop 1440 — 4:224
+6. 06 How it works — Desktop 1440 — 4:292
+7. 07 Trust — Desktop 1440 — 4:333
+8. 08 Verify transaction — Desktop 1440 — 4:373
+9. 09 Supporting public page templates — Desktop 1440 — 4:425
+10. 10 Investor portfolio — Desktop 1440 — 4:469
+11. 11 Investor portfolio — Mobile 390 — 4:515
+
+The approved Stage04 primary logo SVG and symbol geometry were reused in visual screens. Property photography is marked [CLIENT ASSET REQUIRED]; there is no fabricated property image, property address, pricing, yield, performance metric, transaction ID or investor record. The investment and transaction views are data-boundary templates, not fake operational flows.
+
+### Incomplete work / tool limitations
+
+- Owner/Agent high-fidelity screens are **not complete**.
+- Admin/Reviewer high-fidelity screens are **not complete**.
+- Tablet frames are **not authored**.
+- Some account routes, public Portfolio gate, List Your Property and detailed investor routes are not separate high-fidelity frames yet.
+- Complete per-frame visual inspection and all component/state variants remain outstanding.
+- Figma account is on Starter tier; this file is subject to a 3-page cap. The Figma MCP Starter call limit was reached during Owner/Admin composition, and a read-only retry was blocked. The Owner/Admin design write stopped before a verified saved result; do not claim these frames exist.
+- The Figma foundation specimen was visually inspected; Public/Investor frames were saved but not all individually inspected.
+- No production frontend, HTML prototype, API, backend, database, payment or KYC integration was created.
+
+The exact current status, token tables, responsive recommendations, component rules, asset inventory and completion checklist are in docs/08-ui-design-system.md. The decision register now contains UI17–UI24 and W08.
+
+### Important design/content guardrails while resuming Stage 08
+
+- Maintain Territory A — Clarity before commitment — and “Know the asset. Understand the interest.”
+- Use the approved Pine/Ink/Paper/Chalk/Sage/Muted Green/Clay/Border/White identity and restrained Inter typography.
+- Use the actual SVG master logo; do not distort or reinterpret the symbol.
+- Use “Investment / Allocation Details” in the owner wizard until the legal instrument is confirmed. “Token Requests”/“Token Management” are provisional internal labels only.
+- Only listings approved for publication by Renxt appear publicly. Approval is not a guarantee of title, valuation, legal compliance, investment performance or suitability.
+- Public Transaction ID lookup may expose only approved public attributes. Never expose private investor identity, contact details, KYC documents, bank/source-of-funds details, wallet balances or private portfolio data.
+- Do not claim blockchain verification without a confirmed network, chain, hash and validation method.
+- Do not invent property assets, property data, pricing, fees, minimum investments, returns, eligibility, distribution terms, exits, contact details or legal copy.
+- Keep Stage01 business/legal inputs outstanding and mark unresolved items [CLIENT INPUT REQUIRED].
+- Frontend design only. No backend work.
+
+### Next work required to finish Stage 08
+
+1. Complete desktop and mobile Owner/Agent portal screens, including the seven-step property wizard, edit/changes requested, history, profile, verification, documents, activity and settings.
+2. Complete Admin/Reviewer dashboard, owners, SPVs, properties, review queues/details, role/user management, investment records, distributions and settings.
+3. Create tablet-specific high-fidelity layouts for representative public, investor, owner and admin templates.
+4. Add separate visual frames for remaining public/account/investor routes.
+5. Complete component variants and visual treatments for loading, empty, validation, error, success, permission and decision-confirmation states.
+6. Inspect every saved frame at presentation size; fix any clipping, overlap, spacing or contrast issues.
+7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
+8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
+
+Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ---
 
@@ -979,23 +1040,27 @@ The user has not yet authorised Stage 08. Stop after this handoff update and wai
 | Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |
 | Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
 | Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
+| Stage 08 UI specification / partial handoff | docs/08-ui-design-system.md |
+| Figma high-fidelity design file | https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH |
 | This handoff summary | 171226_chat_summary.md |
 
-### Useful recent commits before this handoff file
+### Useful recent commits
 
-- 1459045db0bfbf7823925826c3fc6756dd09a911 — docs: confirm Renxt Stage 07 prompt reference.
-- 1d64aa8958f6d91af22d10b2f639f603c8dc20b4 — docs: record Renxt Stage 06 content decisions.
-- e981e407c12427d7af07faae453ae7c95f89db11 — docs: add Renxt Stage 06 content strategy and copy.
-- 3e00eabee3ae85332d3225b0cda8fc455932a2ba — docs: add confirmed Renxt frontend model inputs.
-- cef9534940ee4e9841e984d57ffd4f14bde7355a — ux: revise Renxt Stage 05 for marketplace and role-based frontend.
+- 442d38b3d237de623d005c665348d42bc2b6ce66 — design: add Renxt Stage 08 UI design system handoff.
+- cdbcb9a7e7f2cad037b4dd4015a06075d2589d3c — docs: record Renxt Stage 08 UI design decisions.
+- b4f905857c834410be3816c8c3c88c868108b43c — docs: fix formatting in Renxt Stage 07 handoff summary.
+- 484cdb100dabd15edc3a59a05301caf2d9efdb5f — Stage07 UX wireframes.
+- c4b0515766dad26474bf8ea0fc0512f9c3be1dce — record Stage07 UX decisions.
+- e981e407c12427d7af07faae453ae7c95f89db11 — Stage06 content strategy and copy.
+- cef9534940ee4e9841e984d57ffd4f14bde7355a — revise Stage05 for marketplace and role-based frontend.
 
 ---
 
 # 15. Suggested opening instruction for a new AI chat
 
-Copy this into the next conversation after attaching/opening the repository:
+Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then read docs/AGENTS.md and the linked current stage documents. This file is the handoff summary and captures the user's approved Renxt direction. Do not ask me to repeat the confirmed scope or brand decisions. We are building the frontend for a real-estate marketplace with the public /properties route, owner/agent listing submission, Renxt admin approval before publication, investor browsing/investment frontend, public Transaction ID verification, and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the first enquiry-only architecture was wrong and has been superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Use the Stage 04 identity and the anti-AI-slop rules. Stage 06 is complete as a draft. Stage 07 is complete. Stage 01 remains outstanding for legal/commercial facts. The next stage is Stage 08 using docs/prompts/08_UI_DESIGN_SYSTEM.md, but do not begin it until I explicitly instruct you. Work one stage at a time, save changes to GitHub, read files back to verify, and never invent legal, financial, property or business facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage05 Revision2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage06 is complete as draft; Stage07 is complete. Stage01 still has outstanding legal/commercial facts. Stage08 is authorised but only partially delivered. Open the Figma file at https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH and read docs/08-ui-design-system.md before continuing. The foundations and initial Public/Investor frames are saved. Owner/Agent, Admin/Reviewer, tablet screens, remaining route frames, component/state variants and full visual QA are still outstanding. Figma Starter page/tool limits interrupted the work; do not claim those missing screens exist. Resume Stage08 only, update the design spec and decision register after verification, and do not start Stage09. Never invent legal, financial, property, contact or company facts.
 
 ---
 
