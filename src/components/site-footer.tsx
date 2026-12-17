@@ -36,6 +36,12 @@ export function SiteFooter() {
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
             </div>
+            <div>
+              <span className="footer-label">Workspace previews</span>
+              <Link href="/portfolio/overview">Investor</Link>
+              <Link href="/owner/dashboard">Owner / agent</Link>
+              <Link href="/admin/dashboard">Renxt admin</Link>
+            </div>
           </div>
         </div>
         <div className="site-footer__bottom">
