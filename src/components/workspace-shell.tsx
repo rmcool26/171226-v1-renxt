@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { workspaceLinks } from "@/lib/site";
+import { WorkspaceNavigation } from "@/components/workspace-navigation";
 
 type Workspace = "portfolio" | "owner" | "admin";
 
@@ -27,6 +28,8 @@ const navigation: Record<Workspace, { label: string; href: string }[]> = {
   admin: [
     { label: "Dashboard", href: "/admin/dashboard" },
     { label: "Property reviews", href: "/admin/reviews/properties" },
+    { label: "SPV reviews", href: "/admin/reviews/spvs" },
+    { label: "Investment requests", href: "/admin/reviews/tokens" },
     { label: "Owners", href: "/admin/owners" },
     { label: "SPVs", href: "/admin/spvs" },
     { label: "Properties", href: "/admin/properties" },
@@ -65,11 +68,7 @@ export function WorkspaceShell({
           </Link>
           <div className="workspace-sidebar__label">Workspace</div>
           <div className="workspace-sidebar__name">{workspaceNames[workspace]}</div>
-          <nav className="workspace-nav" aria-label={workspaceNames[workspace]}>
-            {navigation[workspace].map((item) => (
-              <Link key={item.href} href={item.href}>{item.label}</Link>
-            ))}
-          </nav>
+          <WorkspaceNavigation items={navigation[workspace]} />
           <div className="workspace-sidebar__bottom">
             <span className="workspace-sidebar__label">Switch preview</span>
             {workspaceLinks.map((item) => (
