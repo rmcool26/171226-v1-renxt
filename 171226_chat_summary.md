@@ -1020,6 +1020,16 @@ Because the Figma Starter MCP call cap remained active, 27 additional standalone
 
 All 27 standalone SVG files were fetched from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. The six new composite atlas SVGs were also fetched and checked for valid roots, explicit dimensions, balanced XML nesting and no image/foreignObject flattening. This is not a rendered visual QA pass.
 
+### Source-level SVG layout QA — latest pass
+
+All 33 SVG source files (27 standalone artboards + six atlases) were read back from GitHub and checked for structural integrity, negative-size/out-of-viewport rectangles and approximate text-bound overflow. Four issues were fixed:
+- `owner-dashboard-tablet.svg`: corrected an invalid negative-width action panel and reorganised the tablet content into stacked cards.
+- `owner-property-wizard-tablet.svg`: narrowed two-column fields to fit the tablet content panel.
+- `marketplace-mobile.svg`: wrapped the empty-state heading/body into mobile-width lines.
+- `mobile-responsive-atlas.svg`: wrapped the investment-review intro and moved the bottom CTA inside the screen frame.
+
+The post-fix audit found no remaining negative-size/out-of-viewport rectangles or estimated text-bound overflows. This is source-level/approximate geometry validation only. It is **not** a rendered browser/Figma visual inspection, and does not prove exact font metrics, overlap, contrast or presentation quality.
+
 ### Remaining work / tool limitations
 
 - The original Figma file still has no saved Owner/Agent or Admin/Reviewer frames; its third page exists but the supplemental SVGs remain repository files and have not been imported.
@@ -1051,7 +1061,7 @@ The exact status, route map, tokens, component rules, asset inventory and comple
 3. Review the seven owner wizard layouts individually and add missing per-step validation, upload, save-draft, declaration, confirmation and error states.
 4. Add remaining mobile/tablet layouts for marketplace/property detail, investment review, investor records, owner status and admin record screens.
 5. Complete component variants and visual treatments for focus, loading, empty, validation, error, success, permission and decision-confirmation states.
-6. Render and inspect all Figma frames and SVG artboards at presentation scale; fix clipping, overlap, spacing, typography and contrast issues.
+6. Render and inspect all Figma frames and SVG artboards at presentation scale; the source-level bounds audit is now clean, but actual clipping, overlap, spacing, typography and contrast still need rendered inspection.
 7. Replace image placeholders only after Renxt supplies client-owned, commissioned or licensed property assets.
 8. Update docs/08-ui-design-system.md, the decision register and this handoff after verification. Mark Stage08 complete only when Prompt 08 acceptance criteria pass.
 
@@ -1085,6 +1095,10 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
+- 5845e85a0550f049e57b4c6d654921ff3939c6be — design: fix mobile investment atlas viewport bounds.
+- 3bbfc99c1808ce3de1f34ea2f038bfd378338e3e — design: wrap mobile marketplace empty-state text.
+- fc82c150aeaa5f6d038f692d0628dc3c1eb62d5f — design: fit tablet property wizard fields within content panel.
+- 735075608cce92987568a565797bc57fa823f2f9 — design: fix tablet owner dashboard panel layout.
 - d6d330493454d06989c8105307d67b44064de5ff — docs: update Renxt Stage 08 handoff with six supplemental SVG atlases.
 - 1348e62bf27e2c07f255d5d90c84d419d18abf0e — docs: record six Stage 08 SVG atlases and 18 grouped views.
 - f821b4119f065de0fed41bf64b639993d9af0bf7 — docs: update Stage 08 coverage and remaining screen checklist.
