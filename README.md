@@ -1,0 +1,60 @@
+# Renxt frontend
+
+A frontend-only Next.js preview for the Renxt property marketplace and its investor, owner/agent and admin workspaces.
+
+## Requirements
+
+- Node.js 20.9 or newer
+- npm
+
+## Run locally
+
+\`\`\`bash
+npm install
+npm run dev
+\`\`\`
+
+Open http://localhost:3000.
+
+## Checks
+
+\`\`\`bash
+npm run typecheck
+npm run lint
+npm run build
+\`\`\`
+
+## Preview boundary
+
+The current build is a navigable UI demonstration. It does not connect to an authentication service, property inventory, file storage, admin workflow, investment/payment service or transaction lookup provider.
+
+- Do not enter real credentials or sensitive personal information.
+- Property inventory and portal records are not connected.
+- Wizard fields are provisional examples; no listing is submitted or saved.
+- Files may be selected locally for interface demonstration, but are not uploaded.
+- Investment, reviewer decisions and Transaction ID verification cannot complete in this preview.
+- Workspace links are preview navigation only, not authentication or authorization.
+
+No fabricated property listings, investor accounts, financial values, yields, testimonials or transaction records are included.
+
+## Brand assets
+
+The approved SVG logo variants and base design tokens are preserved in \`public/brand/\`. Inter font files have not been bundled. Obtain and include the unmodified licensed Inter family with its SIL Open Font License notice before production handoff.
+
+## Configuration
+
+Copy \`.env.example\` to \`.env.local\` only after the public domain is confirmed. No environment variable is required to run the preview.
+
+## Deployment
+
+No deployment target or domain is configured. A commercial deployment requires a client-owned account and approval of the host's applicable plan and usage costs. Do not deploy this preview as a live investment service.
+
+## Project references
+
+- \`docs/05-sitemap-and-ux-architecture.md\`
+- \`docs/06-content-strategy-and-copy.md\`
+- \`docs/07-ux-wireframes-and-states.md\`
+- \`docs/08-ui-design-system.md\`
+- \`docs/09-motion-specification.md\`
+- \`docs/10-technical-architecture.md\`
+- \`docs/11-implementation-notes.md\` (added after implementation checks)
