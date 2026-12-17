@@ -1,4 +1,4 @@
-@import url("/brand/renxt-tokens.css");
+@import "../../public/brand/renxt-tokens.css";
 
 :root {
   --container-width: 1200px;
