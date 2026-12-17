@@ -80,4 +80,4 @@ The SVG files were read back from GitHub and checked for:
 - Balanced XML element nesting.
 - Editable vector text/shape groups; no flattened screenshot or image element in the six new atlases.
 
-This is structural validation only. The 27 standalone artboards and six new atlases have **not** completed rendered visual QA. The supplemental SVGs have **not** been imported into the original Figma file because the Figma Starter MCP call limit remains active.
+All 33 SVG files were also re-read and checked for negative-size or out-of-viewport rectangles and approximate text extents. Four source layout issues were corrected: tablet dashboard panel geometry, tablet wizard field widths, mobile marketplace empty-state wrapping, and mobile investment-atlas intro/CTA bounds. The post-fix source audit found no remaining rectangle or estimated text-bound overflows. This remains source-level validation only; actual browser/Figma rendering and detailed visual inspection have **not** been completed. The supplemental SVGs have **not** been imported into the original Figma file because the Figma Starter MCP call limit remains active.
