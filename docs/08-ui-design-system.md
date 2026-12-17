@@ -7,7 +7,7 @@
 **Approved brand line:** “Know the asset. Understand the interest.”  
 **Source of truth:** Stage 04 brand guidelines, Stage 05 Revision 2 sitemap, Stage 06 copy, Stage 07 UX wireframes and the decision register.  
 **Design file:** [Renxt — High-Fidelity UI & Design System](https://www.figma.com/design/jRRMn5qB7BB1eb2ZaMiHlH)  
-**Active prompt:** \`docs/prompts/08_UI_DESIGN_SYSTEM.md\`
+**Active prompt:** `docs/prompts/08_UI_DESIGN_SYSTEM.md`
 
 ---
 
@@ -20,7 +20,7 @@ Stage 08 translates the approved Renxt identity and low-fidelity UX into a high-
 The Figma file contains three pages, within the current Figma Starter plan's page limit:
 
 1. **00 — Foundations & Components**
-   - 31 editable Figma variables in the \`Renxt / Color\`, \`Renxt / Spacing\` and \`Renxt / Radius\` collections.
+   - 31 editable Figma variables in the `Renxt / Color`, `Renxt / Spacing` and `Renxt / Radius` collections.
    - 10 Inter text styles.
    - Editable Button component set: Primary, Secondary and Tertiary.
    - Editable Status tag component set: Approved, Under review, Changes requested and Closed.
@@ -97,37 +97,37 @@ Do not introduce arbitrary gradients, glassmorphism, glow, floating blobs, rando
 
 ## 3. Design tokens
 
-The values below translate the Stage 04 brand system into website UI tokens. The original brand token file remains the source for the core colour and spacing values: \`public/brand/renxt-tokens.css\`.
+The values below translate the Stage 04 brand system into website UI tokens. The original brand token file remains the source for the core colour and spacing values: `public/brand/renxt-tokens.css`.
 
 ### 3.1 Colour primitives
 
 | Token | Hex | Primary use |
 |---|---|---|
-| \`renxt-ink\` | \`#172723\` | Main headings, body text, wordmark and important record values. |
-| \`renxt-pine\` | \`#244B40\` | Primary brand colour and main action surface. |
-| \`renxt-paper\` | \`#F5F3EC\` | Main page background. |
-| \`renxt-chalk\` | \`#FCFBF7\` | Cards, forms, document panels and secondary surfaces. |
-| \`renxt-sage\` | \`#D9E3DA\` | Quiet highlighted section, selected navigation and informational notice surfaces. |
-| \`renxt-muted-green\` | \`#596C63\` | Secondary copy on Paper or Chalk. |
-| \`renxt-clay\` | \`#82442F\` | Limited accent, metadata emphasis and selected warnings. |
-| \`renxt-border\` | \`#D7DED6\` | Dividers, input boundaries and subtle separation. |
-| \`renxt-white\` | \`#FFFFFF\` | Reversed text and utility contrast. |
-| \`color-action-primary-hover\` | \`#1B3C33\` | Primary action hover/focused interaction treatment, not a new brand colour. |
+| `renxt-ink` | `#172723` | Main headings, body text, wordmark and important record values. |
+| `renxt-pine` | `#244B40` | Primary brand colour and main action surface. |
+| `renxt-paper` | `#F5F3EC` | Main page background. |
+| `renxt-chalk` | `#FCFBF7` | Cards, forms, document panels and secondary surfaces. |
+| `renxt-sage` | `#D9E3DA` | Quiet highlighted section, selected navigation and informational notice surfaces. |
+| `renxt-muted-green` | `#596C63` | Secondary copy on Paper or Chalk. |
+| `renxt-clay` | `#82442F` | Limited accent, metadata emphasis and selected warnings. |
+| `renxt-border` | `#D7DED6` | Dividers, input boundaries and subtle separation. |
+| `renxt-white` | `#FFFFFF` | Reversed text and utility contrast. |
+| `color-action-primary-hover` | `#1B3C33` | Primary action hover/focused interaction treatment, not a new brand colour. |
 
 ### 3.2 Semantic colour roles
 
 | Semantic role | Value / alias | Use |
 |---|---|---|
-| Text primary | Ink / \`--color-text-primary\` | Body and headings. |
-| Text secondary | Muted Green / \`--color-text-secondary\` | Supporting text on Paper/Chalk. |
-| Text accent | Clay / \`--color-text-accent\` | Small accents and selected emphasis on light surfaces. |
-| Page surface | Paper / \`--color-surface-page\` | Main canvas. |
-| Card surface | Chalk / \`--color-surface-card\` | Content panels. |
-| Subtle surface | Sage / \`--color-surface-subtle\` | Selected rows, notices and secondary emphasis. |
-| Default border | Border / \`--color-border-default\` | Inputs, dividers and panels where separation is useful. |
-| Primary action | Pine / \`--color-action-primary\` | Main CTA. |
-| Primary action hover | \`#1B3C33\` / \`--color-action-primary-hover\` | Hover state. |
-| On primary action | White / \`--color-on-action-primary\` | Primary action label. |
+| Text primary | Ink / `--color-text-primary` | Body and headings. |
+| Text secondary | Muted Green / `--color-text-secondary` | Supporting text on Paper/Chalk. |
+| Text accent | Clay / `--color-text-accent` | Small accents and selected emphasis on light surfaces. |
+| Page surface | Paper / `--color-surface-page` | Main canvas. |
+| Card surface | Chalk / `--color-surface-card` | Content panels. |
+| Subtle surface | Sage / `--color-surface-subtle` | Selected rows, notices and secondary emphasis. |
+| Default border | Border / `--color-border-default` | Inputs, dividers and panels where separation is useful. |
+| Primary action | Pine / `--color-action-primary` | Main CTA. |
+| Primary action hover | `#1B3C33` / `--color-action-primary-hover` | Hover state. |
+| On primary action | White / `--color-on-action-primary` | Primary action label. |
 
 ### 3.3 Colour application rules
 
@@ -171,14 +171,14 @@ Use the 4 px foundation and the existing brand rhythm.
 
 | Token | Value | Typical use |
 |---|---:|---|
-| \`space-1\` | 4 px | Icon/label micro-gap, fine alignment. |
-| \`space-2\` | 8 px | Related inline items. |
-| \`space-3\` | 12 px | Form label/input grouping, compact list rows. |
-| \`space-4\` | 16 px | Default field padding and component spacing. |
-| \`space-6\` | 24 px | Card padding, related sections. |
-| \`space-8\` | 32 px | Section inner spacing. |
-| \`space-12\` | 48 px | Major section separation. |
-| \`space-16\` | 64 px | Large editorial section separation. |
+| `space-1` | 4 px | Icon/label micro-gap, fine alignment. |
+| `space-2` | 8 px | Related inline items. |
+| `space-3` | 12 px | Form label/input grouping, compact list rows. |
+| `space-4` | 16 px | Default field padding and component spacing. |
+| `space-6` | 24 px | Card padding, related sections. |
+| `space-8` | 32 px | Section inner spacing. |
+| `space-12` | 48 px | Major section separation. |
+| `space-16` | 64 px | Large editorial section separation. |
 
 Use 8 px as the common rhythm while preserving the available 4/12 px increments when necessary. Do not force every gap to the same size.
 
@@ -186,9 +186,9 @@ Use 8 px as the common rhythm while preserving the available 4/12 px increments 
 
 | Token | Value | Use |
 |---|---:|---|
-| \`radius-control\` | 3 px | Buttons and input fields. |
-| \`radius-card\` | 4 px | Property and content cards. |
-| \`radius-panel\` | 6 px | Larger grouped panels. |
+| `radius-control` | 3 px | Buttons and input fields. |
+| `radius-card` | 4 px | Property and content cards. |
+| `radius-panel` | 6 px | Larger grouped panels. |
 | Default divider | 1 px Border | Table rules, section dividers and panel separation. |
 | Elevation | Rare, subtle | Use a restrained 0 1px 3px shadow at 8% Ink only when layering needs clarity. |
 
@@ -246,7 +246,7 @@ Components should share one consistent visual grammar across the public, investo
 **Public header**
 - Uses the primary logo on Chalk/Paper with its original aspect ratio.
 - Desktop links: Properties, How it works, Trust, Verify transaction, Portfolio, List your property and Log in.
-- Properties remains directly visible and routes to \`/properties\`.
+- Properties remains directly visible and routes to `/properties`.
 - Mobile navigation opens a drawer/menu. Keep Properties and Verify transaction easy to find.
 - Do not insert unapproved links or unsupported marketing claims.
 
@@ -368,7 +368,7 @@ The Figma component currently shows Approved, Under review, Changes requested an
 
 ### 5.8 Media and icons
 
-- Use the actual Renxt SVG logo variants from \`public/brand/\`; do not redraw or distort the mark.
+- Use the actual Renxt SVG logo variants from `public/brand/`; do not redraw or distort the mark.
 - Use simple line icons with consistent 1.75–2 px stroke and restrained geometry.
 - Avoid emoji, coin/blockchain icons, generic line-house imagery and mixed icon packs.
 - Use client-owned, commissioned or properly licensed documentary/editorial photography.
@@ -382,30 +382,30 @@ The Figma component currently shows Approved, Under review, Changes requested an
 
 | Route / template | Figma coverage | Notes |
 |---|---|---|
-| \`/\` | Desktop + Mobile high-fidelity frames saved | Uses Stage 06 homepage headline and copy. |
-| \`/properties\` | Desktop high-fidelity frame saved | Listing empty state and filter structure. Populated listing grid still needs approved inventory assets/data. |
-| \`/properties/:propertySlug\` | Desktop high-fidelity frame saved | Dynamic facts, source, investment and image slots remain unpopulated. |
-| \`/properties/:propertySlug/invest\` | Desktop high-fidelity frame saved | Review form and summary; commercial/legal fields remain gated. |
-| \`/how-it-works\` | Desktop high-fidelity frame saved | Uses submission → review → approved publication → visitor review journey. |
-| \`/process\` | Supporting public template frame | Detailed steps only after process facts are confirmed. |
-| \`/trust\` | Desktop high-fidelity frame saved | Includes limits of approval and Transaction ID lookup. |
-| \`/verify-transaction\` | Desktop high-fidelity frame saved | ID format and public record source remain unconfirmed. |
-| \`/verify-transaction/:transactionId\` | Result template within verification frame | Dynamic result and privacy states; not an actual transaction. |
-| \`/portfolio\` signed-out gate | Not separately designed as a dedicated frame | Login gate behavior is covered by Stage 07; visual frame remains outstanding. |
-| \`/list-your-property\` | Not separately designed as a dedicated frame | Route entry and role distinction remain part of public coverage; visual frame remains outstanding. |
-| \`/about\` | Supporting public template frame | Company status/legal entity and team are client inputs. |
-| \`/faqs\` | Supporting public template frame | Answers requiring legal or commercial facts remain gated. |
-| \`/contact\` | Supporting public template frame | Verified contact details and consent text remain client inputs. |
-| \`/risk-disclosure\`, \`/terms\`, \`/privacy\` | Supporting legal template frame | Placeholder/counsel-gated content only; not publish-ready. |
+| `/` | Desktop + Mobile high-fidelity frames saved | Uses Stage 06 homepage headline and copy. |
+| `/properties` | Desktop high-fidelity frame saved | Listing empty state and filter structure. Populated listing grid still needs approved inventory assets/data. |
+| `/properties/:propertySlug` | Desktop high-fidelity frame saved | Dynamic facts, source, investment and image slots remain unpopulated. |
+| `/properties/:propertySlug/invest` | Desktop high-fidelity frame saved | Review form and summary; commercial/legal fields remain gated. |
+| `/how-it-works` | Desktop high-fidelity frame saved | Uses submission → review → approved publication → visitor review journey. |
+| `/process` | Supporting public template frame | Detailed steps only after process facts are confirmed. |
+| `/trust` | Desktop high-fidelity frame saved | Includes limits of approval and Transaction ID lookup. |
+| `/verify-transaction` | Desktop high-fidelity frame saved | ID format and public record source remain unconfirmed. |
+| `/verify-transaction/:transactionId` | Result template within verification frame | Dynamic result and privacy states; not an actual transaction. |
+| `/portfolio` signed-out gate | Not separately designed as a dedicated frame | Login gate behavior is covered by Stage 07; visual frame remains outstanding. |
+| `/list-your-property` | Not separately designed as a dedicated frame | Route entry and role distinction remain part of public coverage; visual frame remains outstanding. |
+| `/about` | Supporting public template frame | Company status/legal entity and team are client inputs. |
+| `/faqs` | Supporting public template frame | Answers requiring legal or commercial facts remain gated. |
+| `/contact` | Supporting public template frame | Verified contact details and consent text remain client inputs. |
+| `/risk-disclosure`, `/terms`, `/privacy` | Supporting legal template frame | Placeholder/counsel-gated content only; not publish-ready. |
 
 ### 6.2 Account entry
 
 The following Stage 05/07 routes need visual coverage within the shared account template:
-- \`/login\`
-- \`/register\`
-- \`/forgot-password\`
-- \`/verify-account\`
-- \`/account-type\`
+- `/login`
+- `/register`
+- `/forgot-password`
+- `/verify-account`
+- `/account-type`
 
 They are not separately authored as Figma high-fidelity frames in this partial delivery. Use a narrow centered form on desktop and full-width fields with page padding on mobile. Account types, eligibility and verification meaning remain subject to client inputs.
 
@@ -413,46 +413,46 @@ They are not separately authored as Figma high-fidelity frames in this partial d
 
 | Route / template | Figma coverage | Notes |
 |---|---|---|
-| \`/portfolio\` overview | Desktop + Mobile high-fidelity frames saved | Empty state; totals use em dashes, not fictional metrics. |
-| \`/portfolio/investments\` | Shared table/list pattern only | Dedicated screen outstanding. |
-| \`/portfolio/investments/:investmentId\` | Shared detail pattern only | Dedicated screen outstanding. |
-| \`/portfolio/transactions\` | Shared table/list pattern only | Dedicated screen outstanding. |
-| \`/portfolio/distributions\` | Shared table/list pattern only | Dedicated screen outstanding. |
-| \`/portfolio/documents\` | Shared table/list pattern only | Dedicated screen outstanding. |
-| \`/portfolio/settings\` | Shared account template only | Dedicated screen outstanding. |
+| `/portfolio` overview | Desktop + Mobile high-fidelity frames saved | Empty state; totals use em dashes, not fictional metrics. |
+| `/portfolio/investments` | Shared table/list pattern only | Dedicated screen outstanding. |
+| `/portfolio/investments/:investmentId` | Shared detail pattern only | Dedicated screen outstanding. |
+| `/portfolio/transactions` | Shared table/list pattern only | Dedicated screen outstanding. |
+| `/portfolio/distributions` | Shared table/list pattern only | Dedicated screen outstanding. |
+| `/portfolio/documents` | Shared table/list pattern only | Dedicated screen outstanding. |
+| `/portfolio/settings` | Shared account template only | Dedicated screen outstanding. |
 
 ### 6.4 Owner and agent portal — not yet high fidelity
 
 Required screens remain outstanding:
-- \`/owner/dashboard\`
-- \`/owner/properties\`
-- \`/owner/properties/new\` — seven-step wizard
-- \`/owner/properties/:propertyId/edit\`
-- \`/owner/properties/:propertyId\`
-- \`/owner/properties/:propertyId/history\`
-- \`/owner/profile\`
-- \`/owner/verification\`
-- \`/owner/documents\`
-- \`/owner/activity\`
-- \`/owner/settings\`
+- `/owner/dashboard`
+- `/owner/properties`
+- `/owner/properties/new` — seven-step wizard
+- `/owner/properties/:propertyId/edit`
+- `/owner/properties/:propertyId`
+- `/owner/properties/:propertyId/history`
+- `/owner/profile`
+- `/owner/verification`
+- `/owner/documents`
+- `/owner/activity`
+- `/owner/settings`
 
 Use the shared workspace shell and the component rules in this document. Keep property owner and submitting agent distinct. Do not imply that the UI itself performs KYC or verifies identity.
 
 ### 6.5 Renxt admin/reviewer portal — not yet high fidelity
 
 Required screens remain outstanding:
-- \`/admin/dashboard\`
-- \`/admin/owners\` and \`/admin/owners/:ownerId\`
-- \`/admin/spvs\` and \`/admin/spvs/:spvId\`
-- \`/admin/properties\` and \`/admin/properties/:propertyId\`
-- \`/admin/reviews/properties\`
-- \`/admin/reviews/tokens\` — provisional internal route/label only
-- \`/admin/reviews/spvs\`
-- \`/admin/roles\`
-- \`/admin/users\` and \`/admin/users/:userId\`
-- \`/admin/tokens\` and \`/admin/tokens/:tokenId\` — provisional internal terminology
-- \`/admin/distributions\`
-- \`/admin/settings\`
+- `/admin/dashboard`
+- `/admin/owners` and `/admin/owners/:ownerId`
+- `/admin/spvs` and `/admin/spvs/:spvId`
+- `/admin/properties` and `/admin/properties/:propertyId`
+- `/admin/reviews/properties`
+- `/admin/reviews/tokens` — provisional internal route/label only
+- `/admin/reviews/spvs`
+- `/admin/roles`
+- `/admin/users` and `/admin/users/:userId`
+- `/admin/tokens` and `/admin/tokens/:tokenId` — provisional internal terminology
+- `/admin/distributions`
+- `/admin/settings`
 
 Admin screens need a decision-first review detail view: submission summary, owner/agent, property data, legal/encumbrance, valuation, investment/allocation data, documents, declarations, review history and the deliberate decision panel. The exact permission matrix is [CLIENT INPUT REQUIRED].
 
@@ -556,11 +556,11 @@ These requirements follow Stage 07 and must be validated on the finished screens
 
 | Asset | Source | Status / use |
 |---|---|---|
-| Primary Renxt logo | \`public/brand/logo-primary.svg\` | Approved Stage04 master SVG; actual vector geometry reused in Figma public headers. |
-| Standalone symbol | \`public/brand/symbol.svg\` | Approved Stage04 asset; used in the public marketplace empty-state treatment. |
-| Mono/reversed/stacked lockups | \`public/brand/\` | Available for appropriate light/dark/document applications; preserve exact aspect ratio and artwork. |
-| Core colour tokens | \`public/brand/renxt-tokens.css\` | Source of truth for core brand values. |
-| Inter font | \`public/brand/README.md\` and Stage04 references | Figma uses available Inter styles. Font binaries are not bundled; obtain the original licensed files for implementation. |
+| Primary Renxt logo | `public/brand/logo-primary.svg` | Approved Stage04 master SVG; actual vector geometry reused in Figma public headers. |
+| Standalone symbol | `public/brand/symbol.svg` | Approved Stage04 asset; used in the public marketplace empty-state treatment. |
+| Mono/reversed/stacked lockups | `public/brand/` | Available for appropriate light/dark/document applications; preserve exact aspect ratio and artwork. |
+| Core colour tokens | `public/brand/renxt-tokens.css` | Source of truth for core brand values. |
+| Inter font | `public/brand/README.md` and Stage04 references | Figma uses available Inter styles. Font binaries are not bundled; obtain the original licensed files for implementation. |
 | Property photography | Client-provided/commissioned/licensed asset required | Not available in the supplied design inputs. Figma frames retain explicit client-asset placeholders. |
 | Property/legal/valuation documents | Renxt/client-supplied material required | Not available. Do not fabricate examples or use demo documents. |
 | Real property data | Approved Renxt listing record required | Not supplied. Dynamic placeholders remain in Figma; not inventory. |
@@ -576,7 +576,7 @@ No external stock property images were used or represented as Renxt inventory. I
 This document is a design specification; production implementation has not started. The final frontend stack remains to be confirmed in its relevant stage.
 
 Recommended implementation conventions:
-- Keep CSS custom properties aligned with \`public/brand/renxt-tokens.css\`.
+- Keep CSS custom properties aligned with `public/brand/renxt-tokens.css`.
 - Maintain semantic token names rather than scattering hard-coded hex values across components.
 - Use semantic HTML and shared responsive layout primitives.
 - Keep public, investor, owner/agent and admin shells distinct while sharing form, button, table and status primitives.
