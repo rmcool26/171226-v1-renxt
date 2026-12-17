@@ -162,20 +162,22 @@ Optional environment variable:
 - Committed the application scaffold and route/component source directly to GitHub main.
 - Fetched the important root configuration, layout, public route, dynamic route, preview form, workspace route, navigation and SEO files back from GitHub to confirm the saved content.
 - Checked the source route map against the Stage 05 public, account, investor, owner/agent and admin route inventory.
-- Corrected the overlapping optional workspace-root route; `/owner`, `/admin` and `/portfolio` now redirect through the shared optional catch-all.
+- Corrected the overlapping workspace-root route and dynamic owner property detail/edit/history route guard. `/owner` and `/admin` open their workspace previews; `/portfolio` shows an investor sign-in gate and `/portfolio/overview` opens the preview workspace.
 - Added a GitHub Actions workflow at `.github/workflows/frontend-checks.yml` to run install, lint, production build and TypeScript checks on Node 22.18.0.
+- Corrected the CSS token import to resolve the existing `public/brand/renxt-tokens.css` file during the Next.js/Turbopack build.
+- Updated `tsconfig.json` to the `react-jsx` setting applied automatically by Next.js 16.5.3 during the successful build.
+- GitHub Actions run **49998250014** on commit `ee4358ec555cd14207445274661ce311dcaefcb8` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
 
 ### Not verified
 
-- `npm install`, `npm run lint`, `npm run typecheck` and `npm run build` have **not** been run successfully in this working environment.
-- A local clone was attempted, but the environment could not resolve github.com. The repository source could therefore not be materialized locally for a browser build.
-- GitHub returned no workflow run and no commit status for the workflow commit at the time of this read-back. The workflow's execution result is unknown; do not mark CI as passed.
+- A local clone/browser session was not available in this environment. The repository was built and type-checked by GitHub Actions, not by a local browser run.
 - No browser rendering or visual screenshot review has been completed.
 - No automated accessibility audit, screen-reader test, keyboard walkthrough, device test, performance test or SEO crawl has been run.
-- No dependency lockfile exists yet.
+- No `package-lock.json` has been committed yet. The successful workflow used `npm install`, which generated its lockfile only within the ephemeral runner.
+- The successful install emitted a non-blocking deprecation warning for ESLint 9.39.5; the lint check still passed.
 - No public deployment, domain, hosting account, API or live service has been connected.
 
-**Implementation status:** The application source and preview route structure are committed. Buildability, rendered visual quality and responsive behavior still need a real install/build/browser test before client sign-off.
+**Implementation status:** Application source, preview route structure and CI install/lint/production-build/type-check are verified. Browser/device, visual, accessibility and end-to-end preview review remain for Stage 12. Do not describe the preview as production-ready.
 
 ---
 
@@ -202,10 +204,10 @@ Optional environment variable:
 | Public marketplace and core public journeys represented. | Implemented as preview routes |
 | Investor, owner/agent and admin workspaces represented. | Implemented as preview route templates |
 | Key preview interactions implemented without fake successful outcomes. | Implemented |
-| Responsive layouts and reduced-motion baseline added. | Implemented in source; browser QA outstanding |
+| Responsive layouts and reduced-motion baseline added. | Implemented in source; rendered/browser QA outstanding |
 | SEO/private-route boundaries included. | Implemented in source; domain/content-dependent details pending |
-| Install/lint/type-check/production build passed. | Not run / not verified |
-| Browser and accessibility checks passed. | Not run |
+| Install/lint/type-check/production build passed. | **Passed in GitHub Actions run 49998250014** |
+| Browser and accessibility checks passed. | Not run — Stage 12 required |
 | Production integrations or deployment available. | No; outside frontend preview scope |
 
-**Stage 11 result:** **Partially delivered — implementation source committed; verification pending.** Do not describe the preview as production-ready. Stage 12 QA is needed after the code can be installed and rendered in a browser.
+**Stage 11 result:** **Partially delivered — implementation source committed and CI build checks passed; browser and accessibility verification pending.** Do not describe the preview as production-ready. Stage 12 QA is still required.
