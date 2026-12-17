@@ -245,7 +245,7 @@ This was a targeted source/runtime check, not a professional penetration test, d
 
 ## 12. Next action required for this QA stage
 
-In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest `main` commit (`fe167995682c8165e507416809b328878b56adf3` at this report update); it includes the source CSS correction committed in `ec18ade90275e1642aaebd229feb909912953674`. After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
+In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest `main` branch head. Confirm that its `src/app/globals.css` includes the `#53645a` values for the six selectors listed above; the original source correction is committed in `ec18ade90275e1642aaebd229feb909912953674`. After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
 
 1. The homepage hero label, footer small copy and footer labels compute to `rgb(83, 100, 90)`.
 2. The strict axe scan returns zero violations on all seven representative pages.
