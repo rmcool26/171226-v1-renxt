@@ -5,7 +5,7 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Staging URL:** https://v1-171226stage.vercel.app/  
-**Latest source commit at report preparation:** \`59af428fc6772fc67189b7dc1955c3c200679830\`  
+**Latest QA automation source commit:** `33c295a76816366dca55b84b35763b23140fef7e`  
 **Result:** **Partial — route, interaction and baseline responsive checks pass; deployed contrast fix is not live; manual and production-readiness checks remain open.**
 
 ---
@@ -14,7 +14,7 @@
 
 The deployed Renxt preview was opened and exercised through a Chromium browser running in GitHub Actions. The audit confirms that the website responds across the implemented public, account, investor, owner/agent and admin route groups. The main tested interactions remain preview-only and do not submit personal data or claim a real transaction, login or property submission.
 
-The audit found a serious text-contrast issue in muted labels and footer/workspace text. A correction was committed to the source stylesheet at commit \`ec18ade90275e1642aaebd229feb909912953674\`, using the darker secondary colour \`#53645a\`. However, the Vercel URL continued to serve the previous colour values after a 180-second no-cache check. The source fix is therefore **not verified on the hosted deployment**. The Vercel project must deploy the latest repository commit before the contrast retest can pass.
+The audit found a serious text-contrast issue in muted labels and footer/workspace text. A correction was committed to the source stylesheet at commit `ec18ade90275e1642aaebd229feb909912953674`, using the darker secondary colour `#53645a`. However, the Vercel URL continued to serve the previous colour values after a 180-second no-cache check. The source fix is therefore **not verified on the hosted deployment**. The Vercel project must deploy the latest repository commit before the contrast retest can pass.
 
 The project is not a production investment service. Authentication, property data, uploads, review decisions, investment/payment services and authoritative Transaction ID lookup are intentionally not connected.
 
@@ -22,12 +22,12 @@ The project is not a production investment service. Authentication, property dat
 
 | Item | Evidence |
 |---|---|
-| Deployed site | \`https://v1-171226stage.vercel.app/\` |
+| Deployed site | `https://v1-171226stage.vercel.app/` |
 | Browser runner | GitHub Actions, Playwright with Chromium |
-| Accessibility scanner | axe-core via \`@axe-core/playwright\` |
+| Accessibility scanner | axe-core via `@axe-core/playwright` |
 | Source checks | GitHub Actions: install, lint, production build, TypeScript |
-| Successful source CI after contrast patch | [Run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999), commit \`ec18ade...\` |
-| Latest source CI after QA-script updates | [Run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113), commit \`59af428...\` |
+| Successful source CI after contrast patch | [Run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999), commit `ec18ade...` |
+| Latest source CI after QA-script updates | [Run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113), commit `59af428...` |
 | First completed deployed browser run | [Run 50001037051](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001037051) |
 | Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
 | Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
@@ -36,10 +36,10 @@ The project is not a production investment service. Authentication, property dat
 
 The workflow and browser test are saved as:
 
-- \`.github/workflows/deployed-browser-qa.yml\`
-- \`scripts/qa/deployed-browser.mjs\`
+- `.github/workflows/deployed-browser-qa.yml`
+- `scripts/qa/deployed-browser.mjs`
 
-The test uses QA-only route references such as \`QA-PREVIEW-NOT-A-REAL-ID\`; these are not real records.
+The test uses QA-only route references such as `QA-PREVIEW-NOT-A-REAL-ID`; these are not real records.
 
 ## 3. Functional route QA
 
@@ -47,11 +47,11 @@ The test uses QA-only route references such as \`QA-PREVIEW-NOT-A-REAL-ID\`; the
 
 The checked route inventory:
 
-- Public: \`/\`, \`/properties\`, \`/properties/qa-preview-property\`, \`/properties/qa-preview-property/invest\`, \`/how-it-works\`, \`/process\`, \`/trust\`, \`/verify-transaction\`, \`/verify-transaction/QA-PREVIEW-NOT-A-REAL-ID\`, \`/list-your-property\`, \`/faqs\`, \`/about\`, \`/contact\`, \`/risk-disclosure\`, \`/terms\`, \`/privacy\`.
-- Account: \`/login\`, \`/register\`, \`/forgot-password\`, \`/verify-account\`, \`/account-type\`.
-- Investor: \`/portfolio\`, \`/portfolio/overview\`, \`/portfolio/investments\`, \`/portfolio/transactions\`, \`/portfolio/distributions\`, \`/portfolio/documents\`, \`/portfolio/settings\`, \`/portfolio/investments/QA-ONLY-NOT-A-RECORD\`.
-- Owner/agent: \`/owner\`, \`/owner/dashboard\`, \`/owner/properties\`, \`/owner/properties/new\`, \`/owner/profile\`, \`/owner/verification\`, \`/owner/documents\`, \`/owner/activity\`, \`/owner/settings\`.
-- Admin: \`/admin\`, \`/admin/dashboard\`, \`/admin/reviews/properties\`, \`/admin/reviews/tokens\`, \`/admin/reviews/spvs\`, \`/admin/owners\`, \`/admin/spvs\`, \`/admin/properties\`, \`/admin/users\`, \`/admin/roles\`, \`/admin/tokens\`, \`/admin/distributions\`, \`/admin/settings\`, \`/admin/properties/QA-ONLY-NOT-A-RECORD\`.
+- Public: `/`, `/properties`, `/properties/qa-preview-property`, `/properties/qa-preview-property/invest`, `/how-it-works`, `/process`, `/trust`, `/verify-transaction`, `/verify-transaction/QA-PREVIEW-NOT-A-REAL-ID`, `/list-your-property`, `/faqs`, `/about`, `/contact`, `/risk-disclosure`, `/terms`, `/privacy`.
+- Account: `/login`, `/register`, `/forgot-password`, `/verify-account`, `/account-type`.
+- Investor: `/portfolio`, `/portfolio/overview`, `/portfolio/investments`, `/portfolio/transactions`, `/portfolio/distributions`, `/portfolio/documents`, `/portfolio/settings`, `/portfolio/investments/QA-ONLY-NOT-A-RECORD`.
+- Owner/agent: `/owner`, `/owner/dashboard`, `/owner/properties`, `/owner/properties/new`, `/owner/profile`, `/owner/verification`, `/owner/documents`, `/owner/activity`, `/owner/settings`.
+- Admin: `/admin`, `/admin/dashboard`, `/admin/reviews/properties`, `/admin/reviews/tokens`, `/admin/reviews/spvs`, `/admin/owners`, `/admin/spvs`, `/admin/properties`, `/admin/users`, `/admin/roles`, `/admin/tokens`, `/admin/distributions`, `/admin/settings`, `/admin/properties/QA-ONLY-NOT-A-RECORD`.
 
 The first complete browser suite reported:
 
@@ -100,9 +100,9 @@ The route checks establish HTTP availability and basic page structure; they do n
 
 axe-core was run on seven representative routes:
 
-\`/\`, \`/properties\`, \`/verify-transaction\`, \`/list-your-property\`, \`/login\`, \`/owner/properties/new\`, \`/admin/dashboard\`.
+`/`, `/properties`, `/verify-transaction`, `/list-your-property`, `/login`, `/owner/properties/new`, `/admin/dashboard`.
 
-The first scan reported a serious \`color-contrast\` violation:
+The first scan reported a serious `color-contrast` violation:
 
 | Page | Affected nodes reported |
 |---|---:|
@@ -114,28 +114,28 @@ The first scan reported a serious \`color-contrast\` violation:
 | Owner property wizard | 2 |
 | Admin dashboard | 2 |
 
-The initial QA runner incorrectly treated serious findings as non-blocking when there were no critical findings. That acceptance logic has been corrected: the current runner fails the accessibility check when axe reports any violation. Do not use the earlier \`allChecksPassed\` field as accessibility sign-off.
+The initial QA runner incorrectly treated serious findings as non-blocking when there were no critical findings. That acceptance logic has been corrected: the current runner fails the accessibility check when axe reports any violation. Do not use the earlier `allChecksPassed` field as accessibility sign-off.
 
 ### Source correction and deployment mismatch
 
-The following small-text colours were darkened to \`#53645a\` in \`src/app/globals.css\`:
+The following small-text colours were darkened to `#53645a` in `src/app/globals.css`:
 
-- \`.hero-record__row span\`
-- \`.hero-record__foot\`
-- \`.workspace-sidebar__label\`
-- \`.site-footer__small\`
-- \`.footer-label\`
-- \`.site-footer__bottom\`
+- `.hero-record__row span`
+- `.hero-record__foot`
+- `.workspace-sidebar__label`
+- `.site-footer__small`
+- `.footer-label`
+- `.site-footer__bottom`
 
-The calculated contrast ratios for the updated colour are above 4.5:1 on the relevant sampled surfaces: approximately 4.69:1 on \`#d7e1d7\`, 6.08:1 on \`#fcfbf7\` and 5.38:1 on \`#eceee7\`.
+The calculated contrast ratios for the updated colour are above 4.5:1 on the relevant sampled surfaces: approximately 4.69:1 on `#d7e1d7`, 6.08:1 on `#fcfbf7` and 5.38:1 on `#eceee7`.
 
 The deployed URL did not yet serve those values during run 50001948339. After waiting 180 seconds with no-cache requests, the browser still measured:
 
 | Selector | Live computed colour | Expected source colour |
 |---|---|---|
-| \`.hero-record__row span\` | \`rgb(98, 115, 106)\` / \`#62736a\` | \`#53645a\` |
-| \`.site-footer__small\` | \`rgb(120, 134, 125)\` / \`#78867d\` | \`#53645a\` |
-| \`.footer-label\` | \`rgb(130, 144, 134)\` / \`#829086\` | \`#53645a\` |
+| `.hero-record__row span` | `rgb(98, 115, 106)` / `#62736a` | `#53645a` |
+| `.site-footer__small` | `rgb(120, 134, 125)` / `#78867d` | `#53645a` |
+| `.footer-label` | `rgb(130, 144, 134)` / `#829086` | `#53645a` |
 
 **Status:** fixed in GitHub source; not deployed/verified at the supplied Vercel URL. The hosted contrast findings remain open until the latest source is deployed and axe returns zero violations.
 
@@ -153,15 +153,15 @@ This report does not claim WCAG conformance.
 
 ### Verified
 
-- \`/robots.txt\` returned HTTP 200 and included disallow rules for account and workspace paths.
-- \`/sitemap.xml\` returned HTTP 200.
+- `/robots.txt` returned HTTP 200 and included disallow rules for account and workspace paths.
+- `/sitemap.xml` returned HTTP 200.
 - The shared layout defines a site title template and a default meta description.
 - Account, private workspace and placeholder detail routes are configured as noindex in source where applicable.
-- Sitemap generation is conditional on \`NEXT_PUBLIC_SITE_URL\`.
+- Sitemap generation is conditional on `NEXT_PUBLIC_SITE_URL`.
 
 ### Not verified / blocked
 
-- The canonical production domain has not been confirmed. Do not set \`NEXT_PUBLIC_SITE_URL\` to the temporary Vercel preview unless Renxt explicitly approves it as canonical.
+- The canonical production domain has not been confirmed. Do not set `NEXT_PUBLIC_SITE_URL` to the temporary Vercel preview unless Renxt explicitly approves it as canonical.
 - Sitemap URL contents, canonical tags, route-by-route descriptions, Open Graph/social preview metadata and structured data have not received a complete crawl.
 - No Lighthouse, Core Web Vitals, load/performance or bundle-size measurement has been performed.
 - No external-link validation or production search-console submission has been performed.
@@ -172,9 +172,9 @@ This report does not claim WCAG conformance.
 
 The public homepage, marketplace, process, how-it-works, trust, FAQ, owner submission, about, contact, legal-gated pages, transaction lookup and key portal states were reviewed against the approved voice and factual boundaries.
 
-A targeted repository search found no occurrences of common generic marketing phrases including \`seamless\`, \`elevate\`, \`unlock\`, \`empower\`, \`revolutionary\`, \`cutting-edge\`, \`leverage\` and \`transform\`.
+A targeted repository search found no occurrences of common generic marketing phrases including `seamless`, `elevate`, `unlock`, `empower`, `revolutionary`, `cutting-edge`, `leverage` and `transform`.
 
-The copy is direct and explains what a listing approval, Transaction ID and preview form do and do not establish. Missing entity, legal, contact, property and commercial facts remain explicitly gated or marked \`[CLIENT INPUT REQUIRED]\`. No testimonials, customer counts, asset values, yields, investment returns or regulatory claims were added.
+The copy is direct and explains what a listing approval, Transaction ID and preview form do and do not establish. Missing entity, legal, contact, property and commercial facts remain explicitly gated or marked `[CLIENT INPUT REQUIRED]`. No testimonials, customer counts, asset values, yields, investment returns or regulatory claims were added.
 
 ### Visual review
 
@@ -184,7 +184,7 @@ This is a sample visual/content review, not a complete screen-by-screen Figma co
 
 ## 8. Privacy and security boundaries
 
-Targeted repository searches found no \`localStorage\`, \`sessionStorage\`, \`fetch(\`, axios, common analytics SDK references (including gtag, PostHog, Mixpanel or Sentry) or the searched common credential/secret literals. The tested preview interactions issued zero POST requests.
+Targeted repository searches found no `localStorage`, `sessionStorage`, `fetch(`, axios, common analytics SDK references (including gtag, PostHog, Mixpanel or Sentry) or the searched common credential/secret literals. The tested preview interactions issued zero POST requests.
 
 Source inspection confirmed that:
 
@@ -200,25 +200,25 @@ This was a targeted source/runtime check, not a professional penetration test, d
 
 | ID | Severity | Issue / evidence | Recommended action | Status |
 |---|---|---|---|---|
-| QA-01 | High | Serious text-contrast findings remain on the deployed Vercel URL; live CSS still serves old muted colours. | Redeploy the latest \`main\` source to Vercel, then rerun the strict axe audit. Confirm the expected \`#53645a\` computed colour. | Fix committed to source; hosted deployment pending |
+| QA-01 | High | Serious text-contrast findings remain on the deployed Vercel URL; live CSS still serves old muted colours. | Redeploy the latest `main` source to Vercel, then rerun the strict axe audit. Confirm the expected `#53645a` computed colour. | Fix committed to source; hosted deployment pending |
 | QA-02 | Medium | The responsive checks cover selected routes, not a full browser/device matrix or touch-target audit. | Extend coverage only if the final device/browser support matrix requires it; complete manual touch-target and zoom/reflow review. | Partial — 320px, 390px and 768px samples passed; full matrix open |
 | QA-03 | Medium | Full keyboard, screen-reader, zoom/reflow and form-error walkthrough not completed. | Complete a human accessibility review using browser keyboard and assistive technology. | Not tested |
-| QA-04 | Medium | Canonical domain, sitemap entries, Open Graph, structured data and full SEO crawl are not confirmed. | Confirm canonical domain and approved public metadata; configure \`NEXT_PUBLIC_SITE_URL\` only after approval. | Client input / review required |
+| QA-04 | Medium | Canonical domain, sitemap entries, Open Graph, structured data and full SEO crawl are not confirmed. | Confirm canonical domain and approved public metadata; configure `NEXT_PUBLIC_SITE_URL` only after approval. | Client input / review required |
 | QA-05 | High — launch blocker | Terms, Privacy Notice and Risk Disclosure are intentionally gated pending counsel-approved content. | Obtain approved documents, entity details, jurisdiction, controller and contact information before public launch. | Blocked by client/legal input |
 | QA-06 | High — launch blocker | Authentication, property inventory, file storage, admin permissions/review actions, investment/payment and Transaction ID data source are not connected. | Keep the site labelled as preview. Production functionality requires separately approved service scope and integration design. | Intentionally out of frontend scope |
 | QA-07 | Medium | Inter font files are not bundled; the runtime uses the declared fallback if Inter is unavailable. | Supply the properly licensed Inter family and licence notice before final handoff. | Client asset / licence required |
-| QA-08 | Medium | \`package-lock.json\` is not committed; CI currently uses \`npm install\`. | Generate and commit the lockfile before relying on deterministic installs. | Open |
+| QA-08 | Medium | `package-lock.json` is not committed; CI currently uses `npm install`. | Generate and commit the lockfile before relying on deterministic installs. | Open |
 | QA-09 | Medium | Stage 08 Figma import, complete Owner/Admin high-fidelity coverage and rendered visual review remain partial. | Complete the deferred design-source review before claiming design-system acceptance. | Deferred from Stage 08 |
 | QA-10 | Medium | No measured Lighthouse/Core Web Vitals or broad browser matrix. | Run performance and cross-browser checks on the approved canonical deployment. | Not tested |
 
 ## 10. Fixes and repository changes
 
-- Added \`scripts/qa/deployed-browser.mjs\` for deployed route, navigation, responsive, preview interaction and axe checks.
-- Added \`.github/workflows/deployed-browser-qa.yml\` to run the tests against the staging URL and retain screenshots/report artifacts.
+- Added `scripts/qa/deployed-browser.mjs` for deployed route, navigation, responsive, preview interaction and axe checks.
+- Added `.github/workflows/deployed-browser-qa.yml` to run the tests against the staging URL and retain screenshots/report artifacts.
 - Corrected the QA runner so serious axe findings cannot be misreported as a complete accessibility pass.
 - Added a check that waits for the expected CSS revision to appear on the Vercel URL before treating the hosted style as current.
 - Expanded responsive checks to 320px, 390px and 768px and added a representative same-origin link crawl in the current test script.
-- Updated muted small-text source colours in \`src/app/globals.css\` to \`#53645a\`.
+- Updated muted small-text source colours in `src/app/globals.css` to `#53645a`.
 
 ## 11. Stage 12 acceptance
 
@@ -238,15 +238,15 @@ This was a targeted source/runtime check, not a professional penetration test, d
 | Privacy/security review | Targeted source/runtime checks complete; no penetration test |
 | Production/launch readiness | Not ready; legal inputs and service integrations remain blockers |
 
-**Stage 12 result: Partially delivered.** The route and preview interaction checks are positive, but the hosted contrast defect has not cleared, expanded responsive/link checks are still running, and manual accessibility and full SEO/performance review remain outstanding. The site must not be described as production-ready or as a live investment service.
+**Stage 12 result: Partially delivered.** The route and preview interaction checks are positive, and the sampled 320px, 390px and 768px layouts plus 38 same-origin links passed. The hosted contrast defect has not cleared; the stabilized interaction/strict axe rerun is in progress, and manual accessibility and full SEO/performance review remain outstanding. The site must not be described as production-ready or as a live investment service.
 
 ---
 
 ## 12. Next action required for this QA stage
 
-In the Vercel project, confirm that the connected GitHub repository is \`rmcool26/171226-v1-renxt\` and the deployment branch is \`main\`. Redeploy the latest commit \`59af428fc6772fc67189b7dc1955c3c200679830\` (which includes the CSS correction committed in \`ec18ade90275e1642aaebd229feb909912953674\`). After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
+In the Vercel project, confirm that the connected GitHub repository is `rmcool26/171226-v1-renxt` and the deployment branch is `main`. Redeploy the latest commit `59af428fc6772fc67189b7dc1955c3c200679830` (which includes the CSS correction committed in `ec18ade90275e1642aaebd229feb909912953674`). After Vercel completes that deployment, rerun the deployed browser QA workflow and confirm:
 
-1. The homepage hero label, footer small copy and footer labels compute to \`rgb(83, 100, 90)\`.
+1. The homepage hero label, footer small copy and footer labels compute to `rgb(83, 100, 90)`.
 2. The strict axe scan returns zero violations on all seven representative pages.
 3. The 320px and 768px tests and representative internal-link crawl pass.
 
