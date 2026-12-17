@@ -26,6 +26,9 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 | C04 | Named reference | https://prypco.com/mint | Client-supplied competitor/reference. Stage 00 |
 | C05 | Project repository | https://github.com/rmcool26/171226-v1-renxt | Inspected repository; main branch contains project prompt pack and docs. |
 | C06 | Website codebase | No application source, framework manifest, assets or tests were present in the inspected initial tree. | Observed at initial repository inspection; recheck before implementation. Stage 00 |
+| C07 | Frontend product model | Property marketplace with owner/agent submission, Renxt admin approval, public publication after approval, investor journey and public Transaction ID lookup. | Client-confirmed, 17 Dec 2026. |
+| C08 | Public property route | Marketplace route is /properties. | Client-confirmed, 17 Dec 2026. |
+| C09 | Portal walkthrough | Supplied meeting recording visually demonstrates owner, SPV, property, review, token and distribution portal areas. | User-supplied workflow reference; sample values and legal details are not treated as Renxt facts. |
 
 ## 2. Stage decisions and workflow status
 
