@@ -30,7 +30,8 @@ The project is not a production investment service. Authentication, property dat
 | Latest source CI after QA-script updates | [Run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113), commit \`59af428...\` |
 | First completed deployed browser run | [Run 50001037051](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001037051) |
 | Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
-| Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — run result to be appended after completion |
+| Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
+| Stabilized full re-run | [Run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276) — running after the test wait/catch correction |
 | Screenshot and JSON evidence | GitHub Actions artifact: [renxt-deployed-browser-qa](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001480029/artifacts/17090149917) |
 
 The workflow and browser test are saved as:
@@ -70,7 +71,7 @@ The first complete browser suite reported:
 | Property submission control remains disabled | Passed |
 | POST requests from tested preview interactions | 0 |
 
-The expanded test now additionally checks selected routes at 320px and 768px, and checks same-origin links gathered from representative public and workspace pages. Those expanded results are tracked by run 50002419079 and must be appended after that run completes.
+The expanded test also checked selected routes at 320px and 768px, plus same-origin links gathered from representative public and workspace pages. All five 320px routes and all five 768px routes passed without horizontal overflow; all 38 unique same-origin links sampled resolved. Run 50002419079 then stopped at the Transaction ID form because the test attempted to read its client-side status before hydration completed. The runner now waits for network idle, allows the form to hydrate and handles interaction failures without aborting the rest of the report. The stabilized rerun is 50003313276.
 
 The route checks establish HTTP availability and basic page structure; they do not prove that every possible link, control, browser, device or real account journey works.
 
