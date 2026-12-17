@@ -34,7 +34,7 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 | W01 | Prompt-pack workflow | Follow the repository's numbered prompt pack; deliver one stage at a time and do not silently produce later-stage work. | Confirmed by repository instructions |
 | W02 | Stage order | Stage 00 completed, then user explicitly requested Stage 02 before Stage 01. Stage 02 was completed with that sequencing limitation recorded. Stage 01 remains outstanding. | Observed / user-directed sequence |
 | W03 | Brand strategy approval | Client approved Territory A — Clarity before commitment — and the line “Know the asset. Understand the interest.” on 17 Dec 2026. Legal/business facts remain unconfirmed. | Approved strategic direction; conditional details remain pending |
-| W04 | Stage 05 information architecture | User directed progression to Stage 05 on 17 Dec 2026. Recommended first release is education + enquiry, with qualified enquiry as the provisional primary conversion. | Documented in docs/05-sitemap-and-ux-architecture.md; provisional pending Stage 01 |
+| W04 | Stage 05 information architecture | Initial IA was revised after the client clarified the frontend marketplace and role-based portal requirements. Current Stage 05 includes public marketplace, owner/agent, investor, admin and transaction verification interfaces. | Revised and documented in docs/05-sitemap-and-ux-architecture.md, 17 Dec 2026 |
 | W05 | Repository instructions path | The active instruction file is at docs/AGENTS.md rather than the root recommended by START_HERE. It was not moved to avoid unrequested restructuring. | Observed |
 
 ## 3. Business-model and legal inputs
@@ -96,12 +96,15 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 
 | ID | Decision / item | Record | Status |
 |---|---|---|---|
-| U01 | Provisional first-release model | Informational, educational and enquiry-led website until business status, legal route and transaction readiness are confirmed. | Recommended assumption; Stage 01 to validate |
-| U02 | Primary conversion | Qualified enquiry / “Speak with the Renxt team”. | Proposed; client to confirm enquiry owner and channels |
-| U03 | Core page set | Home, How It Works, Investment Structure (gated), Risks/Fees/Exit (gated), About, FAQs, Contact and legal/policy pages. | Provisional architecture |
-| U04 | Conditional functionality | Property listings, investor login, KYC, payments, portfolio reporting and property-partner portal excluded until operational and legal prerequisites are confirmed. | Excluded from first-release recommendation |
-| U05 | Enquiry data | Minimum fields only: name, email, optional phone, message; privacy/legal review and approved endpoint required. | UX recommendation; not implemented |
-| U06 | Stage 01 dependency | Geography, ownership instrument/title-holder, investor eligibility, operating status, inventory, terms, contact owner and transaction scope are not confirmed. | [CLIENT INPUT REQUIRED] |
+| U01 | Frontend scope | Build the visible public marketplace and role-based frontend experiences; backend systems/services are out of scope for frontend design. | Confirmed by client, 17 Dec 2026 |
+| U02 | Public marketplace | Public property listing page at /properties; only Renxt-admin-approved listings are visible. | Confirmed by client, 17 Dec 2026 |
+| U03 | Owner / agent listing | Either an owner or an agent can submit a property listing; Renxt admin approval is required before public publication. | Confirmed by client, exact authority/verification fields pending |
+| U04 | Investor journey | Visitors can browse approved listings and proceed through the investment frontend. | Confirmed by client; investment instrument and transaction terms pending |
+| U05 | Transaction transparency | Any visitor can submit a Transaction ID to inspect the corresponding public transaction record. | Confirmed by client; public fields, transaction source and verification semantics pending |
+| U06 | Portal roles | Frontend screen areas include owner/agent, investor and Renxt admin/reviewer; SPV and token/distribution UI are based on the supplied walkthrough. | Confirmed scope direction; exact role matrix and legal labels pending |
+| U07 | Property intake | Use a seven-step wizard based on the walkthrough: Owner Identity, Property Identification, Property Details, Legal & Encumbrance, Property Valuation, Investment/Tokenization, Declarations. | UX recommendation from visual walkthrough; exact intake checklist pending |
+| U08 | Transaction privacy | Public verification must not expose KYC, identity, bank, contact or other private investor data. | Recommended privacy boundary; confirm public record fields with client/legal review |
+| U09 | Stage 01 dependency | Geography, ownership instrument/title-holder, investor eligibility, current status, exact listing fields, terms, role permissions and transaction attributes are not confirmed. | [CLIENT INPUT REQUIRED] |
 
 ## 8. Working assumptions
 
@@ -136,4 +139,5 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 |---|---|
 | 17 Dec 2026 | Created during Stage 03 to capture Stage 00 client inputs, Stage 02 research observations and Stage 03 provisional brand recommendations. |
 | 17 Dec 2026 | Recorded user approval of Territory A and the strategic line; recorded Stage 04 logo, palette, typography, SVG assets and tokens. |
-| 17 Dec 2026 | Recorded Stage 05 provisional education-and-enquiry sitemap, page priorities, journeys, footer/navigation and dependencies. |
+| 17 Dec 2026 | Recorded initial Stage 05 sitemap and education/enquiry assumptions. |
+| 17 Dec 2026 | Client clarified frontend marketplace and owner/agent/admin/investor requirements, /properties route and public Transaction ID lookup. Stage 05 revised and prior enquiry-only assumption superseded. |
