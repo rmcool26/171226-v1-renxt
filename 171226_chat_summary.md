@@ -6,7 +6,7 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
-**Stage 11 CI-verified source commit:** ee4358ec555cd14207445274661ce311dcaefcb8  
+**Stage 11 CI-verified source commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
@@ -298,7 +298,7 @@ The repository's numbered stages are:
 | 08 — High-fidelity UI and design system | **Partially delivered; deferred** | Figma foundations and 11 Public/Investor frames plus 39 SVG source files are saved. Figma import and rendered visual QA remain open in docs/08-ui-design-system.md. |
 | 09 — Motion and interactions | **Complete (specification only)** | docs/09-motion-specification.md; 19 interaction patterns, motion tokens and reduced-motion rules. No code was implemented. |
 | 10 — Technical architecture | **Complete (plan only)** | docs/10-technical-architecture.md; recommends Next.js App Router, React, TypeScript and custom CSS tokens; defines frontend routes/components, preview behavior, hosting/cost and implementation milestones. No code/packages/deployment. |
-| 11 — Website implementation | **Partially delivered — CI verified** | Next.js/React/TypeScript frontend, public marketplace, account entry, investor/owner/admin preview workspaces and local wizard/lookup interactions committed. GitHub Actions install/lint/production build/type-check passed (run 49998250014). Browser, visual, accessibility and end-to-end QA remain outstanding in docs/11-implementation-notes.md. |
+| 11 — Website implementation | **Partially delivered — CI verified** | Next.js/React/TypeScript frontend, public marketplace, account entry, investor/owner/admin preview workspaces and local wizard/lookup interactions committed. GitHub Actions install/lint/production build/type-check passed (run 49998698752). Browser, visual, accessibility and end-to-end QA remain outstanding in docs/11-implementation-notes.md. |
 | 12 — QA and anti-AI-slop audit | **Next; not started** | Requires npm install, production build and browser rendering, then accessibility/SEO/performance and content review. |
 | 13 — Client handoff and launch readiness | Not started | Requires verified implementation, approved client data/legal copy and launch approval. |
 
@@ -1132,7 +1132,7 @@ Vercel Pro is the recommended managed deployment route only with client approval
 **Implementation notes:** docs/11-implementation-notes.md  
 **Code:** Next.js App Router source under src/ with package.json and root configuration  
 **Decision register:** docs/decisions-and-assumptions.md (I01–I10 and W11)  
-**Status:** Frontend source is committed. GitHub Actions install, lint, production build and TypeScript checks passed in run 49998250014 on commit ee4358ec555cd14207445274661ce311dcaefcb8. Browser, rendered visual, device-responsive, accessibility and end-to-end interaction QA remain outstanding; do not describe it as production-ready.
+**Status:** Frontend source is committed. GitHub Actions install, lint, production build and TypeScript checks passed in [run 49998698752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/49998698752) on commit 86fb7e12fc855117856e26e675486ea71bcd62d7. Browser, rendered visual, device-responsive, accessibility and end-to-end interaction QA remain outstanding; do not describe it as production-ready.
 
 Implemented:
 - Public home, marketplace, dynamic property detail, gated investment review, How It Works, Process, Trust, public Transaction ID lookup/result, List Your Property, FAQs, About, Contact and gated legal routes.
@@ -1145,7 +1145,7 @@ The preview contains no fabricated property/investor/transaction records. It doe
 
 Verification performed:
 - The source/config/layout/route files were fetched back from GitHub and reviewed.
-- GitHub Actions run 49998250014 passed dependency installation, ESLint, optimized production build and TypeScript check on Node 22.18.0 / npm 10.9.3.
+- GitHub Actions run 49998698752 passed dependency installation, ESLint, optimized production build and TypeScript check on Node 22.18.0 / npm 10.9.3.
 - The production build compiled with Next.js 16.5.3, generated the static page output and retained dynamic property, Transaction ID and workspace routes.
 - npm audited 351 packages and reported 0 vulnerabilities. The install emitted a non-blocking deprecation warning for ESLint 9.39.5.
 - Next.js applied the automatic JSX setting during the successful build; the repository tsconfig was updated to react-jsx afterward.
@@ -1195,6 +1195,9 @@ Still outstanding:
 ### Useful recent commits
 
 - ae2ed1ad6ec4d89aaa5bd32f03337aa4a3b6480e — docs: update Renxt README with verified CI status.
+- 450181091b5df14d302d804b7759d4714ce6b3f8 — docs: reconcile Stage 11 decision register CI status.
+- fbdc15b024f7f9e42885e614b2174aa27d466ff2 — docs: update Stage 11 notes with final CI run.
+- 26fb0e3a88b6d49097f902e52174d87fade9ea40 — fix: align TypeScript JSX setting with Next.js.
 - 139e47fa005ea00ff51b634814d049d9d151cf60 — docs: record passing Renxt Stage 11 CI verification.
 - 26fb0e3a88b6d49097f902e52174d87fade9ea40 — fix: align TypeScript JSX setting with Next.js.
 - 91fb38235022b71b6edcb65af2729306efc495e5 — fix: resolve Renxt design tokens in production build.
@@ -1238,7 +1241,7 @@ Still outstanding:
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md. GitHub Actions run 49998250014 passed npm install, lint, production build and TypeScript checking on Node 22.18.0 / Next.js 16.5.3; npm audit reported zero vulnerabilities. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Browser rendering, responsive/device, visual and accessibility QA remain outstanding; package-lock.json still needs to be committed. Next step is Stage 12 QA. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md. GitHub Actions run 49998698752 passed npm install, lint, production build and TypeScript checking on Node 22.18.0 / Next.js 16.5.3; npm audit reported zero vulnerabilities. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Browser rendering, responsive/device, visual and accessibility QA remain outstanding; package-lock.json still needs to be committed. Next step is Stage 12 QA. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
 
 ---
 
