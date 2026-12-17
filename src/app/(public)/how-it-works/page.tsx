@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink, Container, Eyebrow, Notice, PageIntro } from "@/components/ui";
 
 const stages = [
