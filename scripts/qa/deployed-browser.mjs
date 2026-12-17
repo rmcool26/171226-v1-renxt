@@ -57,7 +57,7 @@ function absolute(route) {
   return BASE_URL + route;
 }
 
-async function openPage(context, route) {
+async function openPage(context, route, checkDocument = true) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -75,7 +75,7 @@ async function openPage(context, route) {
       documentWidth: document.documentElement.scrollWidth,
       bodyWidth: document.body ? document.body.scrollWidth : 0,
     }));
-    if (!details.title || details.h1Count < 1) {
+    if (checkDocument && (!details.title || details.h1Count < 1)) {
       result.routeFailures.push({ route, status: response ? response.status() : null, error: "Missing document title or H1", details });
     }
     if (errors.length) result.pageErrors.push({ route, errors });
@@ -104,14 +104,14 @@ async function main() {
       }
     }
 
-    const robotsPage = await openPage(desktop, "/robots.txt");
+    const robotsPage = await openPage(desktop, "/robots.txt", false);
     if (robotsPage) {
       const body = await robotsPage.page.locator("body").innerText();
       record("robots.txt served", robotsPage.response && robotsPage.response.status() === 200, body.slice(0, 180).replace(/\s+/g, " "));
       await robotsPage.page.close();
     } else record("robots.txt served", false, "navigation failed");
 
-    const sitemapPage = await openPage(desktop, "/sitemap.xml");
+    const sitemapPage = await openPage(desktop, "/sitemap.xml", false);
     if (sitemapPage) {
       record("sitemap.xml served", sitemapPage.response && sitemapPage.response.status() === 200, "HTTP " + (sitemapPage.response ? sitemapPage.response.status() : "none"));
       await sitemapPage.page.close();
