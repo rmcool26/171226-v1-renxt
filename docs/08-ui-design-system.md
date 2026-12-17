@@ -698,7 +698,7 @@ These gaps must not be filled with demo values, guesses or generic legal copy.
 
 ### Stage 08 stop point
 
-Foundations and 11 initial Public/Investor frames are saved in the Figma file. A further 27 standalone SVG vector artboards and nine composite SVG atlases (33 grouped screen views) are saved in `design/stage-08/` for public/account, investor, Owner/Agent and Admin/Reviewer workflows, including selected tablet/mobile layouts. The repository therefore contains 36 SVG source files. These SVGs have passed structural read-back checks but have not been imported into Figma or visually inspected in a rendered canvas.
+Foundations and 11 initial Public/Investor frames are saved in the Figma file. A further 27 standalone SVG vector artboards, nine composite route atlases (33 grouped screen views) and three component/workflow state boards (49 specimens) are saved in `design/stage-08/` for public/account, investor, Owner/Agent and Admin/Reviewer workflows. The repository therefore contains 39 SVG source files. These SVGs have passed structural read-back checks but have not been imported into Figma or visually inspected in a rendered canvas.
 
 The Figma Starter plan MCP call limit still prevents further Figma edits. Outstanding work includes remaining route and document-detail coverage, permission/restricted-data variants, per-step wizard validation/upload/confirmation/error states, full component-state coverage, importing the SVG sources into Figma and screen-by-screen rendered visual QA. Do not mark Stage 08 complete or move to Stage 09 until these checks pass.
 
