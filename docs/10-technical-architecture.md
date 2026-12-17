@@ -650,4 +650,4 @@ These are not blockers for a labelled frontend preview, but they are blockers fo
 
 **Stage 10 result:** Complete — technical architecture and build plan saved. No implementation, package installation, API/backend build, external account linking, paid service or deployment was performed.
 
-**Next prompt:** docs/prompts/11_WEBSITE_IMPLEMENTATION.md — verify the exact filename in the prompt pack before starting Stage 11. The existing prompt sequence identifies Stage 11 as Website Implementation; do not create a guessed prompt filename. Stage 11 can be started when the user authorizes implementation.
+**Next prompt:** docs/prompts/11_WEBSITE_IMPLEMENTATION.md — Prompt 11, “Build the Approved Website”. The exact prompt file was verified in the repository. Stage 11 can be started when the user authorizes implementation.
