@@ -1730,4 +1730,4 @@ Do not ask the client to re-answer items already established in conversation: th
 
 **Stage 06 result:** The repository now has the content strategy, page outlines, draft copy, interface microcopy, SEO metadata, reusable content inventory, asset dependencies and a precise list of claims requiring client verification.
 
-**Next prompt:** docs/prompts/07_UX_WIREFRAMES.md (confirm the exact filename in the prompt directory before starting). Do not begin Stage 07 until the client instructs the next stage.
+**Next prompt:** docs/prompts/07_UX_WIREFRAMES.md. Do not begin Stage 07 until the client instructs the next stage.
