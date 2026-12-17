@@ -1,7 +1,7 @@
 # Renxt — Brand Strategy and Positioning
 
 **Stage:** 03 — Brand strategy and positioning  
-**Status:** Provisional strategy prepared; material client approvals outstanding  
+**Status:** Strategic territory and brand line approved by client; business-model and official-name details remain pending  
 **Prepared:** 17 December 2026  
 **Inputs reviewed:** docs/00-project-context.md; docs/02-research-and-competitors.md; docs/prompts/03_BRAND_STRATEGY.md; docs/AGENTS.md  
 **Stage 01 status:** Not completed. No project brief or client answers to the Stage 00 critical questions are on file.
@@ -384,14 +384,9 @@ The following items materially affect brand positioning or public claims:
 | B07 | Rental distribution statement | Quarterly is client-described, not verified. Confirm contractual basis, deductions and records. | Determines income messaging and financial disclosures. |
 | B08 | Recommended brand territory | Approve Territory A — Clarity before commitment — or request a different direction. | Territory approval is the gate before visual identity work. |
 
-### Approval needed before Stage 04
+### Approval state before Stage 04
 
-At minimum, confirm:
-1. Renxt or ReNxt as official brand spelling and intended pronunciation.
-2. Whether Territory A is approved as the strategic direction.
-3. The legal ownership structure and geography, or explicitly state that these are still undecided and authorize identity work to avoid legal/ownership claims.
-
-If legal structure and geography remain undecided, Stage 04 may proceed only with a neutral identity that does not encode a token, trust, direct-title or jurisdiction-specific promise.
+The client instructed: “proceed with recommended and move to stage 4” on 17 December 2026. This is recorded as approval of Territory A — Clarity before commitment — and the strategic line “Know the asset. Understand the interest.” The official spelling/pronunciation, legal structure and operating geography remain unconfirmed. Stage 04 therefore uses Renxt as a working display spelling and a neutral identity that does not encode a token, trust, direct-title or jurisdiction-specific promise.
 
 ---
 
@@ -433,7 +428,7 @@ If legal structure and geography remain undecided, Stage 04 may proceed only wit
 | Visual attributes described without logo, final colours or UI | Complete |
 | Decision items and missing client inputs recorded | Complete |
 
-**Stage result:** A provisional brand strategy has been prepared and is ready for review. The recommended strategic direction is **Clarity before commitment**, expressed as **“Know the asset. Understand the interest.”** It must not be treated as approved until the client confirms the territory and the relevant business facts.
+**Stage result:** The strategic direction **Clarity before commitment** and line **“Know the asset. Understand the interest.”** were approved by the client on 17 December 2026. The strategy remains conditional where it depends on unresolved legal structure, geography, audience, current business status and operational proof.
 
 **Not created:** logo artwork, final colour palette, typography selection, visual identity assets, sitemap, wireframes, website copy or code.
 
