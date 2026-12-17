@@ -294,3 +294,28 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Added preview-mode boundaries, responsive CSS, reduced-motion handling, SEO/private-route metadata, README setup instructions and a GitHub Actions checks workflow. |
 | 17 Dec 2026 | Recorded that local install/build and browser QA could not be verified; added docs/11-implementation-notes.md with implementation coverage and known limitations. |
 | 17 Dec 2026 | GitHub Actions run 49998698752 passed install, lint, production build and type-check on commit 86fb7e12fc855117856e26e675486ea71bcd62d7. Updated implementation notes, README and handoff; browser, visual and accessibility QA remain for Stage 12. |
+
+## 19. Stage 12 QA, accessibility and deployment findings
+
+| ID | Decision / finding | Record | Status |
+|---|---|---|---|
+| Q01 | Deployed staging URL | The project owner supplied https://v1-171226stage.vercel.app/ for deployed QA. Treat it as a staging preview, not the canonical production domain. | Supplied 17 Dec 2026 |
+| Q02 | Automated route QA | Playwright/Chromium tested 52 public, account, investor, owner/agent and admin routes. All returned HTTP 200 with title and H1; no uncaught page errors were recorded. | Passed in run 50001037051 |
+| Q03 | Preview interaction safeguards | Mobile menu Escape/focus behavior passed. Transaction lookup and login did not submit data; the owner wizard did not submit. The tested interactions issued zero POST requests. | Passed in run 50001037051 |
+| Q04 | Responsive baseline | Ten representative pages had no horizontal overflow at 390px. Expanded checks at 320px and 768px and same-origin link crawl were added to the runner. | 390px passed; expanded run 50002419079 pending at report preparation |
+| Q05 | Accessibility contrast | axe reported serious color-contrast issues in small hero/footer/workspace labels across representative public and workspace pages. A correction to #53645a was committed in src/app/globals.css. | Fixed in source; Vercel URL still serves prior colour values |
+| Q06 | QA acceptance logic | The browser QA runner was changed to fail on any axe violation, rather than only critical violations. It also waits for the expected updated CSS to appear on the staging URL before accepting the deployment. | Implemented in scripts/qa/deployed-browser.mjs |
+| Q07 | Visual and anti-slop review | Selected desktop/mobile screenshots were inspected. Targeted generic phrase searches found no hits for the common phrases specified in the audit. No redesign changes were justified by the sample review. | Sample review complete; not a full Figma comparison |
+| Q08 | SEO baseline | robots.txt and sitemap.xml returned HTTP 200. The sitemap depends on the approved NEXT_PUBLIC_SITE_URL; canonical domain, complete sitemap contents, Open Graph, structured data and full performance review remain outstanding. | Partial |
+| Q09 | Privacy/security boundary | Tested preview interactions issued no POST requests. Targeted code searches found no local/session storage, fetch/axios submission path or common analytics SDK references. | Targeted checks only; not a penetration test |
+| W12 | Stage 12 result | QA evidence, issue log and remaining blockers are recorded in docs/11-qa-and-test-report.md. The staging URL still serves old contrast values despite the source fix, and manual keyboard/screen-reader/zoom, full SEO and performance checks remain open. | Partially delivered — do not sign off production readiness |
+
+### Stage 12 change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Added a deployed Playwright/Chromium QA workflow and checked 52 deployed routes, representative preview interactions, 390px mobile behavior and axe accessibility. |
+| 17 Dec 2026 | Identified serious colour-contrast findings in small muted labels. Committed darker secondary colours to the source; the supplied Vercel URL continued to serve previous values during the no-cache deployment check. |
+| 17 Dec 2026 | Tightened the test runner to fail on any axe violation; added 320px/768px responsive checks, internal-link crawling and a check for the expected deployed CSS. |
+| 17 Dec 2026 | Created docs/11-qa-and-test-report.md and updated the implementation notes/README with the deployed QA status and blockers. |
+
