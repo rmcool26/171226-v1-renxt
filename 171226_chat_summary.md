@@ -291,7 +291,9 @@ The repository's numbered stages are:
 | 04 — Visual identity | Complete | Logo system, colour tokens, guidelines and vector assets created. |
 | 05 — Sitemap and UX architecture | Complete, Revision 2 | First informational-only version was corrected and rewritten for the full marketplace and role-based frontend scope. |
 | 06 — Content strategy and copy | Complete as a draft | Public pages, investor, owner/agent and admin portal copy, UI microcopy, SEO metadata and client-input inventory created. Legal/financial copy is not launch-ready. |
-| 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |\n| 08 — High-fidelity UI and design system | **Next; not started** | Exact prompt: docs/prompts/08_UI_DESIGN_SYSTEM.md. |\n| 09–13 | Not started | Do not begin until the user requests the relevant stage. |
+| 07 — UX wireframes | Complete | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, states, responsive rules and accessibility requirements saved. |
+| 08 — High-fidelity UI and design system | **Next; not started** | Exact prompt: docs/prompts/08_UI_DESIGN_SYSTEM.md. |
+| 09–13 | Not started | Do not begin until the user requests the relevant stage. |
 | 08–13 | Not started | Do not begin until the user requests the relevant stage. |
 
 ### Stage 01 remains outstanding
@@ -637,7 +639,9 @@ A new AI must keep these categories separate.
 - Brand Territory A — Clarity before commitment — is approved.
 - Brand line “Know the asset. Understand the interest.” is approved.
 - The Stage 05 Revision 2 architecture is the current source of truth.
-- Stage 06 is complete as a draft content system.\n- Stage 07 UX wireframes are complete.\n- Stage 08 is next but has not been started; wait for explicit user instruction.
+- Stage 06 is complete as a draft content system.
+- Stage 07 UX wireframes are complete.
+- Stage 08 is next but has not been started; wait for explicit user instruction.
 - The user now wants this handoff file before the next stage.
 
 ## 7.2 Important unknowns — do not guess
@@ -972,7 +976,9 @@ The user has not yet authorised Stage 08. Stop after this handoff update and wai
 | Stage 05 sitemap / UX architecture (Revision 2) | docs/05-sitemap-and-ux-architecture.md |
 | Stage 06 content strategy and copy | docs/06-content-strategy-and-copy.md |
 | Running decisions and assumptions | docs/decisions-and-assumptions.md |
-| Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |\n| Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |\n| Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
+| Stage 07 prompt | docs/prompts/07_UX_WIREFRAMES.md |
+| Stage 07 wireframes | docs/07-ux-wireframes-and-states.md |
+| Stage 08 prompt | docs/prompts/08_UI_DESIGN_SYSTEM.md |
 | This handoff summary | 171226_chat_summary.md |
 
 ### Useful recent commits before this handoff file
