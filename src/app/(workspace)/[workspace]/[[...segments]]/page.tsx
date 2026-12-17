@@ -189,7 +189,7 @@ export default async function WorkspaceRoute({
   const workspace = rawWorkspace as Workspace;
   const path = [workspace, ...segments].join("/");
   const route = titles[path];
-  if (!route && !(workspace === "owner" && path === "owner/properties/new") && !path.startsWith("admin/owners/") && !path.startsWith("admin/spvs/") && !path.startsWith("admin/properties/") && !path.startsWith("admin/users/") && !path.startsWith("admin/tokens/") && !path.startsWith("portfolio/investments/")) notFound();
+  if (!route && !(workspace === "owner" && path === "owner/properties/new") && path !== "owner/properties" && !path.startsWith("owner/properties/") && !path.startsWith("admin/owners/") && !path.startsWith("admin/spvs/") && !path.startsWith("admin/properties/") && !path.startsWith("admin/users/") && !path.startsWith("admin/tokens/") && !path.startsWith("portfolio/investments/")) notFound();
 
   if (workspace === "owner" && path === "owner/properties/new") {
     return (
