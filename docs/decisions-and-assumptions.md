@@ -246,3 +246,24 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 |---|---|
 | 17 Dec 2026 | Created the Stage 09 motion and interaction specification from the approved brand, UX, design-system and state inventories. |
 | 17 Dec 2026 | Recorded the shared motion scale, 19 interaction patterns, reduced-motion behavior and the no-optimistic-success rule for high-consequence actions. |
+
+
+## 17. Stage 10 technical architecture and build decisions
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| T01 | Current repository architecture | Live main branch inspection found no application framework, package manifest, lockfile, route tree, TypeScript configuration or deployment setup. Existing documentation, brand assets and design sources are to be preserved. | Verified 17 Dec 2026; recorded in docs/10-technical-architecture.md |
+| T02 | Frontend stack recommendation | Use one Next.js App Router application with React, TypeScript, npm and custom CSS tokens/CSS Modules. Separate public, account, investor, owner/agent and admin route layouts. | Recommended for Stage 11; no implementation or approval-sensitive installation performed |
+| T03 | Styling/dependency restraint | Reuse public/brand/renxt-tokens.css, approved SVG logo assets and Stage 08 visual references. Prefer native CSS motion, native forms and small custom components; no Tailwind, UI kit, animation library, CMS or global-state library is required initially. | Recommended |
+| T04 | Frontend-only data boundary | Use local component state only for preview interactions. No real APIs, backend, database, authentication, file storage, payment, wallet, KYC or blockchain integration is in scope. No fabricated property/investor/transaction fixtures. | Required scope boundary |
+| T05 | Preview-mode truthfulness | Role workspaces may be navigable for a client demonstration, but must be labelled preview-only. Login, upload, listing submission, admin decisions, investment and transaction lookup must not claim a real successful outcome. | Required UX guardrail |
+| T06 | Hosting and commercial plan | Vercel Pro is the preferred managed Next.js route if the client approves a commercial deployment and cost. Vercel Hobby is restricted to non-commercial personal use. Pricing was checked on 17 Dec 2026: Pro is listed at US$20/month with monthly usage credit; taxes and excess usage may apply. | Recommendation only; no account or paid plan created |
+| W10 | Stage 10 result | Technical architecture and build plan complete in docs/10-technical-architecture.md. Includes stack trade-offs, folder/route/component model, frontend data boundaries, SEO/accessibility/privacy, hosting cost, proposed dependencies and two-day implementation priorities. No application code or services were created. | Complete — plan only |
+
+### Stage 10 change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Inspected the live repository, confirmed no application framework/package setup and documented the Next.js App Router frontend recommendation. |
+| 17 Dec 2026 | Added route, component, view-model, preview-mode, SEO, accessibility, privacy, hosting/cost and implementation milestone guidance. |
+| 17 Dec 2026 | Verified the exact Stage 11 prompt file: docs/prompts/11_WEBSITE_IMPLEMENTATION.md. |
