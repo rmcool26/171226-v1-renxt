@@ -5,7 +5,7 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Staging URL:** https://v1-171226stage.vercel.app/  
-**Latest QA automation source commit:** `33c295a76816366dca55b84b35763b23140fef7e`  
+**QA runner commit:** `33c295a76816366dca55b84b35763b23140fef7e`  
 **Result:** **Partial — route, interaction and baseline responsive checks pass; deployed contrast fix is not live; manual and production-readiness checks remain open.**
 
 ---
@@ -31,7 +31,7 @@ The project is not a production investment service. Authentication, property dat
 | First completed deployed browser run | [Run 50001037051](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001037051) |
 | Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
 | Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
-| Stabilized full re-run | [Run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276) — running after the test wait/catch correction |
+| Stabilized full run | [Run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276) — completed; route, layout, link and preview interactions passed; strict axe failed on six serious contrast findings |
 | Screenshot and JSON evidence | GitHub Actions artifact: [renxt-deployed-browser-qa](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001480029/artifacts/17090149917) |
 
 The workflow and browser test are saved as:
@@ -53,7 +53,7 @@ The checked route inventory:
 - Owner/agent: `/owner`, `/owner/dashboard`, `/owner/properties`, `/owner/properties/new`, `/owner/profile`, `/owner/verification`, `/owner/documents`, `/owner/activity`, `/owner/settings`.
 - Admin: `/admin`, `/admin/dashboard`, `/admin/reviews/properties`, `/admin/reviews/tokens`, `/admin/reviews/spvs`, `/admin/owners`, `/admin/spvs`, `/admin/properties`, `/admin/users`, `/admin/roles`, `/admin/tokens`, `/admin/distributions`, `/admin/settings`, `/admin/properties/QA-ONLY-NOT-A-RECORD`.
 
-The first complete browser suite reported:
+The stabilized deployed browser suite (run 50003313276) reported:
 
 | Check | Result |
 |---|---:|
@@ -71,7 +71,7 @@ The first complete browser suite reported:
 | Property submission control remains disabled | Passed |
 | POST requests from tested preview interactions | 0 |
 
-The expanded test also checked selected routes at 320px and 768px, plus same-origin links gathered from representative public and workspace pages. All five 320px routes and all five 768px routes passed without horizontal overflow; all 38 unique same-origin links sampled resolved. Run 50002419079 then stopped at the Transaction ID form because the test attempted to read its client-side status before hydration completed. The runner now waits for network idle, allows the form to hydrate and handles interaction failures without aborting the rest of the report. The stabilized rerun is 50003313276.
+The expanded tests checked selected routes at 320px and 768px, plus same-origin links gathered from representative public and workspace pages. All five 320px routes and all five 768px routes passed without horizontal overflow; all 38 unique same-origin links sampled resolved. The earlier run 50002419079 stopped at a client-side status wait before the form had hydrated. The runner's wait/catch was corrected, and stabilized run 50003313276 completed all checks.
 
 The route checks establish HTTP availability and basic page structure; they do not prove that every possible link, control, browser, device or real account journey works.
 
@@ -98,7 +98,7 @@ The route checks establish HTTP availability and basic page structure; they do n
 
 ### Automated audit
 
-axe-core was run on seven representative routes:
+The stabilized axe-core scan was run on seven representative routes in [run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276):
 
 `/`, `/properties`, `/verify-transaction`, `/list-your-property`, `/login`, `/owner/properties/new`, `/admin/dashboard`.
 
@@ -137,7 +137,7 @@ The deployed URL did not yet serve those values during run 50001948339. After wa
 | `.site-footer__small` | `rgb(120, 134, 125)` / `#78867d` | `#53645a` |
 | `.footer-label` | `rgb(130, 144, 134)` / `#829086` | `#53645a` |
 
-**Status:** fixed in GitHub source; not deployed/verified at the supplied Vercel URL. The hosted contrast findings remain open until the latest source is deployed and axe returns zero violations.
+**Status:** fixed in GitHub source; not deployed/verified at the supplied Vercel URL. The completed strict scan found six serious `color-contrast` violations (13 homepage nodes, 7 marketplace, 7 transaction lookup, 7 listing entry and 2 each in owner/admin workspaces; login had zero). The hosted contrast findings remain open until the latest source is deployed and axe returns zero violations.
 
 ### Manual accessibility not completed
 
