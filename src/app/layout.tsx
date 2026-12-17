@@ -9,10 +9,6 @@ export const metadata: Metadata = {
   description:
     "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
   applicationName: "Renxt",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export const viewport: Viewport = {
