@@ -1011,12 +1011,12 @@ Because the Figma Starter MCP call cap remained active, 27 additional standalone
 - Investor transactions, distributions and documents — desktop.
 
 **Additional grouped SVG atlas views — 18 screens across six files**
-- Register, Forgot password, Verify account and Account type.
-- Owner wizard Steps 1, 3, 4, 5 and 7 (Steps 2 and 6 remain standalone artboards; all seven core steps now have a visual example).
-- Investor Portfolio signed-out gate and Investor Settings.
-- Owner Profile and Verification.
-- Admin Settings and User Detail.
-- Mobile Property Detail, Investment Review, Owner changes-requested status and Investor records (transactions/distributions/documents).
+- [Account states atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/account-states-atlas.svg): Register, Forgot password, Verify account and Account type.
+- [Owner wizard steps atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-wizard-steps-atlas.svg): Steps 1, 3, 4, 5 and 7; Steps 2 and 6 remain as standalone artboards. All seven core step layouts now have a visual example.
+- [Investor gate and settings atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/investor-gate-settings-atlas.svg): signed-out Portfolio gate and Investor Settings.
+- [Owner profile and verification atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/owner-profile-verification-atlas.svg): Owner Profile and Verification.
+- [Admin settings and user detail atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/admin-settings-user-detail-atlas.svg): Admin Settings and User Detail.
+- [Mobile responsive atlas](https://github.com/rmcool26/171226-v1-renxt/blob/main/design/stage-08/mobile-responsive-atlas.svg): Property Detail, Investment Review, Owner changes-requested status and Investor records (transactions/distributions/documents).
 
 All 27 standalone SVG files were fetched from GitHub and passed structural checks: valid SVG root/closing tags, balanced element nesting and explicit viewport dimensions. The six new composite atlas SVGs were also fetched and checked for valid roots, explicit dimensions, balanced XML nesting and no image/foreignObject flattening. This is not a rendered visual QA pass.
 
@@ -1085,6 +1085,10 @@ Do not start Stage09 or later. Finish the authorised Stage08 work first.
 
 ### Useful recent commits
 
+- d6d330493454d06989c8105307d67b44064de5ff — docs: update Renxt Stage 08 handoff with six supplemental SVG atlases.
+- 1348e62bf27e2c07f255d5d90c84d419d18abf0e — docs: record six Stage 08 SVG atlases and 18 grouped views.
+- f821b4119f065de0fed41bf64b639993d9af0bf7 — docs: update Stage 08 coverage and remaining screen checklist.
+- eb58af0d71be2ce9d02c580083a16d28cc3b25ef — docs: index Stage 08 supplemental SVG atlases.
 - 3edd5efb4bc72662c1dc9fd2fde9bc15f2106e81 — design: add Stage 08 account wizard and role portal screen atlases.
 - b41f923c94fc99573f6b85958088ccd0729505fc — docs: update Renxt handoff with Stage 08 vector artboards.
 - 926b22548f99b51c48f28e61c149ef6d58bdc60d — docs: record Renxt Stage 08 vector design delivery.
