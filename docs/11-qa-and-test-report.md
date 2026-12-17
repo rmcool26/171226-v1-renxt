@@ -32,7 +32,7 @@ The project is not a production investment service. Authentication, property dat
 | Contrast retest / deployment check | [Run 50001948339](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001948339) |
 | Expanded responsive/link/strict axe run | [Run 50002419079](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419079) — partial results passed; run stopped at the transaction form due to a client-hydration timing issue in the test runner |
 | Stabilized full run | [Run 50003313276](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276) — completed; route, layout, link and preview interactions passed; strict axe failed on six serious contrast findings |
-| Screenshot and JSON evidence | GitHub Actions artifact: [renxt-deployed-browser-qa](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001480029/artifacts/17090149917) |
+| Latest screenshots and JSON evidence | [QA artifact — screenshots + qa-report.json](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50003313276/artifacts/17091718260) |
 
 The workflow and browser test are saved as:
 
@@ -102,7 +102,7 @@ The stabilized axe-core scan was run on seven representative routes in [run 5000
 
 `/`, `/properties`, `/verify-transaction`, `/list-your-property`, `/login`, `/owner/properties/new`, `/admin/dashboard`.
 
-The first scan reported a serious `color-contrast` violation:
+The completed strict scan reported one serious `color-contrast` violation on six of the seven audited routes (login had no violations):
 
 | Page | Affected nodes reported |
 |---|---:|
@@ -230,7 +230,7 @@ This was a targeted source/runtime check, not a professional penetration test, d
 | Mobile menu Escape and focus return | Passed |
 | No unintended POST requests from tested preview forms | Passed |
 | Screenshot capture and visual sample review | Passed; not a full Figma comparison |
-| Automated axe scan | Serious contrast issue found on hosted version; source fix committed but not live |
+| Strict axe scan | 6 serious color-contrast violations across 6 audited pages; 0 critical; login passed |
 | Tablet and 320px checks | Passed on five selected routes at each of 320px and 768px in run 50002419079 |
 | Full keyboard and screen-reader audit | Not tested |
 | SEO/canonical/OG/performance audit | Partial / not tested |
