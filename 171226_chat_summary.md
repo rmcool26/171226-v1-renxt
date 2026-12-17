@@ -6,10 +6,11 @@
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
+**Stage 11 CI-verified source commit:** ee4358ec555cd14207445274661ce311dcaefcb8  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend source implemented, build/browser verification pending; Stage 12 QA is next.  
+**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend implemented and CI install/lint/build/type-check passed; browser/accessibility QA pending; Stage 12 QA is next.  
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -73,7 +74,7 @@ The user follows a staged prompt-pack workflow in the repository. Do only the st
 - Report exact files, decisions, assumptions, blockers and checks.
 - Stop and wait. Do not start the next stage automatically.
 
-Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source has been committed, but build/browser verification is pending. Stage 12 QA is next.
+Stage 08 remains partially delivered; Figma import and rendered visual QA are deferred. The user instructed the project to proceed despite the Figma MCP seven-day limit. Stage 09 and Stage 10 are complete. Stage 11 frontend source is committed and CI install/lint/build/type-check passed; browser, visual and accessibility QA are pending. Stage 12 QA is next.
 
 ---
 
@@ -297,7 +298,7 @@ The repository's numbered stages are:
 | 08 — High-fidelity UI and design system | **Partially delivered; deferred** | Figma foundations and 11 Public/Investor frames plus 39 SVG source files are saved. Figma import and rendered visual QA remain open in docs/08-ui-design-system.md. |
 | 09 — Motion and interactions | **Complete (specification only)** | docs/09-motion-specification.md; 19 interaction patterns, motion tokens and reduced-motion rules. No code was implemented. |
 | 10 — Technical architecture | **Complete (plan only)** | docs/10-technical-architecture.md; recommends Next.js App Router, React, TypeScript and custom CSS tokens; defines frontend routes/components, preview behavior, hosting/cost and implementation milestones. No code/packages/deployment. |
-| 11 — Website implementation | **Partially delivered — verification pending** | Next.js/React/TypeScript frontend scaffold, public marketplace journey, account entry, investor/owner/admin preview workspaces, local wizard/lookup interactions, responsive styles and setup notes committed. Build, browser and accessibility verification remain outstanding in docs/11-implementation-notes.md. |
+| 11 — Website implementation | **Partially delivered — CI verified** | Next.js/React/TypeScript frontend, public marketplace, account entry, investor/owner/admin preview workspaces and local wizard/lookup interactions committed. GitHub Actions install/lint/production build/type-check passed (run 49998250014). Browser, visual, accessibility and end-to-end QA remain outstanding in docs/11-implementation-notes.md. |
 | 12 — QA and anti-AI-slop audit | **Next; not started** | Requires npm install, production build and browser rendering, then accessibility/SEO/performance and content review. |
 | 13 — Client handoff and launch readiness | Not started | Requires verified implementation, approved client data/legal copy and launch approval. |
 
@@ -646,7 +647,7 @@ A new AI must keep these categories separate.
 - The Stage 05 Revision 2 architecture is the current source of truth.
 - Stage 06 is complete as a draft content system.
 - Stage 07 UX wireframes are complete.
-- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 frontend implementation is partially delivered with build/browser verification pending. Stage 12 QA is next.
+- Stage 08 is partially delivered; its Figma import and rendered visual QA are deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 frontend implementation is partially delivered with CI build checks passed. Browser, visual and accessibility QA remain pending; Stage 12 QA is next.
 - The user now wants this handoff file before the next stage.
 
 ## 7.2 Important unknowns — do not guess
@@ -1131,7 +1132,7 @@ Vercel Pro is the recommended managed deployment route only with client approval
 **Implementation notes:** docs/11-implementation-notes.md  
 **Code:** Next.js App Router source under src/ with package.json and root configuration  
 **Decision register:** docs/decisions-and-assumptions.md (I01–I10 and W11)  
-**Status:** Frontend source is committed. Build, browser, responsive and accessibility verification remain uncompleted; do not describe it as production-ready.
+**Status:** Frontend source is committed. GitHub Actions install, lint, production build and TypeScript checks passed in run 49998250014 on commit ee4358ec555cd14207445274661ce311dcaefcb8. Browser, rendered visual, device-responsive, accessibility and end-to-end interaction QA remain outstanding; do not describe it as production-ready.
 
 Implemented:
 - Public home, marketplace, dynamic property detail, gated investment review, How It Works, Process, Trust, public Transaction ID lookup/result, List Your Property, FAQs, About, Contact and gated legal routes.
@@ -1142,13 +1143,20 @@ Implemented:
 
 The preview contains no fabricated property/investor/transaction records. It does not connect authentication, live inventory, uploads, approvals, payment, wallet, KYC, a database, APIs or blockchain. The owner wizard stores values only in local component state and cannot save or submit; file selection does not upload. Transaction ID lookup does not call a service or claim a record is found.
 
-Verification limitation:
+Verification performed:
 - The source/config/layout/route files were fetched back from GitHub and reviewed.
-- The local environment could not resolve github.com, so no repository clone or local browser build was possible.
-- GitHub returned no Actions run or commit status for the new check workflow at the time of read-back.
-- No npm install, lockfile generation, lint, type-check, production build, browser render, visual screenshot, keyboard walkthrough, screen-reader test or deployment is claimed.
+- GitHub Actions run 49998250014 passed dependency installation, ESLint, optimized production build and TypeScript check on Node 22.18.0 / npm 10.9.3.
+- The production build compiled with Next.js 16.5.3, generated the static page output and retained dynamic property, Transaction ID and workspace routes.
+- npm audited 351 packages and reported 0 vulnerabilities. The install emitted a non-blocking deprecation warning for ESLint 9.39.5.
+- Next.js applied the automatic JSX setting during the successful build; the repository tsconfig was updated to react-jsx afterward.
 
-**Next stage:** Stage 12 — QA and Anti-AI-Slop Audit. Before starting it, run npm install (and commit package-lock.json), then run lint/typecheck/build and browser-test the public and workspace journeys. Stage 08 Figma import/rendered review remains deferred until Figma MCP access resets or an agreed design QA pass.
+Still outstanding:
+- The local environment could not resolve github.com, so no local browser session or screenshot review was possible.
+- No browser route smoke test, visual screenshot, device/viewport walk-through, keyboard walkthrough, screen-reader audit, accessibility scan, performance test or SEO crawl has been completed.
+- package-lock.json has not yet been committed; npm install in CI generated the lockfile only in the ephemeral runner.
+- No deployment, domain, real-data integration or backend service is connected.
+
+**Next stage:** Stage 12 — QA and Anti-AI-Slop Audit. Before starting it, generate and commit package-lock.json; then browser-test the public, account and workspace routes; inspect desktop/tablet/mobile rendering; run keyboard, screen-reader and accessibility checks; review SEO and copy; fix defects and record results. The install/lint/build/type-check baseline is already passing in CI. Stage 08 Figma import/rendered review remains deferred until Figma MCP access resets or an agreed design QA pass.
 
 ---
 
@@ -1186,6 +1194,11 @@ Verification limitation:
 
 ### Useful recent commits
 
+- ae2ed1ad6ec4d89aaa5bd32f03337aa4a3b6480e — docs: update Renxt README with verified CI status.
+- 139e47fa005ea00ff51b634814d049d9d151cf60 — docs: record passing Renxt Stage 11 CI verification.
+- 26fb0e3a88b6d49097f902e52174d87fade9ea40 — fix: align TypeScript JSX setting with Next.js.
+- 91fb38235022b71b6edcb65af2729306efc495e5 — fix: resolve Renxt design tokens in production build.
+- ee4358ec555cd14207445274661ce311dcaefcb8 — feat: direct investor workspace overview to signed-in preview area.
 - 14c19ceb23f9025dea6d10df8dd252af9ef1a263 — docs: fix Markdown code formatting in README.
 - 1ff3a96042fcb5ee367393b2e3b25ed87cd722f8 — docs: fix Markdown code formatting in Stage 11 implementation notes.
 - f541b56cc7f814f9f0ef51144ac47f163c890bb5 — docs: update Renxt handoff after Stage 11 implementation.
@@ -1225,7 +1238,7 @@ Verification limitation:
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 now has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces, local owner wizard and preview-only form behavior. Read docs/11-implementation-notes.md. No real data, authentication, uploads, approvals, payment, investment or transaction lookup is connected. Build/lint/type-check/browser/visual/accessibility verification has NOT passed or been run; GitHub returned no CI run/status and the environment could not clone github.com. Next step is Stage 12 QA: first run npm install and commit package-lock.json, then lint/typecheck/build and full browser checks. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
+> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md. GitHub Actions run 49998250014 passed npm install, lint, production build and TypeScript checking on Node 22.18.0 / Next.js 16.5.3; npm audit reported zero vulnerabilities. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Browser rendering, responsive/device, visual and accessibility QA remain outstanding; package-lock.json still needs to be committed. Next step is Stage 12 QA. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
 
 ---
 
