@@ -1,7 +1,7 @@
 # Renxt — Stage 11 Implementation Notes
 
 **Stage:** 11 — Website implementation  
-**Status:** **Implementation source committed; build and browser verification pending**  
+**Status:** **Implementation and CI verified; deployed browser QA partially complete — see docs/11-qa-and-test-report.md**  
 **Prepared:** 17 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** main  
@@ -157,27 +157,31 @@ Optional environment variable:
 
 ### Performed
 
-- Read the current repository instructions and the Stage 05–10 product, UX, design and architecture sources.
-- Confirmed the repository initially had no frontend framework or package setup.
+- Read the repository instructions and Stage 05–10 product, UX, design and architecture sources.
 - Committed the application scaffold and route/component source directly to GitHub main.
-- Fetched the important root configuration, layout, public route, dynamic route, preview form, workspace route, navigation and SEO files back from GitHub to confirm the saved content.
-- Checked the source route map against the Stage 05 public, account, investor, owner/agent and admin route inventory.
-- Corrected the overlapping workspace-root route and dynamic owner property detail/edit/history route guard. `/owner` and `/admin` open their workspace previews; `/portfolio` shows an investor sign-in gate and `/portfolio/overview` opens the preview workspace.
-- Added a GitHub Actions workflow at `.github/workflows/frontend-checks.yml` to run install, lint, production build and TypeScript checks on Node 22.18.0.
-- Corrected the CSS token import to resolve the existing `public/brand/renxt-tokens.css` file during the Next.js/Turbopack build.
-- Updated `tsconfig.json` to the `react-jsx` setting applied automatically by Next.js 16.5.3 during the successful build.
-- GitHub Actions [run 49998698752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/49998698752) on commit `86fb7e12fc855117856e26e675486ea71bcd62d7` completed successfully: `npm install`, `npm run lint`, `npm run build` and `npm run typecheck`. The build used Next.js 16.5.3 and generated the static route output plus dynamic property, transaction and workspace routes. The dependency audit reported 0 vulnerabilities.
+- Confirmed the public, account, investor, owner/agent and admin routes against the Stage 05 route inventory.
+- GitHub Actions [run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999) passed install, lint, production build and TypeScript checks on the contrast-fix commit. The later source check [run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113) also passed.
+- Added the deployed-browser QA workflow at \` .github/workflows/deployed-browser-qa.yml\` and test runner at \`scripts/qa/deployed-browser.mjs\`.
+- The deployed browser suite requested 52 routes from the Vercel preview. All returned HTTP 200 with a document title and H1; no uncaught page errors were recorded.
+- Ten representative pages passed the 390px viewport overflow check. The mobile menu opened, closed with Escape and restored focus to its trigger.
+- The tested transaction lookup, login and seven-step owner wizard stayed in preview mode; the forms generated no POST requests and the final property submission remained disabled.
+- \`robots.txt\` and \`sitemap.xml\` returned HTTP 200.
+- Selected desktop/mobile screenshots were captured and inspected. The editorial layout remained consistent in the sampled homepage, marketplace, owner wizard and admin workspace.
+- Targeted content searches found none of the common generic phrases listed in the Stage 12 prompt. Source searches found no local/session storage, fetch/axios submission code or common analytics SDK references in the checked terms.
+- Added \`docs/11-qa-and-test-report.md\` with the route inventory, measured results, issue log, anti-slop review and blockers.
 
-### Not verified
+### Findings still open
 
-- A local clone/browser session was not available in this environment. The repository was built and type-checked by GitHub Actions, not by a local browser run.
-- No browser rendering or visual screenshot review has been completed.
-- No automated accessibility audit, screen-reader test, keyboard walkthrough, device test, performance test or SEO crawl has been run.
-- No `package-lock.json` has been committed yet. The successful workflow used `npm install`, which generated its lockfile only within the ephemeral runner.
-- The successful install emitted a non-blocking deprecation warning for ESLint 9.39.5; the lint check still passed.
-- No public deployment, domain, hosting account, API or live service has been connected.
+- The hosted Vercel URL still returns old muted-text CSS colours even though the correction to \`#53645a\` is committed in the repository. Run 50001948339 waited 180 seconds and measured the previous values. A current Vercel deployment from the latest \`main\` commit is required before the contrast fix can be accepted.
+- The initial axe scan reported serious \`color-contrast\` violations across the homepage, properties, transaction lookup, listing entry and owner/admin workspace screens. The source colour correction is committed; deployed verification has not passed yet.
+- The QA runner was tightened so any axe violation fails the accessibility check. It now checks 320px and 768px viewports and representative same-origin links in addition to 390px mobile. The expanded run is recorded in docs/11-qa-and-test-report.md and its GitHub Actions link.
+- Full keyboard walkthrough, screen-reader validation, zoom/reflow, complete form-error state audit, broad browser/device matrix and measured performance audit have not been completed.
+- Canonical-domain/SEO review remains partial. \`robots.txt\` and \`sitemap.xml\` respond, but sitemap URLs depend on the client-approved \`NEXT_PUBLIC_SITE_URL\`; Open Graph, structured data and route-by-route canonical metadata have not been fully audited.
+- No \`package-lock.json\` has been committed. CI uses \`npm install\`, so a deterministic dependency lock remains an open handoff item.
+- Inter font files remain unbundled. Include the properly licensed Inter family and licence notice before production handoff.
+- No legal approval, live property inventory, account service, file storage, review service, payment/investment service or authoritative Transaction ID source is connected. These are outside the current frontend-only implementation scope and remain production-launch blockers.
 
-**Implementation status:** Application source, preview route structure and CI install/lint/production-build/type-check are verified. Browser/device, visual, accessibility and end-to-end preview review remain for Stage 12. Do not describe the preview as production-ready.
+**Implementation status:** Source implementation and build/type/lint checks are verified. Deployed route and preview-interaction checks are positive. Stage 12 remains partial because the current Vercel deployment has not picked up the source contrast fix and manual accessibility/SEO/performance reviews remain open. Do not describe the preview as production-ready.
 
 ---
 
