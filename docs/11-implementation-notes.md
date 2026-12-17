@@ -161,7 +161,7 @@ Optional environment variable:
 - Committed the application scaffold and route/component source directly to GitHub main.
 - Confirmed the public, account, investor, owner/agent and admin routes against the Stage 05 route inventory.
 - GitHub Actions [run 50001479999](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50001479999) passed install, lint, production build and TypeScript checks on the contrast-fix commit. The later source check [run 50002419113](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50002419113) also passed.
-- Added the deployed-browser QA workflow at \` .github/workflows/deployed-browser-qa.yml\` and test runner at \`scripts/qa/deployed-browser.mjs\`.
+- Added the deployed-browser QA workflow at \`.github/workflows/deployed-browser-qa.yml\` and test runner at \`scripts/qa/deployed-browser.mjs\`.
 - The deployed browser suite requested 52 routes from the Vercel preview. All returned HTTP 200 with a document title and H1; no uncaught page errors were recorded.
 - Ten representative pages passed the 390px viewport overflow check. The mobile menu opened, closed with Escape and restored focus to its trigger.
 - The tested transaction lookup, login and seven-step owner wizard stayed in preview mode; the forms generated no POST requests and the final property submission remained disabled.
@@ -211,7 +211,7 @@ Optional environment variable:
 | Responsive layouts and reduced-motion baseline added. | Implemented in source; rendered/browser QA outstanding |
 | SEO/private-route boundaries included. | Implemented in source; domain/content-dependent details pending |
 | Install/lint/type-check/production build passed. | **Passed in GitHub Actions run 49998698752** |
-| Browser and accessibility checks passed. | Not run — Stage 12 required |
+| Deployed route and preview-interaction checks passed. | 52 routes returned HTTP 200; selected responsive and preview safeguards passed. Serious hosted contrast findings remain open. |
 | Production integrations or deployment available. | No; outside frontend preview scope |
 
-**Stage 11 result:** **Partially delivered — implementation source committed and CI build checks passed; browser and accessibility verification pending.** Do not describe the preview as production-ready. Stage 12 QA is still required.
+**Stage 11 result:** **Implementation source committed and CI build checks passed. Stage 12 deployed browser checks have been run, but accessibility and manual QA remain partially open.** Do not describe the preview as production-ready. Stage 12 QA is still required.
