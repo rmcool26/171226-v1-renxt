@@ -33,7 +33,8 @@ export default async function PropertyDetailPage({
         <SectionTitle title="Before an investment can be reviewed">
           <p>The legal interest, registered title holder, offer terms, eligibility, fees, risks and exit conditions must be confirmed and presented with the approved property documents.</p>
         </SectionTitle>
-        <div style={{ marginTop: 24 }}>
+        <div className="button-row" style={{ marginTop: 24 }}>
+          <ButtonLink href={"/properties/" + encodeURIComponent(propertySlug) + "/invest"}>Preview investment review</ButtonLink>
           <ButtonLink href="/properties" variant="secondary">Back to properties</ButtonLink>
         </div>
       </section>
