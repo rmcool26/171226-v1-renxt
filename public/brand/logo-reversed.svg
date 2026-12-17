@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="84" viewBox="0 0 330 84" role="img" aria-labelledby="title desc">
+  <title id="title">Renxt reversed logo</title><desc id="desc">Light Renxt symbol and wordmark for dark backgrounds.</desc>
+  <g transform="translate(4 10)">
+    <path d="M13 52V12H32.5C43.2 12 49 18.1 49 26.7C49 35.1 43.2 41 32.5 41H13" fill="none" stroke="#F5F3EC" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M31 41L50 52" fill="none" stroke="#C58A6C" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+  <text x="88" y="62" font-family="Inter Display, Inter, Arial, sans-serif" font-size="54" font-weight="650" letter-spacing="-2.8" fill="#F5F3EC">Renxt</text>
+</svg>
