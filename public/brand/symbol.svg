@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">Renxt symbol</title><desc id="desc">Open geometric R mark.</desc>
+  <path d="M13 52V12H32.5C43.2 12 49 18.1 49 26.7C49 35.1 43.2 41 32.5 41H13" fill="none" stroke="#244B40" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M31 41L50 52" fill="none" stroke="#82442F" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
