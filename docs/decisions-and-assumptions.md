@@ -267,3 +267,29 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | 17 Dec 2026 | Inspected the live repository, confirmed no application framework/package setup and documented the Next.js App Router frontend recommendation. |
 | 17 Dec 2026 | Added route, component, view-model, preview-mode, SEO, accessibility, privacy, hosting/cost and implementation milestone guidance. |
 | 17 Dec 2026 | Verified the exact Stage 11 prompt file: docs/prompts/11_WEBSITE_IMPLEMENTATION.md. |
+
+
+## 18. Stage 11 frontend implementation decisions
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| I01 | Application foundation | Created the first Next.js App Router, React and TypeScript application using custom CSS and the existing Renxt brand tokens. The existing docs/, public/brand/ and design/ source files are preserved. | Implemented in the repository |
+| I02 | Public preview boundary | Public pages, property detail and investment templates are navigable, but no real property inventory, pricing, valuation, returns, fees, legal terms or property photography is fabricated. | Required preview constraint |
+| I03 | Workspace coverage | Investor, owner/agent and Renxt admin route shells and page templates are implemented. Workspace links are visual preview navigation only and are not authentication or authorization. | Implemented in the repository |
+| I04 | Owner wizard | Added a seven-step, locally interactive property wizard using provisional Stage 06 candidate fields. It does not autosave, upload, submit or assert unapproved validation rules. | Implemented as preview only |
+| I05 | Transaction lookup | Added a public Transaction ID form and result template. No lookup request occurs; the UI does not claim that an ID exists, is verified or settled. | Implemented as disconnected preview |
+| I06 | Account forms | Login, registration and recovery pages show the account form layout and explicitly state that no account service is connected. Do not enter real credentials. | Implemented as preview only |
+| I07 | Private-route metadata | Account and workspace areas are noindex; robots disallows portal/account routes. Public sitemap URLs are emitted only after NEXT_PUBLIC_SITE_URL is configured. | Implemented in source; domain not supplied |
+| I08 | Motion and responsive foundation | Applied the Stage 09 reduced-motion baseline, restrained transitions, responsive route shells, keyboard-operable controls and active workspace navigation. | Implemented in source; rendered/browser QA pending |
+| I09 | Dependency discipline | Added only Next.js, React, TypeScript, ESLint and type packages. No UI kit, animation dependency, backend, analytics, CMS or integration SDK was added. | Implemented; npm lockfile still needs generation |
+| I10 | Build checks | Added .github/workflows/frontend-checks.yml for install, lint, build and type-check. No Actions run or commit status was returned during implementation. | Workflow committed; execution not verified |
+| W11 | Stage 11 result | Frontend application source, public/account/workspace route templates, preview interactions, setup README and docs/11-implementation-notes.md are committed. Build, browser, responsive, accessibility and CI verification are not yet complete. | Partially delivered — verification pending |
+
+### Stage 11 change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Scaffolded the Next.js App Router, React and TypeScript frontend in the existing documentation/design repository. |
+| 17 Dec 2026 | Added public marketplace, property/investment templates, transaction lookup, account entry, investor/owner/admin workspace templates and the local seven-step owner wizard. |
+| 17 Dec 2026 | Added preview-mode boundaries, responsive CSS, reduced-motion handling, SEO/private-route metadata, README setup instructions and a GitHub Actions checks workflow. |
+| 17 Dec 2026 | Recorded that local install/build and browser QA could not be verified; added docs/11-implementation-notes.md with implementation coverage and known limitations. |
