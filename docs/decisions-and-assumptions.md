@@ -34,7 +34,7 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 | W01 | Prompt-pack workflow | Follow the repository's numbered prompt pack; deliver one stage at a time and do not silently produce later-stage work. | Confirmed by repository instructions |
 | W02 | Stage order | Stage 00 completed, then user explicitly requested Stage 02 before Stage 01. Stage 02 was completed with that sequencing limitation recorded. Stage 01 remains outstanding. | Observed / user-directed sequence |
 | W03 | Brand strategy approval | Client approved Territory A — Clarity before commitment — and the line “Know the asset. Understand the interest.” on 17 Dec 2026. Legal/business facts remain unconfirmed. | Approved strategic direction; conditional details remain pending |
-| W04 | Current/next stage | Stage 04 identity system completed. Stage 05 is the next prompt when the client instructs; Stage 01 remains outstanding. | Stage 04 complete; Stage 05 pending user instruction |
+| W04 | Stage 05 information architecture | User directed progression to Stage 05 on 17 Dec 2026. Recommended first release is education + enquiry, with qualified enquiry as the provisional primary conversion. | Documented in docs/05-sitemap-and-ux-architecture.md; provisional pending Stage 01 |
 | W05 | Repository instructions path | The active instruction file is at docs/AGENTS.md rather than the root recommended by START_HERE. It was not moved to avoid unrequested restructuring. | Observed |
 
 ## 3. Business-model and legal inputs
@@ -92,7 +92,18 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | V05 | Website tokens | public/brand/renxt-tokens.css. | Created and committed |
 | V06 | Brand name clearance | Official spelling/pronunciation, company name and trademark clearance not yet confirmed. | [CLIENT INPUT REQUIRED] |
 
-## 7. Working assumptions
+## 7. Stage 05 sitemap and UX decisions
+
+| ID | Decision / item | Record | Status |
+|---|---|---|---|
+| U01 | Provisional first-release model | Informational, educational and enquiry-led website until business status, legal route and transaction readiness are confirmed. | Recommended assumption; Stage 01 to validate |
+| U02 | Primary conversion | Qualified enquiry / “Speak with the Renxt team”. | Proposed; client to confirm enquiry owner and channels |
+| U03 | Core page set | Home, How It Works, Investment Structure (gated), Risks/Fees/Exit (gated), About, FAQs, Contact and legal/policy pages. | Provisional architecture |
+| U04 | Conditional functionality | Property listings, investor login, KYC, payments, portfolio reporting and property-partner portal excluded until operational and legal prerequisites are confirmed. | Excluded from first-release recommendation |
+| U05 | Enquiry data | Minimum fields only: name, email, optional phone, message; privacy/legal review and approved endpoint required. | UX recommendation; not implemented |
+| U06 | Stage 01 dependency | Geography, ownership instrument/title-holder, investor eligibility, operating status, inventory, terms, contact owner and transaction scope are not confirmed. | [CLIENT INPUT REQUIRED] |
+
+## 8. Working assumptions
 
 | ID | Assumption | Why it is safe/reversible | Revisit when |
 |---|---|---|---|
@@ -102,7 +113,7 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | A04 | Recommend clarity-led positioning before return-led positioning. | Supported by Stage 02 trust barriers; does not require a specific legal model if facts are explained precisely. | Client reviews and approves the territory. |
 | A05 | No performance, property inventory, regulatory, testimonial or operating-history claims are published without evidence. | Prevents unsupported claims. | Evidence and approvals are supplied. |
 
-## 8. Client inputs / approvals outstanding
+## 9. Client inputs / approvals outstanding
 
 ### Critical business inputs
 
@@ -119,9 +130,10 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 8. Approval or revision of the strategic line: “Know the asset. Understand the interest.”
 9. Confirmation of the role behind “we steward the deed” and evidence that supports a stewardship promise.
 
-## 9. Change log
+## 10. Change log
 
 | Date | Change |
 |---|---|
 | 17 Dec 2026 | Created during Stage 03 to capture Stage 00 client inputs, Stage 02 research observations and Stage 03 provisional brand recommendations. |
 | 17 Dec 2026 | Recorded user approval of Territory A and the strategic line; recorded Stage 04 logo, palette, typography, SVG assets and tokens. |
+| 17 Dec 2026 | Recorded Stage 05 provisional education-and-enquiry sitemap, page priorities, journeys, footer/navigation and dependencies. |
