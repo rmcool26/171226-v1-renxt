@@ -40,6 +40,7 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 | W04 | Stage 05 information architecture | Initial IA was revised after the client clarified the frontend marketplace and role-based portal requirements. Current Stage 05 includes public marketplace, owner/agent, investor, admin and transaction verification interfaces. | Revised and documented in docs/05-sitemap-and-ux-architecture.md, 17 Dec 2026 |
 | W05 | Repository instructions path | The active instruction file is at docs/AGENTS.md rather than the root recommended by START_HERE. It was not moved to avoid unrequested restructuring. | Observed |
 | W06 | Stage 06 content strategy and copy | Draft copy, page outlines, interface microcopy, metadata, reusable content requirements and client-input dependencies are recorded in docs/06-content-strategy-and-copy.md. | Completed as a draft; factual and legal review remains open |
+| W07 | Stage 07 UX wireframes and interaction specification | Low-fidelity Markdown wireframes, desktop/mobile structures, tablet behavior, interactions, responsive rules, component states and accessibility requirements are recorded in docs/07-ux-wireframes-and-states.md. | Completed; high-fidelity UI not started |
 
 ## 3. Business-model and legal inputs
 
@@ -164,3 +165,22 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | Date | Change |
 |---|---|
 | 17 Dec 2026 | Added Stage 06 content strategy, page copy, interface microcopy, SEO metadata, content inventory and client-input requirements. |
+
+
+## 13. Stage 07 UX wireframe decisions
+
+| ID | Decision / item | Record | Status |
+|---|---|---|---|
+| UX10 | Wireframe source of truth | Stage 07 wireframes follow Stage 05 Revision 2 and Stage 06 copy. The earlier enquiry-only architecture remains superseded. | Confirmed by project history |
+| UX11 | Wireframe delivery format | Use editable Markdown with text wireframes, route-level structure, interaction tables and responsive/state specifications. This is the format chosen for Stage 07; no high-fidelity Figma/HTML prototype was created. | Completed |
+| UX12 | Owner-facing step 6 terminology | Label the wizard step “Investment / Allocation Details” until Renxt confirms tokenization as the correct legal/product term. | Reversible wording recommendation |
+| UX13 | Mobile tables | Prefer labelled record cards on small screens; avoid compressed wide tables. | UX recommendation |
+| UX14 | Investment confirmation | Show legal interest, price/amount/units, fees, risks and disclosures before confirmation; only authoritative transaction outcomes may produce pending/success/failure states. | UX requirement; underlying rules pending |
+| UX15 | Admin decisions | Approve for publication, Request Changes and Reject are deliberate actions with confirmation; change/reject require explanation and permission. | UX requirement; exact role policy pending |
+| UX16 | Public transaction privacy | Keep personal identity, KYC, contact, bank and private account data out of the public lookup. | UX privacy boundary; final public field list needs approval |
+
+## 14. Change log
+
+| Date | Change |
+|---|---|
+| 17 Dec 2026 | Added Stage 07 low-fidelity wireframes, responsive behavior, interactions, state inventory and accessibility requirements. |
