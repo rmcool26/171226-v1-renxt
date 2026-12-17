@@ -83,12 +83,13 @@ The route checks establish HTTP availability and basic page structure; they do n
 - Mobile screenshots were captured for the homepage, properties and owner wizard.
 - Representative desktop, mobile homepage, admin dashboard and owner wizard screenshots were visually inspected.
 - The inspected screens retain the approved editorial, architectural, information-first direction. No redesign was required based on the sampled screenshots.
-- At 390px wide, the ten tested pages had no document/body horizontal overflow.
+- At 390px wide, ten tested pages had no document/body horizontal overflow.
+- At 320px and 768px, five selected routes at each width had no horizontal overflow in run 50002419079.
+- A representative crawl checked 38 unique same-origin links; all resolved.
 - The responsive public navigation behaved as expected with Escape dismissal and focus restoration.
 
 ### Not completed
 
-- The expanded 320px and 768px checks are running in run 50002419079.
 - No full device matrix, browser-engine matrix, 200%/400% zoom and reflow assessment or measured touch-target audit has been completed.
 - No complete comparison against all Figma screens was possible. Stage 08 is still partially delivered and its Figma import/rendered review remains deferred.
 - Screenshots represent selected states only, not every route and workflow state.
@@ -200,7 +201,7 @@ This was a targeted source/runtime check, not a professional penetration test, d
 | ID | Severity | Issue / evidence | Recommended action | Status |
 |---|---|---|---|---|
 | QA-01 | High | Serious text-contrast findings remain on the deployed Vercel URL; live CSS still serves old muted colours. | Redeploy the latest \`main\` source to Vercel, then rerun the strict axe audit. Confirm the expected \`#53645a\` computed colour. | Fix committed to source; hosted deployment pending |
-| QA-02 | Medium | Tablet and 320px narrow-width checks were not part of the first pass. | Complete the expanded run 50002419079 and fix any overflow defects within the approved layout. | Pending expanded run |
+| QA-02 | Medium | The responsive checks cover selected routes, not a full browser/device matrix or touch-target audit. | Extend coverage only if the final device/browser support matrix requires it; complete manual touch-target and zoom/reflow review. | Partial — 320px, 390px and 768px samples passed; full matrix open |
 | QA-03 | Medium | Full keyboard, screen-reader, zoom/reflow and form-error walkthrough not completed. | Complete a human accessibility review using browser keyboard and assistive technology. | Not tested |
 | QA-04 | Medium | Canonical domain, sitemap entries, Open Graph, structured data and full SEO crawl are not confirmed. | Confirm canonical domain and approved public metadata; configure \`NEXT_PUBLIC_SITE_URL\` only after approval. | Client input / review required |
 | QA-05 | High — launch blocker | Terms, Privacy Notice and Risk Disclosure are intentionally gated pending counsel-approved content. | Obtain approved documents, entity details, jurisdiction, controller and contact information before public launch. | Blocked by client/legal input |
@@ -230,7 +231,7 @@ This was a targeted source/runtime check, not a professional penetration test, d
 | No unintended POST requests from tested preview forms | Passed |
 | Screenshot capture and visual sample review | Passed; not a full Figma comparison |
 | Automated axe scan | Serious contrast issue found on hosted version; source fix committed but not live |
-| Tablet and 320px checks | Expanded test pending |
+| Tablet and 320px checks | Passed on five selected routes at each of 320px and 768px in run 50002419079 |
 | Full keyboard and screen-reader audit | Not tested |
 | SEO/canonical/OG/performance audit | Partial / not tested |
 | Anti-AI-slop copy and visual review | Sample review complete; no generic phrases found in targeted search |
