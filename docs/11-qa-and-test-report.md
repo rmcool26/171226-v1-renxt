@@ -231,14 +231,14 @@ This was a targeted source/runtime check, not a professional penetration test, d
 | No unintended POST requests from tested preview forms | Passed |
 | Screenshot capture and visual sample review | Passed; not a full Figma comparison |
 | Strict axe scan | 6 serious color-contrast violations across 6 audited pages; 0 critical; login passed |
-| Tablet and 320px checks | Passed on five selected routes at each of 320px and 768px in run 50002419079 |
+| Tablet and 320px checks | Passed on five selected routes at each of 320px and 768px in run 50003313276 |
 | Full keyboard and screen-reader audit | Not tested |
 | SEO/canonical/OG/performance audit | Partial / not tested |
 | Anti-AI-slop copy and visual review | Sample review complete; no generic phrases found in targeted search |
 | Privacy/security review | Targeted source/runtime checks complete; no penetration test |
 | Production/launch readiness | Not ready; legal inputs and service integrations remain blockers |
 
-**Stage 12 result: Partially delivered.** The route and preview interaction checks are positive, and the sampled 320px, 390px and 768px layouts plus 38 same-origin links passed. The hosted contrast defect has not cleared; the stabilized interaction/strict axe rerun is in progress, and manual accessibility and full SEO/performance review remain outstanding. The site must not be described as production-ready or as a live investment service.
+**Stage 12 result: Partially delivered.** The route and preview interaction checks are positive, and the sampled 320px, 390px and 768px layouts plus 38 same-origin links passed. The hosted contrast defect has not cleared; the stabilized interaction/strict axe run completed in run 50003313276 and failed only the deployment-colour check and six serious contrast findings, and manual accessibility and full SEO/performance review remain outstanding. The site must not be described as production-ready or as a live investment service.
 
 ---
 
