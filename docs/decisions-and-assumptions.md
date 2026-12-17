@@ -33,8 +33,8 @@ This is the running record of confirmed inputs, working assumptions, recommendat
 |---|---|---|---|
 | W01 | Prompt-pack workflow | Follow the repository's numbered prompt pack; deliver one stage at a time and do not silently produce later-stage work. | Confirmed by repository instructions |
 | W02 | Stage order | Stage 00 completed, then user explicitly requested Stage 02 before Stage 01. Stage 02 was completed with that sequencing limitation recorded. Stage 01 remains outstanding. | Observed / user-directed sequence |
-| W03 | Current stage | Stage 03 strategy document is prepared; material brand and business approvals are pending. | Complete as provisional work |
-| W04 | Next normal stage | Stage 04 visual identity and logo system; do not begin until the client reviews and approves the territory and confirms the minimum material identity decisions. Stage 01 is still outstanding. | Pending client instruction/approval |
+| W03 | Brand strategy approval | Client approved Territory A — Clarity before commitment — and the line “Know the asset. Understand the interest.” on 17 Dec 2026. Legal/business facts remain unconfirmed. | Approved strategic direction; conditional details remain pending |
+| W04 | Current/next stage | Stage 04 identity system completed. Stage 05 is the next prompt when the client instructs; Stage 01 remains outstanding. | Stage 04 complete; Stage 05 pending user instruction |
 | W05 | Repository instructions path | The active instruction file is at docs/AGENTS.md rather than the root recommended by START_HERE. It was not moved to avoid unrequested restructuring. | Observed |
 
 ## 3. Business-model and legal inputs
@@ -72,16 +72,27 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | ID | Decision | Recommendation | Status |
 |---|---|---|---|
 | B01 | Working name styling | Use “Renxt” consistently in working documents; confirm official spelling, registered name and pronunciation. | Proposed |
-| B02 | Positioning territory | Recommend Territory A — “Clarity before commitment”. | Proposed; client approval required |
-| B03 | Strategic line | “Know the asset. Understand the interest.” | Proposed; client approval required |
+| B02 | Positioning territory | Territory A — “Clarity before commitment”. | Approved by user, 17 Dec 2026 |
+| B03 | Strategic line | “Know the asset. Understand the interest.” | Approved by user, 17 Dec 2026 |
 | B04 | Value proposition | Explain the property behind the investment: the interest held, the responsible parties and how rental income is handled. | Proposed; requires substantiating evidence |
 | B05 | Audience | Use prospective investors considering fractional property investment as a category-level audience hypothesis only. | Assumption; Stage 01 to validate |
 | B06 | Brand voice | Clear-minded, measured, grounded, responsible and approachable. | Proposed |
 | B07 | Public claim language | Do not use “direct ownership”, “titled share”, “SEBI approved”, “guaranteed income”, “liquid anytime” or similar claims until the exact legal and operational evidence supports them. | Recommended guardrail |
 | B08 | Differentiators | No verified Renxt differentiator established yet. Property evidence, interest clarity, visible stewardship and transparent income accounting are potential opportunities, not current facts. | Research conclusion |
-| B09 | Visual identity attributes | Future identity should communicate precision, real property, documentary clarity, composure and accountability. No logo, final colours or typography selected in Stage 03. | Proposed; not an identity approval |
+| B09 | Visual identity attributes | Open-boundary R symbol, Pine/Ink/Paper palette, Inter typography, restrained editorial/architectural graphic language. | Implemented in Stage 04; legal/name clearance pending |
 
-## 6. Working assumptions
+## 6. Stage 04 identity decisions and assets
+
+| ID | Item | Record | Status |
+|---|---|---|---|
+| V01 | Logo concept | Open-boundary geometric R with a clay-accent diagonal. | Created; working identity |
+| V02 | Primary palette | Pine #244B40, Ink #172723, Paper #F5F3EC, Chalk #FCFBF7, Sage #D9E3DA, Muted Green #596C63, Clay #82442F and Border #D7DED6. | Defined and documented |
+| V03 | Typography | Inter / Inter Display; SIL Open Font License 1.1. Font files not bundled. | Selected; licence source recorded |
+| V04 | SVG assets | Primary, stacked, mono, reversed, symbol, favicon and social avatar in public/brand/. | Created and committed |
+| V05 | Website tokens | public/brand/renxt-tokens.css. | Created and committed |
+| V06 | Brand name clearance | Official spelling/pronunciation, company name and trademark clearance not yet confirmed. | [CLIENT INPUT REQUIRED] |
+
+## 7. Working assumptions
 
 | ID | Assumption | Why it is safe/reversible | Revisit when |
 |---|---|---|---|
@@ -91,7 +102,7 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 | A04 | Recommend clarity-led positioning before return-led positioning. | Supported by Stage 02 trust barriers; does not require a specific legal model if facts are explained precisely. | Client reviews and approves the territory. |
 | A05 | No performance, property inventory, regulatory, testimonial or operating-history claims are published without evidence. | Prevents unsupported claims. | Evidence and approvals are supplied. |
 
-## 7. Client inputs / approvals outstanding
+## 8. Client inputs / approvals outstanding
 
 ### Critical business inputs
 
@@ -108,8 +119,9 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 8. Approval or revision of the strategic line: “Know the asset. Understand the interest.”
 9. Confirmation of the role behind “we steward the deed” and evidence that supports a stewardship promise.
 
-## 8. Change log
+## 9. Change log
 
 | Date | Change |
 |---|---|
 | 17 Dec 2026 | Created during Stage 03 to capture Stage 00 client inputs, Stage 02 research observations and Stage 03 provisional brand recommendations. |
+| 17 Dec 2026 | Recorded user approval of Territory A and the strategic line; recorded Stage 04 logo, palette, typography, SVG assets and tokens. |
