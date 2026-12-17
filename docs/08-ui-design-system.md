@@ -50,7 +50,7 @@ The Figma file contains three pages, within the current Figma Starter plan's pag
    - In total, the repository holds 33 SVG source files: 27 standalone artboards plus six composite atlas files. The 18 grouped views inside the atlases are not separate files.
    - These are editable vector source, not flattened screenshots, and have not been imported into the Figma file.
 
-The Figma Starter plan's MCP call limit remains active. The SVG artboards and atlases were authored and saved directly in GitHub as an alternative delivery format. The 27 standalone files and six atlases were read back and passed structural checks for SVG roots, dimensions and balanced element nesting. This is not rendered visual QA.
+The Figma Starter plan's MCP call limit remains active. The SVG artboards and atlases were authored and saved directly in GitHub as an alternative delivery format. All 33 SVG files were read back and passed structural and source-level bounds checks after four layout corrections (tablet dashboard, tablet wizard, mobile marketplace text and mobile investment atlas). The audit found no remaining negative-size or out-of-viewport rectangles and no estimated text-bound overflows. A rendered-canvas/browser visual QA pass has not yet been completed.
 
 ### 1.2 What is not complete
 
@@ -612,12 +612,11 @@ No framework, state library, API contract or backend architecture is selected in
 - [x] Investor investments, investment detail, transactions/distributions/documents and settings patterns.
 - [x] Mobile owner wizard, admin review, marketplace, Transaction ID lookup, property detail, investment review, owner status and investor record views.
 - [x] Tablet owner dashboard, owner wizard and admin review queue artboards.
+- [x] Re-read all 33 SVG files and complete a source-level rectangle/text-bound scan; fix the four identified tablet/mobile layout issues.
 
 ### Still required to pass Stage 08
-- [ ] Import supplemental SVG artboards into Figma when the Figma MCP call limit permits; retain the repository SVGs as source masters.
-- [ ] Visually inspect all 27 SVGs and all 11 Figma screen frames at presentation scale; fix clipping, overlap, typography, spacing and alignment.
 - [ ] Import 27 standalone SVG artboards and six composite atlas SVGs into Figma when the MCP call limit permits; retain the repository files as source masters.
-- [ ] Render and visually inspect all 27 standalone SVGs, six composite atlases and 11 Figma frames at presentation scale; correct clipping, overlaps, typography, spacing and alignment.
+- [ ] Render and visually inspect all 27 standalone SVGs, six composite atlases and 11 Figma frames at presentation scale; the source-level bounds audit is clean, but rendered clipping, overlap, typography, spacing and alignment still need visual confirmation.
 - [ ] Complete route-specific owner detail/history/edit/activity/settings screens rather than relying on combined patterns.
 - [ ] Complete route-specific admin owner/SPV/property/token detail variants, including review reason and confirmation dialogs, and validate the decision panel at desktop/mobile.
 - [ ] Review each wizard step's validation, upload, save-draft, declaration, confirmation and error states; the seven core step layouts are now represented.
@@ -647,7 +646,9 @@ See [the full standalone artboard index](../design/stage-08/README.md) for:
 - [Admin settings and user detail](../design/stage-08/admin-settings-user-detail-atlas.svg) — two grouped views.
 - [Mobile responsive screens](../design/stage-08/mobile-responsive-atlas.svg) — property detail, investment review, owner changes-requested status and investor records (4 views).
 
-**Validation performed:** all six new atlas SVG files were fetched from GitHub. Each had an SVG root with explicit width/height, balanced element nesting and no image/foreignObject flattening. This is structural validation only; they have not been rendered and visually inspected. The standalone SVG artboards also passed earlier structural checks.
+**Validation performed:** all 33 SVG files were read back from GitHub and checked for valid SVG roots, explicit dimensions and balanced element nesting. A source-level geometry audit checked every rectangle for negative dimensions and viewport overflow, and estimated text extents using authored font sizes and a conservative average character-width approximation. Four layout issues were found and corrected: the tablet dashboard contained an invalid negative-width action panel; the tablet wizard's two-column inputs extended outside the content panel; the mobile marketplace empty-state heading/body ran beyond their text measure; and the mobile investment atlas intro and bottom CTA exceeded the intended mobile frame. The post-fix audit found no remaining negative-size/out-of-viewport rectangles or estimated text-bound overflows.
+
+This is structural and approximate source-level bounds validation, not rendered visual QA. The 27 standalone artboards and six composite atlases have **not** been rendered and inspected in a browser or Figma presentation canvas. The supplemental SVGs have **not** been imported into the Figma file because the Figma Starter MCP call limit remains active.
 
 The supplemental SVGs have **not** been imported into the Figma file because the Figma Starter MCP call limit remains active. See [`design/stage-08/README.md`](../design/stage-08/README.md) for all assets, source grouping and the import note.
 ---
