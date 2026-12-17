@@ -1,0 +1,50 @@
+/* Renxt visual identity tokens — Stage 04.
+   Brand-level tokens only; not a website UI implementation. */
+:root {
+  /* Core palette */
+  --renxt-ink: #172723;
+  --renxt-pine: #244B40;
+  --renxt-paper: #F5F3EC;
+  --renxt-chalk: #FCFBF7;
+  --renxt-sage: #D9E3DA;
+  --renxt-muted-green: #596C63;
+  --renxt-clay: #82442F;
+  --renxt-border: #D7DED6;
+  --renxt-white: #FFFFFF;
+
+  /* Semantic roles */
+  --color-text-primary: var(--renxt-ink);
+  --color-text-secondary: var(--renxt-muted-green);
+  --color-text-accent: var(--renxt-clay);
+  --color-surface-page: var(--renxt-paper);
+  --color-surface-card: var(--renxt-chalk);
+  --color-surface-subtle: var(--renxt-sage);
+  --color-border-default: var(--renxt-border);
+  --color-action-primary: var(--renxt-pine);
+  --color-action-primary-hover: #1B3C33;
+  --color-on-action-primary: var(--renxt-white);
+
+  /* Typography */
+  --font-family-brand: "Inter", "Inter Display", Arial, sans-serif;
+  --font-family-display: "Inter Display", "Inter", Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing foundation: 4px unit */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Shape and depth */
+  --radius-control: 3px;
+  --radius-card: 4px;
+  --radius-panel: 6px;
+  --shadow-subtle: 0 1px 3px rgb(23 39 35 / 8%);
+}
