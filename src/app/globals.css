@@ -2041,3 +2041,117 @@ p { color: var(--renxt-muted-green); }
   .renxt-guided-detail > p { font-size: 12px; }
   .renxt-guided-panel__foot { display: grid; gap: 5px; }
 }
+
+
+/* Discovery hero motion: one entrance sequence + responsive interaction feedback.
+   All continuous/expressive motion is opt-in and respects reduced-motion settings. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes renxt-hero-reveal {
+    from { opacity: 0; filter: blur(4px); transform: translateY(12px); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @keyframes renxt-hero-panel-reveal {
+    from { opacity: 0; transform: translateY(12px) scale(.99); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes renxt-architecture-draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .renxt-hero--discovery .renxt-hero-copy > .eyebrow {
+    animation: renxt-hero-reveal 300ms cubic-bezier(.2,0,0,1) both;
+  }
+  .renxt-hero--discovery .renxt-hero-copy h1 {
+    animation: renxt-hero-reveal 300ms cubic-bezier(.2,0,0,1) 100ms both;
+  }
+  .renxt-hero--discovery .renxt-hero-copy .renxt-hero-lead {
+    animation: renxt-hero-reveal 300ms cubic-bezier(.2,0,0,1) 200ms both;
+  }
+  .renxt-hero--discovery .renxt-hero-copy .renxt-hero-actions {
+    animation: renxt-hero-reveal 300ms cubic-bezier(.2,0,0,1) 300ms both;
+  }
+  .renxt-hero--discovery .renxt-hero-copy .renxt-hero-proofline {
+    animation: renxt-hero-reveal 300ms cubic-bezier(.2,0,0,1) 400ms both;
+  }
+  .renxt-hero--discovery .renxt-hero-product {
+    animation: renxt-hero-panel-reveal 350ms cubic-bezier(.2,0,0,1) 120ms both;
+  }
+  .renxt-hero--discovery .renxt-market-card {
+    transition: transform 250ms cubic-bezier(.2,0,0,1), box-shadow 250ms ease;
+  }
+  .renxt-hero--discovery .renxt-market-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 26px 64px rgba(23,39,35,.12);
+  }
+  .renxt-hero-theme[data-theme="dark"] .renxt-hero--discovery .renxt-market-card:hover {
+    box-shadow: 0 28px 68px rgba(0,0,0,.3);
+  }
+  .renxt-category-options button {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out;
+  }
+  .renxt-category-options button::after {
+    content: "";
+    position: absolute;
+    inset-inline: 11px;
+    inset-block-end: 0;
+    height: 2px;
+    background: var(--hero-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 150ms ease-out;
+  }
+  .renxt-category-options button[aria-pressed="true"]::after {
+    transform: scaleX(1);
+  }
+  .renxt-category-options button:active {
+    transform: scale(.96);
+  }
+  .renxt-category-detail__visual {
+    transition: background-color 150ms ease-out;
+  }
+  .renxt-category-detail__visual .renxt-hero-building path,
+  .renxt-category-detail__visual .renxt-hero-building rect {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: renxt-architecture-draw 850ms cubic-bezier(.2,0,0,1) both;
+  }
+  .renxt-category-detail__visual .renxt-hero-building .renxt-hero-building__surface,
+  .renxt-category-detail__visual .renxt-hero-building .renxt-hero-building__windows {
+    transition: fill 180ms ease-out;
+  }
+  .renxt-category-detail__copy h3,
+  .renxt-category-detail__copy p,
+  .renxt-category-detail__copy li {
+    transition: color 150ms ease-out;
+  }
+  .renxt-secondary-action .renxt-hero-arrow,
+  .renxt-text-link .renxt-hero-arrow {
+    transition: transform 150ms ease-out;
+  }
+  .renxt-secondary-action:hover .renxt-hero-arrow,
+  .renxt-text-link:hover .renxt-hero-arrow {
+    transform: translate(2px,-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .renxt-hero--discovery .renxt-hero-copy > *,
+  .renxt-hero--discovery .renxt-hero-product,
+  .renxt-category-options button,
+  .renxt-category-options button::after,
+  .renxt-category-detail__visual,
+  .renxt-category-detail__visual .renxt-hero-building path,
+  .renxt-category-detail__visual .renxt-hero-building rect,
+  .renxt-category-detail__copy h3,
+  .renxt-category-detail__copy p,
+  .renxt-category-detail__copy li,
+  .renxt-secondary-action .renxt-hero-arrow,
+  .renxt-text-link .renxt-hero-arrow {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
