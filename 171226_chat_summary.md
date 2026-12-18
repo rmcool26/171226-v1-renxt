@@ -1632,3 +1632,64 @@ The runner now waits for active animations before capturing hero screenshots, te
 # 26. 18 December 2026 — Chromium readiness wait for hydration diagnostics
 
 The second local Chromium artifact for run [50260637284](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260637284) confirmed 48/48 hero combinations, category selection, no horizontal overflow at 390px and reduced-motion checks. Updated desktop and actual mobile screenshots are readable after waiting for entrance animations. The run still logged seven React #418 hydration errors while navigating rapidly between review URLs; their root cause is not confirmed. The test runner now waits for `networkidle` before every route assertion. Check the next run. Do not claim hydration resolved until the artifact confirms zero errors.
+
+
+---
+
+# 27. 18 December 2026 — Approved Property Anatomy hero implementation
+
+## 27.1 User approval and scope
+
+The user explicitly approved the **Property Anatomy** creative direction after reviewing multiple materially different hero solutions and authorised implementation in the repository. This supersedes the interim Discovery / Editorial / Guided hero review picker.
+
+Work is limited to the **homepage hero only**. Keep every section beneath the hero unchanged. Do not move to another homepage section until the user has reviewed and approved this implementation and explicitly asks for the next section.
+
+## 27.2 Implemented design
+
+The hero combines editorial storytelling with an original architectural cutaway / layered dossier visual. The visual explains:
+- 01 — The property: asset details, location and condition.
+- 02 — Investment interest: what is being offered and by whom.
+- 03 — Terms & documents: rights, costs, restrictions and records.
+
+The layer selectors are native buttons with `aria-pressed`, clear accessible names and a corresponding visual highlight. There is no Residential / Hospitality / Commercial selector in the hero.
+
+Public hero copy:
+- Eyebrow: Property investment marketplace.
+- Heading: “See the property. Understand the investment.”
+- Supporting copy: “Explore property listings reviewed for publication by Renxt. Review the asset, understand the investment interest and examine the terms and documents before you decide.”
+- Primary action: Explore properties.
+- Secondary action: How Renxt works.
+- Utility: Verify a transaction.
+
+The main visual is custom inline SVG artwork, explicitly labelled “Illustrative architectural view / Not a live Renxt listing.” No external stock or fictional Renxt property image is used.
+
+## 27.3 Responsive and state behavior
+
+- Desktop: editorial copy at left, layered architectural dossier at right.
+- Tablet: keep the two-column composition while it fits, then collapse at the content breakpoint.
+- Mobile: stack proposition and actions first, followed by the architectural visual and three compact layer buttons.
+- Loading / empty / error views remain explicitly preview states. No property API, inventory, transaction lookup or account service is claimed to be connected.
+- Review query controls now cover only state, light/dark theme and desktop/mobile canvas. The public homepage does not show the review toolbar.
+- Motion is limited to a short first-load reveal and restrained layer feedback; reduced-motion disables animation and transitions.
+
+## 27.4 Factual and design boundaries
+
+- Keep approved Renxt Pine / Ink / Paper / Sage / Clay tokens and the existing logo/navigation.
+- Do not invent yield, ROI, minimum ticket, investor count, property rating/grade, location, current availability, title registration, SPV/trust/tokens or regulatory approval.
+- The exact legal interest, stewardship entity, jurisdictions and contractual distribution model remain [CLIENT INPUT REQUIRED].
+- The public homepage sections below the hero were preserved.
+
+## 27.5 Files changed
+
+- `src/components/home-hero.tsx`
+- `src/app/(public)/page.tsx`
+- `src/app/globals.css`
+- `scripts/qa/hero-preview.mjs`
+- `docs/11-implementation-notes.md`
+- `171226_chat_summary.md`
+
+Record the resulting commit SHA, frontend CI result, browser QA run ID and artifact status after GitHub Actions completes.
+
+## 27.6 Next authorised action
+
+Check this commit's install/lint/build/typecheck workflow and the Property Anatomy Chromium QA run. Inspect the generated screenshots and browser-error report. Share the stage review URL, note any verified issue and stop for user review. Do not change another homepage section or promote to the public production alias without separate approval.

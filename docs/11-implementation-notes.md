@@ -1,10 +1,10 @@
 # Renxt — Stage 11 Implementation Notes
 
 **Stage:** 11 — Website implementation  
-**Status:** **Implementation and CI verified; deployed browser QA partially complete — see docs/11-qa-and-test-report.md**  
+**Status:** **Frontend implementation committed; section-level hero QA being extended — see latest dated addendum below.**  
 **Prepared:** 17 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Branch:** main  
+**Branch:** stage  
 **Stack:** Next.js App Router, React, TypeScript, npm, custom CSS  
 **Design source:** public/brand/, docs/04-brand-guidelines.md, docs/08-ui-design-system.md and design/stage-08/  
 **Behavior source:** docs/05-sitemap-and-ux-architecture.md, docs/06-content-strategy-and-copy.md, docs/07-ux-wireframes-and-states.md and docs/09-motion-specification.md
@@ -300,3 +300,34 @@ The uploaded end-to-end brief was reconciled against the existing application an
 - No backend service, payment, authentication, KYC, file storage, transaction source or production deployment was added.
 
 **Implementation status:** Existing multi-role frontend retained; brief-alignment copy and metadata updated. The current application remains a frontend preview, not a live investment platform.
+
+
+---
+
+## 8. Homepage hero redesign — Property Anatomy (18 December 2026)
+
+**Approval:** The user approved the Property Anatomy concept after reviewing materially different visual directions. This supersedes the temporary Discovery / Editorial / Guided hero workbench.
+
+**Implemented direction:** An editorial, property-led introduction with an original layered architectural illustration. The building is the primary visual; selectable layers explain (01) the property, (02) the investment interest and (03) terms and documents. The visual is expressly labelled illustrative and not a live Renxt listing.
+
+**Public hero content:**
+- Eyebrow: Property investment marketplace.
+- H1: “See the property. Understand the investment.”
+- Supporting copy: explains publication-reviewed property listings and invites visitors to review the asset, investment interest, terms and documents.
+- Primary action: Explore properties.
+- Secondary action: How Renxt works.
+- Utility link: Verify a transaction.
+
+**UX behavior:** The three information layers are native keyboard-operable buttons, announce selected state with `aria-pressed`, and highlight the corresponding illustration layer. There is no Residential / Hospitality / Commercial selector in the hero.
+
+**Responsive behavior:** Desktop uses an editorial copy-and-visual composition. Tablet and mobile stack the proposition before the illustration; mobile presents three compact layer selectors.
+
+**State behavior:** Loading, empty and error examples are preview-only and do not imply a connected property service. Review-only state, theme and canvas controls are available with `?__review=1`; the public homepage has no design-review toolbar.
+
+**Factual boundaries:** No fake property card, location, asset grade, investment amount, yield, investor count, ownership/legal structure, guarantee, partner, approval or regulatory claim was added. The legal nature of the investment interest remains [CLIENT INPUT REQUIRED].
+
+**Motion:** A short, one-time content entrance and restrained layer-selection feedback. Hover is limited to hover-capable pointers. Reduced-motion disables entrance, transition and skeleton movement.
+
+**Files updated:** `src/components/home-hero.tsx`, `src/app/(public)/page.tsx`, `src/app/globals.css`, `scripts/qa/hero-preview.mjs`. No other homepage section or route behavior was intentionally changed.
+
+**Verification:** Awaiting the GitHub Actions production build / lint / typecheck and local Chromium hero matrix triggered by this commit. Do not describe the hero as visually QA-passed until the workflow artifact and browser-error count have been checked. Full-site route, accessibility, SEO and production launch QA remain separate work.

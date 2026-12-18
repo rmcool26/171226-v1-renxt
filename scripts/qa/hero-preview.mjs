@@ -7,7 +7,6 @@ const BASE_URL = (process.env.RENXT_BASE_URL || "http://127.0.0.1:3000").replace
 const OUTPUT_DIR = path.join(process.cwd(), "artifacts", "hero-preview");
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-const variants = ["discovery", "editorial", "guided"];
 const states = ["ideal", "loading", "empty", "error"];
 const themes = ["light", "dark"];
 const canvases = ["desktop", "mobile"];
@@ -27,10 +26,10 @@ function recordFailure(name, detail) {
   console.error("FAIL " + name + " — " + detail);
 }
 
-function reviewUrl(variant, state, theme, viewport) {
+function reviewUrl(state, theme, viewport) {
   const params = new URLSearchParams({
     __review: "1",
-    __variant: variant,
+    __variant: "anatomy",
     __state: state,
     __theme: theme,
     __viewport: viewport,
@@ -39,23 +38,30 @@ function reviewUrl(variant, state, theme, viewport) {
 }
 
 async function waitForApp(page) {
-  const url = reviewUrl("discovery", "ideal", "light", "desktop");
+  const url = reviewUrl("ideal", "light", "desktop");
   let lastStatus = null;
   let lastError = "";
   for (let attempt = 0; attempt < 18; attempt += 1) {
     try {
       const response = await page.goto(url, { waitUntil: "networkidle", timeout: 20000 });
       lastStatus = response?.status() ?? null;
-      await page.locator('[data-hero-variant="discovery"]').waitFor({ state: "attached", timeout: 6000 });
-      await page.locator(".renxt-hero--discovery h1").waitFor({ state: "visible", timeout: 6000 });
+      await page.locator('[data-hero-variant="anatomy"]').waitFor({ state: "attached", timeout: 6000 });
+      await page.locator(".renxt-hero--anatomy h1").waitFor({ state: "visible", timeout: 6000 });
       return true;
     } catch (error) {
       lastError = error.message;
-      await page.waitForTimeout(5000);
+      await page.waitForTimeout(3000);
     }
   }
-  recordFailure("production build serves the Discovery hero", "last HTTP status " + lastStatus + "; " + lastError);
+  recordFailure("production build serves the Property Anatomy hero", "last HTTP status " + lastStatus + "; " + lastError);
   return false;
+}
+
+async function waitForAnimations(node) {
+  await node.evaluate(async (element) => {
+    const active = element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
+    await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
+  });
 }
 
 async function main() {
@@ -77,163 +83,144 @@ async function main() {
       return;
     }
 
-    for (const variant of variants) {
-      for (const state of states) {
-        for (const theme of themes) {
-          for (const viewport of canvases) {
-            const name = [variant, state, theme, viewport].join(" / ");
-            try {
-              const response = await page.goto(reviewUrl(variant, state, theme, viewport), {
-                waitUntil: "networkidle",
-                timeout: 30000,
-              });
-              if (!response || response.status() >= 400) {
-                recordFailure(name, "HTTP " + (response?.status() ?? "no response"));
-                continue;
-              }
-
-              const hero = page.locator(".renxt-hero-theme").first();
-              await hero.waitFor({ state: "visible", timeout: 10000 });
-              const attrs = await hero.evaluate((node) => ({
-                variant: node.getAttribute("data-hero-variant"),
-                state: node.getAttribute("data-hero-state"),
-                theme: node.getAttribute("data-theme"),
-                heading: node.querySelector("h1")?.textContent?.trim() || "",
-              }));
-              const expected = { variant, state, theme };
-              const mismatches = Object.keys(expected).filter((key) => attrs[key] !== expected[key]);
-              if (mismatches.length) {
-                recordFailure(name, "attribute mismatch: " + mismatches.map((key) => key + "=" + attrs[key]).join(", "));
-              } else if (!attrs.heading) {
-                recordFailure(name, "missing visible hero heading");
-              }
-
-              const canvas = page.locator(".renxt-hero-canvas").first();
-              const canvasWidth = await canvas.evaluate((node) => Math.round(node.getBoundingClientRect().width));
-              if (viewport === "mobile" && canvasWidth > 392) {
-                recordFailure(name, "mobile review canvas is " + canvasWidth + "px wide, expected 390px");
-              }
-
-              if (state === "loading") {
-                const busy = await page.locator('.renxt-hero-theme [aria-busy="true"]').count();
-                if (!busy) recordFailure(name, "loading state has no aria-busy region");
-              }
-              if (state === "error") {
-                const alert = await page.locator('.renxt-hero-theme [role="alert"]').count();
-                if (!alert) recordFailure(name, "error state has no alert region");
-              }
-              if (state === "empty") {
-                const hasRecovery = await page.locator('.renxt-hero-theme a[href]').count();
-                if (!hasRecovery) recordFailure(name, "empty state has no recovery link");
-              }
-              result.combinationsChecked += 1;
-
-              if (variant === "discovery" && state === "ideal" && (viewport === "desktop" || viewport === "mobile")) {
-                await hero.evaluate(async (node) => {
-                  const active = node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
-                  await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
-                });
-              }
-
-              if (variant === "discovery" && state === "ideal" && viewport === "desktop") {
-                const file = path.join(OUTPUT_DIR, "discovery-" + theme + "-desktop.png");
-                await hero.screenshot({ path: file });
-                result.screenshots.push(path.basename(file));
-              }
-              if (variant === "discovery" && state === "ideal" && viewport === "mobile") {
-                const file = path.join(OUTPUT_DIR, "discovery-" + theme + "-mobile-canvas.png");
-                await hero.screenshot({ path: file });
-                result.screenshots.push(path.basename(file));
-              }
-            } catch (error) {
-              recordFailure(name, error.message);
+    for (const state of states) {
+      for (const theme of themes) {
+        for (const viewport of canvases) {
+          const name = ["anatomy", state, theme, viewport].join(" / ");
+          try {
+            const response = await page.goto(reviewUrl(state, theme, viewport), { waitUntil: "networkidle", timeout: 30000 });
+            if (!response || response.status() >= 400) {
+              recordFailure(name, "HTTP " + (response?.status() ?? "no response"));
+              continue;
             }
+            const hero = page.locator(".renxt-hero-theme").first();
+            await hero.waitFor({ state: "visible", timeout: 10000 });
+            const attrs = await hero.evaluate((node) => ({
+              variant: node.getAttribute("data-hero-variant"),
+              state: node.getAttribute("data-hero-state"),
+              theme: node.getAttribute("data-theme"),
+              heading: node.querySelector("h1")?.textContent?.trim() || "",
+            }));
+            const expected = { variant: "anatomy", state, theme };
+            const mismatches = Object.keys(expected).filter((key) => attrs[key] !== expected[key]);
+            if (mismatches.length) {
+              recordFailure(name, "attribute mismatch: " + mismatches.map((key) => key + "=" + attrs[key]).join(", "));
+            } else if (!attrs.heading.includes("See the property.") || !attrs.heading.includes("Understand the investment.")) {
+              recordFailure(name, "unexpected or missing hero headline: " + attrs.heading);
+            }
+            if (viewport === "mobile") {
+              const canvasWidth = await page.locator(".renxt-hero-canvas").evaluate((node) => Math.round(node.getBoundingClientRect().width));
+              if (canvasWidth > 392) recordFailure(name, "mobile review canvas is " + canvasWidth + "px; expected 390px");
+            }
+            if (state === "loading" && await hero.locator('[aria-busy="true"]').count() === 0) recordFailure(name, "loading state has no aria-busy region");
+            if (state === "error" && await hero.locator('[role="alert"]').count() === 0) recordFailure(name, "error state has no alert region");
+            if (state === "empty" && await hero.locator('a[href="/properties"]').count() === 0) recordFailure(name, "empty state has no marketplace recovery link");
+            result.combinationsChecked += 1;
+
+            if (state === "ideal") {
+              await waitForAnimations(hero);
+              if (viewport === "desktop") {
+                const file = path.join(OUTPUT_DIR, "anatomy-" + theme + "-desktop.png");
+                await hero.screenshot({ path: file });
+                result.screenshots.push(path.basename(file));
+              }
+              if (viewport === "mobile") {
+                const file = path.join(OUTPUT_DIR, "anatomy-" + theme + "-mobile-canvas.png");
+                await hero.screenshot({ path: file });
+                result.screenshots.push(path.basename(file));
+              }
+            }
+          } catch (error) {
+            recordFailure(name, error.message);
           }
         }
       }
     }
 
     try {
-      await page.setViewportSize({ width: 1440, height: 1000 });
-      await page.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "networkidle" });
-      const hospitality = page.getByRole("button", { name: /Hospitality/ });
-      await hospitality.click();
-      const pressed = await hospitality.getAttribute("aria-pressed");
-      const detail = await page.locator(".renxt-category-detail__copy h3").innerText();
-      const ok = pressed === "true" && /operates/i.test(detail);
-      result.interactionChecks.push({ name: "Hospitality category updates selection and guidance", passed: ok, detail });
-      if (!ok) recordFailure("Discovery category interaction", "pressed=" + pressed + "; detail=" + detail);
+      await page.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
+      const property = page.getByRole("button", { name: /Focus on The property/ });
+      const interest = page.getByRole("button", { name: /Focus on Investment interest/ });
+      const documents = page.getByRole("button", { name: /Focus on Terms & documents/ });
+      await interest.click();
+      const interestSelected = await interest.getAttribute("aria-pressed");
+      const interestFocus = await page.locator(".renxt-anatomy-visual__art").getAttribute("data-active-layer");
+      await documents.click();
+      const documentsSelected = await documents.getAttribute("aria-pressed");
+      const documentsFocus = await page.locator(".renxt-anatomy-visual__art").getAttribute("data-active-layer");
+      const propertySelected = await property.getAttribute("aria-pressed");
+      const ok = interestSelected === "true" && interestFocus === "interest" &&
+        documentsSelected === "true" && documentsFocus === "documents" && propertySelected === "false";
+      result.interactionChecks.push({
+        name: "Property Anatomy layers update the selected detail",
+        passed: ok,
+        detail: "interest=" + interestSelected + "/" + interestFocus + "; documents=" + documentsSelected + "/" + documentsFocus,
+      });
+      if (!ok) recordFailure("Property Anatomy layer interaction", "Layer selection and illustration focus did not stay in sync.");
     } catch (error) {
-      recordFailure("Discovery category interaction", error.message);
+      recordFailure("Property Anatomy layer interaction", error.message);
     }
 
     try {
+      const widthsToCheck = [320, 390, 768, 1024, 1440];
+      const widths = [];
+      for (const width of widthsToCheck) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+        const metrics = await page.evaluate(() => ({
+          viewport: window.innerWidth,
+          document: document.documentElement.scrollWidth,
+        }));
+        widths.push(metrics);
+        if (metrics.document > metrics.viewport + 1) recordFailure("Responsive width " + width + "px", JSON.stringify(metrics));
+      }
+      result.interactionChecks.push({
+        name: "No horizontal overflow at 320, 390, 768, 1024 and 1440px",
+        passed: widths.every((item) => item.document <= item.viewport + 1),
+        detail: JSON.stringify(widths),
+      });
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-      const widths = await page.evaluate(() => ({
-        viewport: window.innerWidth,
-        document: document.documentElement.scrollWidth,
-      }));
-      const ok = widths.document <= widths.viewport + 1;
-      result.interactionChecks.push({ name: "390px actual mobile reflow", passed: ok, detail: JSON.stringify(widths) });
-      if (!ok) recordFailure("390px actual mobile reflow", JSON.stringify(widths));
-      await page.locator(".renxt-hero-theme").evaluate(async (node) => {
-        const active = node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
-        await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
-      });
-      const mobileShot = path.join(OUTPUT_DIR, "discovery-actual-mobile-390.png");
+      const mobileShot = path.join(OUTPUT_DIR, "anatomy-actual-mobile-390.png");
       await page.locator(".renxt-hero-theme").screenshot({ path: mobileShot });
       result.screenshots.push(path.basename(mobileShot));
     } catch (error) {
-      recordFailure("390px actual mobile reflow", error.message);
+      recordFailure("Responsive viewport sweep", error.message);
     }
 
     try {
-      const reduced = await browser.newContext({
-        viewport: { width: 1440, height: 1000 },
-        reducedMotion: "reduce",
-      });
+      const reduced = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
       const reducedPage = await reduced.newPage();
-      await reducedPage.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "networkidle" });
-      const motion = await reducedPage.locator(".renxt-hero-product").evaluate((node) => ({
-        activeAnimations: node.getAnimations().length,
-        animationName: getComputedStyle(node).animationName,
-        transitionDuration: getComputedStyle(node).transitionDuration,
+      await reducedPage.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
+      const motion = await reducedPage.locator(".renxt-anatomy-visual-wrap").evaluate((node) => ({
+        active: node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length,
+        animation: getComputedStyle(node).animationName,
       }));
-      const drawing = await reducedPage.locator(".renxt-hero-building path").first().evaluate((node) => ({
-        activeAnimations: node.getAnimations().length,
-        animationName: getComputedStyle(node).animationName,
-        transitionDuration: getComputedStyle(node).transitionDuration,
-      }));
-      const ok = motion.activeAnimations === 0 && drawing.activeAnimations === 0 &&
-        (!motion.animationName || motion.animationName === "none") &&
-        (!drawing.animationName || drawing.animationName === "none");
+      const ok = motion.active === 0 && motion.animation === "none";
       result.interactionChecks.push({
-        name: "reduced-motion removes entrance and drawing animations",
+        name: "Reduced-motion preference removes the entrance animation",
         passed: ok,
-        detail: "panel=" + JSON.stringify(motion) + "; drawing=" + JSON.stringify(drawing),
+        detail: JSON.stringify(motion),
       });
-      if (!ok) recordFailure("reduced-motion", "panel=" + JSON.stringify(motion) + "; drawing=" + JSON.stringify(drawing));
+      if (!ok) recordFailure("Reduced motion", JSON.stringify(motion));
       await reduced.close();
     } catch (error) {
-      recordFailure("reduced-motion", error.message);
+      recordFailure("Reduced motion", error.message);
     }
 
     result.summary = {
       combinationsChecked: result.combinationsChecked,
-      combinationsExpected: variants.length * states.length * themes.length * canvases.length,
+      combinationsExpected: states.length * themes.length * canvases.length,
       failures: result.failures.length,
       browserErrors: result.browserErrors.length,
       interactionChecks: result.interactionChecks.length,
       screenshots: result.screenshots.length,
       allChecksPassed: result.failures.length === 0 && result.browserErrors.length === 0 &&
-        result.combinationsChecked === variants.length * states.length * themes.length * canvases.length,
+        result.combinationsChecked === states.length * themes.length * canvases.length,
     };
-
     fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));
-    console.log("\nHERO PREVIEW QA\n" + JSON.stringify(result.summary, null, 2));
+    console.log("\nPROPERTY ANATOMY HERO QA\n" + JSON.stringify(result.summary, null, 2));
     if (!result.summary.allChecksPassed) process.exitCode = 1;
-
     await page.close();
     await desktopContext.close();
   } finally {
