@@ -1,0 +1,52 @@
+name: Renxt stage hero preview QA
+
+on:
+  push:
+    branches: [stage]
+    paths:
+      - "src/components/home-hero.tsx"
+      - "src/app/(public)/page.tsx"
+      - "src/app/globals.css"
+      - "scripts/qa/hero-preview.mjs"
+      - ".github/workflows/stage-hero-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hero-preview:
+    name: Verify the deployed stage hero
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RENXT_BASE_URL: https://v1-171226stage.vercel.app
+    steps:
+      - name: Check out stage
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install application dependencies
+        run: npm install
+
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Test the deployed hero
+        run: node scripts/qa/hero-preview.mjs
+
+      - name: Upload hero screenshots and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renxt-stage-hero-preview
+          path: artifacts/hero-preview/
+          if-no-files-found: warn
+          retention-days: 14
