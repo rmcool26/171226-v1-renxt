@@ -49,3 +49,7 @@ The stage browser workflow now builds and starts the production Next.js app insi
 ## Local production-build browser QA — 18 December 2026
 
 GitHub Actions run [50260116752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260116752) built and served the production app locally and exercised all 48 hero combinations successfully, as well as the Hospitality category interaction and 390px no-overflow check. The run still failed because the reduced-motion assertion used a computed `animationName` string that was empty for the panel, and seven React hydration errors (#418) were recorded. The screenshots were captured before the entrance sequence finished and appear faded; the test has been updated to wait for active animations and capture page-error stack/URL details. Re-run before calling this suite passed.
+
+
+## Hydration timing investigation — 18 December 2026
+The follow-up local Chromium run [50260637284](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260637284) passed all 48 hero combinations, all three interaction checks (category selection, 390px no-overflow and reduced motion), and captured readable desktop/mobile screenshots. It still reported seven React #418 hydration errors. They arose during repeated full-page navigations while the suite waited only for `domcontentloaded`; this is a test-timing hypothesis, not a confirmed root cause. All page navigations now wait for `networkidle` before the next interaction/check. Inspect the next run's error URLs/stacks before treating hydration as resolved.

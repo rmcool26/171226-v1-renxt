@@ -44,7 +44,7 @@ async function waitForApp(page) {
   let lastError = "";
   for (let attempt = 0; attempt < 18; attempt += 1) {
     try {
-      const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20000 });
+      const response = await page.goto(url, { waitUntil: "networkidle", timeout: 20000 });
       lastStatus = response?.status() ?? null;
       await page.locator('[data-hero-variant="discovery"]').waitFor({ state: "attached", timeout: 6000 });
       await page.locator(".renxt-hero--discovery h1").waitFor({ state: "visible", timeout: 6000 });
@@ -84,7 +84,7 @@ async function main() {
             const name = [variant, state, theme, viewport].join(" / ");
             try {
               const response = await page.goto(reviewUrl(variant, state, theme, viewport), {
-                waitUntil: "domcontentloaded",
+                waitUntil: "networkidle",
                 timeout: 30000,
               });
               if (!response || response.status() >= 400) {
@@ -155,7 +155,7 @@ async function main() {
 
     try {
       await page.setViewportSize({ width: 1440, height: 1000 });
-      await page.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "domcontentloaded" });
+      await page.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "networkidle" });
       const hospitality = page.getByRole("button", { name: /Hospitality/ });
       await hospitality.click();
       const pressed = await hospitality.getAttribute("aria-pressed");
@@ -169,7 +169,7 @@ async function main() {
 
     try {
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(BASE_URL + "/", { waitUntil: "domcontentloaded" });
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
       const widths = await page.evaluate(() => ({
         viewport: window.innerWidth,
         document: document.documentElement.scrollWidth,
@@ -194,7 +194,7 @@ async function main() {
         reducedMotion: "reduce",
       });
       const reducedPage = await reduced.newPage();
-      await reducedPage.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "domcontentloaded" });
+      await reducedPage.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "networkidle" });
       const motion = await reducedPage.locator(".renxt-hero-product").evaluate((node) => ({
         activeAnimations: node.getAnimations().length,
         animationName: getComputedStyle(node).animationName,
