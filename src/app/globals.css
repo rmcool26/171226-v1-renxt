@@ -2000,7 +2000,7 @@ p { color: var(--renxt-muted-green); }
   .renxt-anatomy-secondary:hover { color: var(--hero-action); }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 960px) {
   .renxt-anatomy-layout {
     grid-template-columns: minmax(0,1fr);
     gap: 30px;
@@ -2013,7 +2013,7 @@ p { color: var(--renxt-muted-green); }
   .renxt-anatomy-stage { grid-template-columns: minmax(0,1.45fr) minmax(210px,.75fr); min-height: 400px; }
   .renxt-anatomy-state { min-height: 390px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .renxt-review-chrome { width: calc(100% - 24px); margin-top: 12px; padding: 12px; }
   .renxt-review-chrome__top { align-items: flex-start; }
   .renxt-review-chrome__body { grid-template-columns: minmax(0,1fr); gap: 12px; }
@@ -2029,8 +2029,8 @@ p { color: var(--renxt-muted-green); }
     letter-spacing: -.052em;
   }
   .renxt-anatomy-lead { max-width: 500px; margin-top: 17px; font-size: 14px; line-height: 1.62; }
-  .renxt-anatomy-actions { align-items: stretch; flex-direction: column; gap: 8px; margin-top: 22px; }
-  .renxt-anatomy-actions .button { width: 100%; justify-content: space-between; }
+  .renxt-anatomy-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 8px 15px; margin-top: 22px; }
+  .renxt-anatomy-actions .button { width: auto; min-width: 160px; justify-content: center; }
   .renxt-anatomy-secondary { justify-content: flex-start; min-height: 46px; }
   .renxt-anatomy-stage { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 4px; }
   .renxt-anatomy-illustration { width: min(100%,480px); margin-inline: auto; }
@@ -2054,6 +2054,10 @@ p { color: var(--renxt-muted-green); }
   .renxt-anatomy-state__skeleton--image { height: 180px; }
   .renxt-anatomy-state h2 { font-size: 25px; }
 }
+@media (max-width: 359px) {
+  .renxt-anatomy-actions { align-items: stretch; flex-direction: column; }
+  .renxt-anatomy-actions .button { width: 100%; justify-content: space-between; }
+}
 @container renxt-hero-frame (max-width: 650px) {
   .renxt-hero .container { width: calc(100% - 40px); }
   .renxt-hero--anatomy { padding-block: 42px 48px; }
@@ -2064,8 +2068,8 @@ p { color: var(--renxt-muted-green); }
   .renxt-anatomy-copy .eyebrow { margin-bottom: 15px; font-size: 9px; }
   .renxt-anatomy-copy h1 { max-width: 470px; font-size: 39px; line-height: 1.065; }
   .renxt-anatomy-lead { margin-top: 17px; font-size: 14px; }
-  .renxt-anatomy-actions { align-items: stretch; flex-direction: column; gap: 8px; margin-top: 22px; }
-  .renxt-anatomy-actions .button { width: 100%; justify-content: space-between; }
+  .renxt-anatomy-actions { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 8px 15px; margin-top: 22px; }
+  .renxt-anatomy-actions .button { width: auto; min-width: 160px; justify-content: center; }
   .renxt-anatomy-stage { grid-template-columns: minmax(0,1fr); min-height: 0; }
   .renxt-anatomy-illustration { width: min(100%,480px); margin-inline: auto; }
   .renxt-anatomy-layers { margin-top: -3px; }

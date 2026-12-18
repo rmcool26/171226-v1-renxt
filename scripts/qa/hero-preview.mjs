@@ -199,19 +199,31 @@ async function main() {
             document: document.documentElement.scrollWidth,
             heroHeight: Math.round(hero?.getBoundingClientRect().height || 0),
             stageWidth: Math.round(stage?.getBoundingClientRect().width || 0),
-            stageColumns: getComputedStyle(stage).gridTemplateColumns,
+            layoutColumns: getComputedStyle(document.querySelector(".renxt-anatomy-layout")).gridTemplateColumns.trim().split(/\\s+/).length,
+            stageColumns: getComputedStyle(stage).gridTemplateColumns.trim().split(/\\s+/).length,
+            ctaDirection: getComputedStyle(document.querySelector(".renxt-anatomy-actions")).flexDirection,
             minControlHeight: buttons.length ? Math.round(Math.min(...buttons.map(b => b.getBoundingClientRect().height))) : 0,
             illustrationWidth: Math.round(image?.getBoundingClientRect().width || 0),
           };
         });
         viewportResults.push(metrics);
         result.viewportChecks.push(metrics);
+        const expectedLayoutColumns = width > 960 ? 2 : 1;
+        const expectedStageColumns = width > 640 ? 2 : 1;
+        const expectedCtaDirection = width < 360 ? "column" : "row";
         if (metrics.document > metrics.viewport + 1) recordFailure("Responsive width " + width + "px", JSON.stringify(metrics));
-        if (width <= 680 && metrics.minControlHeight < 44) recordFailure("Mobile hit target " + width + "px", JSON.stringify(metrics));
+        if (metrics.layoutColumns !== expectedLayoutColumns) recordFailure("Outer layout breakpoint " + width + "px", JSON.stringify(metrics));
+        if (metrics.stageColumns !== expectedStageColumns) recordFailure("Illustration/callout breakpoint " + width + "px", JSON.stringify(metrics));
+        if (metrics.ctaDirection !== expectedCtaDirection) recordFailure("CTA direction " + width + "px", JSON.stringify(metrics));
+        if (width <= 640 && metrics.minControlHeight < 44) recordFailure("Mobile hit target " + width + "px", JSON.stringify(metrics));
       }
       result.interactionChecks.push({
         name: "Responsive reflow and tap targets at 14 viewport widths",
-        passed: viewportResults.every(m => m.document <= m.viewport + 1 && (m.viewport > 680 || m.minControlHeight >= 44)),
+        passed: viewportResults.every(m => m.document <= m.viewport + 1 &&
+          m.layoutColumns === (m.viewport > 960 ? 2 : 1) &&
+          m.stageColumns === (m.viewport > 640 ? 2 : 1) &&
+          m.ctaDirection === (m.viewport < 360 ? "column" : "row") &&
+          (m.viewport > 640 || m.minControlHeight >= 44)),
         detail: JSON.stringify(viewportResults),
       });
       await page.setViewportSize({ width: 390, height: 844 });
