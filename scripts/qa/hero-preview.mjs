@@ -247,15 +247,26 @@ async function main() {
       for (const theme of themes) {
         await page.goto(reviewUrl("ideal", theme, "desktop"), { waitUntil: "networkidle" });
         const contrast = await page.locator(".renxt-hero-theme").evaluate((root) => {
-          const parse = (value) => (value.match(/[\\d.]+/g) || []).slice(0,3).map(Number);
+          const parse = (value) => value.slice(value.indexOf("(") + 1, value.indexOf(")"))
+            .split(",").slice(0,3).map((channel) => Number(channel.trim()));
           const luminance = (rgb) => rgb.map(v => { const c=v/255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
           const ratio = (a,b) => { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
-          const bg = parse(getComputedStyle(root).backgroundColor);
-          const heading = parse(getComputedStyle(root.querySelector("h1")).color);
-          const body = parse(getComputedStyle(root.querySelector(".renxt-anatomy-lead")).color);
-          const actionBg = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).backgroundColor);
-          const actionText = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).color);
-          return { heading: ratio(heading,bg), body: ratio(body,bg), action: ratio(actionText,actionBg) };
+          const bgValue = getComputedStyle(root.querySelector(".renxt-hero")).backgroundColor;
+          const headingValue = getComputedStyle(root.querySelector("h1")).color;
+          const bodyValue = getComputedStyle(root.querySelector(".renxt-anatomy-lead")).color;
+          const actionBgValue = getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).backgroundColor;
+          const actionTextValue = getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).color;
+          const bg = parse(bgValue);
+          const heading = parse(headingValue);
+          const body = parse(bodyValue);
+          const actionBg = parse(actionBgValue);
+          const actionText = parse(actionTextValue);
+          return {
+            heading: ratio(heading,bg),
+            body: ratio(body,bg),
+            action: ratio(actionText,actionBg),
+            colors: { background: bgValue, heading: headingValue, body: bodyValue, actionBackground: actionBgValue, actionText: actionTextValue }
+          };
         });
         const passed = contrast.heading >= 4.5 && contrast.body >= 4.5 && contrast.action >= 4.5;
         result.interactionChecks.push({
