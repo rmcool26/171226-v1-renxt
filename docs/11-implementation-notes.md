@@ -349,3 +349,16 @@ The uploaded end-to-end brief was reconciled against the existing application an
 - Browser checks ran against the local production build created inside GitHub Actions, not an authenticated manual session on the external Vercel preview. A human visual review on the stage URL remains a user review step.
 
 **Status:** Source, CI, automated browser matrix and deployment are verified. Await user visual review of the stage preview. Do not proceed to another homepage section until explicit approval.
+
+
+---
+
+## 9. Strict Option 02 fidelity audit and correction — 18 December 2026
+
+See `docs/hero-property-anatomy-audit.md` for the approved-board comparison and issue register. The user supplied the full-page screenshot and asked for strict comparison against the originally approved **02 — The Property Anatomy** concept.
+
+The audit found that the previous implementation retained the headline but missed the primary visual direction: a flat line illustration replaced the exploded architectural stack; large selector cards overlapped the illustration; the dossier frame/grid chrome was not in the approved board; copy and labels drifted; mobile compressed the three labels into narrow horizontal tiles and hid the explanatory text.
+
+The correction restores the short approved copy, two-action hierarchy, isometric exploded building/roof-garden/interest-plane/document-plan layers, concise side annotations, and a genuinely stacked mobile layout. It removes the frame/grid, overlap cards, redundant hero transaction link and decorative proofline. No other page section or navigation is changed.
+
+**Verification:** Await the new production build and 16 state/theme/canvas Chromium cases plus 14 viewport checks, layer interactions, reduced-motion and contrast measurement. Do not claim a visual/accessibility pass until the report and screenshots are inspected.

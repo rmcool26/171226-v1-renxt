@@ -1711,3 +1711,66 @@ Check this commit's install/lint/build/typecheck workflow and the Property Anato
 - The homepage content below the hero was preserved.
 
 **Current state:** Property Anatomy hero implemented; frontend CI, browser QA and Vercel deployment are green. Await the user's visual review and explicit approval. Next authorized action is to collect hero feedback only; do not start another homepage section or promote the public alias without separate approval.
+
+
+---
+
+# 28. 18 December 2026 — Strict audit and correction of approved Option 02
+
+## 28.1 User request and reference recovered
+
+The user asked for a strict comparison of the implemented hero against the previously approved **02 — The Property Anatomy** concept and supplied a full-page screenshot. The approved reference board was recovered from the earlier conversation files and inspected. This removed ambiguity about the selected option.
+
+## 28.2 Audit findings on the previous build
+
+The old build had the correct headline and three information topics, but its primary visual deviated from the approved direction:
+- A flat hand-built building SVG was used instead of the exploded/isometric architecture with separate translucent layers.
+- The layer selectors were large cards placed on top of the illustration, not side annotations.
+- A gridded dossier panel, panel header and footer added unapproved visual chrome.
+- The eyebrow, body copy and layer labels drifted from the approved board.
+- A redundant verification CTA and decorative proofline expanded the hero beyond the approved two-action hierarchy.
+- Mobile squeezed the three controls into a row and hid their descriptions; the key content was no longer readable at a glance.
+- The previous automated QA checked basic rendering/states and only five viewport widths. It did not assert visual fidelity, accurate copy, compact-width hierarchy or contrast.
+
+The earlier pass of 16/16 states was therefore only a functional smoke test, not proof of fidelity to the selected design.
+
+## 28.3 Correction scope
+
+Rebuilt only the homepage hero:
+- Approved eyebrow: “Go beyond the listing”.
+- Approved headline: “See the property. Understand the investment.”
+- Approved short explanation: a structured view of the asset, investment interest and key documents.
+- Kept two hero actions: Explore properties and How it works.
+- Replaced the flat building shape with a detailed exploded/isometric architectural illustration: rooftop garden, multi-level building, translucent interest plane and lower architectural plan.
+- Moved the three selectors into concise side annotations with the approved labels/descriptors and clear selection feedback.
+- Removed the dossier frame/grid, oversized overlay cards, extra verification link and decorative proofline.
+- Stacked the content and illustration on mobile; full-width label rows retain their descriptions and tap area.
+- Kept the illustration clearly labelled as illustrative, not a live Renxt listing.
+
+## 28.4 Files changed
+
+- `src/components/home-hero.tsx`
+- `src/app/globals.css`
+- `scripts/qa/hero-preview.mjs`
+- `docs/hero-property-anatomy-audit.md` (new)
+- `docs/11-implementation-notes.md`
+- `171226_chat_summary.md`
+
+No homepage section below the hero, public route, navigation, brand token or backend boundary was intentionally changed.
+
+## 28.5 QA expansion
+
+The browser suite is expanded to assert:
+- Exact approved eyebrow/headline.
+- SVG illustration title/description and actual visual bounds.
+- Three native controls with synchronized `aria-pressed` and active layer state.
+- 16 state/theme/review-canvas combinations.
+- Fourteen viewport widths from 320px to 1920px and control hit-area height.
+- Reduced motion and computed contrast for heading/body/primary CTA.
+- Runtime browser errors and desktop/mobile screenshots.
+
+Record the run IDs, measurements and screenshot/artifact review after Actions completes. A code/build pass is not a design sign-off.
+
+## 28.6 Current authorization
+
+This is a correction of the already approved hero, not a new direction. Keep work limited to the hero. The user's next step is to inspect the corrected stage preview and approve or request hero adjustments. Do not start the next homepage section or promote the production alias without separate approval.

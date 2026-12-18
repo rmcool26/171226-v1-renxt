@@ -8,13 +8,24 @@ export type HeroState = "ideal" | "loading" | "empty" | "error";
 export type HeroTheme = "light" | "dark";
 export type HeroViewport = "desktop" | "mobile";
 
-type HeroProps = { state: HeroState; theme: HeroTheme; viewport: HeroViewport; reviewMode: boolean };
+type HeroProps = {
+  state: HeroState;
+  theme: HeroTheme;
+  viewport: HeroViewport;
+  reviewMode: boolean;
+};
+
 type LayerId = "property" | "interest" | "documents";
 
-const layers: { id: LayerId; number: string; title: string; detail: string }[] = [
-  { id: "property", number: "01", title: "The property", detail: "Asset details, location and condition." },
-  { id: "interest", number: "02", title: "Investment interest", detail: "What is being offered and by whom." },
-  { id: "documents", number: "03", title: "Terms & documents", detail: "Rights, costs, restrictions and records." },
+const layers: {
+  id: LayerId;
+  number: string;
+  title: string;
+  detail: string;
+}[] = [
+  { id: "property", number: "01", title: "The property", detail: "Asset & location" },
+  { id: "interest", number: "02", title: "Your interest", detail: "Investment structure" },
+  { id: "documents", number: "03", title: "The documents", detail: "Terms, approvals & more" },
 ];
 
 function makeReviewHref(
@@ -92,82 +103,183 @@ function ReviewControls({ value }: { value: { state: HeroState; theme: HeroTheme
 
 function PropertyAnatomyArtwork({ activeLayer }: { activeLayer: LayerId }) {
   return (
-    <svg className="renxt-anatomy-artwork" viewBox="0 0 760 620" role="img" aria-labelledby="renxt-anatomy-title renxt-anatomy-description">
-      <title id="renxt-anatomy-title">A layered architectural view of a property</title>
+    <svg
+      className="renxt-anatomy-artwork"
+      viewBox="0 0 700 560"
+      role="img"
+      aria-labelledby="renxt-anatomy-title renxt-anatomy-description"
+      focusable="false"
+    >
+      <title id="renxt-anatomy-title">Exploded architectural view of a property</title>
       <desc id="renxt-anatomy-description">
-        An original architectural illustration separates a building, an investment-interest layer and a document layer. It is illustrative and does not represent a live Renxt property.
+        An illustrative isometric property model with a landscaped rooftop, a multi-level building, a translucent investment layer and an architectural plan sheet. It is not a live Renxt listing.
       </desc>
       <defs>
-        <pattern id="renxt-anatomy-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-          <path d="M28 0H0V28" fill="none" stroke="#8ca194" strokeOpacity=".24" strokeWidth="1" />
+        <linearGradient id="anatomy-roof" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fdfcf7" />
+          <stop offset=".58" stopColor="#e5ebe3" />
+          <stop offset="1" stopColor="#cbd8ce" />
+        </linearGradient>
+        <linearGradient id="anatomy-front" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#f6f4ed" />
+          <stop offset="1" stopColor="#dce3da" />
+        </linearGradient>
+        <linearGradient id="anatomy-side" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#b9c9be" />
+          <stop offset="1" stopColor="#829b8c" />
+        </linearGradient>
+        <linearGradient id="anatomy-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#dce9df" stopOpacity=".74" />
+          <stop offset=".52" stopColor="#a9c2b1" stopOpacity=".55" />
+          <stop offset="1" stopColor="#72917e" stopOpacity=".36" />
+        </linearGradient>
+        <linearGradient id="anatomy-window" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#617d6d" />
+          <stop offset="1" stopColor="#253e33" />
+        </linearGradient>
+        <pattern id="anatomy-plan-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+          <path d="M18 0H0V18" fill="none" stroke="#9cae9f" strokeOpacity=".28" strokeWidth=".8" />
         </pattern>
+        <filter id="anatomy-shadow" x="-30%" y="-30%" width="160%" height="180%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="10" />
+          <feOffset dy="11" />
+          <feComponentTransfer><feFuncA type="linear" slope=".17" /></feComponentTransfer>
+          <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+        <filter id="anatomy-soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="5" />
+          <feOffset dy="5" />
+          <feComponentTransfer><feFuncA type="linear" slope=".14" /></feComponentTransfer>
+          <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
       </defs>
 
-      <path d="M36 524H714" className="renxt-anatomy-artwork__baseline" />
-      <path d="M48 94H712V536H48Z" fill="url(#renxt-anatomy-grid)" opacity=".5" />
-      <circle cx="458" cy="226" r="190" className="renxt-anatomy-artwork__halo" />
+      <ellipse cx="360" cy="494" rx="262" ry="34" fill="#6e8877" opacity=".11" />
 
-      <g className={"renxt-anatomy-artwork__documents" + (activeLayer === "documents" ? " is-active" : "")}>
-        <path d="M164 492 413 380 696 507 444 619Z" className="renxt-anatomy-artwork__document-shadow" />
-        <path d="M177 474 414 369 679 488 441 595Z" className="renxt-anatomy-artwork__document-sheet" />
-        <path d="M211 480 414 389 640 490" className="renxt-anatomy-artwork__document-fold" />
-        <path d="M258 482 414 413 594 494M278 496 431 428 577 493M298 510 452 442 559 491M318 524 474 456 542 488" className="renxt-anatomy-artwork__document-rule" />
-        <path d="M475 420 587 470M475 438 562 477M475 456 540 485" className="renxt-anatomy-artwork__document-rule" />
-        <rect x="522" y="489" width="74" height="8" rx="1" transform="rotate(25 522 489)" className="renxt-anatomy-artwork__document-stamp" />
-      </g>
-
-      <g className={"renxt-anatomy-artwork__interest" + (activeLayer === "interest" ? " is-active" : "")}>
-        <path d="M193 410 430 303 674 413 435 522Z" className="renxt-anatomy-artwork__interest-shadow" />
-        <path d="M199 393 430 290 666 396 435 500Z" className="renxt-anatomy-artwork__interest-plane" />
-        <path d="M236 394 430 307 629 397 435 486Z" className="renxt-anatomy-artwork__interest-inner" />
-        <path d="M270 393 430 321 594 395 435 468Z" className="renxt-anatomy-artwork__interest-grid" />
-        <path d="M270 393 430 321V368L435 415M594 395 435 468V415" className="renxt-anatomy-artwork__interest-lines" />
-        <circle cx="430" cy="321" r="6" className="renxt-anatomy-artwork__interest-point" />
-      </g>
-
-      <g className={"renxt-anatomy-artwork__property" + (activeLayer === "property" ? " is-active" : "")}>
-        <path d="M221 156 444 55 654 151 430 254Z" className="renxt-anatomy-artwork__roof-shadow" />
-        <path d="M221 145 444 45 654 141 430 241Z" className="renxt-anatomy-artwork__roof" />
-        <path d="M221 145 430 241V421L221 326Z" className="renxt-anatomy-artwork__front" />
-        <path d="M430 241 654 141V321L430 421Z" className="renxt-anatomy-artwork__side" />
-        <path d="M221 204 430 299M221 265 430 360M430 299 654 199M430 360 654 260" className="renxt-anatomy-artwork__floor-lines" />
-        <g className="renxt-anatomy-artwork__front-windows">
-          <path d="M252 175 295 195V232L252 212ZM318 205 361 225V262L318 242ZM252 236 295 256V293L252 273ZM318 266 361 286V323L318 303Z" />
-          <path d="M384 235 412 248V285L384 272Z" />
+      <g className={"renxt-anatomy-layer-art renxt-anatomy-layer-art--documents" + (activeLayer === "documents" ? " is-active" : "")}>
+        <path d="M62 405 346 272 646 410 357 548Z" fill="#9baf9e" opacity=".24" filter="url(#anatomy-soft-shadow)" />
+        <path d="M75 390 347 263 630 392 356 522Z" fill="#fcfbf7" stroke="#a9b9aa" strokeWidth="1.6" />
+        <path d="M75 390 356 522V536L75 404Z" fill="#dce4db" stroke="#adbbaf" strokeWidth="1.2" />
+        <path d="M356 522 630 392V406L356 536Z" fill="#cad8cd" stroke="#a2b2a5" strokeWidth="1.2" />
+        <path d="M75 390 347 263 630 392 356 522Z" fill="url(#anatomy-plan-grid)" opacity=".9" />
+        <g fill="none" stroke="#6d8a78" strokeWidth="1.5" opacity=".78">
+          <path d="M128 387 348 284 577 388 357 491Z" />
+          <path d="M159 388 348 300 547 390 357 480Z" />
+          <path d="M188 389 348 315 518 391 357 467Z" />
+          <path d="M218 391 348 331 488 393 357 458Z" />
+          <path d="M256 391 348 349 453 394 357 440Z" />
+          <path d="M128 387 128 413 357 518M577 388 577 417 357 518M188 389 188 421 357 518" />
         </g>
-        <g className="renxt-anatomy-artwork__side-windows">
-          <path d="M462 250 505 231V268L462 287ZM530 220 573 201V238L530 257ZM462 312 505 293V330L462 349ZM530 282 573 263V300L530 319Z" />
-          <path d="M594 192 629 176V212L594 228Z" />
+        <g fill="none" stroke="#82442f" strokeWidth="1.5" opacity=".72">
+          <path d="M267 367 347 329 423 364 344 402Z" />
+          <path d="M267 367V393L344 429V402" />
+          <path d="M423 364V389L344 429" />
         </g>
-        <path d="M244 150 244 330M430 241V421M448 232V413" className="renxt-anatomy-artwork__structure-line" />
-        <path d="M218 145 444 43 657 140" className="renxt-anatomy-artwork__roof-edge" />
-        <path d="M392 225 392 405" className="renxt-anatomy-artwork__clay-detail" />
-        <g className="renxt-anatomy-artwork__landscape">
-          <path d="M174 325 174 282M174 300 153 286M174 309 195 292" />
-          <circle cx="153" cy="278" r="18" />
-          <circle cx="177" cy="264" r="23" />
-          <circle cx="196" cy="282" r="17" />
-          <path d="M664 326 664 283M664 298 645 284M664 309 684 290" />
-          <circle cx="645" cy="278" r="16" />
-          <circle cx="666" cy="263" r="22" />
-          <circle cx="686" cy="282" r="16" />
+        <g fill="none" stroke="#91a596" strokeWidth="1.2">
+          <path d="M289 422 345 448 402 421" />
+          <path d="M315 434 345 448 375 434" />
         </g>
       </g>
 
-      <g className="renxt-anatomy-artwork__callout-lines">
-        <path d="M136 142H192L229 159" />
-        <path d="M618 350H697" />
-        <path d="M142 495H171" />
-        <circle cx="229" cy="159" r="4" />
-        <circle cx="618" cy="350" r="4" />
-        <circle cx="171" cy="495" r="4" />
+      <g className={"renxt-anatomy-layer-art renxt-anatomy-layer-art--interest" + (activeLayer === "interest" ? " is-active" : "")}>
+        <path d="M82 326 348 201 627 327 357 455Z" fill="#7d9987" opacity=".24" filter="url(#anatomy-soft-shadow)" />
+        <path d="M82 311 348 187 627 312 357 439Z" fill="url(#anatomy-glass)" stroke="#72917e" strokeWidth="1.7" />
+        <path d="M82 311 357 439V454L82 326Z" fill="#b5c9bb" fillOpacity=".58" stroke="#789482" strokeWidth="1.2" />
+        <path d="M357 439 627 312V327L357 454Z" fill="#8da797" fillOpacity=".48" stroke="#718e7d" strokeWidth="1.2" />
+        <path d="M122 311 348 205 585 312 357 419Z" fill="none" stroke="#eef3eb" strokeWidth="2" strokeOpacity=".75" />
+        <g fill="none" stroke="#789582" strokeWidth="1.1" strokeOpacity=".72">
+          <path d="M160 311 358 402 555 310" />
+          <path d="M200 292 358 365 515 292" />
+          <path d="M240 274 358 329 475 275" />
+          <path d="M287 252 358 285 430 252" />
+          <path d="M160 311 160 326 357 417M555 310 555 325 357 417" />
+        </g>
+        <path d="M82 311 348 187 627 312" fill="none" stroke="#f9fcf7" strokeWidth="2.2" />
       </g>
-      <path d="M80 78H132M80 78V130M677 541H729M729 489V541" className="renxt-anatomy-artwork__crop-mark" />
+
+      <g className={"renxt-anatomy-layer-art renxt-anatomy-layer-art--property" + (activeLayer === "property" ? " is-active" : "")}>
+        <g filter="url(#anatomy-shadow)">
+          <path d="M163 167 364 72 570 168 365 266Z" fill="url(#anatomy-roof)" stroke="#718a7a" strokeWidth="1.8" />
+          <path d="M163 167 365 266V430L163 333Z" fill="url(#anatomy-front)" stroke="#647e6d" strokeWidth="1.8" />
+          <path d="M365 266 570 168V330L365 430Z" fill="url(#anatomy-side)" stroke="#526f5d" strokeWidth="1.8" />
+        </g>
+
+        <path d="M163 223 365 321M163 278 365 376M365 321 570 223M365 376 570 278" fill="none" stroke="#a7b8aa" strokeWidth="1.8" />
+        <path d="M163 167 365 266V430M365 266 570 168V330" fill="none" stroke="#506f5e" strokeWidth="1.7" />
+
+        <g fill="url(#anatomy-window)" stroke="#3f5e4c" strokeWidth="1.4">
+          <path d="M189 190 224 207V247L189 230Z" />
+          <path d="M244 217 280 234V274L244 257Z" />
+          <path d="M300 244 336 261V301L300 284Z" />
+          <path d="M189 249 224 266V306L189 289Z" />
+          <path d="M244 276 280 293V333L244 316Z" />
+          <path d="M300 303 336 320V360L300 343Z" />
+          <path d="M189 308 224 325V365L189 348Z" />
+          <path d="M244 335 280 352V392L244 375Z" />
+          <path d="M300 362 336 379V419L300 402Z" />
+        </g>
+        <g fill="#f1ddc3" fillOpacity=".64" stroke="#6c8876" strokeWidth="1.2">
+          <path d="M390 264 424 248V286L390 302Z" />
+          <path d="M448 236 483 220V258L448 274Z" />
+          <path d="M504 209 539 193V231L504 247Z" />
+          <path d="M390 322 424 306V344L390 360Z" />
+          <path d="M448 294 483 278V316L448 332Z" />
+          <path d="M504 267 539 251V289L504 305Z" />
+        </g>
+        <g fill="none" stroke="#f8f7ef" strokeWidth="2" strokeOpacity=".85">
+          <path d="M187 185 337 257M187 244 337 316M187 303 337 375" />
+          <path d="M390 260 540 188M390 318 540 246" />
+        </g>
+
+        <path d="M338 253 365 266V430L338 417Z" fill="#8b563b" opacity=".9" />
+        <path d="M344 263V418M351 267V422M358 270V426" stroke="#e1b58d" strokeWidth="2" opacity=".8" />
+        <path d="M162 167 365 266 570 168" fill="none" stroke="#fdfcf7" strokeWidth="3" />
+
+        <g fill="#c4d4c5" stroke="#829b87" strokeWidth="1.1">
+          <path d="M177 160 210 144 245 160 211 177Z" />
+          <path d="M277 113 308 98 338 112 307 128Z" />
+          <path d="M413 111 445 96 477 111 445 127Z" />
+          <path d="M467 156 497 142 529 156 497 172Z" />
+        </g>
+
+        <g className="renxt-anatomy-trees" fill="#9bb59d" stroke="#668673" strokeWidth="1.2">
+          <path d="M141 302 141 245M141 263 122 250M141 278 160 260" fill="none" />
+          <circle cx="121" cy="242" r="17" /><circle cx="141" cy="226" r="22" /><circle cx="160" cy="244" r="16" />
+          <path d="M581 323 581 267M581 286 562 272M581 300 601 280" fill="none" />
+          <circle cx="562" cy="266" r="16" /><circle cx="582" cy="247" r="21" /><circle cx="602" cy="266" r="15" />
+        </g>
+      </g>
+
+      <g className="renxt-anatomy-roof-garden" filter="url(#anatomy-soft-shadow)">
+        <path d="M181 104 365 17 546 102 362 190Z" fill="#d9e6da" fillOpacity=".55" stroke="#779481" strokeWidth="1.8" />
+        <path d="M181 104 362 190V202L181 116Z" fill="#b8cdbd" fillOpacity=".56" stroke="#779481" strokeWidth="1.2" />
+        <path d="M362 190 546 102V114L362 202Z" fill="#8eaa98" fillOpacity=".48" stroke="#779481" strokeWidth="1.2" />
+        <path d="M213 105 364 34 515 104 363 176Z" fill="#b9d0be" fillOpacity=".6" />
+        <path d="M242 102 365 45 488 102 365 160Z" fill="#e6efe5" fillOpacity=".52" />
+        <g fill="#789a80" stroke="#597762" strokeWidth="1.2">
+          <circle cx="263" cy="91" r="14" /><circle cx="278" cy="84" r="17" /><circle cx="291" cy="95" r="12" />
+          <circle cx="419" cy="87" r="15" /><circle cx="437" cy="79" r="18" /><circle cx="452" cy="91" r="12" />
+          <circle cx="360" cy="58" r="12" /><circle cx="373" cy="50" r="15" /><circle cx="387" cy="60" r="10" />
+        </g>
+        <g fill="#8fae93">
+          <rect x="260" y="100" width="48" height="9" rx="2" transform="rotate(-25 260 100)" />
+          <rect x="406" y="96" width="51" height="9" rx="2" transform="rotate(-25 406 96)" />
+        </g>
+        <g fill="none" stroke="#678673" strokeWidth="2">
+          <path d="M277 77V43M277 57 262 46M277 65 292 50M435 72V39M435 52 421 43M435 60 450 45" />
+        </g>
+      </g>
     </svg>
   );
 }
 
-function LayerSelector({ activeLayer, onSelect }: { activeLayer: LayerId; onSelect: (layer: LayerId) => void }) {
+function LayerSelector({
+  activeLayer,
+  onSelect,
+}: {
+  activeLayer: LayerId;
+  onSelect: (layer: LayerId) => void;
+}) {
   return (
     <div className="renxt-anatomy-layers" role="group" aria-label="Explore the three parts of a property listing">
       {layers.map((layer) => (
@@ -176,7 +288,7 @@ function LayerSelector({ activeLayer, onSelect }: { activeLayer: LayerId; onSele
           key={layer.id}
           className={"renxt-anatomy-layer" + (activeLayer === layer.id ? " is-active" : "")}
           aria-pressed={activeLayer === layer.id}
-          aria-label={"Focus on " + layer.title + ". " + layer.detail}
+          aria-controls="renxt-anatomy-art"
           onClick={() => onSelect(layer.id)}
         >
           <span className="renxt-anatomy-layer__number">{layer.number}</span>
@@ -208,7 +320,7 @@ function PropertyAnatomyVisual({ state }: { state: HeroState }) {
 
   if (state === "empty") {
     return (
-      <div className="renxt-anatomy-state renxt-anatomy-state--empty" aria-live="polite">
+      <div className="renxt-anatomy-state renxt-anatomy-state--empty" role="status">
         <span className="renxt-anatomy-state__eyebrow">PROPERTY OVERVIEW / PREVIEW</span>
         <div className="renxt-anatomy-state__mark" aria-hidden="true">—</div>
         <h2>No live property information yet</h2>
@@ -232,26 +344,23 @@ function PropertyAnatomyVisual({ state }: { state: HeroState }) {
 
   return (
     <div className="renxt-anatomy-visual">
-      <div className="renxt-anatomy-visual__header">
-        <span>RENXT / PROPERTY DOSSIER</span>
-        <span>01 — 03</span>
-      </div>
-      <div className="renxt-anatomy-visual__body">
-        <div className="renxt-anatomy-visual__art" data-active-layer={activeLayer}>
+      <div className="renxt-anatomy-stage">
+        <div className="renxt-anatomy-illustration" id="renxt-anatomy-art" data-active-layer={activeLayer}>
           <PropertyAnatomyArtwork activeLayer={activeLayer} />
+          <span className="renxt-anatomy-hotspot renxt-anatomy-hotspot--property" aria-hidden="true" />
+          <span className="renxt-anatomy-hotspot renxt-anatomy-hotspot--interest" aria-hidden="true" />
+          <span className="renxt-anatomy-hotspot renxt-anatomy-hotspot--documents" aria-hidden="true" />
         </div>
         <LayerSelector activeLayer={activeLayer} onSelect={setActiveLayer} />
       </div>
-      <div className="renxt-anatomy-visual__footer">
-        <span><i aria-hidden="true" /> Illustrative architectural view</span>
-        <span>Not a live Renxt listing</span>
-      </div>
+      <p className="renxt-anatomy-caption">Illustrative property model · actual details vary by listing.</p>
     </div>
   );
 }
 
 export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
   const reviewValue = { state, theme, viewport };
+
   return (
     <>
       {reviewMode ? <ReviewControls value={reviewValue} /> : null}
@@ -261,23 +370,17 @@ export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
             <Container>
               <div className="renxt-anatomy-layout">
                 <div className="renxt-anatomy-copy">
-                  <Eyebrow>Property investment marketplace</Eyebrow>
+                  <Eyebrow>Go beyond the listing</Eyebrow>
                   <h1>See the property.<span>Understand the investment.</span></h1>
                   <p className="renxt-anatomy-lead">
-                    Explore property listings reviewed for publication by Renxt. Review the asset, understand the investment interest and examine the terms and documents before you decide.
+                    A structured view of the asset, your investment interest and the key documents — all in one place.
                   </p>
                   <div className="renxt-anatomy-actions">
                     <ButtonLink href="/properties">Explore properties</ButtonLink>
                     <Link className="renxt-anatomy-secondary" href="/how-it-works">
-                      How Renxt works <span aria-hidden="true">↗</span>
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M8 6.7 13 10l-5 3.3Z" /></svg>
+                      How it works
                     </Link>
-                  </div>
-                  <div className="renxt-anatomy-utility">
-                    <Link href="/verify-transaction">Verify a transaction <span aria-hidden="true">↗</span></Link>
-                    <span>Have a Transaction ID? Check its public record.</span>
-                  </div>
-                  <div className="renxt-anatomy-signature" aria-hidden="true">
-                    <span>PROPERTY</span><i /><span>INVESTMENT INTEREST</span><i /><span>TERMS & DOCUMENTS</span>
                   </div>
                 </div>
                 <div className="renxt-anatomy-visual-wrap">
