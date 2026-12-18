@@ -331,3 +331,21 @@ The uploaded end-to-end brief was reconciled against the existing application an
 **Files updated:** `src/components/home-hero.tsx`, `src/app/(public)/page.tsx`, `src/app/globals.css`, `scripts/qa/hero-preview.mjs`. No other homepage section or route behavior was intentionally changed.
 
 **Verification:** Awaiting the GitHub Actions production build / lint / typecheck and local Chromium hero matrix triggered by this commit. Do not describe the hero as visually QA-passed until the workflow artifact and browser-error count have been checked. Full-site route, accessibility, SEO and production launch QA remain separate work.
+
+
+## 8.1 Property Anatomy implementation verification — 18 December 2026
+
+- Source commit: `992a0a83f02207968125c85ec5d49fa6afb3e62e`.
+- Frontend CI run [50329349001](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349001): **passed** install, ESLint, production build and TypeScript.
+- Chromium hero QA run [50329349147](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349147): **passed**.
+- 16/16 combinations passed: 4 states × 2 themes × 2 review canvases.
+- 0 QA failures; 0 browser errors.
+- Property / investment-interest / terms-and-documents layer selection passed; selected state and illustrated layer remained in sync.
+- No horizontal overflow at 320, 390, 768, 1024 and 1440 CSS pixel widths.
+- Reduced-motion preference removed active entrance animation.
+- Five screenshots were uploaded in GitHub Actions artifact [renxt-stage-hero-preview](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349147/artifacts/17241313730): light/dark desktop, light/dark 390px review canvas and actual 390px mobile screenshot.
+- Vercel deployment `dpl_4Ki7YVFJji5wiKo7FcsbWxQxNfQs` is **READY** for the source commit and is aliased to `https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/`. The project protects preview aliases with SSO; sign in if prompted.
+- The public custom domain `171226-v1-renxt.vercel.app` was not changed or promoted.
+- Browser checks ran against the local production build created inside GitHub Actions, not an authenticated manual session on the external Vercel preview. A human visual review on the stage URL remains a user review step.
+
+**Status:** Source, CI, automated browser matrix and deployment are verified. Await user visual review of the stage preview. Do not proceed to another homepage section until explicit approval.

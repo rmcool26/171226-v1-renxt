@@ -1693,3 +1693,21 @@ Record the resulting commit SHA, frontend CI result, browser QA run ID and artif
 ## 27.6 Next authorised action
 
 Check this commit's install/lint/build/typecheck workflow and the Property Anatomy Chromium QA run. Inspect the generated screenshots and browser-error report. Share the stage review URL, note any verified issue and stop for user review. Do not change another homepage section or promote to the public production alias without separate approval.
+
+
+## 27.7 Verification results and preview handoff
+
+- Implementation source commit: `992a0a83f02207968125c85ec5d49fa6afb3e62e`.
+- Frontend CI [run 50329349001](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349001) completed successfully: dependency install, ESLint, production build and TypeScript.
+- Property Anatomy Chromium QA [run 50329349147](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349147) completed successfully.
+- 16/16 state/theme/canvas cases passed; zero failures and zero browser errors.
+- The three layer interactions passed; selected state correctly changed the corresponding visual layer.
+- No horizontal overflow at 320, 390, 768, 1024 or 1440px.
+- Reduced-motion removed active animation.
+- Five screenshots/report uploaded to [GitHub Actions artifact](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50329349147/artifacts/17241313730) (retention until 1 January 2027).
+- Vercel deployment `dpl_4Ki7YVFJji5wiKo7FcsbWxQxNfQs` is READY for this source commit; stage alias: `https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/`. Preview deployments use Vercel SSO protection and may require sign-in.
+- Public alias `https://171226-v1-renxt.vercel.app/` remains on its previous deployment and was not promoted.
+- Browser QA was executed against a local production build in GitHub Actions. The screenshots were visually inspected here for desktop light, desktop dark and actual 390px mobile. This is not a manual authenticated review of the live Vercel URL.
+- The homepage content below the hero was preserved.
+
+**Current state:** Property Anatomy hero implemented; frontend CI, browser QA and Vercel deployment are green. Await the user's visual review and explicit approval. Next authorized action is to collect hero feedback only; do not start another homepage section or promote the public alias without separate approval.
