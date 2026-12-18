@@ -2,7 +2,7 @@ name: Renxt frontend checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, stage]
   pull_request:
     branches: [main]
   workflow_dispatch:
