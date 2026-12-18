@@ -341,3 +341,12 @@ The following platforms were reviewed as cross-category interface and experience
 - Preserve explicit boundaries around live inventory, account authentication and transaction lookup while the repository remains a frontend preview.
 
 **Evidence boundary:** no competitor user count, returns, registration, certification or security claim has been adopted as a Renxt claim. Renxt's own legal structure, operating geography, live status, audience eligibility, offer terms and proof remain [CLIENT INPUT REQUIRED] as recorded in Stage 00/03.
+
+
+## 14. Extended product references and visual board — 18 December 2026
+
+A source-linked visual reference index is saved at [competitors/references.md](../competitors/references.md). It contains links and externally hosted image previews for Groww, CoinDCX, Zerodha Kite, Strata, PropFTX, PropertyShare, Lofty, Claravest, IBRICX, Per Annum and PRYPCO Mint.
+
+**Capture limitation:** the current coding environment could not open a controllable browser or save competitor pages as local image files. The index embeds existing externally hosted preview images (some historical/third-party/OG artwork); it is not a pack of fresh, dated full-page screenshots. Replace these previews with browser-captured desktop and mobile screenshots when capture tooling is available. Image sources are recorded per entry.
+
+The reference lessons are product hierarchy, property discovery, investor review information, trust/risk destinations, device coherence and a comprehensible after-investment journey. Competitor facts and legal/financial claims must not be transferred into Renxt copy.
