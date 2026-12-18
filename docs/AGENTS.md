@@ -214,3 +214,14 @@ A task is done only when the requested scope is implemented, relevant files are 
 - The `.agents/skills/README.md` catalogue and `.agents/skills/*/SKILL.md` procedures are project-local references. Use relevant skills for the task; do not assume copying skill files activates ChatGPT plugins or install unrelated npm packages.
 - Competitor image previews in `competitors/references.md` are reference-only and may be remote/historical/third-party. Do not ship them as product imagery or imply they are licensed for production.
 - Use `variant` for meaningful component alternatives; use `break` for component-specific stress cases; use `better-layout` to evaluate hierarchy, responsive structure, directionality and content growth. Use `upskill` only when the needed local session history is available and privacy safeguards can be followed.
+
+
+## 20. Mandatory handoff-summary maintenance — 18 December 2026
+
+- `171226_chat_summary.md` is the project's continuity source for new AI chats. Read it before acting on a resumed task.
+- After **every meaningful update** to the Renxt project, update `171226_chat_summary.md` before finishing the same task: this includes research, a design direction or approval, a page/section/component change, copy/content change, implementation, route or interaction change, test/QA result, deployment status, blocker or scope decision.
+- Update the current-state metadata near the top and add a dated chronological entry describing what changed, why, the exact files affected, branch and resulting commit SHA, relevant preview links, checks run and outcomes, limitations, approval state and the single next authorised step.
+- Preserve useful previous project history. Do not silently delete prior decisions or rewrite historical facts as though they were always true. When a previous status is superseded, mark the older information as historical and state the date/new source of truth.
+- Never claim a deployment, browser inspection, screenshot, accessibility audit, test or user approval unless it was actually confirmed. Clearly distinguish source/build checks from rendered QA.
+- Maintain a concise copy-paste opening instruction for a new AI chat that points to the latest state and tells the next agent exactly where to resume.
+- The user specifically requested that this file be updated after every update so a new chat can continue without making the user repeat the project context. Treat this as a standing requirement, not an optional documentation suggestion.
