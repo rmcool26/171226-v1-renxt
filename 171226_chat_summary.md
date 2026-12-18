@@ -1525,3 +1525,39 @@ Section 20.6 recorded that the Prypco contact sheet was not in the repository. I
 ## 21.6 Current next action
 
 Check the final result of workflow \`50247068140\`. If it passes, share the configured stage URL \`https://v1-171226stage.vercel.app/\` plus Discovery review URLs, along with the screenshot/QA artifacts. If it fails, inspect the report and make a targeted hero-only fix. Ask the user to approve Discovery before changing any other homepage section.
+
+
+---
+
+# 22. 18 December 2026 — User-reported stale homepage link and Vercel alias diagnosis
+
+## 22.1 Screenshot and exact issue
+
+The user supplied a full-page desktop screenshot and reported that the public homepage hero had not changed. The screenshot visibly shows the older static hero heading “Know the asset. Understand the interest.” It does not show the latest Discovery hero from the current `stage` source.
+
+## 22.2 Vercel deployment facts confirmed through the Vercel project connection
+
+- User's URL: `https://171226-v1-renxt.vercel.app/`.
+- Vercel resolves this hostname to deployment `dpl_B1V6M5NvvLW3hsg7uvnqqJzNG8Dn`, which is READY but was built from older stage commit `261f615f64e595d08b3e8374d8366b241c46460c` (“docs(decisions): record homepage redesign decisions”). This explains why the user sees the old hero.
+- The current latest `stage` commit at diagnosis time was `435f0b4b3f70d9e049eafff1f047ce23691ecf7c`. Vercel deployment `dpl_7CMyCWi9fuyRLrnAnuj1ktyUydq1` is READY for this commit.
+- The current deployment's branch alias is `171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app`.
+- The previously documented candidate `v1-171226stage.vercel.app` is not attached to a deployment; the Vercel API returned 404 for that hostname. GitHub stage hero QA run `50247068140` failed for this exact reason: its readiness probe got HTTP 404 and could not find `[data-hero-variant="discovery"]`. This was a QA hostname/configuration failure, not evidence that the updated hero code failed to build.
+- Normal frontend CI run `50247068218` had passed installation, ESLint, production build and TypeScript. The current latest stage deployment was also READY.
+
+## 22.3 QA configuration correction
+
+Updated:
+- `scripts/qa/hero-preview.mjs`: fallback base URL now uses `https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app`.
+- `.github/workflows/stage-hero-preview.yml`: `RENXT_BASE_URL` now uses the same actual Vercel branch alias.
+
+The GitHub Actions workflow should re-run on the stage push and validate the branch alias. Record its run ID, outcome, and artifact report in the next handoff update. Do not claim the 48-case browser matrix passed until the run is completed successfully and inspected.
+
+## 22.4 What was not changed
+
+- The production-looking project alias `171226-v1-renxt.vercel.app` was not reassigned. It remains connected to the older deployment. Do not point it at a preview deployment or change production routing without the user's explicit approval.
+- No homepage section other than the existing hero implementation was changed.
+- No manual external-browser visual review was possible in this session because direct DNS/network access from the container and web-open were unavailable. The screenshot was visually inspected and Vercel metadata was inspected through its project connection.
+
+## 22.5 Current next action
+
+Check the new stage hero QA workflow run after the QA URL correction. Give the user the stage branch alias as the review destination, clearly distinguish it from the stale public alias, and ask for Discovery hero approval before moving to another homepage section.
