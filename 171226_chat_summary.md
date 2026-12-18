@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** The earlier staged project history remains recorded below. Latest active work is a user-directed homepage redesign, handled one section at a time with explicit approval before moving on. The user selected the `marketplace-first` homepage hero direction on 18 December 2026; it has been refined on `stage` but is **not yet approved as final**. The section preview is `https://171226-v1-renxt.vercel.app/?__variant=marketplace-first`. Latest hero implementation commit: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`. Handoff documentation updates follow that code commit; fetch the current `stage` head before making further changes. Hero CI (install, lint, production build, TypeScript) passed in run [50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170); Vercel status check is green. Rendered visual QA still requires the user's browser review. Do not move to another homepage section before the user explicitly approves this hero.
+**Current project status (updated 18 December 2026):** The previous asset-first / investor-brief / marketplace-first experiment is superseded. Code inspection showed the unparameterized homepage defaulted to asset-first, even though the user selected marketplace-first; this explains why the root URL could look unchanged. The active homepage hero has now been replaced with three new structural review options: discovery, editorial, and guided. The default root homepage now selects discovery. A dedicated review mode exposes all three options, four states (ideal/loading/empty/error), light/dark theme and a 390px mobile/desktop preview selector. Hero only; sections below it were not changed. Latest code commit at the time of this note: a77decd0735aa4b8116a6eaa1acd351e963baded; latest stage head may be later because this handoff and competitor documentation are being updated after the code. Review URL: https://171226-v1-renxt.vercel.app/?__review=1&__variant=discovery&__state=ideal&__theme=light&__viewport=desktop; normal homepage: https://171226-v1-renxt.vercel.app/. Vercel reports a successful status for the code commit. Frontend CI run 50244027075 was in progress when checked. Browser visual QA has not been run in this environment. The user must approve the hero before any next homepage section is started.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1392,3 +1392,86 @@ Do not start the next section in the same turn as the hero approval. Approval pe
 ---
 
 **End of handoff summary.**
+
+---
+
+# 20. 18 December 2026 — Hero audit correction, PRYPCO benchmark and review workbench
+
+This entry supersedes the earlier hero-selection implementation details in Section 19 where they conflict.
+
+## 20.1 Why the user reported no visible change
+
+The previous implementation committed a marketplace-first hero, but the homepage server component selected asset-first when the root URL had no __variant query parameter. The normal URL therefore did not show the selected direction. This is a source-confirmed root cause, not merely a possible Vercel cache issue.
+
+The previous marketplace-first panel also relied on hand-drawn building illustrations and category switching rather than a stronger product-discovery interface. It had no scoped dark theme. CI/build success alone did not verify its live appearance.
+
+## 20.2 Current authorized scope
+
+Work remains limited to the homepage hero. No later homepage section may be redesigned until the user explicitly approves this hero. The rest of the homepage below the hero has not been changed by this iteration.
+
+## 20.3 Three structural hero options now on stage
+
+- **Discovery:** product-led, category-first layout. A user selects Residential, Hospitality or Commercial; the panel changes to show specific review prompts. This is the recommended direction to evaluate first because it most directly establishes Renxt as a marketplace product without fabricating inventory.
+- **Editorial:** property-led editorial structure. A four-part interactive review index switches between property, legal interest, numbers and holding/exit.
+- **Guided:** process-led structure. A three-step Explore / Review / Decide control changes the accompanying explanation and caveat.
+
+These are structural alternatives, not just color variations. They are available through the review picker, and should remain available until the user selects one.
+
+## 20.4 Review mode and URL controls
+
+Review mode is enabled only by __review=1. The toolbar controls:
+- __variant=discovery|editorial|guided
+- __state=ideal|loading|empty|error
+- __theme=light|dark
+- __viewport=desktop|mobile
+
+The root homepage with no query params defaults to discovery, ideal, light and responsive viewport behavior. The review mode's mobile canvas is 390px wide and uses container queries so it can be inspected on a desktop display too. The actual page remains responsive when opened on a phone.
+
+## 20.5 State rules
+
+Each of the three layouts supports:
+- **Ideal:** interactive category, topic or journey controls.
+- **Loading:** labeled skeleton placeholders with aria-busy; animation is suppressed for reduced-motion users.
+- **Empty:** explains that live property inventory or a property-specific brief is not connected in the preview, then provides a safe next route.
+- **Error:** states that property information is unavailable and offers an alternate process route. No dead Retry button is shown because no real service request exists.
+
+All claims are deliberately neutral. No real property, rent, yield, return, investor count, fees, eligibility, legal instrument, title, approval status or market inventory has been invented.
+
+## 20.6 PRYPCO Mint benchmark
+
+The user-supplied prypco_website_171226.pdf is a six-page capture with metadata date 17 December 2026. It was rendered and inspected. The useful structural patterns are an app-led hero, concise benefit strip, clear Buy / Earn / Sell explanation, property opportunity cards, educational/FAQ content and a detailed footer. Renxt should borrow the clarity and product pacing, not PRYPCO's token/crypto imagery, UAE-specific legal model, investment claims, rates, badges or regulatory statements.
+
+The six-page contact sheet has been generated as a review attachment. It is not committed under competitors/ because the current GitHub writing interface available to this task could update text files but did not provide a verified binary-file upload operation. competitors/references.md has been updated with the PDF metadata, observations and limitation. Do not state that the image is already in the GitHub repository.
+
+## 20.7 Skills audit
+
+The following local project skills exist in .agents/skills/ and their core SKILL.md content matched upstream jakubkrehel/skills on main at the time checked:
+- upskill
+- break
+- variant
+- better-layout
+
+Supporting references were also checked for variant, break and better-layout. Additional owner skills reviewed include better-interface, better-colors, better-writing and better-motion. These are repository-local instruction files, not newly installed global ChatGPT plugins or Node dependencies.
+
+The full upskill session-history audit could not be completed: the expected local agent history folders (~/.claude, ~/.codex, Cursor project logs and OpenCode data) were absent. Do not claim a full transcript audit or any session/commit/CI counts that were not collected. Use the repository summary and available Git history for future work, and mark unavailable session sources as a limitation.
+
+## 20.8 Source and verification state
+
+Changed hero implementation files:
+- src/components/home-hero.tsx
+- src/app/(public)/page.tsx
+- src/app/globals.css
+
+The page route now uses discovery as the default and reads review-mode params. The CSS adds the scoped light/dark hero system, desktop/mobile review canvas and reduced-motion-safe state styling. The content below the hero remains as it was.
+
+GitHub commits created for hero code:
+- e1d6828c66cdd40da9f78b585495bcce2a2b318f — hero component.
+- 74bec22f5f8ab96a2fc6e68b397e3ecd140fe67e — homepage default/query handling.
+- 41eba4635bd2df48abf6869f351872a0ef0ee478 — theme and responsive hero styling.
+- a77decd0735aa4b8116a6eaa1acd351e963baded — mobile-canvas container-query correction.
+
+Vercel reported a successful commit status for a77decd. GitHub frontend workflow run 50244027075 was still in progress at the time of inspection. The deployed-browser QA workflow is configured only for main push and currently targets https://v1-171226stage.vercel.app; it does not automatically run for this stage push. No browser rendering, visual comparison, keyboard walk-through, axe scan, 320px overflow, 200% zoom or RTL verification has been performed in this environment. Mark these as Not verified until a real browser run is available.
+
+## 20.9 Next authorized action
+
+The user should inspect the normal URL and the review URL, compare all three options, switch among all four states, compare light/dark, and inspect mobile/desktop. Collect the user's hero feedback and revise only this hero. After explicit approval, clean up the review picker/unused variants only if the user approves the final direction. Do not begin another homepage section until the user then explicitly authorizes it.
