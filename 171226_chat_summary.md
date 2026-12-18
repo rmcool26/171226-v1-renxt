@@ -2,16 +2,16 @@
 
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
-**Prepared:** 17 December 2026  
+**Prepared / latest update:** 18 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Branch:** main  
+**Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** Stage 07 complete; Stage 08 partially delivered (Figma import/rendered QA deferred); Stage 09 complete; Stage 10 complete; Stage 11 frontend source implemented and CI checks pass; Stage 12 QA partially delivered (52 routes and preview interactions passed, but the supplied Vercel URL still serves the old contrast CSS; manual accessibility/SEO/performance checks remain). See docs/11-qa-and-test-report.md. Stage 13 is not started.  
+**Current project status:** The earlier staged project history remains recorded below. Latest active work is a user-directed homepage redesign, handled one section at a time with explicit approval before moving on. The user selected the `marketplace-first` homepage hero direction on 18 December 2026; it has been refined on `stage` but is **not yet approved as final**. The section preview is `https://171226-v1-renxt.vercel.app/?__variant=marketplace-first`. Latest branch head: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`. Hero CI (install, lint, production build, TypeScript) passed in run [50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170); Vercel status check is green. Rendered visual QA still requires the user's browser review. Do not move to another homepage section before the user explicitly approves this hero.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1244,7 +1244,148 @@ Still outstanding:
 
 Copy this into a new conversation after attaching/opening the repository:
 
-> Read 171226_chat_summary.md first, then docs/AGENTS.md and the current stage documents. We are building the Renxt frontend for a real-estate marketplace with public /properties, owner/agent listing submission, Renxt admin approval before publication, an investor browsing/investment frontend, public Transaction ID verification and investor/owner/admin portals. Backend work is out of scope. Stage 05 Revision 2 is authoritative; the earlier enquiry-only architecture was wrong and superseded. Territory A — Clarity before commitment — and “Know the asset. Understand the interest.” are approved. Stage 06 is a draft content system; Stage 07 is complete. Stage 08 is partially delivered with Figma import/rendered QA deferred. Stage 09 motion specification and Stage 10 technical architecture are complete. Stage 11 has a Next.js App Router/React/TypeScript frontend committed under src/, with public marketplace, property/investment templates, Transaction ID preview, account entry, investor/owner/admin workspaces and the local owner wizard. Read docs/11-implementation-notes.md and docs/11-qa-and-test-report.md. GitHub Actions source checks pass. The deployed browser suite checked 52 routes, with selected responsive and preview-interaction checks passing. However, Vercel still serves old muted text colours: the #53645a contrast correction is committed but has not appeared on the supplied URL after the no-cache wait. Redeploy the latest main commit 59af428fc6772fc67189b7dc1955c3c200679830 (includes CSS fix ec18ade90275e1642aaebd229feb909912953674) and rerun the strict axe test. No real data, authentication, uploads, approvals, payments, investments or transaction lookup are connected. Manual screen-reader/keyboard/zoom, full SEO/performance QA and package-lock.json remain outstanding. Stage 12 is partially complete; do not start Stage 13 without user instruction. Preserve docs/, public/brand/ and design/. Never invent legal, financial, property, contact or company facts.
+> Read `171226_chat_summary.md` from the beginning, paying particular attention to the latest dated update, then read `docs/AGENTS.md`, `docs/decisions-and-assumptions.md`, `docs/02-research-and-competitors.md`, `docs/08-ui-design-system.md`, `docs/11-implementation-notes.md`, and the relevant route/component files. The active working branch is `stage`, not the historical `main` branch references in older sections. We are building the Renxt real-estate marketplace frontend: public `/properties`, property detail and investment journey, public Transaction ID lookup, investor account/portfolio, owner/agent listing submission and management, and Renxt admin review/approval. Only Renxt-approved property listings may appear publicly. This is frontend scope; do not invent backend services, property inventory, investment records, prices, fees, returns, legal structure, eligibility, yield, exits, authentication, payment or verification outcomes.
+>
+> The approved brand direction is Territory A — “Clarity before commitment” — with “Know the asset. Understand the interest.” Use the approved Pine `#244B40`, Ink `#172723`, Paper `#F5F3EC`, Chalk `#FCFBF7`, Sage `#D9E3DA`, Muted Green `#596C63`, Clay `#82442F`, border `#D7DED6` palette and restrained Inter typography. Keep the site premium, modern, property-led, distinctive, useful and credible. Do not create a generic AI-looking brochure site, static hero, arbitrary bento grid, gratuitous gradients/glass effects, generic 3D or decorative animation. The user explicitly disliked the earlier simple, low-interaction homepage and expects stronger product-like interaction, clear information hierarchy and careful visual craft, informed by competitor references such as Groww, CoinDCX, Zerodha Kite and relevant fractional-property marketplaces. Learn from patterns; never copy competitors.
+>
+> User collaboration rule: work one homepage section at a time. Finish and present the active section, allow the user to review the preview, make only requested refinements to that same section, and wait for explicit approval. Do not start or modify the next section while approval is pending. When the user approves a variant, remove temporary alternative variants and the picker only as part of promoting the selected final version, then ask before beginning the next section. After every meaningful design, implementation, research, decision or verification update, update `171226_chat_summary.md` in the same task before stopping. Preserve prior history and append dated progress; also update this file's current-state summary.
+>
+> Current work: the user selected `marketplace-first` for the homepage hero and gave no additional feedback. The hero is being refined only; it is not approved yet. Preview: `https://171226-v1-renxt.vercel.app/?__variant=marketplace-first`. The temporary design review picker still offers `asset-first`, `investor-brief` and `marketplace-first`. The marketplace-first hero currently has a two-column content/explorer composition, interactive Residential / Hospitality / Commercial category buttons, distinct original architectural SVG artwork for each category, category-specific review guidance, and CTAs to `/properties` and `/how-it-works`. It does not filter or show live inventory. Source files changed for this iteration only: `src/components/home-hero.tsx` and `src/app/globals.css`. Latest `stage` commit is `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`; CI run `50231926170` passed install, lint, production build and TypeScript checks, and the Vercel status check is green. No rendered browser inspection was performed in this tool session; obtain user review/screenshots before claiming visual QA.
+>
+> Relevant project guidance and prior stage status are preserved in this file and repository. Stage 08 Figma import/rendered QA remains deferred; Stage 09 motion spec and Stage 10 architecture are complete; Stage 11 frontend implementation exists; Stage 12 QA is partial and must not be called complete. Review current docs because the older historical entries can mention previous branch/deployment status. Preserve all unrequested sections and do not expand scope. Never invent legal, financial, property, contact or company facts.
+
+---
+
+# 19. Latest live work — homepage redesign and approval-led workflow (18 December 2026)
+
+This section supersedes older homepage/branch snapshots when they conflict. It records the conversation that followed the 17 December project handoff.
+
+## 19.1 Why the homepage direction was reopened
+
+After reviewing the earlier website version, the user explicitly said the website felt too basic, too simple and lacked interaction. The user asked for competitor research and a more compelling product experience, referencing the feel and product interaction of:
+- Groww — https://groww.in/
+- CoinDCX — https://coindcx.com/
+- Zerodha Kite — https://zerodha.com/products/kite/
+- Relevant real-estate fractional-investment marketplaces.
+
+The user expects a premium, modern and trustworthy frontend that feels like an actual property marketplace/financial product, not a static corporate brochure. Use research as inspiration for useful hierarchy, discovery, interface behavior, clarity and trust; do not copy those brands' visual identity or pages.
+
+The user mandated this collaboration flow: **finish one homepage section, let the user review it, refine only that section based on feedback, and do not move to the next section until explicit approval.** This instruction applies to the current homepage redesign even though the repository also contains the original numbered stage workflow.
+
+## 19.2 Competitive reference research and repository material
+
+A reference board was added at:
+- `competitors/references.md`
+
+It lists direct/adjacent property marketplace and fintech references:
+- Per Annum — https://www.perannum.money/estates
+- Strata — https://strataprop.com/
+- PropFTX — https://www.propftx.com/
+- PropertyShare — https://www.propertyshare.in/
+- IBRICX — https://www.ibricx.com/
+- Lofty — https://www.lofty.ai/
+- Claravest — https://claravest.co/
+- PRYPCO Mint — https://prypco.com/mint
+- Groww — https://groww.in/ and https://groww.in/trust-and-safety
+- CoinDCX — https://coindcx.com/ and https://coindcx.com/security/
+- Zerodha Kite — https://zerodha.com/products/kite/ and https://zerodha.com/products/
+
+The board describes observable reference lessons and contains remote visual preview URLs. Those images were not successfully downloaded into the repository; they are not a complete fresh set of full-page screenshots and must not be presented as local screenshot evidence or production-ready/licensed Renxt imagery. Browser visual inspection of the external competitor sites was limited in this environment. Treat the notes as a researched reference board, not as a comprehensive benchmark audit.
+
+## 19.3 Project-local design skills added
+
+The following skill folders were added under `.agents/skills/` and catalogued in `.agents/skills/README.md`:
+- `afk`
+- `better-accessibility`
+- `better-colors`
+- `better-interface`
+- `better-layout`
+- `better-motion`
+- `better-typography`
+- `better-ui`
+- `better-writing`
+- `break`
+- `build-design`
+- `explain-interface`
+- `interface-review`
+- `state-machine`
+- `upskill`
+- `variant`
+- `viewport-audit`
+
+The user specifically asked to include `upskill`, `break`, `variant` and `better-layout`. The installed files are project-local agent instructions/reference material, not global ChatGPT plugin activation and not npm dependencies. Read the relevant skill's `SKILL.md` and supporting references before applying it. In particular:
+- `variant` calls for meaningfully different structural alternatives, hosted behind a URL query-parameter picker, then user selection before promotion.
+- `better-layout` focuses on grouping, hierarchy, responsive adaptation, content growth, logical properties and layout stress.
+- `break` is for stress-testing the chosen component; its visual/browser portions remain unverified when no browser is available.
+- `upskill` requires actual available session history. Do not claim a complete user-session history review where only current repository context and the available handoff were accessible.
+
+## 19.4 Hero exploration and user's selection
+
+Three structural hero directions were implemented on the homepage behind a temporary query-string selector:
+- `asset-first` — editorial, architecture-led split hero.
+- `investor-brief` — decision-led, interactive investor review checklist.
+- `marketplace-first` — product/category-led property marketplace entry.
+
+The user selected **marketplace-first** and supplied no additional feedback. The user then instructed: “Continue refining only this hero section. Do not move to the next section until I approve it.”
+
+Important: selecting a direction is not the same as approving the finished hero. **Approval is still pending.** Keep the temporary picker until the user explicitly approves the refined hero and it is ready to be promoted.
+
+Preview links:
+- Asset-first: https://171226-v1-renxt.vercel.app/?__variant=asset-first
+- Investor brief: https://171226-v1-renxt.vercel.app/?__variant=investor-brief
+- Marketplace first: https://171226-v1-renxt.vercel.app/?__variant=marketplace-first
+
+## 19.5 Current marketplace-first hero implementation
+
+Files changed in the latest hero refinement:
+- `src/components/home-hero.tsx`
+- `src/app/globals.css`
+
+The marketplace-first hero now contains:
+- Main message: **“Explore property. Start with the details.”**
+- Supporting copy directing visitors to begin with a property category and review the asset, supporting information and terms.
+- Primary CTA to `/properties`; secondary CTA to `/how-it-works`.
+- Three concise review principles: the property, the information and the terms.
+- A product-like property explorer panel.
+- Three interactive category controls: Residential, Hospitality and Commercial.
+- Original SVG architectural artwork that changes with the selected category (residential building, hospitality building and commercial building), rather than showing the same illustration for every tab.
+- Category-specific headline, supporting detail and review signals.
+- Active category feedback through `aria-pressed`, clear selected styling and a polite live region for changed detail.
+- Responsive layout adjustments for narrow viewports and reduced decoration; the new panel is built with the approved Renxt palette.
+- A clear note that the category guide is illustrative and live property inventory is not connected in this preview.
+
+The interaction is a front-end category explainer only. It does not query listings, filter real properties, show availability or assert that Renxt currently has assets in all three categories. Do not remove the caveat until live data and approved property assets are genuinely connected. Do not replace the illustrative vector artwork with unlicensed or misleading stock imagery.
+
+The picker remains separate dark review chrome above the hero. It changes the `__variant` query parameter and lets the user compare the three directions. It is temporary and must be removed only after approval and promotion of the chosen variant.
+
+## 19.6 Latest repository state and verification
+
+- Repository: https://github.com/rmcool26/171226-v1-renxt
+- Active working branch: `stage`
+- Latest branch head at this update: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`
+- Previous stage head before this hero iteration: `01dd7ae80ad5bb751785784d764f22402442de5b`
+- First component update commit: `aeb8ad31a04f0109694fad59f1ba6930ac527d8d`
+- Latest CSS update commit / branch head: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`
+- GitHub Actions: [run 50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170), completed successfully.
+- Passed steps: dependency installation, ESLint, production build and TypeScript check.
+- Vercel status check for the current commit: success. The workflow reports a Vercel target URL at https://vercel.com/rmcool26s-projects/171226-v1-renxt/CWcS6RdG8CH6CirHqC4Zsu2hvwLU.
+- Preview URL supplied by the user/project: https://171226-v1-renxt.vercel.app/?__variant=marketplace-first.
+
+Verification limits:
+- The repository source was read back from GitHub after the updates.
+- The updated UI has not been inspected in a real browser in this session. No screenshot, browser-console walk, 320px/desktop visual test, keyboard walk-through or screen-reader inspection was performed. A passing build is not proof of visual correctness or full accessibility.
+- Vercel's commit status is green, but do not claim a rendered visual review. Ask the user to verify the preview and share screenshots/feedback if exact visual adjustments are needed.
+
+## 19.7 Exact next step and restrictions
+
+**Resume by reviewing only the marketplace-first hero at the preview URL.** Do not edit the next homepage section or any other page section. Wait for the user's comments. Make only the changes they request, keeping the hero concept and approved brand strategy intact. If they approve it, then:
+1. Promote marketplace-first as the single normal homepage hero.
+2. Remove the temporary variant selector and unused hero variants from the homepage code.
+3. Remove the `__variant` routing/query-param logic used only for review.
+4. Update relevant docs and this handoff summary.
+5. Ask before moving to the next homepage section.
+
+Do not start the next section in the same turn as the hero approval. Approval permits the hero promotion; a separate user instruction is required to begin the next section.
 
 ---
 
