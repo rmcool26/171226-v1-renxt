@@ -1561,3 +1561,12 @@ The GitHub Actions workflow should re-run on the stage push and validate the bra
 ## 22.5 Current next action
 
 Check the new stage hero QA workflow run after the QA URL correction. Give the user the stage branch alias as the review destination, clearly distinguish it from the stale public alias, and ask for Discovery hero approval before moving to another homepage section.
+
+
+## 22.6 Follow-up after the correction
+
+- QA workflow run `50248498358` (run number 3) was triggered by commit `00801b83af541066c93931ebfcd0d0e1d8eef2c6` with the corrected branch-alias configuration.
+- At the latest check, the GitHub Actions job had completed dependency and Chromium setup and was still in `Test the deployed hero`. No pass/fail conclusion or screenshot artifact was available yet. Do not mark this run green unless its final state and report are checked.
+- Vercel reported the latest `stage` deployment for handoff commit `6d497ace921a561ca5ab9ff85001a189d187505f` as READY, with alias `171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app`.
+- The Vercel project reports SSO protection enabled with `all_except_custom_domains`; generated preview aliases may therefore require authenticated access and an unauthenticated GitHub Actions browser may not be able to inspect them. The custom project domain is exempt but remains mapped to the old production-target deployment.
+- The assistant's web-open and container runtime could not fetch live Vercel HTML due network/DNS access limits. The uploaded screenshot was visually inspected, the old text was compared against current stage source, and Vercel deployment metadata was checked directly. Do not claim manual live-page visual inspection.
