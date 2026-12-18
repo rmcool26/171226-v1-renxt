@@ -345,3 +345,22 @@ See docs/02-research-and-competitors.md for the source log, page observations an
 - Confirm fees, minimum investment, distribution model, holding/transfer/exit terms and counsel-approved disclosures.
 
 These inputs remain necessary before the homepage can be converted from an honest frontend preview into a live investment acquisition experience.
+
+
+## 21. Section-by-section product design and agent skill setup — 18 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| S01 | Working branch | Use `stage` for direct user-authorized edits. | Adopted |
+| S02 | Design sequencing | Work one page and one section at a time. Do not proceed until the user has reviewed and selected the current section. | Adopted |
+| S03 | Hero variants | Compare structure-led Asset first, Investor brief, and Marketplace first options through `?__variant=`. | Implemented |
+| S04 | Default behavior | The existing homepage defaults to Asset first; the other variants are review-only and selected by query parameter. | Implemented |
+| S05 | Variant interactions | Investor Brief uses four topic tabs; Marketplace First uses property-type tabs. Their content is educational UI copy, not live listing data. | Implemented |
+| S06 | Skill source | Install the 17 skill instructions from jakubkrehel/skills under `.agents/skills/` and preserve source attribution. | Implemented |
+| S07 | Competitor assets | Keep screenshot previews and sources under `competitors/references.md`. Local full-page screenshots are deferred because browser capture and direct image file download are unavailable in this environment. | Partial |
+| S08 | Deployment truth | The user's Vercel URL could not be browser-inspected in this environment. Do not claim it was visually checked. | Open |
+| S09 | UpSkill history limitation | No complete local session transcript store is exposed; the full required upskill evidence count cannot be computed. | Open |
+
+### Next approval gate
+
+Review the three hero directions before the next homepage section is changed. No later homepage section is approved by this work.
