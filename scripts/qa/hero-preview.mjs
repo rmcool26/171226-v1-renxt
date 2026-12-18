@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
-const BASE_URL = (process.env.RENXT_BASE_URL || "https://v1-171226stage.vercel.app").replace(/\/$/, "");
+const BASE_URL = (process.env.RENXT_BASE_URL || "https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app").replace(/\/$/, "");
 const OUTPUT_DIR = path.join(process.cwd(), "artifacts", "hero-preview");
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
