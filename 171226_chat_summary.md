@@ -1620,3 +1620,10 @@ Check the new stage commit's frontend CI and Vercel deployment status, then perf
 
 ## 24.3 Remaining status
 Strict axe retest, manual keyboard/screen-reader/zoom, full browser/device matrix, Lighthouse/Core Web Vitals, legal review, approved content and production integrations remain open. The app is a staging frontend preview only.
+
+
+# 25. 18 December 2026 — Browser suite assertion and screenshot refinement
+
+The initial localhost Chromium run [50260116752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260116752) built and served the production app successfully. All 48 hero combinations, the Hospitality category interaction and actual 390px no-overflow check passed. The run failed on the reduced-motion assertion (computed panel animation-name was an empty string) and recorded seven React hydration errors (#418). The screenshots were captured before the entrance animation had finished and appeared faded.
+
+The runner now waits for active animations before capturing hero screenshots, tests reduced motion by checking active animation objects, and records page URL plus stack for any browser error. Re-run and inspect the artifact before claiming success. CI on code commit `b99eb509ed4f567f12bd3a016ba56d6bd64ede75` passed; the stage deployment is READY.

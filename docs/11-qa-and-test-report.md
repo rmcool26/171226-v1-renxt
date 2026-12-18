@@ -330,3 +330,10 @@ The hero Playwright workflow is being changed to build and start the production 
 
 ### Remaining QA
 The above route fetch is an HTTP HTML smoke check, not a full visual browser matrix. Strict axe retest, keyboard/screen-reader walkthrough, zoom/reflow, broad browser matrix and Lighthouse/Core Web Vitals remain open. Stage 12 remains partial, and the preview is not production-ready.
+
+
+## 15. Local production-build browser QA follow-up — 18 December 2026
+
+The local production-build workflow [run 50260116752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260116752) successfully installed Playwright/Chromium, built the Next.js production app, started it on localhost and completed all 48 hero variant/state/theme/canvas checks. The category selection check and actual 390px overflow check also passed. The overall run failed on the reduced-motion assertion because the computed animation-name string was empty for the panel (the illustration returned `none`); it also recorded seven React hydration errors (#418). The saved screenshots were taken before the entrance animations finished and appear faded.
+
+The runner is updated to wait for active CSS animations before capturing screenshots, test reduced motion using active animation objects rather than a single computed string, and record the page URL/stack for any future hydration errors. This follow-up is not yet verified; inspect the next run and its screenshot/report artifact.

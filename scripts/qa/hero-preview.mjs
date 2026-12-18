@@ -63,7 +63,11 @@ async function main() {
   try {
     const desktopContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await desktopContext.newPage();
-    page.on("pageerror", (error) => result.browserErrors.push(error.message));
+    page.on("pageerror", (error) => result.browserErrors.push({
+      message: error.message,
+      stack: error.stack || "",
+      url: page.url(),
+    }));
 
     const ready = await waitForApp(page);
     if (!ready) {
@@ -124,6 +128,13 @@ async function main() {
               }
               result.combinationsChecked += 1;
 
+              if (variant === "discovery" && state === "ideal" && (viewport === "desktop" || viewport === "mobile")) {
+                await hero.evaluate(async (node) => {
+                  const active = node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
+                  await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
+                });
+              }
+
               if (variant === "discovery" && state === "ideal" && viewport === "desktop") {
                 const file = path.join(OUTPUT_DIR, "discovery-" + theme + "-desktop.png");
                 await hero.screenshot({ path: file });
@@ -166,6 +177,10 @@ async function main() {
       const ok = widths.document <= widths.viewport + 1;
       result.interactionChecks.push({ name: "390px actual mobile reflow", passed: ok, detail: JSON.stringify(widths) });
       if (!ok) recordFailure("390px actual mobile reflow", JSON.stringify(widths));
+      await page.locator(".renxt-hero-theme").evaluate(async (node) => {
+        const active = node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
+        await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
+      });
       const mobileShot = path.join(OUTPUT_DIR, "discovery-actual-mobile-390.png");
       await page.locator(".renxt-hero-theme").screenshot({ path: mobileShot });
       result.screenshots.push(path.basename(mobileShot));
@@ -180,11 +195,25 @@ async function main() {
       });
       const reducedPage = await reduced.newPage();
       await reducedPage.goto(reviewUrl("discovery", "ideal", "light", "desktop"), { waitUntil: "domcontentloaded" });
-      const motion = await reducedPage.locator(".renxt-hero-product").evaluate((node) => getComputedStyle(node).animationName);
-      const drawing = await reducedPage.locator(".renxt-hero-building path").first().evaluate((node) => getComputedStyle(node).animationName);
-      const ok = motion === "none" && drawing === "none";
-      result.interactionChecks.push({ name: "reduced-motion removes entrance and drawing animations", passed: ok, detail: "panel=" + motion + "; drawing=" + drawing });
-      if (!ok) recordFailure("reduced-motion", "panel=" + motion + "; drawing=" + drawing);
+      const motion = await reducedPage.locator(".renxt-hero-product").evaluate((node) => ({
+        activeAnimations: node.getAnimations().length,
+        animationName: getComputedStyle(node).animationName,
+        transitionDuration: getComputedStyle(node).transitionDuration,
+      }));
+      const drawing = await reducedPage.locator(".renxt-hero-building path").first().evaluate((node) => ({
+        activeAnimations: node.getAnimations().length,
+        animationName: getComputedStyle(node).animationName,
+        transitionDuration: getComputedStyle(node).transitionDuration,
+      }));
+      const ok = motion.activeAnimations === 0 && drawing.activeAnimations === 0 &&
+        (!motion.animationName || motion.animationName === "none") &&
+        (!drawing.animationName || drawing.animationName === "none");
+      result.interactionChecks.push({
+        name: "reduced-motion removes entrance and drawing animations",
+        passed: ok,
+        detail: "panel=" + JSON.stringify(motion) + "; drawing=" + JSON.stringify(drawing),
+      });
+      if (!ok) recordFailure("reduced-motion", "panel=" + JSON.stringify(motion) + "; drawing=" + JSON.stringify(drawing));
       await reduced.close();
     } catch (error) {
       recordFailure("reduced-motion", error.message);

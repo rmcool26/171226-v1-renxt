@@ -44,3 +44,8 @@ Check new-commit frontend CI and Vercel deployment, then perform authenticated r
 
 ## Browser-suite correction — 18 December 2026
 The stage browser workflow now builds and starts the production Next.js app inside GitHub Actions, then runs Playwright/Chromium against `127.0.0.1:3000`. This is the appropriate place to exercise all 48 review combinations because the Vercel preview is access-protected. The authenticated Vercel connector is used for deployed HTML smoke checks; no SSO protection has been changed.
+
+
+## Local production-build browser QA — 18 December 2026
+
+GitHub Actions run [50260116752](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260116752) built and served the production app locally and exercised all 48 hero combinations successfully, as well as the Hospitality category interaction and 390px no-overflow check. The run still failed because the reduced-motion assertion used a computed `animationName` string that was empty for the panel, and seven React hydration errors (#418) were recorded. The screenshots were captured before the entrance sequence finished and appear faded; the test has been updated to wait for active animations and capture page-error stack/URL details. Re-run before calling this suite passed.
