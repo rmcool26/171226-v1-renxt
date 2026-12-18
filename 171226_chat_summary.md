@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status:** The earlier staged project history remains recorded below. Latest active work is a user-directed homepage redesign, handled one section at a time with explicit approval before moving on. The user selected the `marketplace-first` homepage hero direction on 18 December 2026; it has been refined on `stage` but is **not yet approved as final**. The section preview is `https://171226-v1-renxt.vercel.app/?__variant=marketplace-first`. Latest branch head: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`. Hero CI (install, lint, production build, TypeScript) passed in run [50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170); Vercel status check is green. Rendered visual QA still requires the user's browser review. Do not move to another homepage section before the user explicitly approves this hero.
+**Current project status:** The earlier staged project history remains recorded below. Latest active work is a user-directed homepage redesign, handled one section at a time with explicit approval before moving on. The user selected the `marketplace-first` homepage hero direction on 18 December 2026; it has been refined on `stage` but is **not yet approved as final**. The section preview is `https://171226-v1-renxt.vercel.app/?__variant=marketplace-first`. Latest hero implementation commit: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`. Handoff documentation updates follow that code commit; fetch the current `stage` head before making further changes. Hero CI (install, lint, production build, TypeScript) passed in run [50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170); Vercel status check is green. Rendered visual QA still requires the user's browser review. Do not move to another homepage section before the user explicitly approves this hero.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1368,7 +1368,9 @@ The picker remains separate dark review chrome above the hero. It changes the `_
 - Latest CSS update commit / branch head: `6b3b3c770d9a73a5f1cf90317e19cd0a9a2e2a5d`
 - GitHub Actions: [run 50231926170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50231926170), completed successfully.
 - Passed steps: dependency installation, ESLint, production build and TypeScript check.
-- Vercel status check for the current commit: success. The workflow reports a Vercel target URL at https://vercel.com/rmcool26s-projects/171226-v1-renxt/CWcS6RdG8CH6CirHqC4Zsu2hvwLU.
+- Vercel status check for the current commit: success.
+- Handoff summary refreshed on 18 December 2026 in commit `5c4cf6308eab8d69cc350bf1799907de54a15422`.
+- `docs/AGENTS.md` Section 20 added the standing rule to update this handoff after each meaningful project change in commit `5e0b4f46272865da5c93396d63eff287f73520ff`. This latest summary refresh includes that rule and supersedes the preceding handoff-only commit. The workflow reports a Vercel target URL at https://vercel.com/rmcool26s-projects/171226-v1-renxt/CWcS6RdG8CH6CirHqC4Zsu2hvwLU.
 - Preview URL supplied by the user/project: https://171226-v1-renxt.vercel.app/?__variant=marketplace-first.
 
 Verification limits:
