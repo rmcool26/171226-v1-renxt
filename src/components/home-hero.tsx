@@ -1,437 +1,476 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 
-type HeroVariant = "asset-first" | "investor-brief" | "marketplace-first";
+export type HeroVariant = "discovery" | "editorial" | "guided";
+export type HeroState = "ideal" | "loading" | "empty" | "error";
+export type HeroTheme = "light" | "dark";
+export type HeroViewport = "desktop" | "mobile";
 
-const reviewTabs = [
-  {
-    id: "asset",
-    label: "The property",
-    title: "Start with the asset.",
-    body: "Understand the property's location, current use, condition and the information supplied for review. Each important fact should have a source and an update date.",
-    checks: ["Property identity and address", "Condition and current use", "Supporting records and dates"],
-  },
-  {
-    id: "interest",
-    label: "Legal interest",
-    title: "Understand what you receive.",
-    body: "The legal instrument, title holder, investor rights and restrictions need to be clear in the relevant documents before you make a decision.",
-    checks: ["Legal instrument and issuer", "Registered title holder", "Investor rights and restrictions"],
-  },
-  {
-    id: "numbers",
-    label: "The numbers",
-    title: "Read the assumptions.",
-    body: "Review costs, fees and any income information alongside the source, date and calculation method. Historical figures, current facts and projections are not interchangeable.",
-    checks: ["Fees and deductions", "Source and valuation date", "Actuals, assumptions and projections"],
-  },
-  {
-    id: "exit",
-    label: "Exit conditions",
-    title: "Know the route out.",
-    body: "Review the holding period, transfer restrictions, fees and conditions for an exit. A buyer or a particular exit date should never be assumed.",
-    checks: ["Holding and transfer terms", "Exit process and related fees", "Liquidity and timing limitations"],
-  },
-] as const;
+type HeroProps = {
+  variant: HeroVariant;
+  state: HeroState;
+  theme: HeroTheme;
+  viewport: HeroViewport;
+  reviewMode: boolean;
+};
 
-const assetTypes = [
+const variants: { id: HeroVariant; title: string; description: string }[] = [
+  { id: "discovery", title: "Marketplace discovery", description: "Product-led / category first" },
+  { id: "editorial", title: "Property editorial", description: "Asset story / information first" },
+  { id: "guided", title: "Guided review", description: "Step-by-step / process first" },
+];
+
+const states: { id: HeroState; title: string }[] = [
+  { id: "ideal", title: "Ideal" },
+  { id: "loading", title: "Loading" },
+  { id: "empty", title: "Empty" },
+  { id: "error", title: "Error" },
+];
+
+const categories = [
   {
     id: "residential",
     label: "Residential",
-    short: "Homes and living spaces",
-    title: "Start with how the property is used.",
-    body: "Review the location, current use, occupancy information and condition records. The information available will vary by property.",
-    signals: ["Location and current use", "Occupancy information", "Condition and records"],
+    summary: "Homes and living spaces",
+    title: "Begin with the property itself.",
+    detail: "Review its location, current use, condition and the records supplied for the specific property.",
+    checks: ["Location and property identity", "Current use and occupancy", "Condition records and dates"],
   },
   {
     id: "hospitality",
     label: "Hospitality",
-    short: "Places built around stays",
-    title: "Understand the operating context.",
-    body: "Look at how the asset is operated, how management is arranged and which occupancy or operating records are supplied.",
-    signals: ["Operating model", "Management arrangements", "Occupancy evidence"],
+    summary: "Places built around stays",
+    title: "Understand how the asset operates.",
+    detail: "Look for the operating model, management arrangements and the evidence provided about occupancy and use.",
+    checks: ["Operating model", "Management arrangements", "Occupancy information"],
   },
   {
     id: "commercial",
     label: "Commercial",
-    short: "Spaces for business",
+    summary: "Spaces for business",
     title: "Look beyond the building.",
-    body: "Review permitted use, tenancy details, operating costs and any restrictions recorded for the specific property.",
-    signals: ["Permitted use", "Tenancy information", "Costs and restrictions"],
+    detail: "Check permitted use, tenancy information, operating costs and any restrictions disclosed for the property.",
+    checks: ["Permitted use", "Tenancy information", "Costs and restrictions"],
   },
 ] as const;
 
-function ArchitectureDrawing({ compact = false }: { compact?: boolean }) {
+const reviewItems = [
+  {
+    id: "property",
+    number: "01",
+    label: "The property",
+    title: "Start with the asset.",
+    copy: "Understand what the property is, where it is, how it is used and which records support those details.",
+    questions: ["Property identity and address", "Current use and condition", "Source and date of records"],
+  },
+  {
+    id: "interest",
+    number: "02",
+    label: "The legal interest",
+    title: "Understand what is being offered.",
+    copy: "The legal instrument, title holder, investor rights and restrictions should be explained in the relevant documents.",
+    questions: ["Legal instrument and issuer", "Title holder and structure", "Rights and restrictions"],
+  },
+  {
+    id: "numbers",
+    number: "03",
+    label: "The numbers",
+    title: "Read the underlying figures.",
+    copy: "Separate current facts, historical results, assumptions and projections. Check the source and calculation date.",
+    questions: ["Fees and deductions", "Source and valuation date", "Actuals, assumptions and projections"],
+  },
+  {
+    id: "exit",
+    number: "04",
+    label: "Holding and exit",
+    title: "Know the conditions.",
+    copy: "Review holding, transfer and exit conditions, including restrictions, associated fees and timing uncertainty.",
+    questions: ["Holding and transfer terms", "Exit process and fees", "Liquidity and timing limitations"],
+  },
+] as const;
+
+const journeySteps = [
+  {
+    id: "explore",
+    number: "01",
+    label: "Explore",
+    title: "Find the property information.",
+    copy: "Start with a category, then understand the specific asset, location, current use and supporting information.",
+    note: "A listing should identify the property and the date of its material information.",
+  },
+  {
+    id: "review",
+    number: "02",
+    label: "Review",
+    title: "Read the documents and terms.",
+    copy: "Look at the legal interest, costs, rights, restrictions and the source of any financial figures before moving forward.",
+    note: "The available documents and legal structure must be confirmed for each property.",
+  },
+  {
+    id: "decide",
+    number: "03",
+    label: "Decide",
+    title: "Understand the next step.",
+    copy: "Use the published terms and process information to decide whether you want to continue or need more detail.",
+    note: "A published listing is not a recommendation or a guarantee of an outcome.",
+  },
+] as const;
+
+function makeReviewHref(
+  current: { variant: HeroVariant; state: HeroState; theme: HeroTheme; viewport: HeroViewport },
+  changes: Partial<{ variant: HeroVariant; state: HeroState; theme: HeroTheme; viewport: HeroViewport }>,
+) {
+  const next = { ...current, ...changes };
+  const params = new URLSearchParams({
+    __review: "1",
+    __variant: next.variant,
+    __state: next.state,
+    __theme: next.theme,
+    __viewport: next.viewport,
+  });
+  return "/?" + params.toString();
+}
+
+function ArrowMark() {
+  return <span className="renxt-hero-arrow" aria-hidden="true">↗</span>;
+}
+
+function ReviewControls({
+  value,
+  show,
+  onToggle,
+}: {
+  value: { variant: HeroVariant; state: HeroState; theme: HeroTheme; viewport: HeroViewport };
+  show: boolean;
+  onToggle: () => void;
+}) {
   return (
-    <svg
-      className={compact ? "hero-art hero-art--compact" : "hero-art"}
-      viewBox="0 0 680 460"
-      role="img"
-      aria-labelledby="hero-architecture-title hero-architecture-desc"
-    >
-      <title id="hero-architecture-title">Architectural line illustration</title>
-      <desc id="hero-architecture-desc">
-        An original illustration of a residential building, shown as a visual motif and not a property listing.
-      </desc>
-      <path d="M25 386H652" stroke="#244B40" strokeWidth="1.5" />
-      <path d="M86 386V178L328 77L571 178V386" fill="#D9E3DA" stroke="#244B40" strokeWidth="2" />
-      <path d="M86 178L328 77L571 178" fill="none" stroke="#244B40" strokeWidth="2" />
-      <path d="M116 191L328 103L540 191" fill="none" stroke="#93A79A" strokeWidth="1.2" />
-      <rect x="116" y="207" width="425" height="179" fill="#FCFBF7" stroke="#244B40" strokeWidth="1.5" />
-      <path d="M116 267H541M116 327H541" stroke="#B8C6B9" strokeWidth="1.2" />
-      <path d="M222 207V386M328 207V386M434 207V386" stroke="#B8C6B9" strokeWidth="1.2" />
-      <g fill="#D9E3DA" stroke="#244B40" strokeWidth="1.4">
-        <rect x="136" y="224" width="61" height="29" />
-        <rect x="242" y="224" width="61" height="29" />
-        <rect x="348" y="224" width="61" height="29" />
-        <rect x="454" y="224" width="61" height="29" />
-        <rect x="136" y="284" width="61" height="29" />
-        <rect x="242" y="284" width="61" height="29" />
-        <rect x="348" y="284" width="61" height="29" />
-        <rect x="454" y="284" width="61" height="29" />
-      </g>
-      <g fill="#244B40">
-        <rect x="136" y="345" width="61" height="41" />
-        <rect x="454" y="345" width="61" height="41" />
-      </g>
-      <rect x="296" y="345" width="64" height="41" fill="#82442F" />
-      <path d="M328 345V386" stroke="#F5F3EC" strokeWidth="1.2" />
-      <path d="M63 386V418M594 386V418" stroke="#82442F" strokeWidth="2" />
-      <path d="M25 418H652" stroke="#D7DED6" strokeWidth="1.5" />
-      <path d="M45 137H112M45 137V204" fill="none" stroke="#82442F" strokeWidth="2" />
-      <circle cx="45" cy="137" r="4" fill="#82442F" />
-      <path d="M571 107H634V155" fill="none" stroke="#82442F" strokeWidth="1.2" />
-      <path d="M605 186L634 174V386H605" fill="#EEF0E9" stroke="#93A79A" strokeWidth="1.2" />
-      <path d="M616 216H626M616 252H626M616 288H626M616 324H626" stroke="#B8C6B9" strokeWidth="1.2" />
+    <aside className="renxt-review-chrome" aria-label="Homepage hero design review controls">
+      <div className="renxt-review-chrome__top">
+        <div className="renxt-review-chrome__identity">
+          <span className="renxt-review-chrome__kicker">RENXT / DESIGN REVIEW</span>
+          <strong>Homepage hero</strong>
+        </div>
+        <div className="renxt-review-chrome__tools">
+          <span className="renxt-review-chrome__hint">Preview controls · no live listing requests</span>
+          <button type="button" className="renxt-review-chrome__hide" onClick={onToggle}>
+            {show ? "Hide controls" : "Show controls"} <span aria-hidden="true">⌃</span>
+          </button>
+        </div>
+      </div>
+
+      {show ? (
+        <div className="renxt-review-chrome__body">
+          <div className="renxt-review-group" role="group" aria-labelledby="renxt-review-variant-label">
+            <span className="renxt-review-group__label" id="renxt-review-variant-label">01 / Layout direction</span>
+            <div className="renxt-review-options">
+              {variants.map((item) => (
+                <Link
+                  href={makeReviewHref(value, { variant: item.id })}
+                  key={item.id}
+                  className="renxt-review-choice"
+                  aria-current={value.variant === item.id ? "page" : undefined}
+                >
+                  <span>{item.title}</span>
+                  <small>{item.description}</small>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="renxt-review-group" role="group" aria-labelledby="renxt-review-state-label">
+            <span className="renxt-review-group__label" id="renxt-review-state-label">02 / Interface state</span>
+            <div className="renxt-review-segments">
+              {states.map((item) => (
+                <Link
+                  href={makeReviewHref(value, { state: item.id })}
+                  key={item.id}
+                  className="renxt-review-segment"
+                  aria-current={value.state === item.id ? "page" : undefined}
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="renxt-review-group" role="group" aria-labelledby="renxt-review-theme-label">
+            <span className="renxt-review-group__label" id="renxt-review-theme-label">03 / Theme</span>
+            <div className="renxt-review-segments">
+              <Link href={makeReviewHref(value, { theme: "light" })} className="renxt-review-segment" aria-current={value.theme === "light" ? "page" : undefined}>Light</Link>
+              <Link href={makeReviewHref(value, { theme: "dark" })} className="renxt-review-segment" aria-current={value.theme === "dark" ? "page" : undefined}>Dark</Link>
+            </div>
+          </div>
+
+          <div className="renxt-review-group" role="group" aria-labelledby="renxt-review-viewport-label">
+            <span className="renxt-review-group__label" id="renxt-review-viewport-label">04 / Canvas</span>
+            <div className="renxt-review-segments">
+              <Link href={makeReviewHref(value, { viewport: "desktop" })} className="renxt-review-segment" aria-current={value.viewport === "desktop" ? "page" : undefined}>Desktop</Link>
+              <Link href={makeReviewHref(value, { viewport: "mobile" })} className="renxt-review-segment" aria-current={value.viewport === "mobile" ? "page" : undefined}>Mobile 390</Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      <p className="renxt-review-chrome__foot">Use ← / → while a layout option is focused to compare directions. Press H to hide or show these controls.</p>
+    </aside>
+  );
+}
+
+function BuildingOutline({ category }: { category: (typeof categories)[number]["id"] }) {
+  return (
+    <svg className={"renxt-hero-building renxt-hero-building--" + category} viewBox="0 0 520 300" role="img" aria-labelledby="renxt-building-title renxt-building-desc">
+      <title id="renxt-building-title">{category} property illustration</title>
+      <desc id="renxt-building-desc">A simple architectural elevation used as a category illustration, not a real property photograph.</desc>
+      <path className="renxt-hero-building__ground" d="M26 264H495" />
+      {category === "residential" ? (
+        <g>
+          <path d="M105 114 260 39l155 75" />
+          <path className="renxt-hero-building__surface" d="M126 110H394V263H126Z" />
+          <path d="M126 164H394M126 213H394M215 110V263M305 110V263" />
+          <g className="renxt-hero-building__windows">
+            <rect x="145" y="126" width="48" height="26" /><rect x="235" y="126" width="48" height="26" /><rect x="325" y="126" width="48" height="26" />
+            <rect x="145" y="176" width="48" height="26" /><rect x="235" y="176" width="48" height="26" /><rect x="325" y="176" width="48" height="26" />
+          </g>
+          <path className="renxt-hero-building__door" d="M235 263V219H285V263" />
+        </g>
+      ) : category === "hospitality" ? (
+        <g>
+          <path d="M144 78H376V263H144Z" />
+          <path className="renxt-hero-building__surface" d="M162 97H358V263H162Z" />
+          <path d="M162 151H358M162 205H358" />
+          <g className="renxt-hero-building__windows">
+            <rect x="181" y="113" width="37" height="25" /><rect x="242" y="113" width="37" height="25" /><rect x="303" y="113" width="37" height="25" />
+            <rect x="181" y="167" width="37" height="25" /><rect x="242" y="167" width="37" height="25" /><rect x="303" y="167" width="37" height="25" />
+          </g>
+          <path className="renxt-hero-building__canopy" d="M196 222H324L307 204H213Z" />
+          <path className="renxt-hero-building__door" d="M235 263V225H285V263" />
+        </g>
+      ) : (
+        <g>
+          <path className="renxt-hero-building__surface" d="M111 91 408 66V263H111Z" />
+          <path d="M111 145 408 122M111 197 408 178M177 85V263M243 80V263M309 74V263M375 69V263" />
+          <g className="renxt-hero-building__windows">
+            <path d="M129 105 159 103V131L129 133ZM195 99 225 97V126L195 128ZM261 94 291 92V121L261 123ZM327 88 357 86V116L327 118Z" />
+            <path d="M129 157 159 155V183L129 185ZM195 151 225 149V178L195 180ZM261 146 291 144V173L261 175ZM327 140 357 138V168L327 170Z" />
+          </g>
+          <path className="renxt-hero-building__door" d="M225 263V213H285V263" />
+        </g>
+      )}
+      <path className="renxt-hero-building__dimension" d="M50 264V224H77M442 264V202H470" />
+      <circle className="renxt-hero-building__point" cx="50" cy="224" r="3" />
+      <circle className="renxt-hero-building__point" cx="470" cy="202" r="3" />
     </svg>
   );
 }
 
-function HeroPicker({ selected }: { selected: HeroVariant }) {
-  const variants = [
-    { id: "asset-first", label: "Asset first", note: "Editorial / architecture-led" },
-    { id: "investor-brief", label: "Investor brief", note: "Interactive / decision-led" },
-    { id: "marketplace-first", label: "Marketplace first", note: "Product / category-led" },
-  ] as const;
+function MarketplaceState({
+  state,
+  category,
+  setCategory,
+}: {
+  state: HeroState;
+  category: (typeof categories)[number]["id"];
+  setCategory: (id: (typeof categories)[number]["id"]) => void;
+}) {
+  const selected = categories.find((item) => item.id === category) ?? categories[0];
+
+  if (state === "loading") {
+    return (
+      <div className="renxt-market-card renxt-state-card" aria-busy="true" aria-live="polite">
+        <div className="renxt-market-card__head">
+          <div><span className="renxt-small-label">MARKETPLACE PREVIEW</span><h2>Finding property information</h2></div>
+          <span className="renxt-state-pill">Loading</span>
+        </div>
+        <p className="renxt-state-intro">This held preview shows how the discovery area can behave while information is being prepared.</p>
+        <div className="renxt-skeleton-block" aria-hidden="true"><span /><span /><span /></div>
+        <div className="renxt-skeleton-lines" aria-hidden="true"><i /><i /><i /></div>
+        <span className="renxt-state-status">Loading state · illustrative only</span>
+      </div>
+    );
+  }
+
+  if (state === "empty") {
+    return (
+      <div className="renxt-market-card renxt-state-card" aria-live="polite">
+        <div className="renxt-market-card__head">
+          <div><span className="renxt-small-label">MARKETPLACE PREVIEW</span><h2>No live listings in this preview</h2></div>
+          <span className="renxt-state-pill">Empty</span>
+        </div>
+        <div className="renxt-empty-mark" aria-hidden="true"><span /><span /><span /></div>
+        <p className="renxt-state-intro">Renxt property data is not connected here yet. When approved listings are connected, this space can show the property facts and documents available for review.</p>
+        <Link className="renxt-text-link" href="/how-it-works">See how the listing process works <ArrowMark /></Link>
+        <span className="renxt-state-status">Empty state · no inventory is being implied</span>
+      </div>
+    );
+  }
+
+  if (state === "error") {
+    return (
+      <div className="renxt-market-card renxt-state-card" role="alert">
+        <div className="renxt-market-card__head">
+          <div><span className="renxt-small-label">MARKETPLACE PREVIEW</span><h2>Property information is unavailable</h2></div>
+          <span className="renxt-state-pill renxt-state-pill--error">Error</span>
+        </div>
+        <div className="renxt-error-mark" aria-hidden="true">!</div>
+        <p className="renxt-state-intro">The property information could not be displayed. You can still review the process and the details a complete listing should explain.</p>
+        <Link className="renxt-text-link" href="/how-it-works">Review the Renxt process <ArrowMark /></Link>
+        <span className="renxt-state-status">Error state · recovery route remains available</span>
+      </div>
+    );
+  }
 
   return (
-    <div className="hero-variant-picker" aria-label="Homepage hero direction selector">
-      <div className="hero-variant-picker__heading">
-        <span className="hero-variant-picker__kicker">DESIGN REVIEW</span>
-        <span className="hero-variant-picker__title">Hero direction</span>
+    <div className="renxt-market-card">
+      <div className="renxt-market-card__head">
+        <div><span className="renxt-small-label">MARKETPLACE PREVIEW</span><h2>Explore by property type</h2></div>
+        <span className="renxt-state-pill">Illustrative guide</span>
       </div>
-      <nav className="hero-variant-picker__list" aria-label="Hero variants">
-        {variants.map((variant) => (
-          <Link
-            key={variant.id}
-            href={`/?__variant=${variant.id}`}
-            className="hero-variant-picker__option"
-            aria-current={selected === variant.id ? "page" : undefined}
-          >
-            <span className="hero-variant-picker__label">{variant.label}</span>
-            <span className="hero-variant-picker__note">{variant.note}</span>
-          </Link>
+      <div className="renxt-category-options" role="group" aria-label="Choose a property category">
+        {categories.map((item) => (
+          <button type="button" key={item.id} aria-pressed={category === item.id} onClick={() => setCategory(item.id)}>
+            <span>{item.label}</span>
+            <small>{item.summary}</small>
+          </button>
         ))}
-      </nav>
-      <label className="hero-variant-picker__select-label" htmlFor="hero-variant-select">Change direction</label>
-      <select
-        id="hero-variant-select"
-        className="hero-variant-picker__select"
-        value={selected}
-        onChange={(event) => {
-          window.location.assign(`/?__variant=${event.target.value}`);
-        }}
-      >
-        {variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.label}</option>)}
-      </select>
-      <p className="hero-variant-picker__foot">Review-only preview. The default public homepage remains unchanged.</p>
+      </div>
+      <div className="renxt-category-detail" aria-live="polite" aria-atomic="true">
+        <div className="renxt-category-detail__visual"><BuildingOutline category={category} /><span>ILLUSTRATIVE ARCHITECTURE</span></div>
+        <div className="renxt-category-detail__copy">
+          <span className="renxt-small-label">{selected.label.toUpperCase()} / WHAT TO REVIEW</span>
+          <h3>{selected.title}</h3>
+          <p>{selected.detail}</p>
+          <ul>{selected.checks.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>
+      </div>
+      <div className="renxt-market-card__foot">
+        <span>Clarity before commitment.</span>
+        <span>Live property inventory is not connected in this preview.</span>
+      </div>
     </div>
   );
 }
 
-function AssetFirstHero() {
+function EditorialState({ state, active, setActive }: {
+  state: HeroState;
+  active: (typeof reviewItems)[number]["id"];
+  setActive: (id: (typeof reviewItems)[number]["id"]) => void;
+}) {
+  const selected = reviewItems.find((item) => item.id === active) ?? reviewItems[0];
+
+  if (state !== "ideal") {
+    const title = state === "loading" ? "Preparing the property brief" : state === "empty" ? "No property brief is attached" : "The property brief is unavailable";
+    const copy = state === "loading"
+      ? "This held preview shows the document and detail area while a property record is being prepared."
+      : state === "empty"
+        ? "A property-specific brief is not connected in this preview. A complete listing should make the asset, legal interest, figures and exit conditions easy to inspect."
+        : "The property brief could not be displayed. Continue with the review checklist to understand which details should be available.";
+    return (
+      <div className={"renxt-editorial-sheet renxt-state-card renxt-state-card--" + state} aria-busy={state === "loading"} role={state === "error" ? "alert" : undefined}>
+        <span className="renxt-small-label">PROPERTY BRIEF / PREVIEW</span>
+        <span className={"renxt-editorial-sheet__index renxt-editorial-sheet__index--" + state}>{state === "loading" ? "···" : state === "empty" ? "—" : "!"}</span>
+        <h2>{title}</h2><p>{copy}</p>
+        {state === "loading" ? <div className="renxt-skeleton-lines" aria-hidden="true"><i /><i /><i /><i /></div> : null}
+        {state === "empty" ? <Link className="renxt-text-link" href="/properties">View the property marketplace <ArrowMark /></Link> : null}
+        {state === "error" ? <Link className="renxt-text-link" href="/how-it-works">Review the process instead <ArrowMark /></Link> : null}
+        <span className="renxt-state-status">{state.charAt(0).toUpperCase() + state.slice(1)} state · preview only</span>
+      </div>
+    );
+  }
+
   return (
-    <section className="home-hero hero-direction hero-direction--asset">
-      <Container className="hero-asset-grid">
-        <div className="hero-asset-copy">
-          <Eyebrow>Property marketplace</Eyebrow>
-          <h1>Know the asset.<br />Understand the interest.</h1>
-          <p className="hero-direction__intro">
-            Start with the property, understand the investment terms and review the information before you decide what to do next.
-          </p>
-          <div className="button-row hero-direction__actions">
-            <ButtonLink href="/properties">Explore properties</ButtonLink>
-            <ButtonLink href="/how-it-works" variant="secondary">How it works</ButtonLink>
-          </div>
-          <Link className="hero-direction__text-link" href="/trust">How Renxt reviews listings <span aria-hidden="true">↗</span></Link>
+    <div className="renxt-editorial-sheet">
+      <div className="renxt-editorial-sheet__top"><span className="renxt-small-label">THE PROPERTY REVIEW</span><span>01 — 04</span></div>
+      <div className="renxt-editorial-sheet__body">
+        <nav className="renxt-editorial-index" aria-label="Property review topics">
+          {reviewItems.map((item) => (
+            <button type="button" key={item.id} aria-pressed={active === item.id} onClick={() => setActive(item.id)}>
+              <span>{item.number}</span>{item.label}<ArrowMark />
+            </button>
+          ))}
+        </nav>
+        <div className="renxt-editorial-detail" aria-live="polite" aria-atomic="true">
+          <span className="renxt-small-label">{selected.number} / {selected.label.toUpperCase()}</span>
+          <h2>{selected.title}</h2>
+          <p>{selected.copy}</p>
+          <ul>{selected.questions.map((question) => <li key={question}>{question}</li>)}</ul>
         </div>
-        <div className="hero-asset-visual">
-          <div className="hero-asset-visual__topline"><span>RENXT / 01</span><span>ARCHITECTURAL STUDY</span></div>
-          <ArchitectureDrawing />
-          <div className="hero-asset-visual__caption">
-            <strong>Begin with the property.</strong>
-            <span>Illustrative artwork · Not a live listing</span>
-          </div>
-        </div>
-      </Container>
-    </section>
+      </div>
+      <div className="renxt-editorial-sheet__foot"><span>Information checklist</span><span>Specific documents vary by property</span></div>
+    </div>
   );
 }
 
-function InvestorBriefHero() {
-  const [activeTab, setActiveTab] = useState<(typeof reviewTabs)[number]["id"]>("asset");
-  const active = reviewTabs.find((item) => item.id === activeTab) ?? reviewTabs[0];
+function GuidedState({ state, active, setActive }: {
+  state: HeroState;
+  active: (typeof journeySteps)[number]["id"];
+  setActive: (id: (typeof journeySteps)[number]["id"]) => void;
+}) {
+  const selected = journeySteps.find((item) => item.id === active) ?? journeySteps[0];
+
+  if (state !== "ideal") {
+    const copy = state === "loading"
+      ? "The review stages are being prepared in this held loading example."
+      : state === "empty"
+        ? "There is no live property journey connected to this preview. Explore the process to understand the stages a listing should make clear."
+        : "The journey details could not be displayed. The process overview remains available.";
+    return (
+      <div className={"renxt-guided-panel renxt-state-card renxt-state-card--" + state} aria-busy={state === "loading"} role={state === "error" ? "alert" : undefined}>
+        <span className="renxt-small-label">YOUR PROPERTY JOURNEY</span>
+        <h2>{state === "loading" ? "Preparing the next step" : state === "empty" ? "No live journey to show" : "Journey information unavailable"}</h2>
+        <p>{copy}</p>
+        {state === "loading" ? <div className="renxt-guided-skeleton" aria-hidden="true"><i /><i /><i /></div> : null}
+        {state !== "loading" ? <Link className="renxt-text-link" href="/how-it-works">See how Renxt works <ArrowMark /></Link> : null}
+        <span className="renxt-state-status">{state.charAt(0).toUpperCase() + state.slice(1)} state · illustrative only</span>
+      </div>
+    );
+  }
 
   return (
-    <section className="home-hero hero-direction hero-direction--brief">
-      <Container className="hero-brief-layout">
-        <div className="hero-brief-copy">
-          <Eyebrow>A more considered property investment</Eyebrow>
-          <h1>Before you invest,<br />know what you’re buying.</h1>
-          <p className="hero-direction__intro">
-            Explore property opportunities with the information that matters in view: the asset, the legal interest, the numbers and the way out.
-          </p>
-          <div className="button-row hero-direction__actions">
-            <ButtonLink href="/properties">Explore properties</ButtonLink>
-            <ButtonLink href="/how-it-works" variant="secondary">Understand the process</ButtonLink>
-          </div>
-          <p className="hero-brief-copy__caveat">Property approval for publication is not investment approval or a guarantee of performance.</p>
-        </div>
-        <div className="hero-brief-panel">
-          <div className="hero-brief-panel__head">
-            <div>
-              <span className="hero-brief-panel__eyebrow">YOUR REVIEW CHECKLIST</span>
-              <h2>What to look at</h2>
-            </div>
-            <span className="hero-brief-panel__count">01 / 04</span>
-          </div>
-          <div className="hero-brief-tabs" role="tablist" aria-label="Investor review topics">
-            {reviewTabs.map((tab, index) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                id={`review-tab-${tab.id}`}
-                aria-selected={activeTab === tab.id}
-                aria-controls="review-panel"
-                tabIndex={activeTab === tab.id ? 0 : -1}
-                onClick={() => setActiveTab(tab.id)}
-              >
-                <span>0{index + 1}</span>
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <div
-            className="hero-brief-panel__content"
-            role="tabpanel"
-            id="review-panel"
-            aria-labelledby={`review-tab-${active.id}`}
-          >
-            <h3>{active.title}</h3>
-            <p>{active.body}</p>
-            <ul>
-              {active.checks.map((check) => <li key={check}>{check}</li>)}
-            </ul>
-          </div>
-          <div className="hero-brief-panel__foot">
-            <span>Information checklist</span>
-            <span>Specific documents vary by property</span>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <div className="renxt-guided-panel">
+      <div className="renxt-guided-panel__head"><span className="renxt-small-label">A CLEARER WAY TO REVIEW</span><span>01 / 03</span></div>
+      <div className="renxt-guided-track" role="group" aria-label="Property review stages">
+        {journeySteps.map((item) => (
+          <button type="button" key={item.id} aria-pressed={active === item.id} onClick={() => setActive(item.id)}>
+            <span>{item.number}</span><strong>{item.label}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="renxt-guided-detail" aria-live="polite" aria-atomic="true">
+        <span className="renxt-small-label">STEP {selected.number}</span>
+        <h2>{selected.title}</h2>
+        <p>{selected.copy}</p>
+        <div className="renxt-guided-note"><span aria-hidden="true">i</span>{selected.note}</div>
+      </div>
+      <div className="renxt-guided-panel__foot"><span>Explore → Review → Understand</span><span>No outcome is implied.</span></div>
+    </div>
   );
 }
 
-function PropertyTypeArtwork({ type }: { type: (typeof assetTypes)[number]["id"] }) {
+function DiscoveryHero({ state }: { state: HeroState }) {
+  const [category, setCategory] = useState<(typeof categories)[number]["id"]>("residential");
   return (
-    <svg className="hero-market-stage__art" viewBox="0 0 760 490" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="renxt-market-grid" width="28" height="28" patternUnits="userSpaceOnUse">
-          <path d="M28 0H0V28" fill="none" stroke="#9EAE9F" strokeWidth="0.7" opacity="0.42" />
-        </pattern>
-      </defs>
-      <rect width="760" height="490" fill="#E4EBE3" />
-      <rect width="760" height="490" fill="url(#renxt-market-grid)" />
-      <circle cx="578" cy="112" r="76" fill="#F2E7D5" />
-      <path d="M0 351C110 321 194 330 287 350C408 376 546 349 760 318V490H0Z" fill="#D0DDD1" />
-      <path d="M0 420C142 392 253 410 374 421C510 433 627 407 760 390V490H0Z" fill="#C2D2C5" />
-      <path d="M60 430H700" stroke="#789080" strokeWidth="1.3" />
-      <path d="M95 431L138 395L181 431M592 431L626 398L660 431" fill="none" stroke="#789080" strokeWidth="1.5" />
-      {type === "residential" ? (
-        <g stroke="#244B40" strokeWidth="2" strokeLinejoin="round">
-          <path d="M128 236L380 88L632 236" fill="#D9C9B6" />
-          <path d="M164 220H596V419H164Z" fill="#FCFBF7" />
-          <path d="M164 292H596M164 355H596" fill="none" stroke="#B6C5B8" strokeWidth="1.3" />
-          <path d="M272 220V419M380 220V419M488 220V419" fill="none" stroke="#B6C5B8" strokeWidth="1.3" />
-          <g fill="#C9D9CC" strokeWidth="1.5">
-            <rect x="185" y="244" width="61" height="32" />
-            <rect x="293" y="244" width="61" height="32" />
-            <rect x="401" y="244" width="61" height="32" />
-            <rect x="509" y="244" width="61" height="32" />
-            <rect x="185" y="309" width="61" height="32" />
-            <rect x="293" y="309" width="61" height="32" />
-            <rect x="401" y="309" width="61" height="32" />
-            <rect x="509" y="309" width="61" height="32" />
-          </g>
-          <g fill="#244B40">
-            <rect x="185" y="376" width="61" height="43" />
-            <rect x="509" y="376" width="61" height="43" />
-          </g>
-          <rect x="349" y="364" width="62" height="55" fill="#82442F" />
-          <path d="M380 364V419" stroke="#F5F3EC" strokeWidth="1.4" />
-          <path d="M143 221H617" fill="none" stroke="#244B40" strokeWidth="1.2" />
-        </g>
-      ) : type === "hospitality" ? (
-        <g stroke="#244B40" strokeWidth="2" strokeLinejoin="round">
-          <path d="M220 143L380 79L540 143" fill="#D9C9B6" />
-          <rect x="230" y="143" width="300" height="276" fill="#FCFBF7" />
-          <path d="M230 223H530M230 302H530M230 374H530" fill="none" stroke="#AABCAF" strokeWidth="1.5" />
-          <g fill="#C9D9CC" strokeWidth="1.5">
-            <rect x="255" y="166" width="43" height="38" />
-            <rect x="331" y="166" width="43" height="38" />
-            <rect x="407" y="166" width="43" height="38" />
-            <rect x="483" y="166" width="27" height="38" />
-            <rect x="255" y="246" width="43" height="38" />
-            <rect x="331" y="246" width="43" height="38" />
-            <rect x="407" y="246" width="43" height="38" />
-            <rect x="483" y="246" width="27" height="38" />
-            <rect x="255" y="322" width="43" height="34" />
-            <rect x="331" y="322" width="43" height="34" />
-            <rect x="407" y="322" width="43" height="34" />
-            <rect x="483" y="322" width="27" height="34" />
-          </g>
-          <path d="M205 419H555M325 419V375H435V419" fill="none" strokeWidth="2.2" />
-          <path d="M310 374H450L431 351H329Z" fill="#82442F" />
-          <rect x="356" y="385" width="48" height="34" fill="#244B40" />
-        </g>
-      ) : (
-        <g stroke="#244B40" strokeWidth="2" strokeLinejoin="round">
-          <path d="M148 170L592 126V419H148Z" fill="#FCFBF7" />
-          <path d="M148 170L592 126" fill="none" strokeWidth="3" />
-          <path d="M148 229L592 193M148 291L592 258M148 353L592 322" fill="none" stroke="#AABCAF" strokeWidth="1.5" />
-          <path d="M222 162V419M296 155V419M370 148V419M444 141V419M518 134V419" fill="none" stroke="#AABCAF" strokeWidth="1.5" />
-          <g fill="#C9D9CC" strokeWidth="1.2">
-            <path d="M166 183L204 179V214L166 218Z" />
-            <path d="M240 175L278 171V208L240 212Z" />
-            <path d="M314 168L352 164V202L314 206Z" />
-            <path d="M388 161L426 157V196L388 199Z" />
-            <path d="M462 154L500 150V190L462 193Z" />
-            <path d="M536 147L574 143V184L536 187Z" />
-            <path d="M166 244L204 241V276L166 280Z" />
-            <path d="M240 238L278 234V270L240 274Z" />
-            <path d="M314 231L352 227V264L314 268Z" />
-            <path d="M388 224L426 220V258L388 261Z" />
-            <path d="M462 217L500 213V252L462 255Z" />
-            <path d="M536 211L574 207V245L536 248Z" />
-          </g>
-          <rect x="300" y="354" width="96" height="65" fill="#244B40" />
-          <path d="M148 419H592" fill="none" strokeWidth="3" />
-        </g>
-      )}
-      <g fill="#789080" stroke="#244B40" strokeWidth="1.5">
-        <path d="M88 431C88 405 98 385 112 385C126 385 136 405 136 431Z" />
-        <path d="M624 431C624 406 636 387 650 387C664 387 676 406 676 431Z" />
-      </g>
-      <path d="M350 447H410" stroke="#82442F" strokeWidth="2" />
-    </svg>
-  );
-}
-
-function MarketCategoryIcon({ type }: { type: (typeof assetTypes)[number]["id"] }) {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="hero-market-type-button__icon">
-      {type === "residential" ? (
-        <path d="M5 15.5 16 6l11 9.5M8.5 14.5V26h15V14.5M13 26v-7h6v7" />
-      ) : type === "hospitality" ? (
-        <><path d="M7 27V6h18v21M4 27h24M11 11h3M18 11h3M11 16h3M18 16h3M13 27v-6h6v6" /><path d="M5 9h2M25 9h2" /></>
-      ) : (
-        <><path d="M5 27V9l11-4 11 4v18M3 27h26M10 12h3M19 12h3M10 17h3M19 17h3M10 22h3M19 22h3" /></>
-      )}
-    </svg>
-  );
-}
-
-function MarketplaceFirstHero() {
-  const [activeType, setActiveType] = useState<(typeof assetTypes)[number]["id"]>("residential");
-  const active = assetTypes.find((item) => item.id === activeType) ?? assetTypes[0];
-  const activeIndex = assetTypes.findIndex((item) => item.id === activeType) + 1;
-
-  return (
-    <section className="home-hero hero-direction hero-direction--market">
+    <section className="renxt-hero renxt-hero--discovery">
       <Container>
-        <div className="hero-market-layout">
-          <div className="hero-market-heading">
-            <Eyebrow>Explore the Renxt marketplace</Eyebrow>
-            <h1>Explore property.<em>Start with the details.</em></h1>
-            <p className="hero-direction__intro">
-              Start with the kind of property that interests you. Then look closer at the asset, the supporting information and the terms behind the opportunity.
-            </p>
-            <div className="button-row hero-direction__actions">
-              <ButtonLink href="/properties">Browse properties</ButtonLink>
-              <ButtonLink href="/how-it-works" variant="secondary">How Renxt works</ButtonLink>
+        <div className="renxt-discovery-layout">
+          <div className="renxt-hero-copy">
+            <Eyebrow>PROPERTY, WITH THE DETAILS IN VIEW</Eyebrow>
+            <h1>Explore property.<em>Understand what sits behind it.</em></h1>
+            <p className="renxt-hero-lead">A considered way to explore property-linked opportunities. Start with the asset, then review the information and terms behind it.</p>
+            <div className="renxt-hero-actions">
+              <ButtonLink href="/properties">Explore properties</ButtonLink>
+              <Link className="renxt-secondary-action" href="/how-it-works">See how Renxt works <ArrowMark /></Link>
             </div>
-            <div className="hero-market-principles" aria-label="What to review">
-              <span><b>01</b>The property</span>
-              <span><b>02</b>The information</span>
-              <span><b>03</b>The terms</span>
+            <div className="renxt-hero-proofline">
+              <span><b>01</b> The property</span>
+              <span><b>02</b> The information</span>
+              <span><b>03</b> The terms</span>
             </div>
           </div>
-
-          <div className="hero-market-explorer">
-            <div className="hero-market-stage">
-              <div className="hero-market-stage__topline">
-                <span>RENXT / PROPERTY EXPLORER</span>
-                <span>0{activeIndex} / 03</span>
-              </div>
-              <PropertyTypeArtwork type={activeType} />
-              <div className="hero-market-stage__caption">
-                <span>SELECTED PROPERTY TYPE</span>
-                <strong>{active.label}</strong>
-                <small>{active.short}</small>
-              </div>
-              <span className="hero-market-stage__index" aria-hidden="true">0{activeIndex}</span>
-            </div>
-
-            <div className="hero-market-explorer__body">
-              <div className="hero-market-explorer__heading">
-                <span>EXPLORE BY PROPERTY TYPE</span>
-                <span>CHOOSE A STARTING POINT</span>
-              </div>
-              <div className="hero-market-types" role="group" aria-label="Choose a property type">
-                {assetTypes.map((type, index) => (
-                  <button
-                    type="button"
-                    key={type.id}
-                    className="hero-market-type-button"
-                    aria-pressed={activeType === type.id}
-                    onClick={() => setActiveType(type.id)}
-                  >
-                    <MarketCategoryIcon type={type.id} />
-                    <span>{type.label}</span>
-                    <small>0{index + 1}</small>
-                  </button>
-                ))}
-              </div>
-
-              <div className="hero-market-detail" aria-live="polite" aria-atomic="true">
-                <div className="hero-market-detail__copy">
-                  <span>WHAT TO LOOK FOR</span>
-                  <h2>{active.title}</h2>
-                  <p>{active.body}</p>
-                </div>
-                <ul className="hero-market-signals">
-                  {active.signals.map((signal) => <li key={signal}>{signal}</li>)}
-                </ul>
-              </div>
-              <p className="hero-market-explorer__note">
-                Category guide only. Artwork is illustrative; live property inventory is not connected in this preview.
-              </p>
-            </div>
+          <div className="renxt-hero-product">
+            <MarketplaceState state={state} category={category} setCategory={setCategory} />
           </div>
         </div>
       </Container>
@@ -439,15 +478,93 @@ function MarketplaceFirstHero() {
   );
 }
 
-export function HomeHero({ selected }: { selected: HeroVariant }) {
+function EditorialHero({ state }: { state: HeroState }) {
+  const [active, setActive] = useState<(typeof reviewItems)[number]["id"]>("property");
+  return (
+    <section className="renxt-hero renxt-hero--editorial">
+      <Container>
+        <div className="renxt-editorial-layout">
+          <div className="renxt-editorial-intro">
+            <Eyebrow>CLARITY BEFORE COMMITMENT</Eyebrow>
+            <h1>Start with the property.<em>Stay with the facts.</em></h1>
+            <p className="renxt-hero-lead">A property opportunity deserves more than a headline and a photograph. Know what to review before you decide what comes next.</p>
+            <div className="renxt-hero-actions">
+              <ButtonLink href="/properties">View properties</ButtonLink>
+              <Link className="renxt-secondary-action" href="/trust">Understand listing review <ArrowMark /></Link>
+            </div>
+            <p className="renxt-editorial-aside">Property approval for publication is not investment approval or a guarantee of performance.</p>
+          </div>
+          <EditorialState state={state} active={active} setActive={setActive} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function GuidedHero({ state }: { state: HeroState }) {
+  const [active, setActive] = useState<(typeof journeySteps)[number]["id"]>("explore");
+  return (
+    <section className="renxt-hero renxt-hero--guided">
+      <Container>
+        <div className="renxt-guided-intro">
+          <Eyebrow>THE RENXT PROPERTY JOURNEY</Eyebrow>
+          <h1>Move from interest to understanding.</h1>
+          <p className="renxt-hero-lead">Explore the asset, review the information and understand the terms. Each step should help you ask a better question.</p>
+          <div className="renxt-hero-actions">
+            <ButtonLink href="/how-it-works">Explore how it works</ButtonLink>
+            <Link className="renxt-secondary-action" href="/properties">Browse properties <ArrowMark /></Link>
+          </div>
+        </div>
+        <GuidedState state={state} active={active} setActive={setActive} />
+      </Container>
+    </section>
+  );
+}
+
+export function HomeHero({ variant, state, theme, viewport, reviewMode }: HeroProps) {
+  const [showControls, setShowControls] = useState(true);
+
+  useEffect(() => {
+    if (!reviewMode) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement) {
+        if (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+      }
+      if (event.key.toLowerCase() === "h") {
+        event.preventDefault();
+        setShowControls((visible) => !visible);
+        return;
+      }
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+      if (!(target instanceof HTMLElement) || !target.closest(".renxt-review-options")) return;
+      event.preventDefault();
+      const index = variants.findIndex((item) => item.id === variant);
+      const delta = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
+      const next = variants[(index + delta + variants.length) % variants.length];
+      window.location.assign(makeReviewHref({ variant, state, theme, viewport }, { variant: next.id }));
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [reviewMode, variant, state, theme, viewport]);
+
+  const reviewValue = { variant, state, theme, viewport };
+
   return (
     <>
-      <HeroPicker selected={selected} />
-      {selected === "investor-brief"
-        ? <InvestorBriefHero />
-        : selected === "marketplace-first"
-          ? <MarketplaceFirstHero />
-          : <AssetFirstHero />}
+      {reviewMode ? (
+        <ReviewControls value={reviewValue} show={showControls} onToggle={() => setShowControls((visible) => !visible)} />
+      ) : null}
+      <div className="renxt-hero-theme" data-theme={theme}>
+        <div className="renxt-hero-canvas" data-viewport={reviewMode ? viewport : "responsive"}>
+          {variant === "editorial"
+            ? <EditorialHero state={state} />
+            : variant === "guided"
+              ? <GuidedHero state={state} />
+              : <DiscoveryHero state={state} />}
+        </div>
+      </div>
     </>
   );
 }
