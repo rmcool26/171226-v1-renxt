@@ -2057,7 +2057,10 @@ p { color: var(--renxt-muted-green); }
 @container renxt-hero-frame (max-width: 650px) {
   .renxt-hero .container { width: calc(100% - 40px); }
   .renxt-hero--anatomy { padding-block: 42px 48px; }
-  .renxt-anatomy-layout { gap: 25px; min-height: 0; }
+  .renxt-anatomy-layout { grid-template-columns: minmax(0,1fr); gap: 25px; min-height: 0; }
+  .renxt-anatomy-copy, .renxt-anatomy-visual { max-width: none; width: 100%; }
+  .renxt-anatomy-stage { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .renxt-anatomy-illustration { width: min(100%,480px); margin-inline: auto; }
   .renxt-anatomy-copy .eyebrow { margin-bottom: 15px; font-size: 9px; }
   .renxt-anatomy-copy h1 { max-width: 470px; font-size: 39px; line-height: 1.065; }
   .renxt-anatomy-lead { margin-top: 17px; font-size: 14px; }

@@ -244,24 +244,30 @@ async function main() {
     }
 
     try {
-      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-      const contrast = await page.locator(".renxt-hero-theme").evaluate((root) => {
-        const parse = (value) => (value.match(/[\d.]+/g) || []).slice(0,3).map(Number);
-        const luminance = (rgb) => rgb.map(v => { const c=v/255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-        const ratio = (a,b) => { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
-        const bg = parse(getComputedStyle(root).backgroundColor);
-        const heading = parse(getComputedStyle(root.querySelector("h1")).color);
-        const body = parse(getComputedStyle(root.querySelector(".renxt-anatomy-lead")).color);
-        const actionBg = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).backgroundColor);
-        const actionText = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).color);
-        return { heading: ratio(heading,bg), body: ratio(body,bg), action: ratio(actionText,actionBg) };
-      });
-      result.interactionChecks.push({ name: "Primary text and CTA contrast ratios", passed: contrast.heading >= 4.5 && contrast.body >= 4.5 && contrast.action >= 4.5, detail: JSON.stringify(contrast) });
-      if (contrast.heading < 4.5 || contrast.body < 4.5 || contrast.action < 4.5) recordFailure("Text contrast", JSON.stringify(contrast));
+      for (const theme of themes) {
+        await page.goto(reviewUrl("ideal", theme, "desktop"), { waitUntil: "networkidle" });
+        const contrast = await page.locator(".renxt-hero-theme").evaluate((root) => {
+          const parse = (value) => (value.match(/[\\d.]+/g) || []).slice(0,3).map(Number);
+          const luminance = (rgb) => rgb.map(v => { const c=v/255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+          const ratio = (a,b) => { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
+          const bg = parse(getComputedStyle(root).backgroundColor);
+          const heading = parse(getComputedStyle(root.querySelector("h1")).color);
+          const body = parse(getComputedStyle(root.querySelector(".renxt-anatomy-lead")).color);
+          const actionBg = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).backgroundColor);
+          const actionText = parse(getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).color);
+          return { heading: ratio(heading,bg), body: ratio(body,bg), action: ratio(actionText,actionBg) };
+        });
+        const passed = contrast.heading >= 4.5 && contrast.body >= 4.5 && contrast.action >= 4.5;
+        result.interactionChecks.push({
+          name: "Text and CTA contrast (" + theme + ")",
+          passed,
+          detail: JSON.stringify(contrast),
+        });
+        if (!passed) recordFailure("Text contrast (" + theme + ")", JSON.stringify(contrast));
+      }
     } catch (error) {
       recordFailure("Text contrast", error.message);
     }
-
     result.summary = {
       combinationsChecked: result.combinationsChecked,
       combinationsExpected: states.length * themes.length * canvases.length,
