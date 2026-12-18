@@ -278,3 +278,23 @@ A visual and content presentation update was implemented in a separate review br
 - Compare final rendering against the approved brand and Stage 08 design guidance. Do not close the prior deployment/contrast issue solely because source styles have changed.
 
 **Status:** Follow-up design implementation exists on feature/homepage-investor-trust-refresh. All the above browser checks are still pending; no accessibility, responsive or visual pass is claimed for the new revision.
+
+
+## 9. Hero variant workbench — 18 December 2026
+
+### Static source checks performed
+- Confirmed the `stage` homepage imports `HomeHero` from `src/components/home-hero.tsx`.
+- Confirmed the homepage resolves the URL parameter `__variant`, allows only `asset-first`, `investor-brief`, and `marketplace-first`, and falls back to `asset-first`.
+- Confirmed the Investor Brief variant includes a tab list and tab panel with `aria-selected`, IDs and `aria-controls`.
+- Confirmed Marketplace First has a separate selectable property-type panel.
+- Confirmed the variants use Renxt palette tokens and responsive CSS.
+
+### Not verified
+- Actual rendered Vercel page and screenshots: browser access unavailable here.
+- Tab keyboard arrow behavior (tabs are individually focusable but custom arrow-key roving behavior has not been added).
+- Console/network errors, cross-browser rendering and route navigation.
+- 320px / 390px / 768px / desktop responsiveness.
+- axe, contrast and 200% zoom.
+- Reduced-motion behavior for all page content (the new picker transition is disabled under reduced motion; the existing site baseline also respects it).
+
+**Result:** source implementation only. Do not mark the hero workbench as visually QA-passed or production-ready.
