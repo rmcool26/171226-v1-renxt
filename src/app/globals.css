@@ -1991,3 +1991,53 @@ p { color: var(--renxt-muted-green); }
 @media (prefers-reduced-motion: reduce) {
   .renxt-skeleton-block span, .renxt-skeleton-lines i, .renxt-guided-skeleton i { animation: none; }
 }
+
+
+/* The mobile preview is a 390px canvas even when reviewed on a desktop monitor. */
+.renxt-hero-canvas[data-viewport="mobile"] {
+  container-name: renxt-hero-frame;
+  container-type: inline-size;
+}
+@container renxt-hero-frame (max-width: 650px) {
+  .renxt-hero .container { width: calc(100% - 40px); }
+  .renxt-hero { padding-block: 44px; }
+  .renxt-hero-copy h1, .renxt-editorial-intro h1, .renxt-guided-intro h1 { margin-block: 16px 17px; font-size: 42px; line-height: 1.06; }
+  .renxt-hero-lead { font-size: 15px; line-height: 1.65; }
+  .renxt-hero-actions { align-items: flex-start; gap: 13px; flex-direction: column; margin-top: 22px; }
+  .renxt-hero-proofline { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 28px; }
+  .renxt-hero-proofline span { font-size: 10px; }
+  .renxt-market-card__head { padding: 18px 15px 15px; }
+  .renxt-market-card__head h2 { font-size: 19px; }
+  .renxt-category-options { gap: 5px; padding: 13px 12px; }
+  .renxt-category-options button { min-height: 58px; padding: 8px 7px; }
+  .renxt-category-options button span { font-size: 10px; }
+  .renxt-category-options button small { font-size: 8px; }
+  .renxt-category-detail { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 14px 13px; }
+  .renxt-category-detail__visual .renxt-hero-building { max-height: 170px; }
+  .renxt-category-detail__copy h3 { font-size: 19px; }
+  .renxt-category-detail__copy p { font-size: 12px; }
+  .renxt-category-detail__copy ul { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .renxt-category-detail__copy li { font-size: 10px; }
+  .renxt-market-card__foot { display: grid; gap: 5px; padding: 12px 14px; }
+  .renxt-state-card { min-height: 0; padding: 18px 16px; }
+  .renxt-editorial-sheet { padding: 17px 15px 14px; }
+  .renxt-editorial-sheet__body { grid-template-columns: minmax(0,1fr); gap: 17px; padding-block: 17px; }
+  .renxt-editorial-index { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .renxt-editorial-index button { grid-template-columns: 22px minmax(0,1fr); min-height: 48px; gap: 6px; font-size: 10px; }
+  .renxt-editorial-index button .renxt-hero-arrow { display: none; }
+  .renxt-editorial-detail { padding-inline-start: 0; padding-block-start: 17px; border-inline-start: 0; border-top: 1px solid var(--hero-border); }
+  .renxt-editorial-detail h2 { font-size: 25px; }
+  .renxt-editorial-detail p { font-size: 12px; }
+  .renxt-editorial-sheet__foot { display: grid; gap: 5px; }
+  .renxt-editorial-sheet h2 { font-size: 23px; }
+  .renxt-guided-intro { margin-bottom: 27px; text-align: start; }
+  .renxt-guided-panel { padding: 18px 15px 14px; }
+  .renxt-guided-track { gap: 5px; margin-top: 15px; }
+  .renxt-guided-track button { display: grid; justify-items: start; gap: 6px; min-height: 72px; padding: 8px; }
+  .renxt-guided-track button span { width: 24px; height: 24px; }
+  .renxt-guided-track button strong { font-size: 10px; }
+  .renxt-guided-detail { padding-block: 21px; }
+  .renxt-guided-detail h2 { font-size: 24px; }
+  .renxt-guided-detail > p { font-size: 12px; }
+  .renxt-guided-panel__foot { display: grid; gap: 5px; }
+}
