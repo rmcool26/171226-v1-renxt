@@ -735,3 +735,32 @@ A targeted homepage refinement has been implemented on branch feature/homepage-i
 ### 14.3 Outstanding visual validation
 
 The new markup and CSS are committed to a feature branch, but no browser screenshot, Figma import or real-device visual inspection has yet been completed for this revision. The GitHub Actions source checks must pass and desktop/mobile rendered QA must be completed before this homepage is accepted. The existing Stage 12 contrast retest on the supplied Vercel deployment remains separate and unresolved.
+
+
+## 15. Section-by-section design review workflow — 18 December 2026
+
+The user requested a page-by-page, section-by-section approval process because the earlier homepage was judged too basic and insufficiently interactive.
+
+### Hero workbench (first section only)
+
+A review-only hero selector is available on `stage`:
+- Default / Asset first: `/` or `/?__variant=asset-first`
+- Investor brief: `/?__variant=investor-brief`
+- Marketplace first: `/?__variant=marketplace-first`
+
+The selector is review chrome outside the Renxt product styling. It does not alter the default public direction unless the URL parameter is supplied.
+
+**Primary axis:** structure. The three variants differ in hierarchy and layout, not just colour or headline:
+1. Asset first — editorial, architectural illustration and strong browse CTA.
+2. Investor brief — proposition with an interactive four-topic investor review panel.
+3. Marketplace first — product-led category entry with an interactive Residential / Hospitality / Commercial selector.
+
+The tabs are local presentation interactions only. They do not represent a live property feed or confirmed listing categories/inventory. The artwork is illustrative and not a Renxt asset photograph.
+
+### Approval gate
+
+Do not redesign the next homepage section until the user selects a hero direction or requests another round of hero variations. Once a direction is selected:
+- Promote that variant into the final hero.
+- Remove the picker, unused variants and the `__variant` parameter handling.
+- Run the applicable component stress tests and responsive/accessibility checks.
+- Show a result for review before starting the next section.
