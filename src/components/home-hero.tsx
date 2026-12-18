@@ -336,7 +336,7 @@ function MarketplaceState({
           </button>
         ))}
       </div>
-      <div className="renxt-category-detail" aria-live="polite" aria-atomic="true">
+      <div className="renxt-category-detail" key={category} data-category={category} aria-live="polite" aria-atomic="true">
         <div className="renxt-category-detail__visual"><BuildingOutline category={category} /><span>ILLUSTRATIVE ARCHITECTURE</span></div>
         <div className="renxt-category-detail__copy">
           <span className="renxt-small-label">{selected.label.toUpperCase()} / WHAT TO REVIEW</span>
@@ -556,7 +556,7 @@ export function HomeHero({ variant, state, theme, viewport, reviewMode }: HeroPr
       {reviewMode ? (
         <ReviewControls value={reviewValue} show={showControls} onToggle={() => setShowControls((visible) => !visible)} />
       ) : null}
-      <div className="renxt-hero-theme" data-theme={theme}>
+      <div className="renxt-hero-theme" data-theme={theme} data-hero-variant={variant} data-hero-state={state}>
         <div className="renxt-hero-canvas" data-viewport={reviewMode ? viewport : "responsive"}>
           {variant === "editorial"
             ? <EditorialHero state={state} />
