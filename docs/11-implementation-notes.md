@@ -242,3 +242,40 @@ A targeted investor-first homepage redesign has been added on branch feature/hom
 - Local package installation/build/lint could not be performed in the working environment because the repository could not be cloned from GitHub (network name resolution failed). A GitHub Actions run via a draft pull request is required for source-level validation; rendered desktop/mobile QA remains outstanding.
 
 **Implementation status:** Homepage design and code updated in a review branch. Do not call it deployed, production-ready or visually QA-approved until CI and rendered browser checks pass.
+
+
+## 10. Hero section workbench and project skill installation — 18 December 2026
+
+### Source files changed on stage
+
+- `.agents/skills/README.md` — catalogue and Renxt usage guidance for 17 project-local agent skills.
+- `.agents/skills/*/SKILL.md` — 17 upstream skill instruction files.
+- `.agents/skills/better-layout/grouping-and-alignment.md`, `spacing-and-adaptivity.md`, `reporting.md` — layout companion references.
+- `.agents/skills/break/scenarios.md`, `.agents/skills/upskill/reader-brief.md`, `sources.md`, `.agents/skills/variant/picker.md` — focus workflow references.
+- `competitors/references.md` — source-linked competitor visual board with remote image previews and capture limitations.
+- `src/components/home-hero.tsx` — three hero structures and working local tabs.
+- `src/app/(public)/page.tsx` — reads `__variant` URL parameter, defaults to Asset first and renders the selected hero.
+- `src/app/globals.css` — responsive styling for selector and three hero treatments.
+
+### Hero preview variants
+
+- `/?__variant=asset-first` — architectural / property-led split hero.
+- `/?__variant=investor-brief` — interactive tabs for property, legal interest, numbers and exit.
+- `/?__variant=marketplace-first` — interactive Residential, Hospitality and Commercial topic switcher.
+
+All are review variants. The normal homepage defaults to Asset first. Tabs change local explanatory text only; they do not read backend data. Do not represent the architectural art as a real property photograph.
+
+### Agent skills
+
+The 17 `jakubkrehel/skills` skill instructions were copied under `.agents/skills/` with source attribution and project guidance in `.agents/skills/README.md`. ChatGPT runtime plugins are not activated by copying files; these are available to coding agents that read the repository-local skill paths.
+
+The core `upskill`, `break`, `variant` and `better-layout` instructions have been read and applied where relevant. Full upskill evidence requirements cannot be met here because exhaustive local coding-agent transcripts are not exposed in this environment; only current repository data and the available conversation can be inspected.
+
+### Verification status
+
+- GitHub contents API confirms all 17 skill folders are present in `.agents/skills/`.
+- Source is committed on `stage`; no PR/feature branch is used for this iteration.
+- No browser was available to render the user's Vercel URL or inspect the new variants in a real browser. The Vercel deployment and visual rendering are not verified.
+- No local install/lint/build/typecheck was run in this environment. A repository CI result must be checked after push if the workflow is configured for `stage`.
+- Mobile, keyboard, 200% zoom, reduced-motion and axe checks remain outstanding.
+- The competitor image assets remain remote links in Markdown; no binary screenshot files were saved into the repo due download/network restrictions.
