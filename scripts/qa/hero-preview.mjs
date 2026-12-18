@@ -128,8 +128,8 @@ async function main() {
 
             if (viewport === "mobile") {
               const mobileLayout = await page.locator(".renxt-anatomy-layout").evaluate((node) => ({
-                outerColumns: getComputedStyle(node).gridTemplateColumns.trim().split(/\\s+/).length,
-                stageColumns: getComputedStyle(node.querySelector(".renxt-anatomy-stage")).gridTemplateColumns.trim().split(/\\s+/).length,
+                outerColumns: getComputedStyle(node).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
+                stageColumns: getComputedStyle(node.querySelector(".renxt-anatomy-stage")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
               }));
               if (mobileLayout.outerColumns !== 1 || mobileLayout.stageColumns !== 1) {
                 recordFailure(name, "mobile review canvas did not use the stacked layout: " + JSON.stringify(mobileLayout));
@@ -209,8 +209,8 @@ async function main() {
             document: document.documentElement.scrollWidth,
             heroHeight: Math.round(hero?.getBoundingClientRect().height || 0),
             stageWidth: Math.round(stage?.getBoundingClientRect().width || 0),
-            layoutColumns: getComputedStyle(document.querySelector(".renxt-anatomy-layout")).gridTemplateColumns.trim().split(/\\s+/).length,
-            stageColumns: getComputedStyle(stage).gridTemplateColumns.trim().split(/\\s+/).length,
+            layoutColumns: getComputedStyle(document.querySelector(".renxt-anatomy-layout")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
+            stageColumns: getComputedStyle(stage).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
             ctaDirection: getComputedStyle(document.querySelector(".renxt-anatomy-actions")).flexDirection,
             minControlHeight: buttons.length ? Math.round(Math.min(...buttons.map(b => b.getBoundingClientRect().height))) : 0,
             illustrationWidth: Math.round(image?.getBoundingClientRect().width || 0),
