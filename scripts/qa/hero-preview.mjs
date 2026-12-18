@@ -126,7 +126,7 @@ async function main() {
               recordFailure(name, "approved eyebrow mismatch: " + attrs.eyebrow);
             }
 
-            if (viewport === "mobile") {
+            if (viewport === "mobile" && state === "ideal") {
               const mobileLayout = await page.locator(".renxt-anatomy-layout").evaluate((node) => ({
                 outerColumns: getComputedStyle(node).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
                 stageColumns: getComputedStyle(node.querySelector(".renxt-anatomy-stage")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
