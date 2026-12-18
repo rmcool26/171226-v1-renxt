@@ -1602,3 +1602,21 @@ The user uploaded `RENXT_One_Shot_Website_Prompt(1).md` and instructed “implem
 
 ## 23.5 Next authorised step
 Check the new stage commit's frontend CI and Vercel deployment status, then perform authenticated rendered/browser/accessibility QA. Obtain company, legal and operational inputs before production launch.
+
+
+# 24. 18 December 2026 — SSO-aware browser QA correction
+
+## 24.1 Latest code/deployment evidence
+- Website and documentation commit: `055fa3dcc258c907602ebecc1072c5d4502be36a`.
+- Frontend workflow [50258171725](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50258171725) passed dependency installation, lint, production build and TypeScript.
+- Vercel deployment `dpl_2ZfkcKBXxwXF8NCJcYQ9SFUgD4QX` is READY for the same SHA. Stage branch alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/.
+- Authenticated Vercel HTML checks passed for ten representative routes (home, properties, trust, transaction lookup, about, risk disclosure, login, portfolio, owner dashboard and admin dashboard). Each returned HTTP 200, title and H1. Home HTML contains `data-hero-variant="discovery"` and the new Open Graph/Twitter metadata.
+
+## 24.2 Browser QA issue and correction
+- Remote Playwright workflow [50258171402](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50258171402) failed because its unauthenticated Chromium browser received HTTP 200 but could not see the Discovery marker on the SSO-protected Vercel preview alias.
+- Do not disable Vercel SSO or commit a share token.
+- The stage hero workflow has now been updated to build and serve the production build within the GitHub Actions runner and run Playwright/Chromium against `127.0.0.1:3000`. It checks the 48 variant/state/theme/viewport combinations, category interaction, actual 390px mobile overflow and reduced motion. Its next run must be inspected before claiming it passed.
+- Authenticated Vercel HTML route checks remain the separate deployment smoke test; they are not a substitute for screenshots/accessibility testing.
+
+## 24.3 Remaining status
+Strict axe retest, manual keyboard/screen-reader/zoom, full browser/device matrix, Lighthouse/Core Web Vitals, legal review, approved content and production integrations remain open. The app is a staging frontend preview only.

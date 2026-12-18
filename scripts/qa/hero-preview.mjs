@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 
-const BASE_URL = (process.env.RENXT_BASE_URL || "https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app").replace(/\/$/, "");
+const BASE_URL = (process.env.RENXT_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const OUTPUT_DIR = path.join(process.cwd(), "artifacts", "hero-preview");
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
@@ -38,7 +38,7 @@ function reviewUrl(variant, state, theme, viewport) {
   return BASE_URL + "/?" + params.toString();
 }
 
-async function waitForStagePreview(page) {
+async function waitForApp(page) {
   const url = reviewUrl("discovery", "ideal", "light", "desktop");
   let lastStatus = null;
   let lastError = "";
@@ -54,7 +54,7 @@ async function waitForStagePreview(page) {
       await page.waitForTimeout(5000);
     }
   }
-  recordFailure("stage preview serves the Discovery hero", "last HTTP status " + lastStatus + "; " + lastError);
+  recordFailure("production build serves the Discovery hero", "last HTTP status " + lastStatus + "; " + lastError);
   return false;
 }
 
@@ -65,7 +65,7 @@ async function main() {
     const page = await desktopContext.newPage();
     page.on("pageerror", (error) => result.browserErrors.push(error.message));
 
-    const ready = await waitForStagePreview(page);
+    const ready = await waitForApp(page);
     if (!ready) {
       result.summary = { allChecksPassed: false, combinationsChecked: 0, failures: result.failures.length };
       fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));

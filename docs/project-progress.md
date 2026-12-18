@@ -2,7 +2,7 @@
 
 **Updated:** 18 December 2026  
 **Branch:** `stage`  
-**Baseline HEAD before this update:** `0c46bb10088d5902b713093729e2b8db25116b4a`
+**Implemented website commit:** `055fa3dcc258c907602ebecc1072c5d4502be36a`
 
 | Workstream | Current status |
 |---|---|
@@ -14,7 +14,7 @@
 | Motion | CSS motion specification and reduced-motion baseline exist. |
 | Application | Next.js App Router + React + TypeScript frontend with the public site and role-based route templates. |
 | Backend | Not connected and outside this frontend-only build. |
-| QA | Earlier 52-route and selected interaction/responsive checks were positive. Strict axe found serious contrast findings. The latest hero browser run did not find the expected hero marker. |
+| QA | Frontend CI passed for commit 055fa3d. Authenticated Vercel HTML checks passed on ten representative routes; anonymous remote Chromium cannot see the SSO-protected stage page. Browser matrix is being switched to test the local production build. Strict axe/manual QA remain open. |
 | Launch | Not ready: legal, content, services, domain, SSO-aware browser QA and manual QA remain open. |
 
 ## Existing application coverage
@@ -27,14 +27,20 @@ Home; properties; property detail and investment review; how it works/process; t
 - Added project brief, company discovery, competitor, design, legal/claims, audience/UX, sitemap/flow, content, technical, QA, and deployment handoff crosswalk files.
 - Updated implementation notes, QA report, decision register and chat continuity summary.
 
-## Baseline verification
-- [Frontend CI run 50248839170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248839170) passed install, lint, production build and TypeScript on `0c46bb10088d5902b713093729e2b8db25116b4a`, before the current edits.
-- [Hero browser QA run 50248498358](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248498358) failed: HTTP 200 but no Discovery marker. Vercel SSO protection is recorded in project handoff notes; rendered QA is unresolved.
-- The supplied live reference URL refused the connection from this environment.
-- The uploaded file was the Markdown prompt; no homepage screenshot asset accompanied it.
+## Verification for the implementation commit
+- [Frontend CI run 50258171725](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50258171725) passed install, lint, production build and TypeScript on `055fa3dcc258c907602ebecc1072c5d4502be36a`.
+- Vercel deployment `dpl_2ZfkcKBXxwXF8NCJcYQ9SFUgD4QX` is READY for the same commit. The stage branch alias serves the Discovery hero and Open Graph/Twitter metadata.
+- Authenticated Vercel HTML checks returned HTTP 200 with a title and H1 on ten representative routes: home, properties, trust, verify-transaction, about, risk-disclosure, login, portfolio, owner dashboard and admin dashboard.
+- The original remote Chromium test [run 50258171402](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50258171402) failed because anonymous GitHub Actions received HTTP 200 but the expected hero marker was not in the returned page. The generated preview alias is protected by Vercel SSO; this result does not contradict the authenticated HTML fetch.
+- The browser QA workflow is being changed to start the built production app locally in CI and run the full hero variant/state/theme/viewport matrix against that app. It will not bypass or weaken Vercel SSO.
+- The supplied live reference URL refused the connection from this environment; the requested screenshot asset did not accompany the Markdown prompt.
 
 ## Client inputs still required
 Official name/entity and jurisdictions; investor instrument and title-holder; rights/restrictions and regulatory status; actual launch categories and approved inventory; fees, minimums, distributions and exit terms; app availability/links; authentication and permissions; uploads/storage rules; transaction source and public-field whitelist; approved legal copy; canonical domain and hosting access/approval.
 
 ## Next authorised step
 Check new-commit frontend CI and Vercel deployment, then perform authenticated rendered/browser/accessibility QA. Do not launch publicly before client/legal approvals.
+
+
+## Browser-suite correction — 18 December 2026
+The stage browser workflow now builds and starts the production Next.js app inside GitHub Actions, then runs Playwright/Chromium against `127.0.0.1:3000`. This is the appropriate place to exercise all 48 review combinations because the Vercel preview is access-protected. The authenticated Vercel connector is used for deployed HTML smoke checks; no SSO protection has been changed.

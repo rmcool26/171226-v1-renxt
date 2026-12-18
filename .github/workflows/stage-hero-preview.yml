@@ -1,4 +1,4 @@
-name: Renxt stage hero preview QA
+name: Renxt stage hero browser QA
 
 on:
   push:
@@ -16,11 +16,11 @@ permissions:
 
 jobs:
   hero-preview:
-    name: Verify the deployed stage hero
+    name: Verify the built stage hero in Chromium
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      RENXT_BASE_URL: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app
+      RENXT_BASE_URL: http://127.0.0.1:3000
     steps:
       - name: Check out stage
         uses: actions/checkout@v4
@@ -39,7 +39,28 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Test the deployed hero
+      - name: Build the application
+        run: npm run build
+
+      - name: Start the production build
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/renxt-next.log 2>&1 &
+          echo $! > /tmp/renxt-next.pid
+
+      - name: Wait for the local production server
+        shell: bash
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent "$RENXT_BASE_URL" > /dev/null; then
+              echo "Renxt production build is responding."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/renxt-next.log
+          exit 1
+
+      - name: Test the built hero with Chromium
         run: node scripts/qa/hero-preview.mjs
 
       - name: Upload hero screenshots and report

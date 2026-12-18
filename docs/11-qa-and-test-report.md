@@ -312,3 +312,21 @@ A visual and content presentation update was implemented in a separate review br
 - The supplied reference endpoint `http://122.176.104.244:3016/` refused the connection from this environment; it was not inspected.
 
 **Stage 12 remains partial.** Historical route/interaction/responsive passes relate to earlier code. They do not replace rendered verification of this updated stage deployment. The preview is not production-ready.
+
+
+## 14. SSO-aware verification update — 18 December 2026
+
+### Implementation deployment
+- Commit `055fa3dcc258c907602ebecc1072c5d4502be36a` is deployed to the stage preview and Vercel reports READY.
+- Authenticated Vercel HTML fetch returned HTTP 200, the Discovery hero marker, and the intended homepage content/metadata.
+- Ten representative routes returned HTTP 200 with document title and H1: `/`, `/properties`, `/trust`, `/verify-transaction`, `/about`, `/risk-disclosure`, `/login`, `/portfolio`, `/owner/dashboard`, `/admin/dashboard`.
+
+### Why the remote browser test failed
+- [Run 50258171402](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50258171402) received HTTP 200 but timed out waiting for `[data-hero-variant="discovery"]`.
+- The deployment has Vercel SSO protection. Anonymous GitHub Actions cannot see the authenticated app HTML from the protected branch alias. Do not weaken SSO or share a bearer access URL through source control to force the test to pass.
+
+### Test-suite adjustment
+The hero Playwright workflow is being changed to build and start the production app locally in CI and run the 48-variant/state/theme/viewport checks, category interaction, actual 390px overflow sample and reduced-motion check against localhost. This validates the committed application without depending on protected deployment access. The authenticated Vercel HTML check remains a separate deployed smoke check.
+
+### Remaining QA
+The above route fetch is an HTTP HTML smoke check, not a full visual browser matrix. Strict axe retest, keyboard/screen-reader walkthrough, zoom/reflow, broad browser matrix and Lighthouse/Core Web Vitals remain open. Stage 12 remains partial, and the preview is not production-ready.
