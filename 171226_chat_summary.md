@@ -1774,3 +1774,44 @@ Record the run IDs, measurements and screenshot/artifact review after Actions co
 ## 28.6 Current authorization
 
 This is a correction of the already approved hero, not a new direction. Keep work limited to the hero. The user's next step is to inspect the corrected stage preview and approve or request hero adjustments. Do not start the next homepage section or promote the production alias without separate approval.
+
+
+---
+
+# 29. 18 December 2026 — Property Anatomy strict audit close-out
+
+## 29.1 What was wrong and what changed
+
+The supplied full-page screenshot showed the earlier implementation did not follow the approved **02 — The Property Anatomy** composition closely enough. The key issues were: flat/outline visual instead of an exploded model, large overlay cards over the illustration, dossier/grid chrome, unapproved copy drift, an extra verification action and proofline, and mobile category tiles that hid their descriptors.
+
+The hero was rebuilt around:
+- “Go beyond the listing”.
+- “See the property. Understand the investment.”
+- The short structured-view explanation.
+- Two actions: Explore properties and How it works.
+- An exploded/isometric architectural composition: upper landscaped layer, main building, translucent investment-interest plane and lower plan sheet.
+- Three side annotations: The property / Asset & location; Your interest / Investment structure; The documents / Terms, approvals & more.
+- A stacked small-screen composition with readable full-width annotation rows.
+
+Desktop callouts have a compact bordered-panel treatment; on mobile they revert to simple rows. The simulation canvas now uses the same container-query reflow as actual mobile. The original full-page sections below the hero remain untouched.
+
+## 29.2 Verified test checkpoint
+
+The fully inspected checkpoint was source commit `520b69dff7e96f8071a42476327df8a3b216a59b`:
+- Frontend CI [50336086804](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086804): passed install, ESLint, production build and TypeScript.
+- Chromium hero QA [50336086696](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696): passed.
+- 16/16 state/theme/canvas combinations, 0 failures, 0 browser errors.
+- 14/14 widths from 320px through 1920px passed with no horizontal overflow.
+- Layer selection and reduced motion passed.
+- Contrast ratios: light heading 14.0:1 / body 5.48:1 / CTA 9.74:1; dark heading 15.87:1 / body 9.07:1 / CTA 11.35:1.
+- Screenshots and JSON report: [GitHub artifact 17243613573](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696/artifacts/17243613573).
+
+## 29.3 Last refinements and verification boundary
+
+After the verified checkpoint, the CSS and QA script were refined again: the outer two-column breakpoint is 960px, the illustration/annotation split changes at 640px, mobile CTAs share one row where they fit and stack below 360px, and desktop annotation controls use compact bordered panels. The test now checks 18 widths including exact breakpoint edges, CTA direction and simulated 390px canvas layout. These follow-up changes are committed to `stage`, but the expanded 18-width run is not recorded as passed until the final workflow result is independently confirmed. Do not conflate that with the earlier 14-width pass.
+
+## 29.4 Remaining visual note and scope
+
+The model is a self-contained, detailed isometric vector illustration. It carries the exploded architectural idea and keeps the property clearly illustrative, not a live Renxt listing. It is still more schematic than the softer rendered 3D model in the approved concept board; that is the remaining visual difference. Do not invent or imply a specific property, valuation, return, availability or legal interest.
+
+The homepage sections after the hero, navigation and routes were not intentionally changed. Await user review and approval before starting another section or promoting the production alias.

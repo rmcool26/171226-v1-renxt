@@ -362,3 +362,16 @@ The audit found that the previous implementation retained the headline but misse
 The correction restores the short approved copy, two-action hierarchy, isometric exploded building/roof-garden/interest-plane/document-plan layers, concise side annotations, and a genuinely stacked mobile layout. It removes the frame/grid, overlap cards, redundant hero transaction link and decorative proofline. No other page section or navigation is changed.
 
 **Verification:** Await the new production build and 16 state/theme/canvas Chromium cases plus 14 viewport checks, layer interactions, reduced-motion and contrast measurement. Do not claim a visual/accessibility pass until the report and screenshots are inspected.
+
+
+---
+
+## 9.3 Strict audit close-out — 18 December 2026
+
+The last fully inspected code checkpoint, `520b69dff7e96f8071a42476327df8a3b216a59b`, passed frontend CI [50336086804](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086804) and Chromium [50336086696](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696): 16/16 state/theme/canvas cases, 14 viewport widths, 0 test failures, 0 browser errors, successful layer interactions and reduced-motion behavior. Measured light contrast: heading 14.0:1, body 5.48:1, CTA 9.74:1. Dark contrast: heading 15.87:1, body 9.07:1, CTA 11.35:1. All exceed the 4.5:1 normal-text target. Screenshots/report are in artifact [17243613573](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696/artifacts/17243613573).
+
+After that verified checkpoint, the responsive breakpoints were tightened (outer layout 960px; annotation stack 640px), mobile actions now share a row where they fit and stack below 360px, and desktop annotation controls gained compact bordered surfaces. The latest test script extends coverage to 18 widths and exact breakpoint behavior. Keep this distinction clear: the earlier 14-width run is verified; the later 18-width run is not recorded as passed until its final workflow result is checked.
+
+The current model is a detailed isometric vector interpretation of Option 02. It matches the exploded layer composition and is clearly illustrative, but it is more schematic than the board's softly rendered 3D model. This is the remaining visual-fidelity difference. No actual Renxt property imagery or facts are represented.
+
+No page section after the homepage hero was changed. Wait for user review before any further section work.

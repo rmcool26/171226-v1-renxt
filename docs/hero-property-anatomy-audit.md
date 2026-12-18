@@ -62,3 +62,22 @@ The new Chromium suite covers:
 - Runtime browser errors and desktop/mobile screenshot capture.
 
 GitHub CI results, exact run IDs, measured viewport values and screenshots are appended after the workflow completes. A green build alone is not a visual sign-off.
+
+
+
+## 7. Verification record and residual fidelity note
+
+**Verified checkpoint:** source commit `520b69dff7e96f8071a42476327df8a3b216a59b`.
+- Frontend CI run [50336086804](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086804) completed successfully (install, lint, production build, TypeScript).
+- Chromium run [50336086696](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696) completed successfully.
+- 16/16 hero cases passed (4 states × 2 themes × 2 canvases); 0 failures and 0 browser errors.
+- 14/14 viewport widths passed with no horizontal overflow: 320, 360, 375, 390, 414, 480, 680, 768, 900, 1000, 1024, 1280, 1440 and 1920px.
+- Layer interaction and reduced-motion checks passed.
+- Computed contrast ratios (WCAG normal-text target 4.5:1): light heading 14.0:1, body 5.48:1, CTA 9.74:1; dark heading 15.87:1, body 9.07:1, CTA 11.35:1.
+- Artifact/screenshots: [run 50336086696](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50336086696/artifacts/17243613573).
+
+**Subsequent responsive refinement:** after the verified checkpoint, the hero breakpoints were adjusted to 960px and 640px; mobile CTAs remain in one row where they fit and stack below 360px; desktop anatomy annotations were changed to three compact bordered callouts while mobile retains simple rows. The browser script now checks 18 exact viewport widths, the two breakpoint edges, CTA direction and the simulated mobile-canvas grid. These later refinements are present on the current `stage` branch, but the last expanded run has not been independently confirmed in this close-out record. Do not treat the 18-width matrix as passed until its run concludes successfully.
+
+**Residual visual difference:** the central property model is a bespoke, self-contained isometric vector illustration with separated roof/building/interest/plan layers. It preserves Option 02's exploded composition and interaction, but is more schematic than the softly rendered 3D concept-board artwork. It is explicitly illustrative, not a live Renxt asset. If pixel-level material realism is required, the remaining design task is to use an approved, final-quality 3D render asset—not a fabricated live property photograph.
+
+**Scope:** no homepage section below the hero, navigation, route or backend integration was intentionally changed. Await user approval before starting another section or promoting to production.
