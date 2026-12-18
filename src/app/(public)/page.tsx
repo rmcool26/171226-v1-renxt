@@ -117,16 +117,23 @@ function DeviceMark({ type }: { type: "web" | "mobile" }) {
   );
 }
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ __variant?: string }> }) {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ __review?: string; __variant?: string; __state?: string; __theme?: string; __viewport?: string }> }) {
   const params = await searchParams;
-  const allowedVariants = ["asset-first", "investor-brief", "marketplace-first"] as const;
+  const allowedVariants = ["discovery", "editorial", "guided"] as const;
+  const allowedStates = ["ideal", "loading", "empty", "error"] as const;
   const selectedVariant = allowedVariants.includes(params.__variant as (typeof allowedVariants)[number])
     ? (params.__variant as (typeof allowedVariants)[number])
-    : "asset-first";
+    : "discovery";
+  const selectedState = allowedStates.includes(params.__state as (typeof allowedStates)[number])
+    ? (params.__state as (typeof allowedStates)[number])
+    : "ideal";
+  const selectedTheme = params.__theme === "dark" ? "dark" : "light";
+  const selectedViewport = params.__viewport === "mobile" ? "mobile" : "desktop";
+  const reviewMode = params.__review === "1";
 
   return (
     <>
-      <HomeHero selected={selectedVariant} />
+      <HomeHero variant={selectedVariant} state={selectedState} theme={selectedTheme} viewport={selectedViewport} reviewMode={reviewMode} />
 
       <section className="home-review page-section">
         <Container>
