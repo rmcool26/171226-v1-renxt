@@ -10,7 +10,7 @@ fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 const states = ["ideal", "loading", "empty", "error"];
 const themes = ["light", "dark"];
 const canvases = ["desktop", "mobile"];
-const widthsToCheck = [320, 360, 375, 390, 414, 480, 680, 768, 900, 1000, 1024, 1280, 1440, 1920];
+const widthsToCheck = [320, 360, 375, 390, 414, 480, 640, 650, 680, 768, 900, 960, 961, 1000, 1024, 1280, 1440, 1920];
 
 const result = {
   baseUrl: BASE_URL,
@@ -124,6 +124,16 @@ async function main() {
             }
             if (attrs.eyebrow.toLowerCase() !== "go beyond the listing") {
               recordFailure(name, "approved eyebrow mismatch: " + attrs.eyebrow);
+            }
+
+            if (viewport === "mobile") {
+              const mobileLayout = await page.locator(".renxt-anatomy-layout").evaluate((node) => ({
+                outerColumns: getComputedStyle(node).gridTemplateColumns.trim().split(/\\s+/).length,
+                stageColumns: getComputedStyle(node.querySelector(".renxt-anatomy-stage")).gridTemplateColumns.trim().split(/\\s+/).length,
+              }));
+              if (mobileLayout.outerColumns !== 1 || mobileLayout.stageColumns !== 1) {
+                recordFailure(name, "mobile review canvas did not use the stacked layout: " + JSON.stringify(mobileLayout));
+              }
             }
 
             if (state === "ideal") {
