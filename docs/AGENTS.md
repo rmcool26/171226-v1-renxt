@@ -205,3 +205,12 @@ Keep the report direct and practical. Do not claim completion when work is parti
 A task is done only when the requested scope is implemented, relevant files are updated, approved decisions are followed, applicable states and responsive behavior are addressed, available checks are run and reported, and remaining blockers are clear.
 
 **Highest-priority project rule: do not change, add, remove, publish, invent or claim anything the user has not requested, approved or verified.**
+
+
+## 19. User-directed section approval and project skills — 18 December 2026
+
+- The current user requires a section-by-section design process: complete one page section, show meaningful alternatives when requested, wait for the user's selection, then promote the selected version before moving to the next section.
+- Do not continue redesigning other homepage sections while a section decision is pending.
+- The `.agents/skills/README.md` catalogue and `.agents/skills/*/SKILL.md` procedures are project-local references. Use relevant skills for the task; do not assume copying skill files activates ChatGPT plugins or install unrelated npm packages.
+- Competitor image previews in `competitors/references.md` are reference-only and may be remote/historical/third-party. Do not ship them as product imagery or imply they are licensed for production.
+- Use `variant` for meaningful component alternatives; use `break` for component-specific stress cases; use `better-layout` to evaluate hierarchy, responsive structure, directionality and content growth. Use `upskill` only when the needed local session history is available and privacy safeguards can be followed.
