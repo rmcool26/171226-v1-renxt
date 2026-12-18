@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 18 December 2026):** The previous asset-first / investor-brief / marketplace-first experiment is superseded. Code inspection showed the unparameterized homepage defaulted to asset-first, even though the user selected marketplace-first; this explains why the root URL could look unchanged. The active homepage hero has now been replaced with three new structural review options: discovery, editorial, and guided. The default root homepage now selects discovery. A dedicated review mode exposes all three options, four states (ideal/loading/empty/error), light/dark theme and a 390px mobile/desktop preview selector. Hero only; sections below it were not changed. Latest code commit at the time of this note: a77decd0735aa4b8116a6eaa1acd351e963baded; latest stage head may be later because this handoff and competitor documentation are being updated after the code. Review URL: https://171226-v1-renxt.vercel.app/?__review=1&__variant=discovery&__state=ideal&__theme=light&__viewport=desktop; normal homepage: https://171226-v1-renxt.vercel.app/. Vercel reports a successful status for the code commit. Frontend CI run 50244027075 completed successfully (dependency install, lint, production build and TypeScript). Browser visual QA has not been run in this environment. The user must approve the hero before any next homepage section is started.
+**Current project status (updated 18 December 2026):** Discovery is the selected homepage hero direction and is now the default at the root route. The user asked for premium, restrained motion and the changes not appearing live were traced to using a domain/alias that is not the repository's configured stage browser-QA target. The repository's stage QA base is https://v1-171226stage.vercel.app/; do not use 171226-v1-renxt.vercel.app as proof that stage code has deployed. New hero motion, state attributes, a dedicated stage browser QA script and workflow have been committed to stage. Latest commit at this handoff update: 73d0d2e11f1f6ccf95c43ac3a87c6312bc732de9. Vercel status for that commit is success. Frontend workflow run [50247068218](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50247068218) completed successfully (install, lint, production build, TypeScript). Stage browser workflow [50247068140](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50247068140) was in progress at the time of this edit, installing Chromium before testing the configured stage URL. The user must approve the hero before any next homepage section is started.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1475,3 +1475,53 @@ Vercel reported a successful commit status for a77decd. GitHub frontend workflow
 ## 20.9 Next authorized action
 
 The user should inspect the normal URL and the review URL, compare all three options, switch among all four states, compare light/dark, and inspect mobile/desktop. Collect the user's hero feedback and revise only this hero. After explicit approval, clean up the review picker/unused variants only if the user approves the final direction. Do not begin another homepage section until the user then explicitly authorizes it.
+
+
+---
+
+# 21. 18 December 2026 — Discovery motion refinement and stage deployment verification
+
+## 21.1 User feedback and scope
+
+The user confirmed they prefer **Discovery** and described it as clean, royal and premium. They asked for intuitive animation and pointed out that the links shared for Discovery / Editorial / Guided still did not show the changed homepage. Continue to refine **only the homepage hero**. Do not begin another homepage section before explicit approval and a separate instruction.
+
+## 21.2 Why the live link did not reflect stage
+
+- GitHub confirms the active \`stage\` branch is materially ahead of \`main\` (52 commits ahead, 3 behind at the comparison timestamp).
+- The root route in the \`stage\` source defaults to Discovery, but a production-looking alias may not point to the \`stage\` branch.
+- The repository's existing deployed-browser QA workflow explicitly uses \`https://v1-171226stage.vercel.app\` as its stage preview base. Use this as the configured stage preview target for review, not \`https://171226-v1-renxt.vercel.app\` unless Vercel project settings confirm that alias points at \`stage\`.
+- The configured stage hostname could not be opened directly from this assistant session's web/container environment. Therefore the deployed browser workflow is the verification path, not a claim that the page was visually inspected manually.
+
+## 21.3 Changes committed
+
+Files changed in this iteration:
+- \`src/components/home-hero.tsx\`: adds \`data-hero-variant\` and \`data-hero-state\` to the hero theme root for runtime state identification; remounts the category detail panel when the category changes so the illustration can redraw.
+- \`src/app/globals.css\`: adds motion for the Discovery hero only.
+- \`scripts/qa/hero-preview.mjs\`: browser test for the stage hero.
+- \`.github/workflows/stage-hero-preview.yml\`: new workflow triggered by relevant pushes to \`stage\` and by manual dispatch.
+
+Motion details:
+- First-load content stagger: 300ms opacity/blur/12px translateY, with 100ms hierarchy offsets.
+- Product card entrance: 350ms, 12px translateY and 0.99 scale.
+- Category illustration line draw: 850ms.
+- Category selection indicator and color transitions: 150ms; pressed scale: 0.96.
+- Product panel hover lift: 2px / 250ms.
+- Arrow cue movement: 2px / 150ms.
+- All added motion is under \`prefers-reduced-motion: no-preference\`; an explicit reduced-motion override disables animations and transitions. No continuous decorative animation was added.
+
+## 21.4 Deployment and verification
+
+- Stage HEAD for this iteration: \`73d0d2e11f1f6ccf95c43ac3a87c6312bc732de9\`.
+- Vercel reported \`success\` for this commit.
+- Frontend workflow run \`50247068218\` completed successfully: npm install, ESLint, production build and TypeScript.
+- New stage hero browser workflow run \`50247068140\` started successfully. At the time of this handoff edit, it had completed app and Playwright dependency installation and was installing Chromium; the live-preview assertions had not yet completed.
+- The browser workflow tests 3 variants × 4 states × 2 themes × 2 canvas modes (48 combinations), Discovery category interaction, actual 390px viewport overflow, reduced-motion animation settings, and produces screenshots and a JSON report as workflow artifacts.
+- No local browser could reach either Vercel hostname because external DNS/network access from the container was unavailable. Do not claim a manual visual browser review.
+
+## 21.5 Superseding correction to previous contact-sheet note
+
+Section 20.6 recorded that the Prypco contact sheet was not in the repository. It was subsequently committed to \`competitors/prypco-mint-6-page-contact-sheet.jpg\` on \`stage\` in commit \`dc824950d6f98dc65c272ccdbc835ec83c2f3f0b\`. That newer state supersedes the earlier statement.
+
+## 21.6 Current next action
+
+Check the final result of workflow \`50247068140\`. If it passes, share the configured stage URL \`https://v1-171226stage.vercel.app/\` plus Discovery review URLs, along with the screenshot/QA artifacts. If it fails, inspect the report and make a targeted hero-only fix. Ask the user to approve Discovery before changing any other homepage section.
