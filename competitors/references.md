@@ -3,7 +3,7 @@
 **Updated:** 18 December 2026  
 **Purpose:** Visual and interaction references for the Renxt public site and investor journey. These are observations, not endorsements or claims about Renxt.
 
-> Screenshot-capture note: the current work environment cannot open the websites in a controllable browser or save full-page browser captures. This board therefore embeds available externally hosted reference preview images where found, with attribution and source links. They are not represented as fresh, full-page screenshots captured on 18 December. Some are older/third-party screenshots or Open Graph imagery. Replace them with dated desktop/mobile captures when browser capture is available.
+> Capture note: the current environment cannot directly control a browser on the live competitor websites. The user supplied a six-page Prypco website PDF dated 17 December 2026; it was rendered and inspected for this task. The other external images below remain preview images, not fresh full-page captures. The Prypco contact sheet is attached in the review response but could not be added as a binary file through the available GitHub file-write path.
 
 ## Direct / adjacent real-estate investment references
 
@@ -76,9 +76,12 @@
 
 ### PRYPCO Mint
 - Website: https://prypco.com/mint
-- Client-supplied reference: six-page PDF discussed in the project conversation.
-- Inspect for: app route, Buy/Earn/Sell flow, property funding/management process, marketplace section, FAQs and policy-rich footer.
-- Renxt lesson: explain the path from asset discovery to decision and after-investment activity. Do not copy its token/crypto imagery or jurisdiction-specific legal/financial claims.
+- Main stakeholder reference for the current homepage redesign.
+- Source capture: client-supplied six-page PDF, file prypco_website_171226.pdf, metadata date 17 December 2026.
+- A six-page contact sheet was rendered and reviewed for this task. The downloadable contact sheet is attached to the project conversation; it has not been committed as a binary file in this repository.
+- Inspect for: app-led hero, clear primary routes, benefits strip, three-step Buy / Earn / Sell explanation, property cards, education/FAQ content and policy-rich footer.
+- Renxt lesson: make the first screen feel like entry to a property product, not a generic brand brochure. Follow with a clear discovery/review journey and scannable evidence. Use real Renxt property data only when approved inventory and services are connected.
+- Do not copy PRYPCO's purple/crypto visual language, token mechanics, UAE-specific legal model, returns, fees, badges, regulatory status or performance claims. Those are PRYPCO-specific and not confirmed for Renxt.
 
 ## Image reference board
 
