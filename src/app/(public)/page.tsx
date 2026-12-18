@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { HomeHero } from "@/components/home-hero";
 
 const reviewPoints = [
   {
@@ -116,47 +117,16 @@ function DeviceMark({ type }: { type: "web" | "mobile" }) {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams: Promise<{ __variant?: string }> }) {
+  const params = await searchParams;
+  const allowedVariants = ["asset-first", "investor-brief", "marketplace-first"] as const;
+  const selectedVariant = allowedVariants.includes(params.__variant as (typeof allowedVariants)[number])
+    ? (params.__variant as (typeof allowedVariants)[number])
+    : "asset-first";
+
   return (
     <>
-      <section className="home-hero">
-        <Container className="home-hero__grid">
-          <div className="home-hero__copy">
-            <Eyebrow>Property marketplace</Eyebrow>
-            <h1>Know the asset.<br />Understand the interest.</h1>
-            <p className="home-hero__intro">
-              Explore property listings reviewed for publication by Renxt. Examine the information available for each property and the terms that matter before you consider an investment.
-            </p>
-            <div className="button-row home-hero__actions">
-              <ButtonLink href="/properties">Explore properties</ButtonLink>
-              <ButtonLink href="/how-it-works" variant="secondary">How Renxt works</ButtonLink>
-            </div>
-            <div className="home-hero__links">
-              <Link href="/verify-transaction">Check a Transaction ID <span aria-hidden="true">↗</span></Link>
-              <span>Web application and mobile app</span>
-            </div>
-          </div>
-
-          <div className="home-architecture">
-            <div className="home-architecture__topline">
-              <span>RENXT / PROPERTY REVIEW</span>
-              <span>ILLUSTRATIVE VIEW</span>
-            </div>
-            <ArchitectureIllustration />
-            <div className="home-architecture__caption">
-              <div>
-                <strong>Look beyond the headline.</strong>
-                <span>Start with the property and the information behind it.</span>
-              </div>
-              <span className="home-architecture__index">01 — 04</span>
-            </div>
-            <div className="home-architecture__foot">
-              <span>Architectural illustration</span>
-              <span>Not a live property listing</span>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <HomeHero selected={selectedVariant} />
 
       <section className="home-review page-section">
         <Container>
