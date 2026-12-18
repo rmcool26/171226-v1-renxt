@@ -9,6 +9,19 @@ export const metadata: Metadata = {
   description:
     "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
   applicationName: "Renxt",
+  openGraph: {
+    title: "Renxt | Property Marketplace",
+    description:
+      "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+    siteName: "Renxt",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Renxt | Property Marketplace",
+    description:
+      "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+  },
 };
 
 export const viewport: Viewport = {

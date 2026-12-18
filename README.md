@@ -51,7 +51,7 @@ Copy `.env.example` to `.env.local` only after the public domain is confirmed. N
 
 ## Deployment
 
-Staging preview supplied by the project owner: https://v1-171226stage.vercel.app/. The source repository's latest contrast correction is not yet visible on this URL; see the QA report. The canonical production domain and production deployment approval remain unconfirmed. A production deployment requires an approved client-owned account and the host plan/cost decision. Do not treat this frontend preview as a live investment service.
+Current Vercel stage branch alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/. The project has Vercel SSO protection enabled; authorised project access may be required to view generated preview aliases. The previously documented v1-171226stage.vercel.app URL is not the current stage target. The 171226-v1-renxt.vercel.app hostname remains mapped to an older deployment and must not be used as proof of the latest stage code. The canonical production domain and production deployment approval remain unconfirmed. Do not treat this frontend preview as a live investment service.
 
 ## Project references
 

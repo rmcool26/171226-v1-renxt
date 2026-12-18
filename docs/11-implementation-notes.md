@@ -279,3 +279,24 @@ The core `upskill`, `break`, `variant` and `better-layout` instructions have bee
 - No local install/lint/build/typecheck was run in this environment. A repository CI result must be checked after push if the workflow is configured for `stage`.
 - Mobile, keyboard, 200% zoom, reduced-motion and axe checks remain outstanding.
 - The competitor image assets remain remote links in Markdown; no binary screenshot files were saved into the repo due download/network restrictions.
+
+
+## 11. One-shot website brief reconciliation — 18 December 2026
+
+The uploaded end-to-end brief was reconciled against the existing application and approved project documents. This was not a greenfield rebuild: the public marketplace, property/investment templates, public Transaction ID entry, account previews and investor, owner/agent and admin workspaces already existed.
+
+### Changes in this update
+- Homepage access copy no longer implies that a mobile app is available before official availability, supported devices and store links are confirmed.
+- Root metadata adds Open Graph and Twitter summary fields. No canonical URL or social image was invented because the production domain and approved social asset are not confirmed.
+- README now records the current stage branch alias and Vercel SSO caveat.
+- Added the one-shot brief's missing project, discovery, research index, competitor, design benchmark, legal/claims, audience/UX, sitemap/flow, content, technical, QA and deployment handoff documents.
+- Added a references README documenting the unavailable supplied screenshot and live-reference access limitation.
+
+### Evidence and limitations
+- Baseline frontend CI run 50248839170 passed install, lint, production build and TypeScript checks before this update.
+- Stage hero browser run 50248498358 failed after receiving HTTP 200 but not finding the expected Discovery hero marker. The project notes Vercel SSO protection on generated aliases; authenticated browser verification remains unresolved.
+- The supplied live reference URL refused the connection from this environment. No live-site inspection is claimed.
+- No property inventory, legal entity, title/investor instrument, regulatory status, fees, yield, distribution, exit, eligibility, testimonial or trust metric was fabricated.
+- No backend service, payment, authentication, KYC, file storage, transaction source or production deployment was added.
+
+**Implementation status:** Existing multi-role frontend retained; brief-alignment copy and metadata updated. The current application remains a frontend preview, not a live investment platform.

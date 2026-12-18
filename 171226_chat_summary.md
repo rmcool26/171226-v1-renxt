@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 18 December 2026):** Discovery is the selected homepage hero direction and is now the default at the root route. The user asked for premium, restrained motion and the changes not appearing live were traced to using a domain/alias that is not the repository's configured stage browser-QA target. The repository's stage QA base is https://v1-171226stage.vercel.app/; do not use 171226-v1-renxt.vercel.app as proof that stage code has deployed. New hero motion, state attributes, a dedicated stage browser QA script and workflow have been committed to stage. Latest commit at this handoff update: 73d0d2e11f1f6ccf95c43ac3a87c6312bc732de9. Vercel status for that commit is success. Frontend workflow run [50247068218](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50247068218) completed successfully (install, lint, production build, TypeScript). Stage browser workflow [50247068140](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50247068140) was in progress at the time of this edit, installing Chromium before testing the configured stage URL. The user must approve the hero before any next homepage section is started.
+**Current project status (updated 18 December 2026):** Active branch: `stage`. The homepage defaults to Marketplace Discovery, with the hero comparison workbench available only by an explicit review query. Current stage branch alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/; generated preview aliases have Vercel SSO protection. The old `v1-171226stage.vercel.app` target is not the active stage alias; `171226-v1-renxt.vercel.app` remains mapped to an older deployment and is not proof of latest stage code. Latest baseline HEAD before the one-shot implementation update: `0c46bb10088d5902b713093729e2b8db25116b4a`. Frontend CI [run 50248839170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248839170) passed install, lint, production build and TypeScript on that baseline. Hero browser QA [run 50248498358](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248498358) failed because the Discovery marker was not visible in an HTTP 200 response; authenticated browser QA remains unresolved. The current assignment is the uploaded end-to-end implementation brief, which authorises completion of the existing website work and handoff.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1570,3 +1570,35 @@ Check the new stage hero QA workflow run after the QA URL correction. Give the u
 - Vercel reported the latest `stage` deployment for handoff commit `6d497ace921a561ca5ab9ff85001a189d187505f` as READY, with alias `171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app`.
 - The Vercel project reports SSO protection enabled with `all_except_custom_domains`; generated preview aliases may therefore require authenticated access and an unauthenticated GitHub Actions browser may not be able to inspect them. The custom project domain is exempt but remains mapped to the old production-target deployment.
 - The assistant's web-open and container runtime could not fetch live Vercel HTML due network/DNS access limits. The uploaded screenshot was visually inspected, the old text was compared against current stage source, and Vercel deployment metadata was checked directly. Do not claim manual live-page visual inspection.
+
+
+# 23. 18 December 2026 — One-shot website prompt implementation and handoff
+
+## 23.1 Scope resolution
+The user uploaded `RENXT_One_Shot_Website_Prompt(1).md` and instructed “implement”. The brief requests complete website implementation and handoff. It supersedes the earlier hero-only pause for this assignment. Existing application architecture and the approved brand direction were preserved.
+
+## 23.2 Existing implementation retained
+- Next.js App Router / React / TypeScript frontend.
+- Public website, property marketplace, detail and investment-review templates.
+- Public Transaction ID lookup and account-entry previews.
+- Investor, owner/agent and admin/reviewer workspace templates.
+- Renxt vector logo family, brand tokens and supplemental editable Stage 08 SVG screens.
+- Existing research, brand strategy, information architecture, content, UX wireframes, design system, motion specification and technical architecture.
+
+## 23.3 Changes in this update
+- Removed an unverified statement that Renxt has a mobile app; the homepage now requests confirmation of official availability, supported devices and links.
+- Added Open Graph and Twitter summary metadata without guessing a canonical domain or social image.
+- Updated README with the current stage branch alias and SSO caveat.
+- Added the one-shot-brief crosswalk documents listed in `docs/project-progress.md`.
+- Added `references/README.md` to record the missing homepage screenshot and live-site access limitation.
+
+## 23.4 Limitations
+- `http://122.176.104.244:3016/` refused the connection from this environment; no live-site inspection is claimed.
+- The uploaded file is the Markdown prompt; the requested full-page homepage screenshot is not present in this task upload or the repository tree.
+- Legal entity, geography, investor instrument, title holder, regulatory status, fees, income/distribution terms, exit terms and eligibility remain client/counsel inputs.
+- No property inventory, testimonials, metrics, returns, certifications or app-store links were invented.
+- No backend, payment, authentication or production deployment was added.
+- Baseline CI was green before the latest edits. New-commit CI must be checked separately. Browser QA remains blocked by the SSO-protected preview response.
+
+## 23.5 Next authorised step
+Check the new stage commit's frontend CI and Vercel deployment status, then perform authenticated rendered/browser/accessibility QA. Obtain company, legal and operational inputs before production launch.

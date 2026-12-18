@@ -364,3 +364,20 @@ These inputs remain necessary before the homepage can be converted from an hones
 ### Next approval gate
 
 Review the three hero directions before the next homepage section is changed. No later homepage section is approved by this work.
+
+
+## 22. One-shot website implementation reconciliation — 18 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| O01 | Repository | Continue in `rmcool26/171226-v1-renxt`, branch `stage`; preserve the Next.js application and approved assets. | Adopted |
+| O02 | Scope | The uploaded one-shot brief requests end-to-end implementation and handoff. It supersedes the earlier hero-only stop point for this assignment. | Adopted for this request |
+| O03 | Homepage visual | Keep Marketplace Discovery as the public default. The category switcher is explanatory; its original line art is illustrative and not a real listing. | Selected |
+| O04 | Mobile wording | Do not state that a mobile app is available until official availability, supported devices and store links are supplied. | Corrected |
+| O05 | SEO metadata | Add Open Graph and Twitter summary metadata, but no canonical URL or social image until the canonical domain and approved image are supplied. | Implemented |
+| O06 | Deployment | Do not promote the stage alias to production, change DNS or disable Vercel SSO. | Not authorised |
+| O07 | Preview boundary | Keep authentication, property inventory, submissions, admin decisions, investment/payment and Transaction ID verification disconnected and clearly labelled. | Preserved |
+| O08 | Research handoff | Added summary/crosswalk documents based on existing Stage 00–12 sources; no new interviews or unverified legal research are claimed. | Implemented |
+| O09 | Reference screenshot | `references/renxt-homepage-reference.webp` is absent from the repository and task upload. Document the dependency; do not substitute unrelated imagery. | Open |
+
+See `docs/company-discovery.md`, `docs/legal-and-claims-register.md` and `docs/deployment-handoff.md` for the complete client/legal inputs required before launch.

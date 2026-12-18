@@ -298,3 +298,17 @@ A visual and content presentation update was implemented in a separate review br
 - Reduced-motion behavior for all page content (the new picker transition is disabled under reduced motion; the existing site baseline also respects it).
 
 **Result:** source implementation only. Do not mark the hero workbench as visually QA-passed or production-ready.
+
+
+## 13. One-shot handoff reconciliation — 18 December 2026
+
+### Source-level evidence
+- Frontend CI [run 50248839170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248839170) completed successfully on baseline commit `0c46bb10088d5902b713093729e2b8db25116b4a`: install, lint, production build and TypeScript.
+- The homepage copy and metadata changes in this update are newer than that CI run. Check the new commit's frontend workflow before marking this revision CI-passed.
+
+### Rendered QA blocker
+- Stage hero preview [run 50248498358](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248498358) failed. Chromium reached the configured stage branch alias and received HTTP 200, but `[data-hero-variant="discovery"]` was not present. The test therefore did not validate the rendered page or produce meaningful hero screenshots.
+- The latest handoff note records Vercel SSO protection on generated preview aliases. An authorised authenticated browser path or explicitly approved QA bypass is required. Do not disable SSO or change deployment protection without approval.
+- The supplied reference endpoint `http://122.176.104.244:3016/` refused the connection from this environment; it was not inspected.
+
+**Stage 12 remains partial.** Historical route/interaction/responsive passes relate to earlier code. They do not replace rendered verification of this updated stage deployment. The preview is not production-ready.

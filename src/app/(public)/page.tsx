@@ -200,10 +200,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
           <div className="home-access__heading">
             <div>
               <Eyebrow>Platform access</Eyebrow>
-              <h2>Use Renxt on web or mobile.</h2>
+              <h2>Choose an access route.</h2>
             </div>
             <p>
-              Renxt is available through a web application and a mobile app. Choose the access route that works for you.
+              The web sign-in is a preview. Official mobile-app availability and download links still need confirmation from the Renxt team.
             </p>
           </div>
           <div className="home-access__options">
@@ -228,10 +228,10 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
             <article className="home-access__option home-access__option--mobile">
               <div className="home-access__icon"><DeviceMark type="mobile" /></div>
               <div className="home-access__content">
-                <span className="home-access__label">02 / MOBILE APP</span>
-                <h3>Use the Renxt mobile app.</h3>
-                <p>Get the official app download and device information from the Renxt team. Store links have not been added to this preview.</p>
-                <Link href="/contact" className="home-access__link">Ask about the mobile app <span aria-hidden="true">↗</span></Link>
+                <span className="home-access__label">02 / MOBILE ACCESS</span>
+                <h3>Mobile access details.</h3>
+                <p>Official app availability, supported devices and download links have not been confirmed for this preview. Contact the Renxt team for current information.</p>
+                <Link href="/contact" className="home-access__link">Ask about mobile access <span aria-hidden="true">↗</span></Link>
               </div>
               <div className="home-access__visual home-access__visual--mobile" aria-hidden="true">
                 <div className="home-access__phone">
