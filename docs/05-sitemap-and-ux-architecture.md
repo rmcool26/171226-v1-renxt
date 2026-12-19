@@ -916,3 +916,27 @@ The frontend will show the correct states and interaction affordances once these
 **Not created:** wireframes, high-fidelity UI, code, backend/API design, database schemas, smart contracts or integrations.
 
 **Next prompt:** docs/prompts/06_CONTENT_STRATEGY_AND_COPY.md — continue only when requested. Stage 06 can now write for the marketplace, owner/agent listing, investor, admin and transaction-verification experiences while marking unresolved legal and financial claims for client input.
+
+
+---
+
+## 9. Approved and implemented homepage section sequence — 19 December 2026
+
+The user approved the full Editorial Marketplace concept. The homepage section order is:
+
+1. Header/navigation — Properties, How It Works, For Owners, For Investors, Trust & Review, Log in, Get started.
+2. Hero — “See the property. Understand the investment.” with architectural imagery, Property / Interest / Documents selector, search and category quick links.
+3. Property discovery — Residential, Commercial and Hospitality category visuals linking to /properties?type=....
+4. Know what you are considering — four topics: The property; The legal interest; The numbers; Documents and exit.
+5. How Renxt works — Submit → Review → Publish → Explore, with publication-approval caveat.
+6. Transaction records — local Transaction ID lookup preview; no live provider.
+7. Choose your route — separate investor and owner/agent pathways.
+8. FAQs — four homepage disclosure rows and link to the full FAQ page.
+9. Closing CTA — Explore properties and How Renxt works.
+10. Footer — Explore, Participate, Verify, Company and Legal.
+
+The page varies composition: photo-led category discovery; asymmetric editorial text/architecture/evidence spread; a process timeline; a single lookup surface; two audience pathways with FAQ; closing CTA. Do not repeat one card-grid pattern across all sections.
+
+Implementation: src/app/(public)/page.tsx and src/components/homepage-content.tsx. Shared hero: src/components/home-hero.tsx. Shared footer: src/components/site-footer.tsx.
+
+Product boundary: search/type selection is a local navigation handoff only. No live property data, auth, upload, investment/payment or authoritative Transaction ID source is connected. Property photography and plan imagery are illustrative.

@@ -418,3 +418,24 @@ The hero is a frontend-only preview. No live listing feed, property search servi
 | H24 | Product and brand integrity | Retain the official SVG wordmark and currently supported Residential, Commercial and Hospitality categories. Do not add Industrial/Land without product/route support. | Preserved |
 
 Verification: source commit b3036fdbc7339bf80dcc3721213a0075897e5bb1; frontend CI run 50493890899 and Chromium full-homepage/hero QA run 50493890961 passed. The production/marketplace limitations documented under H13–H18 remain in force.
+
+
+---
+
+## 25. Full Editorial Marketplace homepage implementation — 19 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| H25 | Complete homepage scope | Implement the user-approved full-page concept, not another hero-only patch. Preserve the agreed order: hero, property discovery, information to review, process, transaction lookup, investor/owner paths, FAQs, closing CTA and footer. | Implemented on stage |
+| H26 | First-time visitor journey | Guide visitors through Discover → Understand → Process → Verify → Choose a route. Keep one main purpose per section and avoid repeating interchangeable card grids. | Implemented |
+| H27 | Property discovery | Provide three image-led categories: Residential, Commercial and Hospitality, with direct type handoff to the existing /properties route. | Implemented; live inventory/search disconnected |
+| H28 | Investment information | Explain the property, legal interest, numbers, documents and exit as four separate due-diligence topics with source/date guidance. | Implemented |
+| H29 | Process explanation | Show Submit → Review → Publish → Explore as four distinct stages; preserve the distinction between publication approval and legal/investment verification. | Implemented |
+| H30 | Transaction lookup | Place the existing local-only TransactionLookupForm in the homepage flow; never imply that an ID was queried or verified. | Implemented; service disconnected |
+| H31 | Audience routes and FAQs | Provide separate investor and owner/agent entry points, four native FAQ disclosures and a link to the full FAQ route. | Implemented |
+| H32 | Full-page visual rhythm | Use category photography, asymmetric architecture/evidence storytelling, a process timeline, a transaction panel, split audience paths with FAQ and a closing CTA. Do not reuse the same card composition in every section. | Implemented |
+| H33 | Responsive art containment | Keep the rotated hero orbit, property-plan layers and closing CTA artwork within their section boundaries; document width must not exceed the viewport. | Corrected and browser-tested |
+| H34 | Preview truth | Property imagery is illustrative; inventory/search, authentication, upload, payment/investment and authoritative Transaction ID lookup remain disconnected. Do not invent property or investment facts. | Preserved |
+| H35 | Production boundary | Implement and verify on stage only. No production promotion or live-service integration without a separate instruction. | Preserved |
+
+Verification on code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74: Frontend CI run 50516418650 and Chromium homepage/hero QA run 50516418685 passed. Coverage: 16 hero variants, 21 hero viewport widths, 13 full-homepage widths and 13 interaction/accessibility checks; zero failures, browser errors or failed image assets. See docs/11-implementation-notes.md Section 10.3 and docs/11-qa-and-test-report.md Section 17.

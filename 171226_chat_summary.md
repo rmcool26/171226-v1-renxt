@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 19 December 2026):** Active branch: stage; latest homepage hero refit source commit: b3036fdbc7339bf80dcc3721213a0075897e5bb1. The latest design follows the supplied reference more closely: tilted portrait-oriented architectural image plane, offset backing sheets, more breathing room between evidence cards, reduced decorative chrome and approved Renxt token/radius treatment. A complete public-homepage UX review was performed using desktop and mobile renders and a 13-width layout audit; the existing sections below the hero and their order were preserved because no major structural issue was found. Frontend CI run 50493890899 and Chromium hero/full-homepage QA run 50493890961 passed: 16/16 state/theme/canvas combinations, 21 hero widths, 13 full-homepage widths, 11 interaction checks, zero test failures, zero browser errors and zero failed image assets. Vercel status check is green. Search and type selections still hand off to /properties; live inventory/search and platform services remain disconnected. Stage preview alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required); production has not been promoted.
+**Current project status (updated 19 December 2026):** The user approved the full Editorial Marketplace homepage concept and it is implemented on stage. Latest code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1973,7 +1973,7 @@ Continue from the `stage` branch and this section. The new hero implementation i
 
 ---
 
-**New-chat opening instruction:** Read this file and docs/AGENTS.md. Current stage head is b3036fdbc7339bf80dcc3721213a0075897e5bb1. The latest homepage hero refit has passed frontend CI and Chromium full-homepage/hero QA (runs 50493890899 and 50493890961). It uses a tilted architectural photo, offset backing sheets, more card spacing and the approved Renxt visual tokens. The entire homepage has been reviewed; sections below the hero remain intact because no material structural change was warranted. The stage preview remains the review target; production was not promoted. Live property inventory/search, authentication and investment services remain disconnected. Do not redesign/reorder further homepage sections or connect live services without an explicit new instruction.
+**New-chat opening instruction:** Read this file and docs/AGENTS.md. Current stage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74. The full user-approved Editorial Marketplace homepage is implemented: hero, photo-led categories, property/legal/numbers/documents review topics, four-step process, local Transaction ID lookup preview, investor/owner routes, FAQ, closing CTA and footer. Frontend CI run 50516418650 and Chromium local-production QA run 50516418685 passed. The QA report covers 16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction checks, no horizontal overflow from 320–1920px, zero failures, zero browser errors and zero image failures. Screenshot/report artifact is 17320664983. The site remains a frontend preview: property search/inventory, auth, uploads, investment/payment and authoritative transaction lookup are disconnected; stock imagery is illustrative. Stage preview alias requires Vercel SSO. Production has not been promoted. Do not add backend or production changes without explicit authorisation.
 
 
 ### 32.7 Mobile disclaimer refinement and final verification — 19 December 2026
@@ -2027,3 +2027,61 @@ Changed files: src/components/home-hero.tsx, src/app/globals.css and scripts/qa/
 - Vercel status check: success. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (SSO may be required). Production was not promoted.
 
 **Next step:** User review of the latest stage preview. No major homepage restructuring is pending; any future structural/content changes should be proposed and approved before implementation.
+
+
+---
+
+# 35. 19 December 2026 — Full Editorial Marketplace homepage implemented and verified
+
+The user explicitly approved the complete Editorial Marketplace visual concept and confirmed the spacious hybrid direction. Implementation has replaced the previous scattered homepage modules with the approved first-time-visitor journey.
+
+## 35.1 Delivered homepage sitemap
+
+1. Header and navigation.
+2. Hero with tilted architectural image, offset backing sheets, Property / Interest / Documents selector and pauseable slider.
+3. Photo-led property discovery: Residential / Commercial / Hospitality.
+4. Know what you are considering: property, legal interest, numbers, documents and exit.
+5. Four-step Submit → Review → Publish → Explore process.
+6. Transaction ID lookup preview.
+7. Separate investor and owner/agent paths.
+8. Four native FAQ disclosures and link to full FAQs.
+9. Closing CTA.
+10. Streamlined footer.
+
+## 35.2 Implementation
+
+- Varied page layouts: photo-led category navigation; asymmetric architecture/evidence spread; horizontal process timeline; dedicated transaction lookup panel; investor/owner pathways beside FAQ; closing CTA.
+- Existing Renxt brand tokens and official SVG logo retained.
+- Mobile/tablet layouts intentionally stack and scroll; they are not compressed to force the entire page into a single viewport.
+- Hero slider, card selection, pause/play, orbit and reduced-motion behavior remain.
+- Search and category selection hand off to existing /properties route. FAQ uses native details/summary controls.
+- Homepage Transaction ID form remains local-only and displays an explicit not-connected message.
+- No fake listings, property prices, yields, valuations, testimonials or transaction facts.
+- No backend, auth, uploads, investment/payment or transaction service was connected. Existing routes/workspaces remain intact. No packages were added.
+
+## 35.3 Responsive fix
+
+The first full-page Chromium pass found horizontal overflow from the hero orbit, rotated property-plan illustration and final CTA art. These decorations were contained within their visual sections and re-tested. The final document width matched all 13 checked full-page viewport sizes, from 320px through 1920px.
+
+## 35.4 Changed source files
+
+- src/app/(public)/page.tsx
+- src/components/homepage-content.tsx (new)
+- src/components/home-hero.tsx
+- src/components/site-footer.tsx
+- src/app/globals.css
+- scripts/qa/hero-preview.mjs
+
+## 35.5 Final source and verification
+
+Code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74.
+
+- Frontend CI run 50516418650: passed install, ESLint, production build and TypeScript.
+- Chromium production-build homepage/hero QA run 50516418685: passed.
+- 16/16 hero combinations, 21 hero widths, 13 full-homepage widths and 13 interaction/accessibility checks.
+- Zero failures, zero browser errors and zero failed image assets.
+- Tested carousel synchronization, Enter/Space selection, autoplay/pause, slide progression, search/category handoff, FAQ disclosure, local-only transaction lookup, reduced motion, mobile caption separation, sampled contrast and desktop first-screen hero fit.
+- Full-page screenshots and JSON report: GitHub Actions artifact 17320664983.
+- Vercel status check for code commit: success. Production not promoted. Screenshots are from the local production build in GitHub Actions; no authenticated manual interaction session on the SSO-protected external preview is claimed.
+
+**Next authorised action:** User review of the complete stage homepage. Do not promote production or connect live services. Full-site axe/screen-reader/200% zoom, cross-browser, SEO/performance and legal launch review remain open.

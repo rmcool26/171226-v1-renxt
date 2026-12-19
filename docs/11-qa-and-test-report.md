@@ -342,3 +342,55 @@ The runner is updated to wait for active CSS animations before capturing screens
 ## 16. Hydration timing follow-up — 18 December 2026
 
 The second local Chromium run [50260637284](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260637284) completed all 48 hero combinations with no attribute/state failures, and the category interaction, actual 390px overflow and reduced-motion checks all passed. Five screenshots were captured after the animation wait; the desktop and real-mobile captures are readable. Seven React #418 hydration errors remained, each recorded on review-mode/home route navigation. The runner previously used `waitUntil: "domcontentloaded"` and could navigate again before client hydration settled. It now waits for `networkidle` before each route assertion; this test-timing theory must be confirmed by the next run's error count and diagnostics.
+
+
+---
+
+## 17. Full Editorial Marketplace homepage — production-build browser QA, 19 December 2026
+
+The user approved a complete homepage redesign. This section records homepage-specific QA using a locally started Next.js production build. It does not replace the broader deployed multi-route audit in this report, which remains partial.
+
+### Test target and source
+
+- Code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74.
+- Frontend source checks: GitHub Actions run 50516418650.
+- Local production-build Chromium run: GitHub Actions run 50516418685.
+- Browser screenshot/report artifact: 17320664983.
+
+### Homepage coverage
+
+| Check | Result |
+|---|---:|
+| Hero state/theme/canvas combinations | 16 / 16 |
+| Hero viewport widths | 21 |
+| Full homepage responsive widths | 13 |
+| Interaction/accessibility assertions | 13 / 13 |
+| Failed assertions | 0 |
+| Browser errors | 0 |
+| Failed image responses | 0 |
+| Horizontal document overflow | 0 across tested widths |
+
+Full-homepage widths: 320, 390, 650, 768, 850, 900, 1024, 1050, 1180, 1280, 1440, 1648 and 1920px.
+
+### Tested interactions and behaviors
+
+- All three evidence cards synchronise with the active hero image.
+- Evidence cards are operable using Enter and Space.
+- Automatic image progression works; Pause/Play controls rotation.
+- Search and property-category handoffs preserve the selected values in the marketplace route. The result state states that live inventory/search are not connected.
+- Homepage FAQ disclosures open and close using native controls.
+- Homepage Transaction ID form displays the local-only, non-verifying response; no ID is sent.
+- Reduced motion disables autoplay, orbit rotation and the loading spinner loop.
+- Mobile illustrative-property disclaimer remains visible above the first evidence card without overlap.
+- Heading, body and primary CTA contrast passed sampled checks in light and dark themes.
+- Desktop hero first-screen fit passed at large desktop widths, including 1648×928.
+
+### Responsive correction and evidence
+
+The first homepage browser run exposed horizontal overflow from the orbit, rotated architecture/plan visual and closing CTA decoration. These were contained within their respective visual frames. The corrected run confirms zero document overflow at all checked widths.
+
+Full-page desktop/mobile captures and the homepage first-viewport screenshot are included in the browser artifact. This is a local production-build browser run, not an authenticated manual inspection of the external SSO-protected preview.
+
+### Broader QA still open
+
+This browser suite covers the complete homepage. It does not mean the entire Renxt application has completed deployed accessibility QA. Full-site axe, manual screen-reader and keyboard walkthrough, 200% zoom, broad cross-browser testing, Lighthouse/Core Web Vitals, SEO and legal launch review remain open. Live marketplace, authentication, file upload, investment/payment and authoritative Transaction ID services remain disconnected.

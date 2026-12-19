@@ -1,7 +1,7 @@
 # Renxt — Stage 11 Implementation Notes
 
 **Stage:** 11 — Website implementation  
-**Status:** The approved Editorial Asset Canvas + Marketplace Discovery hero has received a reference-fidelity refinement on 19 December 2026. The full homepage was reviewed at desktop and mobile sizes; its section order and content remain unchanged. The hero now has a tilted architectural image plane, offset backing sheets, more space between the three evidence cards and Renxt token-based surface/radius styling. Frontend CI and Chromium full-homepage/hero QA both pass for source commit b3036fdbc7339bf80dcc3721213a0075897e5bb1; see Section 10.2.
+**Status:** The user-approved full Editorial Marketplace homepage is implemented on stage. It replaces the old lower-page section stack with the complete agreed journey: hero, property-category discovery, investment information, four-step process, transaction lookup preview, investor/owner pathways, FAQs, closing CTA and streamlined footer. The visual uses approved Renxt tokens, spacious editorial typography and illustrative architectural imagery. The full homepage is responsive, and frontend CI plus production-build Chromium QA pass on code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74; see Section 10.3.
 **Prepared:** 17 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** stage  
@@ -498,3 +498,66 @@ No package was installed. No homepage section beneath the hero was changed.
 - Vercel status check for this source commit: success. Stage preview alias remains https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ and may require SSO. Production was not promoted.
 
 **Current status:** The reference-led hero refit is implemented and automated verification is green. The rest of the homepage has been reviewed and preserved; there is no proposed structural change awaiting approval. Manual screen-reader/200% zoom and full-site launch QA remain separate from this scoped hero task.
+
+
+---
+
+## 10.3 Full Editorial Marketplace homepage implementation — 19 December 2026
+
+The user explicitly approved the complete Editorial Marketplace concept and instructed implementation on the existing stage branch. The previous lower-page modules were replaced with the approved homepage structure. This is a complete public-homepage implementation; other application routes and workspaces remain intact.
+
+### Implemented section order
+
+1. Header and navigation — official Renxt SVG wordmark, Properties, How It Works, For Owners, For Investors, Trust & Review, Log in and Get started.
+2. Hero — retained the approved angled architectural image with offset backing layers, Property / Interest / Documents cards, three-state image slider, Pause/Play control and dotted orbit. The compact journey strip previously repeated below the hero was removed so the process is explained once, in context.
+3. Property discovery — three photo-led category links: Residential, Commercial and Hospitality. Each carries the selected type into /properties?type=...; the hero search carries the query into /properties?q=....
+4. Know what you are considering — four review topics: The property; The legal interest; The numbers; Documents and exit. An architectural photo/plan stack provides an editorial visual break; source/date guidance remains visible.
+5. How Renxt works — four-step Submit → Review → Publish → Explore timeline, with the publication-approval caveat.
+6. Transaction lookup — reuses the existing local-only TransactionLookupForm. It does not send the ID or perform a lookup; the page states that limitation and the limits of a public record.
+7. Choose your route — separate investor and owner/agent pathways using existing route links.
+8. FAQ — four native disclosure rows on the homepage, plus a link to the full FAQ route.
+9. Closing CTA — Explore properties and How Renxt works.
+10. Footer — four grouped navigation columns (Explore, Participate, Verify, Company and Legal) while retaining workspace preview routes and the preview boundary.
+
+### UX and design-system decisions
+
+- The section sequence tells one first-time-visitor story: discover a property type → understand the evidence and legal interest → understand Renxt's process → check what a public transaction record can tell you → choose the investor or owner/agent route.
+- Sections use different compositions rather than repeating one card grid: photo-led category navigation; asymmetric copy/image/evidence spread; horizontal process timeline; a single transaction lookup panel; investor/owner editorial split beside an FAQ; and a strong pine-green closing band.
+- Uses the existing Renxt semantic tokens in public/brand/renxt-tokens.css: Paper, Chalk, Sage, Ink, Pine, Muted Green, Clay and Border. Official logo artwork is unchanged.
+- Typography uses the existing editorial serif display style and site UI/body font stack. No font package or dependency was added.
+- Motion stays subtle. Hover treatments are optional; transitions are removed under prefers-reduced-motion. Existing hero autoplay, manual selection and orbit respect reduced-motion.
+- Mobile and tablet stack and scroll for readability. The homepage does not force all content into one viewport. Desktop first-screen hero fit remains checked at larger desktop widths.
+- Search, category, FAQ and navigation affordances use existing local routes and controls. No new network/data service was invented.
+
+### Factual and operational boundaries
+
+- Category imagery, layered architectural visuals and pathway images are illustrative stock imagery; they are not live Renxt property listings, transaction documents or client-approved property assets.
+- Marketplace inventory/search, authentication, app distribution, property submission backend, document upload, reviewer decisions, investment/payment flow and authoritative Transaction ID lookup remain disconnected.
+- The homepage Transaction ID input is local only and produces the safe “not connected; no record was requested or verified” response.
+- No sample property names, prices, yields, valuations, location claims, investor numbers, returns, testimonials, publication outcomes or transaction records were fabricated.
+- The supported category set remains Residential / Commercial / Hospitality; Industrial and Land were not added.
+- No other route, backend, permission rule, account flow or workspace was redesigned. No package/dependency was installed.
+
+### Files changed
+
+- src/app/(public)/page.tsx — metadata, hero review-state wiring and complete homepage composition.
+- src/components/homepage-content.tsx — new section sequence, category links, investment-information spread, process timeline, transaction preview, pathways and FAQ.
+- src/components/home-hero.tsx — removes the redundant mini journey strip; retains the approved hero/slider behavior.
+- src/components/site-footer.tsx — streamlined four-column footer and preview boundary.
+- src/app/globals.css — full-page visual system, section layouts, photography, responsive breakpoints, CTA and FAQ styling.
+- scripts/qa/hero-preview.mjs — verifies section presence, FAQ interactions, transaction preview and full-page responsive behavior.
+- Final responsive correction in src/app/globals.css contains the hero orbit, architectural plan stack and closing CTA artwork within their visual frames.
+
+### Verification on the final code checkpoint
+
+- Code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74.
+- Frontend CI run 50516418650: passed dependency install, ESLint, production build and TypeScript.
+- Chromium production-build QA run 50516418685: passed.
+- Checked 16/16 hero state/theme/canvas combinations, 21 hero viewport widths, 13 complete-homepage viewport widths and 13 interaction/accessibility checks.
+- Final QA report: zero failures, zero browser errors, zero failed image assets; all checks passed.
+- The suite verifies card/image synchronization, Enter/Space keyboard selection, autoplay/pause, slide progression, search/category handoff, FAQ open/close, local-only Transaction ID response, reduced-motion, mobile disclaimer separation, sampled contrast and desktop first-screen fit.
+- Full-page screenshots and JSON report are in GitHub Actions artifact 17320664983, available until 2 January 2027.
+- Local Chromium renders: 1648×928 first viewport, 1440px full desktop and 390px full mobile. They are production-build screenshots from GitHub Actions, not a claim of authenticated manual interaction on the external Vercel SSO-protected URL.
+- Vercel status check for code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74: success.
+
+**Current status:** The full approved homepage is implemented on stage and source/production-build browser QA is green. Await the user's full-page stage review. Do not promote production or connect disconnected services without separate authorisation. Manual screen-reader/200% zoom, cross-browser, SEO/performance and legal launch reviews remain separate tasks.
