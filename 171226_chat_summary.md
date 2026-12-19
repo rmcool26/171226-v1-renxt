@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 19 December 2026):** Active branch: `stage`; latest homepage implementation commit: `8396b147f1954117388eaf85a47be621c5b319f0`. The user-approved Editorial Asset Canvas + Marketplace Discovery hero is implemented. Frontend CI run 50472039471 and Chromium hero QA run 50472039486 passed after a final mobile disclaimer-visibility refinement; the Vercel status check for the latest source commit is green. Coverage includes 16 state/theme/canvas combinations, 18 viewport widths, seven interaction checks, zero failures and zero browser errors. Search and property-type selections hand off to `/properties`, where live inventory/search are clearly identified as not connected. The global header and all homepage sections below the hero remain unchanged. Stage preview alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required); production alias was not promoted.
+**Current project status (updated 19 December 2026):** Active branch: stage; latest homepage hero refit source commit: b3036fdbc7339bf80dcc3721213a0075897e5bb1. The latest design follows the supplied reference more closely: tilted portrait-oriented architectural image plane, offset backing sheets, more breathing room between evidence cards, reduced decorative chrome and approved Renxt token/radius treatment. A complete public-homepage UX review was performed using desktop and mobile renders and a 13-width layout audit; the existing sections below the hero and their order were preserved because no major structural issue was found. Frontend CI run 50493890899 and Chromium hero/full-homepage QA run 50493890961 passed: 16/16 state/theme/canvas combinations, 21 hero widths, 13 full-homepage widths, 11 interaction checks, zero test failures, zero browser errors and zero failed image assets. Vercel status check is green. Search and type selections still hand off to /properties; live inventory/search and platform services remain disconnected. Stage preview alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required); production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1973,7 +1973,7 @@ Continue from the `stage` branch and this section. The new hero implementation i
 
 ---
 
-**New-chat opening instruction:** Read this file and `docs/AGENTS.md`. The current stage head contains the approved Editorial Asset Canvas + Marketplace Discovery homepage hero (latest source commit `8396b147f1954117388eaf85a47be621c5b319f0`; initial implementation commit `acf45df21274fdf32b66260a6ff27c51cbcada5c`). Frontend CI and Chromium hero QA are green. Review the current stage preview and collect the user's feedback on the hero only. Keep the header and homepage sections below the hero unchanged; do not start the next section until requested. The marketplace search/category controls only hand off selections to `/properties`; live inventory/search are not connected. Preserve the frontend-only and no-fabricated-data boundaries.
+**New-chat opening instruction:** Read this file and docs/AGENTS.md. Current stage head is b3036fdbc7339bf80dcc3721213a0075897e5bb1. The latest homepage hero refit has passed frontend CI and Chromium full-homepage/hero QA (runs 50493890899 and 50493890961). It uses a tilted architectural photo, offset backing sheets, more card spacing and the approved Renxt visual tokens. The entire homepage has been reviewed; sections below the hero remain intact because no material structural change was warranted. The stage preview remains the review target; production was not promoted. Live property inventory/search, authentication and investment services remain disconnected. Do not redesign/reorder further homepage sections or connect live services without an explicit new instruction.
 
 
 ### 32.7 Mobile disclaimer refinement and final verification — 19 December 2026
@@ -1989,3 +1989,41 @@ The first rendered mobile artifact showed the illustrative-property disclaimer t
 - Vercel status check for this source commit: success.
 
 This completes the approved hero implementation task. No following homepage section has been started. Wait for the user's review of the stage preview before changing any other homepage section.
+
+
+---
+
+# 33. 19 December 2026 — Reference-fidelity hero refinement and complete homepage UX audit
+
+The user reviewed the earlier stage screenshot against the original reference and asked for the architectural banner to be tilted, the visual to have more breathing space, and the complete homepage to be audited. Major changes to page structure or content required a plan and approval first.
+
+## 33.1 Full homepage audit result
+
+The full public homepage was inspected in source and rendered at desktop and mobile sizes. Layout checks ran at 13 widths from 320px to 1920px. The lower sections are coherent and intentionally retained: investment due diligence; the route from property submission through Renxt review and publication; web/mobile platform access; transaction lookup; trust and publication limits; owner/agent submission; footer. No major structural, sequencing or copy change was justified, so no approval request was needed and those sections were not modified.
+
+## 33.2 Hero design correction
+
+- The main architectural image is now a narrower, taller front plane, tilted approximately -5.5 degrees on desktop and -3.5 degrees on mobile.
+- The two backing planes fan out in staggered positions behind the image, closer to the supplied reference.
+- Property / Your interest / The documents cards are narrower and taller, with more vertical breathing room, softer shadows and a restrained active border.
+- Removed decorative corner-frame brackets and added a fine line connecting the numbered slide markers.
+- Swapped the hero's approximate colours for the approved Renxt semantic tokens. Replaced large rounded/pill surfaces with the brand's 3–4px corner system and reduced elevation.
+- Removed the proof row's top rule, added open spacing, and separated search/category controls more clearly from the three-step strip.
+- The split hero stacks below 1100px so its layered cards retain usable width. Mobile remains scrollable and the carousel caption stays clear of the first card.
+- Kept image autoplay, manual card selection, pause/play, orbit rotation and reduced-motion handling.
+
+## 33.3 Preserved product rules
+
+The approved SVG wordmark remains. Supported property types remain Residential, Commercial and Hospitality; Industrial and Land were not introduced without product/route support. Property imagery remains illustrative, with the not-a-live-listing disclaimer. Marketplace inventory/search, authentication and investment services remain disconnected. No below-hero sections, copy, routes or backend behavior were changed.
+
+## 33.4 Source and verification
+
+Changed files: src/components/home-hero.tsx, src/app/globals.css and scripts/qa/hero-preview.mjs. Latest source commit: b3036fdbc7339bf80dcc3721213a0075897e5bb1.
+
+- Frontend CI run 50493890899 passed install, ESLint, production build and TypeScript.
+- Chromium hero/full-homepage QA run 50493890961 passed 16/16 state/theme/canvas combinations, 21 hero viewport widths, 13 full-homepage widths and 11 interaction checks, with zero failures, zero browser errors and zero broken image assets.
+- The browser suite verified the rotated image geometry, card-to-image synchronization, keyboard selection, autoplay/pause, responsive document width, full desktop first-screen fit, mobile caption visibility, reduced motion and sampled light/dark contrast.
+- Full-page desktop/mobile screenshots and report: GitHub Actions artifact 17311289610.
+- Vercel status check: success. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (SSO may be required). Production was not promoted.
+
+**Next step:** User review of the latest stage preview. No major homepage restructuring is pending; any future structural/content changes should be proposed and approved before implementation.

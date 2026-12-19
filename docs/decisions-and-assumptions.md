@@ -402,3 +402,19 @@ See `docs/company-discovery.md`, `docs/legal-and-claims-register.md` and `docs/d
 The hero is a frontend-only preview. No live listing feed, property search service, legal instrument, investor account, investment/payment flow or transaction verification was connected.
 
 
+
+
+---
+
+## 24. Reference-fidelity hero refinement and full homepage review — 19 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| H19 | Editorial image plane | The architectural photo must read as a distinct tilted front plane, with offset backing sheets visible behind it; flat wide image treatment was rejected. | Implemented on stage |
+| H20 | Evidence-card spacing | Keep three selectable Property / Interest / Documents cards, but increase their separation and reduce visual weight so the photograph remains the lead visual. | Implemented and browser-tested |
+| H21 | Hero visual system | Use approved Renxt Paper/Chalk/Sage/Ink/Muted Green/Pine/Clay/Border tokens, 3–4px control/card radii and restrained elevation. Remove extra frame-corner decoration. | Implemented |
+| H22 | Full homepage hierarchy | Preserve the existing content sequence below the hero after a complete desktop/mobile review; it provides a coherent path through due diligence, publication, access, transaction lookup, trust and owner submission. | Reviewed and preserved |
+| H23 | Responsive composition | Stack the hero below 1100px rather than forcing the layered cards into a narrow desktop split. Keep mobile scrollable and the three slide choices readable. | Implemented; Chromium-tested |
+| H24 | Product and brand integrity | Retain the official SVG wordmark and currently supported Residential, Commercial and Hospitality categories. Do not add Industrial/Land without product/route support. | Preserved |
+
+Verification: source commit b3036fdbc7339bf80dcc3721213a0075897e5bb1; frontend CI run 50493890899 and Chromium full-homepage/hero QA run 50493890961 passed. The production/marketplace limitations documented under H13–H18 remain in force.

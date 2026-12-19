@@ -1,7 +1,7 @@
 # Renxt — Stage 11 Implementation Notes
 
 **Stage:** 11 — Website implementation  
-**Status:** Frontend implementation committed; the current homepage hero was replaced with the approved Editorial Asset Canvas + Marketplace Discovery design on 19 December 2026. Frontend CI and the Chromium hero QA suite passed for the latest hero commit; see Section 10.  
+**Status:** The approved Editorial Asset Canvas + Marketplace Discovery hero has received a reference-fidelity refinement on 19 December 2026. The full homepage was reviewed at desktop and mobile sizes; its section order and content remain unchanged. The hero now has a tilted architectural image plane, offset backing sheets, more space between the three evidence cards and Renxt token-based surface/radius styling. Frontend CI and Chromium full-homepage/hero QA both pass for source commit b3036fdbc7339bf80dcc3721213a0075897e5bb1; see Section 10.2.
 **Prepared:** 17 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** stage  
@@ -444,3 +444,57 @@ A rendered 390px mobile screenshot showed the illustrative-property disclaimer s
 - Vercel status check for this follow-up source commit reported success.
 
 **Current hero code checkpoint:** `8396b147f1954117388eaf85a47be621c5b319f0`. The approved editorial/marketplace design remains unchanged apart from the mobile disclaimer placement.
+
+
+---
+
+## 10.2 Reference-fidelity hero refinement and complete homepage UX audit — 19 December 2026
+
+The user compared the live stage screenshot against the supplied reference and identified that the architectural banner was too flat, wide and visually crowded. The instruction was to audit the complete homepage and make the clear visual corrections, while seeking approval before any major change to page structure or content.
+
+### Full homepage review
+
+- Inspected the complete public homepage implementation and rendered desktop (1440px wide) and mobile (390px wide) full-page captures.
+- Checked the full page at 13 widths from 320px to 1920px. The document width remained equal to the viewport width; no broken image assets were reported.
+- Reviewed the seven content areas following the hero: investment due diligence, marketplace publication journey, platform access, transaction lookup, trust explanation, owner submission and footer.
+- Their order follows a clear user journey from understanding an investment to understanding review/publication, finding the correct access route, checking a transaction record, understanding trust boundaries and submitting a property. No structural change was justified, so these sections, their content, their links and the footer were deliberately left unchanged.
+- No change was made to the official logo artwork or the existing public navigation labels.
+
+### Hero visual corrections
+
+- Rotated the main architectural photograph into a stronger editorial plane (approximately -5.5 degrees on desktop and -3.5 degrees on mobile), and narrowed/tallened the front image to give it more presence and depth.
+- Repositioned the two backing sheets into a clearer offset fan, visible beyond the right edge of the photograph.
+- Narrowed and increased the height of the three evidence cards, widened the gaps between them, softened their shadows and retained a distinct selected border.
+- Removed the two decorative corner-frame marks so the architecture, orbit and evidence cards carry the visual hierarchy without extra overlapping chrome.
+- Added a fine connector behind the numbered slide rail.
+- Replaced near-match hero colours with approved Renxt paper, chalk, sage, ink, muted-green, pine, clay and border tokens.
+- Brought the hero's controls back to the approved square-edged 3–4px radius system instead of the previous large round/pill surfaces; reduced elevation on the image and cards.
+- Opened the proof row by removing its top rule, increased its breathing room, and gave the search/category row more separation from the Discover / Understand / Review strip.
+- Moved the hero to a stacked layout below 1100px so the photo and overlapping cards do not collapse into a narrow desktop column. Tablet and mobile retain their stacked, scrollable composition.
+- Preserved the automatic 6.8-second image cycle, selectable evidence cards, pause/play control, rotating dotted orbit and reduced-motion behavior.
+
+### Product and brand integrity
+
+- Kept the official Renxt SVG wordmark and the supported Residential, Commercial and Hospitality categories. The reference's Industrial and Land category chips were not added because those categories are not part of the existing supported type-link implementation.
+- Property photos remain illustrative Unsplash imagery, not actual Renxt inventory or supporting transaction documents. The visible disclaimer remains in the design.
+- Search and category links still hand off to /properties. Live property search/inventory, account services and investment services remain disconnected.
+- No legal instrument, valuation, price, return, availability, location, customer metric or publication result was invented.
+
+### Files changed
+
+- src/components/home-hero.tsx — removed extra corner-frame decorations.
+- src/app/globals.css — tilted image plane, layered backplates, card spacing, brand tokens, responsive breakpoint and spacing refinements.
+- scripts/qa/hero-preview.mjs — photo angle/proportion assertions, full-homepage viewport checks, and correction of the false-positive section-overflow assertion for the deliberately oversized/clipped orbit.
+
+No package was installed. No homepage section beneath the hero was changed.
+
+### Verification
+
+- Source commit: b3036fdbc7339bf80dcc3721213a0075897e5bb1.
+- Frontend CI run 50493890899: passed install, ESLint, production build and TypeScript.
+- Chromium hero/full-homepage QA run 50493890961: passed 16/16 state/theme/canvas combinations, 21 hero viewport widths, 13 full-homepage widths, 11 interaction checks, zero failures, zero browser errors and zero failed image assets.
+- Verified card/image synchronization, Enter/Space selection, autoplay and pause, automatic slide progression, search/type handoff, 44px+ mobile card targets, reduced-motion handling, mobile caption separation and sampled light/dark text/action contrast.
+- Full-page desktop/mobile screenshots and the JSON report are in GitHub Actions artifact 17311289610 (workflow run 50493890961).
+- Vercel status check for this source commit: success. Stage preview alias remains https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ and may require SSO. Production was not promoted.
+
+**Current status:** The reference-led hero refit is implemented and automated verification is green. The rest of the homepage has been reviewed and preserved; there is no proposed structural change awaiting approval. Manual screen-reader/200% zoom and full-site launch QA remain separate from this scoped hero task.
