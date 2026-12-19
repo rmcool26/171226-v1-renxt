@@ -5,8 +5,6 @@ import { chromium } from "playwright";
 
 const BASE_URL = (process.env.RENXT_BASE_URL || "http://127.0.0.1:3000").replace(/\/$/, "");
 const OUTPUT_DIR = path.join(process.cwd(), "artifacts", "hero-preview");
-fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
 const states = ["ideal", "loading", "empty", "error"];
 const themes = ["light", "dark"];
 const canvases = ["desktop", "mobile"];
@@ -23,55 +21,40 @@ const result = {
   screenshots: [],
 };
 
-function recordFailure(name, detail) {
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+function fail(name, detail) {
   result.failures.push({ name, detail });
   console.error("FAIL " + name + " — " + detail);
 }
 function reviewUrl(state, theme, viewport) {
   const params = new URLSearchParams({
     __review: "1",
-    __variant: "anatomy",
+    __variant: "editorial-marketplace",
     __state: state,
     __theme: theme,
     __viewport: viewport,
   });
   return BASE_URL + "/?" + params.toString();
 }
-async function waitForApp(page) {
-  const url = reviewUrl("ideal", "light", "desktop");
-  let lastStatus = null;
-  let lastError = "";
-  for (let attempt = 0; attempt < 18; attempt += 1) {
-    try {
-      const response = await page.goto(url, { waitUntil: "networkidle", timeout: 20000 });
-      lastStatus = response?.status() ?? null;
-      await page.locator('[data-hero-variant="anatomy"]').waitFor({ state: "attached", timeout: 6000 });
-      await page.locator(".renxt-hero--anatomy h1").waitFor({ state: "visible", timeout: 6000 });
-      return true;
-    } catch (error) {
-      lastError = error.message;
-      await page.waitForTimeout(3000);
-    }
-  }
-  recordFailure("production build serves the Property Anatomy hero", "last HTTP status " + lastStatus + "; " + lastError);
-  return false;
-}
-async function waitForAnimations(node) {
-  await node.evaluate(async (element) => {
+async function waitForAnimations(locator) {
+  await locator.evaluate(async (element) => {
     const active = element.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running");
     await Promise.all(active.map((animation) => animation.finished.catch(() => undefined)));
   });
 }
-function contrastRatio(rgbA, rgbB) {
-  const luminance = (rgb) => {
-    const values = rgb.map((v) => {
-      const c = v / 255;
-      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
-  };
-  const a = luminance(rgbA), b = luminance(rgbB);
-  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+function parseRgb(value) {
+  return value.slice(value.indexOf("(") + 1, value.indexOf(")")).split(",").slice(0, 3).map((part) => Number(part.trim()));
+}
+function luminance(rgb) {
+  const values = rgb.map((channel) => {
+    const c = channel / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
+}
+function contrast(a, b) {
+  const one = luminance(a), two = luminance(b);
+  return (Math.max(one, two) + 0.05) / (Math.min(one, two) + 0.05);
 }
 
 async function main() {
@@ -79,99 +62,55 @@ async function main() {
   try {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
-    page.on("pageerror", (error) => result.browserErrors.push({
-      message: error.message,
-      stack: error.stack || "",
-      url: page.url(),
-    }));
-
-    const ready = await waitForApp(page);
-    if (!ready) {
-      result.summary = { allChecksPassed: false, combinationsChecked: 0, failures: result.failures.length };
-      fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));
-      process.exitCode = 1;
-      return;
-    }
+    page.on("pageerror", (error) => result.browserErrors.push({ message: error.message, stack: error.stack || "", url: page.url() }));
 
     for (const state of states) {
       for (const theme of themes) {
         for (const viewport of canvases) {
-          const name = ["anatomy", state, theme, viewport].join(" / ");
+          const name = ["editorial-marketplace", state, theme, viewport].join(" / ");
           try {
             const response = await page.goto(reviewUrl(state, theme, viewport), { waitUntil: "networkidle", timeout: 30000 });
             if (!response || response.status() >= 400) {
-              recordFailure(name, "HTTP " + (response?.status() ?? "no response"));
+              fail(name, "HTTP " + (response?.status() ?? "no response"));
               continue;
             }
 
-            const hero = page.locator(".renxt-hero-theme").first();
+            const hero = page.locator('[data-hero-variant="editorial-marketplace"]');
             await hero.waitFor({ state: "visible", timeout: 10000 });
-            const attrs = await hero.evaluate((node) => ({
-              variant: node.getAttribute("data-hero-variant"),
+            const attributes = await hero.evaluate((node) => ({
               state: node.getAttribute("data-hero-state"),
               theme: node.getAttribute("data-theme"),
-              heading: node.querySelector("h1")?.textContent?.trim() || "",
+              heading: node.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim() || "",
               eyebrow: node.querySelector(".renxt-anatomy-copy .eyebrow")?.textContent?.trim() || "",
-              lead: node.querySelector(".renxt-anatomy-lead")?.textContent?.trim() || "",
+              columns: getComputedStyle(node.querySelector(".renxt-anatomy-layout")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
             }));
-            const expected = { variant: "anatomy", state, theme };
-            const mismatches = Object.keys(expected).filter((key) => attrs[key] !== expected[key]);
-            if (mismatches.length) {
-              recordFailure(name, "attribute mismatch: " + mismatches.map((key) => key + "=" + attrs[key]).join(", "));
-            }
-            if (!attrs.heading.includes("See the property.") || !attrs.heading.includes("Understand the investment.")) {
-              recordFailure(name, "approved headline missing: " + attrs.heading);
-            }
-            if (attrs.eyebrow.toLowerCase() !== "go beyond the listing") {
-              recordFailure(name, "approved eyebrow mismatch: " + attrs.eyebrow);
-            }
+            if (attributes.state !== state || attributes.theme !== theme) fail(name, "hero state/theme did not match URL");
+            if (!attributes.heading.includes("See the property.") || !attributes.heading.includes("Understand the investment.")) fail(name, "approved headline missing: " + attributes.heading);
+            if (attributes.eyebrow.toLowerCase() !== "go beyond the listing") fail(name, "approved eyebrow mismatch: " + attributes.eyebrow);
+
+            const layerButtons = hero.locator(".renxt-anatomy-layer");
+            if (await layerButtons.count() !== 3) fail(name, "expected three selectable evidence cards");
+            if (state === "loading" && await hero.locator('[aria-busy="true"]').count() === 0) fail(name, "loading state has no aria-busy region");
+            if (state === "empty" && await hero.locator('[role="status"]').count() === 0) fail(name, "empty state has no status region");
+            if (state === "error" && await hero.locator('[role="alert"]').count() === 0) fail(name, "error state has no alert region");
+            if (await hero.locator('form[role="search"][action="/properties"]').count() !== 1) fail(name, "marketplace search route missing");
+            if (await hero.locator('.renxt-category-link[href*="type="]').count() !== 3) fail(name, "expected three supported property-type paths");
 
             if (viewport === "mobile" && state === "ideal") {
-              const mobileLayout = await page.locator(".renxt-anatomy-layout").evaluate((node) => ({
-                outerColumns: getComputedStyle(node).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-                stageColumns: getComputedStyle(node.querySelector(".renxt-anatomy-stage")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-              }));
-              if (mobileLayout.outerColumns !== 1 || mobileLayout.stageColumns !== 1) {
-                recordFailure(name, "mobile review canvas did not use the stacked layout: " + JSON.stringify(mobileLayout));
-              }
+              const width = await page.locator(".renxt-hero-canvas[data-viewport='mobile']").evaluate((node) => Math.round(node.getBoundingClientRect().width));
+              if (width > 390) fail(name, "review mobile canvas exceeds 390px: " + width);
             }
-
-            if (state === "ideal") {
-              const image = page.locator(".renxt-anatomy-artwork");
-              const loaded = await image.evaluate((node) => ({
-                svg: node instanceof SVGSVGElement,
-                title: Boolean(node.querySelector("title")?.textContent),
-                desc: Boolean(node.querySelector("desc")?.textContent),
-                box: (() => { const r = node.getBoundingClientRect(); return { width: Math.round(r.width), height: Math.round(r.height) }; })(),
-              }));
-              if (!loaded.svg || !loaded.title || !loaded.desc || loaded.box.width < 180 || loaded.box.height < 140) {
-                recordFailure(name, "architectural illustration missing or unexpectedly small: " + JSON.stringify(loaded));
-              }
-              const buttons = page.locator(".renxt-anatomy-layer");
-              if (await buttons.count() !== 3) recordFailure(name, "expected 3 anatomy controls");
-              const minHeight = await buttons.evaluateAll((nodes) => Math.min(...nodes.map((node) => Math.round(node.getBoundingClientRect().height))));
-              if (minHeight < 44) recordFailure(name, "anatomy controls are smaller than 44px: " + minHeight);
-            }
-            if (state === "loading" && await hero.locator('[aria-busy="true"]').count() === 0) recordFailure(name, "loading state has no aria-busy region");
-            if (state === "error" && await hero.locator('[role="alert"]').count() === 0) recordFailure(name, "error state has no alert region");
-            if (state === "empty" && await hero.locator('a[href="/properties"]').count() === 0) recordFailure(name, "empty state has no marketplace recovery link");
 
             result.combinationsChecked += 1;
-
             if (state === "ideal") {
               await waitForAnimations(hero);
-              if (viewport === "desktop") {
-                const file = path.join(OUTPUT_DIR, "anatomy-" + theme + "-desktop.png");
-                await hero.screenshot({ path: file });
-                result.screenshots.push(path.basename(file));
-              } else {
-                const file = path.join(OUTPUT_DIR, "anatomy-" + theme + "-mobile-canvas.png");
-                await hero.screenshot({ path: file });
-                result.screenshots.push(path.basename(file));
-              }
+              const suffix = viewport === "mobile" ? "mobile-canvas" : "desktop";
+              const file = path.join(OUTPUT_DIR, "editorial-" + theme + "-" + suffix + ".png");
+              await hero.screenshot({ path: file });
+              result.screenshots.push(path.basename(file));
             }
           } catch (error) {
-            recordFailure(name, error.message);
+            fail(name, error.message);
           }
         }
       }
@@ -180,18 +119,43 @@ async function main() {
     try {
       await page.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
       const buttons = page.locator(".renxt-anatomy-layer");
-      const expectedLayers = ["property", "interest", "documents"];
-      for (let i = 0; i < expectedLayers.length; i += 1) {
-        await buttons.nth(i).click();
-        const selected = await buttons.nth(i).getAttribute("aria-pressed");
-        const active = await page.locator(".renxt-anatomy-illustration").getAttribute("data-active-layer");
-        if (selected !== "true" || active !== expectedLayers[i]) {
-          recordFailure("Layer interaction " + expectedLayers[i], "aria-pressed=" + selected + "; active=" + active);
-        }
+      const expected = ["property", "interest", "documents"];
+      for (let index = 0; index < expected.length; index += 1) {
+        await buttons.nth(index).click();
+        const pressed = await buttons.nth(index).getAttribute("aria-pressed");
+        const active = await page.locator("#renxt-anatomy-art").getAttribute("data-active-layer");
+        if (pressed !== "true" || active !== expected[index]) fail("Evidence card " + expected[index], "selection did not update: " + pressed + " / " + active);
       }
-      result.interactionChecks.push({ name: "All three anatomy annotations select and highlight their layer", passed: !result.failures.some(f => f.name.startsWith("Layer interaction")) });
+      const detail = await page.locator("#renxt-layer-detail").textContent();
+      if (!detail?.includes("documents")) fail("Evidence detail panel", "selected detail did not update");
+      result.interactionChecks.push({ name: "All three evidence cards update selection and explanatory text", passed: !result.failures.some((entry) => entry.name.startsWith("Evidence card") || entry.name === "Evidence detail panel") });
     } catch (error) {
-      recordFailure("Layer interaction", error.message);
+      fail("Evidence card interaction", error.message);
+    }
+
+    try {
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      const input = page.locator("#renxt-property-search");
+      await input.fill("villa");
+      await page.locator(".renxt-discovery-search button").click();
+      await page.waitForURL(/\/properties\?q=villa/);
+      const searchMessage = await page.locator("body").textContent();
+      if (!searchMessage?.includes("You searched for") || !searchMessage.includes("search are not connected")) {
+        fail("Marketplace search handoff", "the destination did not explain the disconnected search preview");
+      }
+
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      await page.locator('.renxt-category-link[href*="Hospitality"]').click();
+      await page.waitForURL(/\/properties\?type=Hospitality/);
+      if (!((await page.locator("body").textContent()) || "").includes("Hospitality")) {
+        fail("Property type handoff", "selected property type was not carried to the marketplace");
+      }
+      result.interactionChecks.push({
+        name: "Search and property-type paths carry the selection into the honest marketplace empty state",
+        passed: !result.failures.some((entry) => entry.name === "Marketplace search handoff" || entry.name === "Property type handoff"),
+      });
+    } catch (error) {
+      fail("Marketplace handoff interaction", error.message);
     }
 
     try {
@@ -201,48 +165,39 @@ async function main() {
         await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
         const metrics = await page.evaluate(() => {
           const hero = document.querySelector(".renxt-hero-theme");
-          const stage = document.querySelector(".renxt-anatomy-stage");
-          const image = document.querySelector(".renxt-anatomy-artwork");
-          const buttons = [...document.querySelectorAll(".renxt-anatomy-layer")];
+          const layout = document.querySelector(".renxt-anatomy-layout");
+          const scene = document.querySelector(".renxt-asset-canvas");
+          const cards = [...document.querySelectorAll(".renxt-anatomy-layer")];
           return {
             viewport: window.innerWidth,
             document: document.documentElement.scrollWidth,
             heroHeight: Math.round(hero?.getBoundingClientRect().height || 0),
-            stageWidth: Math.round(stage?.getBoundingClientRect().width || 0),
-            layoutColumns: getComputedStyle(document.querySelector(".renxt-anatomy-layout")).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-            stageColumns: getComputedStyle(stage).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
-            ctaDirection: getComputedStyle(document.querySelector(".renxt-anatomy-actions")).flexDirection,
-            minControlHeight: buttons.length ? Math.round(Math.min(...buttons.map(b => b.getBoundingClientRect().height))) : 0,
-            illustrationWidth: Math.round(image?.getBoundingClientRect().width || 0),
+            columns: getComputedStyle(layout).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
+            cards: cards.length,
+            smallestCard: cards.length ? Math.round(Math.min(...cards.map((card) => card.getBoundingClientRect().height))) : 0,
+            sceneWidth: Math.round(scene?.getBoundingClientRect().width || 0),
           };
         });
         viewportResults.push(metrics);
         result.viewportChecks.push(metrics);
-        const expectedLayoutColumns = width > 960 ? 2 : 1;
-        const expectedStageColumns = width > 640 ? 2 : 1;
-        const expectedCtaDirection = width < 360 ? "column" : "row";
-        if (metrics.document > metrics.viewport + 1) recordFailure("Responsive width " + width + "px", JSON.stringify(metrics));
-        if (metrics.layoutColumns !== expectedLayoutColumns) recordFailure("Outer layout breakpoint " + width + "px", JSON.stringify(metrics));
-        if (metrics.stageColumns !== expectedStageColumns) recordFailure("Illustration/callout breakpoint " + width + "px", JSON.stringify(metrics));
-        if (metrics.ctaDirection !== expectedCtaDirection) recordFailure("CTA direction " + width + "px", JSON.stringify(metrics));
-        if (width <= 640 && metrics.minControlHeight < 44) recordFailure("Mobile hit target " + width + "px", JSON.stringify(metrics));
+        const expectedColumns = width > 960 ? 2 : 1;
+        if (metrics.document > metrics.viewport + 1) fail("Responsive width " + width, JSON.stringify(metrics));
+        if (metrics.columns !== expectedColumns) fail("Hero layout breakpoint " + width, JSON.stringify(metrics));
+        if (metrics.cards !== 3) fail("Evidence cards at " + width, JSON.stringify(metrics));
+        if (width <= 640 && metrics.smallestCard < 44) fail("Touch target at " + width, JSON.stringify(metrics));
       }
       result.interactionChecks.push({
-        name: "Responsive reflow and tap targets at 14 viewport widths",
-        passed: viewportResults.every(m => m.document <= m.viewport + 1 &&
-          m.layoutColumns === (m.viewport > 960 ? 2 : 1) &&
-          m.stageColumns === (m.viewport > 640 ? 2 : 1) &&
-          m.ctaDirection === (m.viewport < 360 ? "column" : "row") &&
-          (m.viewport > 640 || m.minControlHeight >= 44)),
+        name: "Responsive layout, no horizontal overflow and 44px card targets at 18 viewport widths",
+        passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 && metrics.columns === (metrics.viewport > 960 ? 2 : 1) && metrics.cards === 3 && (metrics.viewport > 640 || metrics.smallestCard >= 44)),
         detail: JSON.stringify(viewportResults),
       });
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-      const mobileShot = path.join(OUTPUT_DIR, "anatomy-actual-mobile-390.png");
+      const mobileShot = path.join(OUTPUT_DIR, "editorial-actual-mobile-390.png");
       await page.locator(".renxt-hero-theme").screenshot({ path: mobileShot });
       result.screenshots.push(path.basename(mobileShot));
     } catch (error) {
-      recordFailure("Responsive viewport sweep", error.message);
+      fail("Responsive viewport sweep", error.message);
     }
 
     try {
@@ -253,54 +208,41 @@ async function main() {
         active: node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length,
         animation: getComputedStyle(node).animationName,
       }));
-      const ok = motion.active === 0 && motion.animation === "none";
-      result.interactionChecks.push({
-        name: "Reduced-motion preference removes entrance and layer animations",
-        passed: ok,
-        detail: JSON.stringify(motion),
-      });
-      if (!ok) recordFailure("Reduced motion", JSON.stringify(motion));
+      const passed = motion.active === 0 && motion.animation === "none";
+      if (!passed) fail("Reduced motion", JSON.stringify(motion));
+      result.interactionChecks.push({ name: "Reduced motion removes entrance and selection animation", passed, detail: JSON.stringify(motion) });
       await reduced.close();
     } catch (error) {
-      recordFailure("Reduced motion", error.message);
+      fail("Reduced motion", error.message);
     }
 
     try {
       for (const theme of themes) {
         await page.goto(reviewUrl("ideal", theme, "desktop"), { waitUntil: "networkidle" });
-        const contrast = await page.locator(".renxt-hero-theme").evaluate((root) => {
-          const parse = (value) => value.slice(value.indexOf("(") + 1, value.indexOf(")"))
-            .split(",").slice(0,3).map((channel) => Number(channel.trim()));
-          const luminance = (rgb) => rgb.map(v => { const c=v/255; return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4); }).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-          const ratio = (a,b) => { const x=luminance(a), y=luminance(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); };
-          const bgValue = getComputedStyle(root.querySelector(".renxt-hero")).backgroundColor;
-          const headingValue = getComputedStyle(root.querySelector("h1")).color;
-          const bodyValue = getComputedStyle(root.querySelector(".renxt-anatomy-lead")).color;
-          const actionBgValue = getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).backgroundColor;
-          const actionTextValue = getComputedStyle(root.querySelector(".renxt-anatomy-actions .button")).color;
-          const bg = parse(bgValue);
-          const heading = parse(headingValue);
-          const body = parse(bodyValue);
-          const actionBg = parse(actionBgValue);
-          const actionText = parse(actionTextValue);
+        const values = await page.locator(".renxt-hero-theme").evaluate((root) => {
+          const rgb = (value) => value.slice(value.indexOf("(") + 1, value.indexOf(")")).split(",").slice(0, 3).map((part) => Number(part.trim()));
+          const h1 = root.querySelector("h1");
+          const lead = root.querySelector(".renxt-anatomy-lead");
+          const button = root.querySelector(".renxt-anatomy-actions .button");
           return {
-            heading: ratio(heading,bg),
-            body: ratio(body,bg),
-            action: ratio(actionText,actionBg),
-            colors: { background: bgValue, heading: headingValue, body: bodyValue, actionBackground: actionBgValue, actionText: actionTextValue }
+            background: rgb(getComputedStyle(root.querySelector(".renxt-hero")).backgroundColor),
+            heading: rgb(getComputedStyle(h1).color),
+            body: rgb(getComputedStyle(lead).color),
+            buttonBackground: rgb(getComputedStyle(button).backgroundColor),
+            buttonText: rgb(getComputedStyle(button).color),
           };
         });
-        const passed = contrast.heading >= 4.5 && contrast.body >= 4.5 && contrast.action >= 4.5;
-        result.interactionChecks.push({
-          name: "Text and CTA contrast (" + theme + ")",
-          passed,
-          detail: JSON.stringify(contrast),
-        });
-        if (!passed) recordFailure("Text contrast (" + theme + ")", JSON.stringify(contrast));
+        const headingRatio = contrast(values.heading, values.background);
+        const bodyRatio = contrast(values.body, values.background);
+        const buttonRatio = contrast(values.buttonText, values.buttonBackground);
+        const passed = headingRatio >= 4.5 && bodyRatio >= 4.5 && buttonRatio >= 4.5;
+        if (!passed) fail("Contrast " + theme, JSON.stringify({ headingRatio, bodyRatio, buttonRatio }));
+        result.interactionChecks.push({ name: "Heading, body and primary action contrast (" + theme + ")", passed, detail: JSON.stringify({ headingRatio, bodyRatio, buttonRatio }) });
       }
     } catch (error) {
-      recordFailure("Text contrast", error.message);
+      fail("Contrast checks", error.message);
     }
+
     result.summary = {
       combinationsChecked: result.combinationsChecked,
       combinationsExpected: states.length * themes.length * canvases.length,
@@ -314,7 +256,7 @@ async function main() {
         result.viewportChecks.length === widthsToCheck.length,
     };
     fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));
-    console.log("\nPROPERTY ANATOMY HERO QA\n" + JSON.stringify(result.summary, null, 2));
+    console.log("\nEDITORIAL MARKETPLACE HERO QA\n" + JSON.stringify(result.summary, null, 2));
     if (!result.summary.allChecksPassed) process.exitCode = 1;
     await page.close();
     await context.close();
@@ -323,6 +265,9 @@ async function main() {
   }
 }
 main().catch((error) => {
+  result.failures.push({ name: "Runner", detail: error.message });
+  result.summary = { allChecksPassed: false, failures: result.failures.length };
+  fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));
   console.error(error);
   process.exitCode = 1;
 });
