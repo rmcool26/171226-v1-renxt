@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 19 December 2026):** Active branch: `stage`; current source head at this handoff update: `a914fdc1ffe0bb2d34066294a64847040f23648a`. The latest committed homepage hero remains the corrected Property Anatomy implementation from the 18 December strict audit. Its later responsive refinements are in source; the expanded 18-width QA result is not recorded as passed. The user's 19 December request opens a new visual exploration before any implementation. Two strongest candidate directions are an editorial property canvas combining Pete Sena's narrative hierarchy with Ofici's layered, art-directed content, and a product-first Asset Finder that makes marketplace discovery the hero. No new direction has been approved, no application code has been changed, and the existing sections below the hero must remain untouched. Configured stage alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required); deployment status for the current source head was not re-verified during this design exploration.
+**Current project status (updated 19 December 2026):** Active branch: `stage`; latest application source commit remains `a914fdc1ffe0bb2d34066294a64847040f23648a`; current handoff documentation was updated in commit `8bc1f8b61919c2d2dddad797dff3304a91de0206`. The user's selected exploration direction is the hybrid **Editorial Asset Canvas + Asset Finder**: Pete Sena-inspired typographic hierarchy and Ofici-inspired layered editorial storytelling, with an intuitive marketplace entry. A full-size desktop visual concept has now been generated. The concept uses the existing Renxt headline, an illustrative architectural photograph, three layered information cards (The property / Your interest / The documents), a search-entry visual and a restrained publication/disclosure strip. It is a design proposal only; no new hero design is approved and no application code has changed. User review and explicit approval of the visual remain the next gate. Preserve all homepage sections below the hero.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -1862,3 +1862,51 @@ The separate alternative is **Asset Finder**, which is more product-first and sh
 ## 30.6 Approval state and next authorised action
 
 **No new hero direction is approved. No implementation is authorised yet.** The user requested visual options before implementation. The next step is to collect the user's selection/feedback on the editorial-led direction versus the product-first Asset Finder (or another explored route), refine the chosen concept as a full-size hero image, and wait for explicit approval of that visual before changing code. After approval, implement only the hero, verify it, and update this handoff again.
+
+
+## 31. 19 December 2026 — Hybrid Editorial Asset Canvas visual refinement
+
+### 31.1 User selection and creative brief
+
+The user selected **01 + 02 — Editorial Asset Canvas + Asset Finder** and clarified:
+- Use Pete Sena's expressive typography and confident editorial hierarchy.
+- Use Ofici's layered visual storytelling and art-directed content cards.
+- Keep marketplace interaction intuitive.
+- Refine the complete hero visual first.
+- Do not implement until the user explicitly approves the final generated design.
+
+### 31.2 Refined desktop concept
+
+A full-size desktop hero image was generated for review. It combines:
+- A restrained Renxt header and public navigation concept.
+- Existing core headline: “See the property. Understand the investment.”
+- A concise marketplace proposition and the two primary routes: Explore properties / How it works.
+- A large, illustrative architectural photograph as the visual anchor (not a Renxt listing or client-supplied property image).
+- Three layered editorial cards:
+  1. The property — Asset and location.
+  2. Your interest — Investment structure.
+  3. The documents — Terms, approvals and more.
+- A search/discovery entry point and property-type chips as a visual indication of the marketplace route.
+- A restrained lower information strip describing the sequence: Discover / Understand / Review.
+
+The composition is deliberately not an exploded/isometric building illustration, so it is materially different from the existing Property Anatomy hero. It retains Renxt's approved warm paper / deep green / clay-accent design language.
+
+### 31.3 Content and UX notes before implementation
+
+- The generated mockup is a concept, not a pixel-perfect approved component specification. Some generated labels/navigation may still need correction against the authoritative sitemap before code is written.
+- Use the approved public navigation from docs/05-sitemap-and-ux-architecture.md, not newly invented labels such as “Invest”, “Owners & Agents” or “About” as replacements for the approved navigation.
+- The search bar must not imply that live inventory or a search API is connected. It should either be a safe entry into /properties or become a real filter only when supported by verified property fields and data.
+- Property-type controls should be restricted to client-supported categories; do not imply that inventory exists in each category.
+- Remove any unapproved trust, review, curation or publication-status claim that cannot be tied to Renxt's actual review process. The fact that only Renxt-approved listings may publish is confirmed, but the mockup must not imply that the illustrative building itself is a real approved listing.
+- The building image remains explicitly illustrative. No sample location, price, valuation, yield, inventory count, investor count or performance figure may be added.
+- The exact legal investment interest remains [CLIENT INPUT REQUIRED]; “Your interest / Investment structure” is neutral placeholder wording, not a claim about a specific instrument.
+
+### 31.4 Implementation and approval state
+
+- No source code, component, route, styling, navigation or homepage section was changed.
+- No design option has yet been approved for implementation.
+- No build, browser QA or deployment check was run because implementation has not been authorised.
+- The generated image is for this conversation's visual review; it has not been committed as a production asset.
+- Existing Property Anatomy hero remains the current repository implementation until the user approves a replacement concept.
+
+**Next authorised action:** Collect the user's feedback on this full-size hybrid visual. Make any requested adjustments to the image concept, then wait for explicit approval. Only after approval should the hero be implemented, and only the hero may be changed.
