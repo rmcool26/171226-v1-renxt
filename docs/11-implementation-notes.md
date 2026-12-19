@@ -429,3 +429,18 @@ The user approved the uploaded full-size reference image and authorised implemen
 This is a tested frontend preview, not a live marketplace. Automated hero checks do not replace manual keyboard/screen-reader testing, 200% zoom, full-site axe/SEO/performance QA, or legal review. Live property inventory and client-approved property imagery remain dependencies.
 
 **Current status:** New hero implemented on `stage`; source CI, Chromium hero QA and Vercel status check are green. The homepage hero is complete for this implementation task. Wait for the user's live preview review and do not start another homepage section until the user explicitly requests it.
+
+
+### 10.1 Mobile illustration-caption refinement — 19 December 2026
+
+A rendered 390px mobile screenshot showed the illustrative-property disclaimer sitting behind/too close to the first evidence card. The mobile and 390px review-canvas rules now place the caption at the top of the architectural image, clear of the cards. Desktop placement is unchanged.
+
+- Follow-up source commit: `8396b147f1954117388eaf85a47be621c5b319f0`.
+- Files changed in this refinement: `src/app/globals.css`, `scripts/qa/hero-preview.mjs`.
+- The browser suite now asserts that the mobile illustrative disclaimer is visible and does not overlap the first evidence card.
+- Frontend CI [run 50472039471](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50472039471): passed install, lint, production build and TypeScript.
+- Chromium hero QA [run 50472039486](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50472039486): passed 16/16 state/theme/canvas combinations, 18/18 viewport widths, seven interaction checks, zero failures and zero browser errors. The new mobile disclaimer assertion passed.
+- Latest screenshots and report: [artifact 17302739108](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50472039486/artifacts/17302739108), available until 2 January 2027.
+- Vercel status check for this follow-up source commit reported success.
+
+**Current hero code checkpoint:** `8396b147f1954117388eaf85a47be621c5b319f0`. The approved editorial/marketplace design remains unchanged apart from the mobile disclaimer placement.

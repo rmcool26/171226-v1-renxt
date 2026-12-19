@@ -399,3 +399,6 @@ See `docs/company-discovery.md`, `docs/legal-and-claims-register.md` and `docs/d
 | H17 | Deployment truth | The Vercel status check reported success for commit `acf45df21274fdf32b66260a6ff27c51cbcada5c`. Do not claim an authenticated manual visual review of the external stage alias or production promotion. | Vercel check green; production not promoted |
 
 The hero is a frontend-only preview. No live listing feed, property search service, legal instrument, investor account, investment/payment flow or transaction verification was connected.
+
+
+| H18 | Mobile disclaimer visibility | The illustrative-property/not-a-live-listing caption must remain visible above the layered evidence cards on narrow screens. A Chromium assertion covers the mobile layout. | Implemented and verified in run 50472039486 |
