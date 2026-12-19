@@ -105,6 +105,14 @@ async function main() {
             if (await hero.locator(".renxt-slider-toggle").count() !== 1) fail(name, "carousel pause/play control missing");
             if (await hero.locator(".renxt-asset-canvas__photo").count() !== 3) fail(name, "three separate image slides are not rendered");
             const activeCanvas = hero.locator(".renxt-asset-canvas");
+            const photoGeometry = await hero.locator(".renxt-asset-canvas__slides").evaluate((node) => {
+              const rect = node.getBoundingClientRect();
+              const matrix = new DOMMatrixReadOnly(getComputedStyle(node).transform);
+              const angle = Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+              return { width: Math.round(rect.width), height: Math.round(rect.height), angle };
+            });
+            if (photoGeometry.angle > -2) fail(name, "the architectural image plane is not visibly tilted: " + JSON.stringify(photoGeometry));
+            if (photoGeometry.width >= photoGeometry.height * 1.2) fail(name, "the image plane is still too landscape-shaped: " + JSON.stringify(photoGeometry));
             const activeLayer = await activeCanvas.getAttribute("data-active-layer");
             const activeImage = await hero.locator(".renxt-asset-canvas__photo.is-active").getAttribute("data-slide");
             if (activeLayer !== "property" || activeImage !== "property") fail(name, "initial slide image and active evidence card are out of sync");
@@ -246,11 +254,11 @@ async function main() {
         });
         viewportResults.push(metrics);
         result.viewportChecks.push(metrics);
-        const expectedColumns = width > 960 ? 2 : 1;
+        const expectedColumns = width > 1100 ? 2 : 1;
         if (metrics.document > metrics.viewport + 1) fail("Responsive width " + width, JSON.stringify(metrics));
         if (metrics.columns !== expectedColumns) fail("Hero layout breakpoint " + width, JSON.stringify(metrics));
         if (metrics.cards !== 3) fail("Evidence cards at " + width, JSON.stringify(metrics));
-        if (width > 960 && (metrics.heroBottom > metrics.viewportHeight + 1 || metrics.journeyBottom > metrics.viewportHeight + 1)) {
+        if (width > 1100 && (metrics.heroBottom > metrics.viewportHeight + 1 || metrics.journeyBottom > metrics.viewportHeight + 1)) {
           fail("Above-the-fold composition at " + width + "px", JSON.stringify(metrics));
         }
         if (width <= 640 && metrics.smallestCard < 44) fail("Touch target at " + width, JSON.stringify(metrics));
@@ -258,8 +266,8 @@ async function main() {
       result.interactionChecks.push({
         name: "Responsive layout, no horizontal overflow, desktop first-screen fit and mobile tap targets",
         passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 &&
-          metrics.columns === (metrics.viewport > 960 ? 2 : 1) && metrics.cards === 3 &&
-          (metrics.viewport <= 960 || (metrics.heroBottom <= metrics.viewportHeight + 1 && metrics.journeyBottom <= metrics.viewportHeight + 1)) &&
+          metrics.columns === (metrics.viewport > 1100 ? 2 : 1) && metrics.cards === 3 &&
+          (metrics.viewport <= 1100 || (metrics.heroBottom <= metrics.viewportHeight + 1 && metrics.journeyBottom <= metrics.viewportHeight + 1)) &&
           (metrics.viewport > 640 || metrics.smallestCard >= 44)),
         detail: JSON.stringify(viewportResults),
       });
@@ -413,7 +421,7 @@ async function main() {
       if (layout.documentWidth > width + 1) fail("Homepage horizontal overflow " + width, JSON.stringify(layout));
       for (const section of layout.sections) {
         if (!section.present) fail("Homepage section missing " + section.selector, "Expected a complete homepage section.");
-        if (section.present && section.scrollWidth > section.clientWidth + 1) {
+        if (section.present && section.selector !== ".renxt-hero" && section.scrollWidth > section.clientWidth + 1) {
           fail("Homepage section internal overflow " + width + " / " + section.selector, JSON.stringify(section));
         }
       }

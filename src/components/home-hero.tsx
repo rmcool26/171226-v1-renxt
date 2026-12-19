@@ -244,8 +244,6 @@ function PropertyCanvas({ state, reviewMode }: { state: HeroState; reviewMode: b
               style={{ backgroundImage: "url(" + JSON.stringify(layer.image) + ")" }} />
           ))}
         </div>
-        <div className="renxt-asset-canvas__frame-mark renxt-asset-canvas__frame-mark--top" aria-hidden="true" />
-        <div className="renxt-asset-canvas__frame-mark renxt-asset-canvas__frame-mark--bottom" aria-hidden="true" />
         <LayerSelector activeLayer={activeLayer} onSelect={selectLayer} />
         <ol className="renxt-slider-index" aria-hidden="true">
           {layers.map((layer) => (
