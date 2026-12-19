@@ -348,9 +348,9 @@ async function main() {
     await page.setViewportSize({ width: 1648, height: 928 });
     await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
     await page.waitForTimeout(450);
-    const desktopViewportShot = path.join(OUTPUT_DIR, "homepage-hero-1648x928.png");
-    await page.screenshot({ path: desktopViewportShot });
-    result.screenshots.push(path.basename(desktopViewportShot));
+    const homepageViewportShot = path.join(OUTPUT_DIR, "homepage-first-screen-1648x928.png");
+    await page.screenshot({ path: homepageViewportShot });
+    result.screenshots.push(path.basename(homepageViewportShot));
 
     // Full homepage review captures: inspect the complete public page, not only the hero.
     const homepageScreens = [
