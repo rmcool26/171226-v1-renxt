@@ -347,7 +347,7 @@ async function main() {
 
     await page.setViewportSize({ width: 1648, height: 928 });
     await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
-    await waitForAnimations(page.locator(".renxt-hero-theme"));
+    await page.waitForTimeout(450);
     const desktopViewportShot = path.join(OUTPUT_DIR, "homepage-hero-1648x928.png");
     await page.screenshot({ path: desktopViewportShot });
     result.screenshots.push(path.basename(desktopViewportShot));
