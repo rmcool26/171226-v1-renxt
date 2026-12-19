@@ -397,8 +397,8 @@ See `docs/company-discovery.md`, `docs/legal-and-claims-register.md` and `docs/d
 | H15 | Homepage scope boundary | Change the hero only. Keep the global site header/navigation and all homepage sections below the hero unchanged. The marketplace route may show the query/type selection and the honest disconnected-inventory notice. | Preserved |
 | H16 | Implementation verification | Frontend CI run 50471576036 and Chromium hero QA run 50471576070 passed. Chromium coverage: 16/16 state/theme/canvas combinations, 18 viewport widths, six interaction/accessibility-related checks, zero failures and zero browser errors. Contrast checks passed for sampled heading/body/CTA pairs in light and dark theme. | Verified 19 Dec 2026 |
 | H17 | Deployment truth | The Vercel status check reported success for commit `acf45df21274fdf32b66260a6ff27c51cbcada5c`. Do not claim an authenticated manual visual review of the external stage alias or production promotion. | Vercel check green; production not promoted |
+| H18 | Mobile disclaimer visibility | The illustrative-property/not-a-live-listing caption must remain visible above the layered evidence cards on narrow screens. A Chromium assertion covers the mobile layout. | Implemented and verified in run 50472039486 |
 
 The hero is a frontend-only preview. No live listing feed, property search service, legal instrument, investor account, investment/payment flow or transaction verification was connected.
 
 
-| H18 | Mobile disclaimer visibility | The illustrative-property/not-a-live-listing caption must remain visible above the layered evidence cards on narrow screens. A Chromium assertion covers the mobile layout. | Implemented and verified in run 50472039486 |
