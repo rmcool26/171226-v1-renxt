@@ -2,7 +2,7 @@
 
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
-**Prepared / latest update:** 18 December 2026  
+**Prepared / latest update:** 19 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 18 December 2026):** Active branch: `stage`. The homepage defaults to Marketplace Discovery, with the hero comparison workbench available only by an explicit review query. Current stage branch alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/; generated preview aliases have Vercel SSO protection. The old `v1-171226stage.vercel.app` target is not the active stage alias; `171226-v1-renxt.vercel.app` remains mapped to an older deployment and is not proof of latest stage code. Latest baseline HEAD before the one-shot implementation update: `0c46bb10088d5902b713093729e2b8db25116b4a`. Frontend CI [run 50248839170](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248839170) passed install, lint, production build and TypeScript on that baseline. Hero browser QA [run 50248498358](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50248498358) failed because the Discovery marker was not visible in an HTTP 200 response; authenticated browser QA remains unresolved. The current assignment is the uploaded end-to-end implementation brief, which authorises completion of the existing website work and handoff.
+**Current project status (updated 19 December 2026):** Active branch: `stage`; current source head at this handoff update: `a914fdc1ffe0bb2d34066294a64847040f23648a`. The latest committed homepage hero remains the corrected Property Anatomy implementation from the 18 December strict audit. Its later responsive refinements are in source; the expanded 18-width QA result is not recorded as passed. The user's 19 December request opens a new visual exploration before any implementation. Two strongest candidate directions are an editorial property canvas combining Pete Sena's narrative hierarchy with Ofici's layered, art-directed content, and a product-first Asset Finder that makes marketplace discovery the hero. No new direction has been approved, no application code has been changed, and the existing sections below the hero must remain untouched. Configured stage alias: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required); deployment status for the current source head was not re-verified during this design exploration.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -397,7 +397,6 @@ Files:
 - public/brand/social-avatar.svg
 
 ### Approved visual direction
-
 - Open-boundary geometric R monogram.
 - Clay-accented diagonal.
 - Architectural, precise and editorial.
@@ -797,7 +796,7 @@ Review actions include approve for publication, request changes and reject, wher
 
 ## 9.1 Strategic and visual principle
 
-**Clarity before commitment.**  
+**Clarity before commitment.**
 **“Know the asset. Understand the interest.”**
 
 The future frontend should make the property, legal interest, document evidence, status and transaction record easier to understand. It should feel measured and property-led, not hype-led, crypto-led or like a generic real-estate investment template.
@@ -1815,3 +1814,51 @@ After the verified checkpoint, the CSS and QA script were refined again: the out
 The model is a self-contained, detailed isometric vector illustration. It carries the exploded architectural idea and keeps the property clearly illustrative, not a live Renxt listing. It is still more schematic than the softer rendered 3D model in the approved concept board; that is the remaining visual difference. Do not invent or imply a specific property, valuation, return, availability or legal interest.
 
 The homepage sections after the hero, navigation and routes were not intentionally changed. Await user review and approval before starting another section or promoting the production alias.
+
+
+---
+
+# 30. 19 December 2026 — New homepage hero design exploration (approval pending)
+
+## 30.1 User request and scope
+
+The user asked for multiple materially different homepage hero design options, with image concepts shown first. Implementation must not begin until the user approves a direction. The user referenced Pete Sena, Ofici, One Page Love, Minimal Gallery's AI collection, Awwwards' AI-powered projects and Framer's AI gallery, and asked for a Renxt-relevant synthesis rather than direct imitation.
+
+The task is limited to homepage hero concept exploration. No homepage section, route, interaction, content, brand token or source code was changed. The existing corrected Property Anatomy hero remains the current committed implementation while the new visual direction is under review.
+
+## 30.2 Research notes (accessed 19 December 2026)
+
+- Pete Sena (https://petesena.com/): clear, expressive headline hierarchy; numbered service/story sections; a human, direct voice; concise principles and a strong final action.
+- Ofici (https://www.ofici.studio/): oversized typography; art-directed, layered post/content cards; scroll-led visual storytelling; a clearly explained four-step sequence from planning to creation, creative review and approval. One Page Love's Ofici entry (https://onepagelove.com/ofici) describes the page's floating/shifted social cards and editorial/typographic treatment.
+- Fitt (https://onepagelove.com/fitt): a minimal, dark, full-width parent-brand page with a restrained page-load animation. Treat this as motion/pace inspiration, not as a Renxt visual system.
+- One Page Love (https://onepagelove.com/): useful for section composition, landing-page hierarchy and layout inspiration.
+- Minimal Gallery (https://minimal.gallery/tag/ai/ and https://minimal.gallery/tag/real-estate/): useful to distinguish AI-site visual experiments from real-estate-specific layouts; an AI label alone is not a reason to use an AI visual trope.
+- Awwwards AI collection (https://www.awwwards.com/awwwards/collections/ai-powered-web-projects/): broad interaction and motion inspiration; most listed experiments are not directly applicable to a property-investment marketplace.
+- Framer AI gallery (https://www.framer.com/community/gallery/categories/ai/): frames strong product pages around explaining what a product does through concrete demos and examples. The wider gallery also has a Real Estate category.
+- Renxt-relevant design references found: Altus SM REIT property page (https://mellon.design/en-US/projects/altus-sm-reit-investment-platform-ui-design), which shows property-level photography, facts, lease highlights, map/floor-plan and market-value information; DivvyUp & Grow (https://www.tyrongracias.com/work/divvyup), which focuses on making property investment structure and activity understandable. These are interface reference studies, not evidence of Renxt's own product data or legal model.
+
+## 30.3 Candidate hero directions
+
+1. **Editorial Asset Canvas — Pete Sena × Ofici.** Use confident typographic storytelling and a strong editorial grid, with one illustrative architectural image supported by three art-directed evidence cards: The property / Your interest / The documents. Interactions bring one evidence layer forward at a time. This direction is intended to feel distinctive and human while showing the actual Renxt decision context. It must not repeat the existing exploded/isometric Property Anatomy artwork.
+2. **Asset Finder — product-first marketplace.** Make property discovery itself the hero: a clear search/filter entry, property-type choices and a concise review path. Do not show fabricated listing cards, search-result counts, locations or availability. While inventory is disconnected, the visual needs a plainly labelled preview/empty state rather than invented properties.
+3. **Guided Journey — process-first.** A concise, interactive progression that explains discover → understand → review, with a clear route into /properties. Keep it subordinate to the marketplace rather than turning the site into a generic explainer.
+
+Map-led and data/portfolio-heavy directions were explored but are not recommended at this stage because Renxt's approved inventory, geography and investment data have not been supplied.
+
+## 30.4 Recommended synthesis
+
+The strongest candidate to refine first is **Editorial Asset Canvas**: combine Pete Sena's narrative hierarchy and numbered storytelling with Ofici's layered, art-directed artifacts. Keep the Renxt-approved Pine/Ink/Paper/Chalk/Sage/Clay palette and Inter typography. Use one strong architectural image, three clear evidence cards, one primary CTA to Explore properties and a secondary How it works link. Motion should clarify the selected evidence layer, remain restrained and respect reduced-motion preferences.
+
+The separate alternative is **Asset Finder**, which is more product-first and should be judged on whether the hero should emphasize browsing the marketplace immediately rather than explaining the review context first.
+
+## 30.5 Factual and asset boundaries
+
+- Generated concept imagery is visual exploration only. Some generated boards included invented property locations, values, returns, counts, review statuses or other sample labels. None of those are Renxt facts and none may be copied into UI copy, source data or production artwork.
+- Do not claim Renxt has live inventory, specific locations, yields, minimum investments, property counts, investor counts, legal instruments, ownership structures, approval outcomes, returns or verified transaction records.
+- Property images are illustrative until client-owned or properly licensed Renxt photography is supplied.
+- Preserve the approved brand and frontend-only scope. Do not introduce backend functionality or imply data integrations.
+- Preserve all homepage sections below the hero.
+
+## 30.6 Approval state and next authorised action
+
+**No new hero direction is approved. No implementation is authorised yet.** The user requested visual options before implementation. The next step is to collect the user's selection/feedback on the editorial-led direction versus the product-first Asset Finder (or another explored route), refine the chosen concept as a full-size hero image, and wait for explicit approval of that visual before changing code. After approval, implement only the hero, verify it, and update this handoff again.
