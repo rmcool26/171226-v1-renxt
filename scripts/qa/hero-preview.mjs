@@ -8,7 +8,7 @@ const OUTPUT_DIR = path.join(process.cwd(), "artifacts", "hero-preview");
 const states = ["ideal", "loading", "empty", "error"];
 const themes = ["light", "dark"];
 const canvases = ["desktop", "mobile"];
-const widthsToCheck = [320, 360, 375, 390, 414, 480, 640, 650, 680, 768, 900, 960, 961, 1000, 1024, 1280, 1440, 1920];
+const widthsToCheck = [320, 360, 375, 390, 414, 480, 640, 650, 680, 768, 900, 960, 961, 1000, 1024, 1180, 1280, 1366, 1440, 1648, 1920];
 
 const result = {
   baseUrl: BASE_URL,
@@ -16,6 +16,7 @@ const result = {
   combinationsChecked: 0,
   failures: [],
   browserErrors: [],
+  assetFailures: [],
   interactionChecks: [],
   viewportChecks: [],
   screenshots: [],
@@ -63,6 +64,11 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
     page.on("pageerror", (error) => result.browserErrors.push({ message: error.message, stack: error.stack || "", url: page.url() }));
+    page.on("response", (response) => {
+      if (response.url().includes("images.unsplash.com") && response.status() >= 400) {
+        result.assetFailures.push({ url: response.url(), status: response.status() });
+      }
+    });
 
     for (const state of states) {
       for (const theme of themes) {
@@ -95,10 +101,19 @@ async function main() {
             if (state === "error" && await hero.locator('[role="alert"]').count() === 0) fail(name, "error state has no alert region");
             if (await hero.locator('form[role="search"][action="/properties"]').count() !== 1) fail(name, "marketplace search route missing");
             if (await hero.locator('.renxt-category-link[href*="type="]').count() !== 3) fail(name, "expected three supported property-type paths");
+            if (await hero.locator(".renxt-asset-orbit").count() !== 1) fail(name, "dotted orbit missing");
+            if (await hero.locator(".renxt-slider-toggle").count() !== 1) fail(name, "carousel pause/play control missing");
+            if (await hero.locator(".renxt-asset-canvas__photo").count() !== 3) fail(name, "three separate image slides are not rendered");
+            const activeCanvas = hero.locator(".renxt-asset-canvas");
+            const activeLayer = await activeCanvas.getAttribute("data-active-layer");
+            const activeImage = await hero.locator(".renxt-asset-canvas__photo.is-active").getAttribute("data-slide");
+            if (activeLayer !== "property" || activeImage !== "property") fail(name, "initial slide image and active evidence card are out of sync");
 
             if (viewport === "mobile" && state === "ideal") {
-              const width = await page.locator(".renxt-hero-canvas[data-viewport='mobile']").evaluate((node) => Math.round(node.getBoundingClientRect().width));
-              if (width > 390) fail(name, "review mobile canvas exceeds 390px: " + width);
+              const mobileCanvas = page.locator(".renxt-hero-canvas[data-viewport='mobile']");
+              const width = await mobileCanvas.evaluate((node) => Math.round(node.getBoundingClientRect().width));
+              const columns = await hero.locator(".renxt-anatomy-layout").evaluate((node) => getComputedStyle(node).gridTemplateColumns.trim().split(" ").filter(Boolean).length);
+              if (width > 390 || columns !== 1) fail(name, "review mobile canvas did not reflow to one column: " + width + "px / " + columns + " columns");
             }
 
             result.combinationsChecked += 1;
@@ -124,13 +139,57 @@ async function main() {
         await buttons.nth(index).click();
         const pressed = await buttons.nth(index).getAttribute("aria-pressed");
         const active = await page.locator("#renxt-anatomy-art").getAttribute("data-active-layer");
-        if (pressed !== "true" || active !== expected[index]) fail("Evidence card " + expected[index], "selection did not update: " + pressed + " / " + active);
+        const activeImage = await page.locator(".renxt-asset-canvas__photo.is-active").getAttribute("data-slide");
+        if (pressed !== "true" || active !== expected[index] || activeImage !== expected[index]) {
+          fail("Evidence card " + expected[index], "selection/image did not update: " + pressed + " / " + active + " / " + activeImage);
+        }
       }
-      const detail = await page.locator("#renxt-layer-detail").textContent();
-      if (!detail?.includes("documents")) fail("Evidence detail panel", "selected detail did not update");
-      result.interactionChecks.push({ name: "All three evidence cards update selection and explanatory text", passed: !result.failures.some((entry) => entry.name.startsWith("Evidence card") || entry.name === "Evidence detail panel") });
+      result.interactionChecks.push({
+        name: "All three evidence cards update selection and the matching hero image",
+        passed: !result.failures.some((entry) => entry.name.startsWith("Evidence card")),
+      });
+      await buttons.nth(0).focus();
+      await buttons.nth(1).press("Enter");
+      if (await page.locator("#renxt-anatomy-art").getAttribute("data-active-layer") !== "interest") {
+        fail("Keyboard carousel selection", "Enter did not activate the focused interest card");
+      }
+      await buttons.nth(2).press("Space");
+      if (await page.locator("#renxt-anatomy-art").getAttribute("data-active-layer") !== "documents") {
+        fail("Keyboard carousel selection", "Space did not activate the focused documents card");
+      }
+      result.interactionChecks.push({
+        name: "Evidence cards can be selected with Enter and Space",
+        passed: !result.failures.some((entry) => entry.name === "Keyboard carousel selection"),
+      });
     } catch (error) {
       fail("Evidence card interaction", error.message);
+    }
+
+    try {
+      await page.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
+      const canvas = page.locator(".renxt-asset-canvas");
+      const toggle = page.locator(".renxt-slider-toggle");
+      if (await canvas.getAttribute("data-autoplay") !== "false") fail("Review mode should pause autoplay", "review preview started moving automatically");
+      await toggle.click();
+      if (await canvas.getAttribute("data-autoplay") !== "true") fail("Carousel play control", "play did not enable automatic rotation");
+      await toggle.click();
+      if (await canvas.getAttribute("data-autoplay") !== "false") fail("Carousel pause control", "pause did not stop automatic rotation");
+      result.interactionChecks.push({
+        name: "Automatic slide rotation has an accessible pause/play control",
+        passed: !result.failures.some((entry) => entry.name.startsWith("Carousel") || entry.name.includes("Review mode")),
+      });
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      const before = await page.locator(".renxt-asset-canvas").getAttribute("data-active-layer");
+      await page.waitForTimeout(7000);
+      const after = await page.locator(".renxt-asset-canvas").getAttribute("data-active-layer");
+      if (before === after) fail("Automatic slide rotation", "public hero did not advance to another slide");
+      result.interactionChecks.push({
+        name: "Public hero advances to the next image while autoplay is enabled",
+        passed: before !== after,
+        detail: before + " -> " + after,
+      });
+    } catch (error) {
+      fail("Carousel autoplay/pause interaction", error.message);
     }
 
     try {
@@ -161,16 +220,23 @@ async function main() {
     try {
       const viewportResults = [];
       for (const width of widthsToCheck) {
-        await page.setViewportSize({ width, height: width <= 680 ? 900 : 1000 });
+        const height = width >= 1920 ? 1080 : width >= 1648 ? 928 : width <= 680 ? 844 : width <= 1024 ? 768 : 900;
+        await page.setViewportSize({ width, height });
         await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
         const metrics = await page.evaluate(() => {
-          const hero = document.querySelector(".renxt-hero-theme");
+          const hero = document.querySelector(".renxt-hero");
+          const header = document.querySelector(".site-header");
+          const journey = document.querySelector(".renxt-journey");
           const layout = document.querySelector(".renxt-anatomy-layout");
           const scene = document.querySelector(".renxt-asset-canvas");
           const cards = [...document.querySelectorAll(".renxt-anatomy-layer")];
           return {
             viewport: window.innerWidth,
+            viewportHeight: window.innerHeight,
             document: document.documentElement.scrollWidth,
+            headerBottom: Math.round(header?.getBoundingClientRect().bottom || 0),
+            heroBottom: Math.round(hero?.getBoundingClientRect().bottom || 0),
+            journeyBottom: Math.round(journey?.getBoundingClientRect().bottom || 0),
             heroHeight: Math.round(hero?.getBoundingClientRect().height || 0),
             columns: getComputedStyle(layout).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
             cards: cards.length,
@@ -184,11 +250,17 @@ async function main() {
         if (metrics.document > metrics.viewport + 1) fail("Responsive width " + width, JSON.stringify(metrics));
         if (metrics.columns !== expectedColumns) fail("Hero layout breakpoint " + width, JSON.stringify(metrics));
         if (metrics.cards !== 3) fail("Evidence cards at " + width, JSON.stringify(metrics));
+        if (width > 960 && (metrics.heroBottom > metrics.viewportHeight + 1 || metrics.journeyBottom > metrics.viewportHeight + 1)) {
+          fail("Above-the-fold composition at " + width + "px", JSON.stringify(metrics));
+        }
         if (width <= 640 && metrics.smallestCard < 44) fail("Touch target at " + width, JSON.stringify(metrics));
       }
       result.interactionChecks.push({
-        name: "Responsive layout, no horizontal overflow and 44px card targets at 18 viewport widths",
-        passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 && metrics.columns === (metrics.viewport > 960 ? 2 : 1) && metrics.cards === 3 && (metrics.viewport > 640 || metrics.smallestCard >= 44)),
+        name: "Responsive layout, no horizontal overflow, desktop first-screen fit and mobile tap targets",
+        passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 &&
+          metrics.columns === (metrics.viewport > 960 ? 2 : 1) && metrics.cards === 3 &&
+          (metrics.viewport <= 960 || (metrics.heroBottom <= metrics.viewportHeight + 1 && metrics.journeyBottom <= metrics.viewportHeight + 1)) &&
+          (metrics.viewport > 640 || metrics.smallestCard >= 44)),
         detail: JSON.stringify(viewportResults),
       });
       await page.setViewportSize({ width: 390, height: 844 });
@@ -223,13 +295,16 @@ async function main() {
       const reduced = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
       const reducedPage = await reduced.newPage();
       await reducedPage.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
-      const motion = await reducedPage.locator(".renxt-anatomy-visual-wrap").evaluate((node) => ({
+      await reducedPage.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      await reducedPage.waitForFunction(() => document.querySelector(".renxt-asset-canvas")?.getAttribute("data-autoplay") === "false");
+      const motion = await reducedPage.locator(".renxt-asset-canvas").evaluate((node) => ({
+        autoplay: node.getAttribute("data-autoplay"),
+        orbitAnimation: getComputedStyle(node.querySelector(".renxt-asset-orbit")).animationName,
         active: node.getAnimations({ subtree: true }).filter((animation) => animation.playState === "running").length,
-        animation: getComputedStyle(node).animationName,
       }));
-      const passed = motion.active === 0 && motion.animation === "none";
+      const passed = motion.autoplay === "false" && motion.orbitAnimation === "none" && motion.active === 0;
       if (!passed) fail("Reduced motion", JSON.stringify(motion));
-      result.interactionChecks.push({ name: "Reduced motion removes entrance and selection animation", passed, detail: JSON.stringify(motion) });
+      result.interactionChecks.push({ name: "Reduced-motion preference disables autoplay and orbit rotation", passed, detail: JSON.stringify(motion) });
       await reduced.close();
     } catch (error) {
       fail("Reduced motion", error.message);
@@ -268,9 +343,10 @@ async function main() {
       viewportWidthsChecked: result.viewportChecks.length,
       failures: result.failures.length,
       browserErrors: result.browserErrors.length,
+      assetFailures: result.assetFailures.length,
       interactionChecks: result.interactionChecks.length,
       screenshots: result.screenshots.length,
-      allChecksPassed: result.failures.length === 0 && result.browserErrors.length === 0 &&
+      allChecksPassed: result.failures.length === 0 && result.browserErrors.length === 0 && result.assetFailures.length === 0 &&
         result.combinationsChecked === states.length * themes.length * canvases.length &&
         result.viewportChecks.length === widthsToCheck.length,
     };
