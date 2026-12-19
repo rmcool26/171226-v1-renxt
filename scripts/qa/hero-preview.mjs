@@ -285,7 +285,7 @@ async function main() {
       });
 
       const mobileShot = path.join(OUTPUT_DIR, "editorial-actual-mobile-390.png");
-      await page.locator(".renxt-hero-theme").screenshot({ path: mobileShot });
+      await page.screenshot({ path: mobileShot });
       result.screenshots.push(path.basename(mobileShot));
     } catch (error) {
       fail("Responsive viewport sweep", error.message);
@@ -344,6 +344,13 @@ async function main() {
     } catch (error) {
       fail("Contrast checks", error.message);
     }
+
+    await page.setViewportSize({ width: 1648, height: 928 });
+    await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+    await waitForAnimations(page.locator(".renxt-hero-theme"));
+    const desktopViewportShot = path.join(OUTPUT_DIR, "homepage-hero-1648x928.png");
+    await page.screenshot({ path: desktopViewportShot });
+    result.screenshots.push(path.basename(desktopViewportShot));
 
     result.summary = {
       combinationsChecked: result.combinationsChecked,

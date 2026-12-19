@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { Container, Eyebrow } from "@/components/ui";
 
 export type HeroState = "ideal" | "loading" | "empty" | "error";
 export type HeroTheme = "light" | "dark";
@@ -273,7 +273,7 @@ function PropertyCanvas({ state, reviewMode }: { state: HeroState; reviewMode: b
   );
 }
 
-const propertyTypes: ("Residential" | "Hospitality" | "Commercial")[] = ["Residential", "Hospitality", "Commercial"];
+const propertyTypes: ("Residential" | "Hospitality" | "Commercial")[] = ["Residential", "Commercial", "Hospitality"];
 
 function JourneyIcon({ kind }: { kind: "discover" | "understand" | "review" }) {
   if (kind === "discover") {
@@ -302,8 +302,10 @@ export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
                     A real-estate investment marketplace that gives you a clearer view of the asset, your interest and the documents that matter.
                   </p>
                   <div className="renxt-anatomy-actions">
-                    <ButtonLink href="/properties">Explore properties</ButtonLink>
-                    <Link className="renxt-anatomy-secondary" href="/how-it-works">How it works <span aria-hidden="true">↗</span></Link>
+                    <Link href="/properties" className="button button--primary renxt-home-primary">
+                      Explore properties <span aria-hidden="true">→</span>
+                    </Link>
+                    <Link className="renxt-anatomy-secondary" href="/how-it-works">How it works</Link>
                   </div>
                   <div className="renxt-hero-proof" aria-label="What to review">
                     <div className="renxt-hero-proof__item">
