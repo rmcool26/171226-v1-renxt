@@ -273,15 +273,6 @@ function PropertyCanvas({ state, reviewMode }: { state: HeroState; reviewMode: b
 
 const propertyTypes: ("Residential" | "Hospitality" | "Commercial")[] = ["Residential", "Commercial", "Hospitality"];
 
-function JourneyIcon({ kind }: { kind: "discover" | "understand" | "review" }) {
-  if (kind === "discover") {
-    return <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M3.5 23s7.1-12.5 19.5-12.5S42.5 23 42.5 23 35.4 35.5 23 35.5 3.5 23 3.5 23Z" /><circle cx="23" cy="23" r="7" /></svg>;
-  }
-  if (kind === "understand") {
-    return <svg viewBox="0 0 46 46" aria-hidden="true"><path d="m23 5 19 9.5-19 9.5-19-9.5zM4 23l19 9.5L42 23M4 32l19 9.5L42 32" /></svg>;
-  }
-  return <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M10 4h17l10 10v28H10z" /><path d="M27 4v11h10M17 23h14M17 29h14" /></svg>;
-}
 
 export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
   const reviewValue = { state, theme, viewport };
@@ -344,23 +335,6 @@ export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
                 </nav>
               </div>
 
-              <div className="renxt-journey" aria-label="How to approach a property">
-                <article className="renxt-journey__step">
-                  <span className="renxt-journey__icon"><JourneyIcon kind="discover" /></span>
-                  <span className="renxt-journey__number">01</span><strong>Discover</strong>
-                  <small>Explore properties reviewed for publication.</small>
-                </article>
-                <article className="renxt-journey__step">
-                  <span className="renxt-journey__icon"><JourneyIcon kind="understand" /></span>
-                  <span className="renxt-journey__number">02</span><strong>Understand</strong>
-                  <small>See the investment structure clearly.</small>
-                </article>
-                <article className="renxt-journey__step">
-                  <span className="renxt-journey__icon"><JourneyIcon kind="review" /></span>
-                  <span className="renxt-journey__number">03</span><strong>Review</strong>
-                  <small>Access key documents and information.</small>
-                </article>
-              </div>
             </Container>
           </section>
         </div>
