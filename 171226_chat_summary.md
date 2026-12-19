@@ -447,7 +447,6 @@ Avoid decorative gradients, bevels, glow, excessive rounding, glass effects, ran
 - No title-ownership diagram until the actual entities and investor interests are known.
 
 ### Pending identity inputs
-
 - Official spelling: Renxt or ReNxt.
 - Pronunciation.
 - Registered legal entity name and jurisdiction.
@@ -1747,7 +1746,6 @@ Rebuilt only the homepage hero:
 - Kept the illustration clearly labelled as illustrative, not a live Renxt listing.
 
 ## 28.4 Files changed
-
 - `src/components/home-hero.tsx`
 - `src/app/globals.css`
 - `scripts/qa/hero-preview.mjs`
@@ -1910,3 +1908,69 @@ The composition is deliberately not an exploded/isometric building illustration,
 - Existing Property Anatomy hero remains the current repository implementation until the user approves a replacement concept.
 
 **Next authorised action:** Collect the user's feedback on this full-size hybrid visual. Make any requested adjustments to the image concept, then wait for explicit approval. Only after approval should the hero be implemented, and only the hero may be changed.
+
+
+---
+
+# 32. 19 December 2026 — Approved hybrid hero implemented and verified
+
+## 32.1 User approval and scope
+
+The user approved the uploaded full-size desktop hero reference and instructed implementation on the active `stage` branch. This supersedes the pending-approval status in Section 31 and replaces the Property Anatomy hero as the latest homepage implementation.
+
+The approved concept combines Pete Sena-inspired typographic hierarchy and Ofici-inspired layered visual storytelling with an intuitive marketplace entry. Scope is the homepage hero only; the global header/navigation and every homepage section below the hero remain unchanged.
+
+## 32.2 Implemented hero
+
+- Eyebrow: “Go beyond the listing”.
+- Headline: “See the property. Understand the investment.”
+- Editorial serif headline on the left with concise marketplace copy.
+- Primary Explore properties action and secondary How it works link.
+- Large architectural photograph with layered visual cards:
+  - 01 — The property / Asset and location.
+  - 02 — Your interest / Investment structure.
+  - 03 — The documents / Terms, approvals and more.
+- Selectable cards highlight the active state and update the explanatory line beneath the visual.
+- A compact row for Property information, Publication review and Key documents.
+- Search entry and property-type links for Residential, Hospitality and Commercial.
+- Discover / Understand / Review journey strip.
+- Responsive desktop/tablet/mobile composition, light/dark review theme and preview-only loading/empty/error states.
+
+## 32.3 Functional marketplace behavior and limitations
+
+- Evidence cards use native buttons, `aria-pressed`, keyboard semantics, focus styling and touch-sized hit areas.
+- Search submits to `/properties?q=...`; property type links navigate to `/properties?type=...`.
+- The destination page displays the selected search/type value and a clear notice that live inventory and search are not connected. It does not invent results or pretend filtering occurred.
+- The architectural image is an illustrative Unsplash photograph, not a Renxt property record or client-supplied asset. It must not be presented as actual inventory.
+- The exact legal interest/investment instrument, title holder, returns, property locations, valuation, price, availability and performance remain client inputs. No such facts were introduced.
+- No backend, API, authentication, KYC, upload, payment, investment execution, transaction verification or property inventory was connected.
+
+## 32.4 Files changed
+
+Implementation commit `acf45df21274fdf32b66260a6ff27c51cbcada5c` on `stage` changed:
+- `src/components/home-hero.tsx`
+- `src/app/globals.css`
+- `src/app/(public)/properties/page.tsx`
+- `scripts/qa/hero-preview.mjs`
+
+The global header component and homepage content following the hero were not changed.
+
+## 32.5 Verification results
+
+- Frontend CI [run 50471576036](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576036): passed install, ESLint, production build and TypeScript.
+- Chromium hero QA [run 50471576070](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576070): passed.
+- 16/16 state/theme/canvas combinations; 18/18 viewport widths from 320px to 1920px.
+- Evidence-card interaction, dynamic explanatory text, search/type handoff and reduced-motion checks passed.
+- Zero automated failures; zero browser errors.
+- Contrast ratios: light heading 14.00:1 / body 5.66:1 / CTA 9.74:1; dark heading 15.87:1 / body 10.22:1 / CTA 11.81:1.
+- Five screenshots and the JSON report are in [GitHub artifact 17303082426](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576070/artifacts/17303082426), expiring 2 January 2027.
+- Vercel status check reported success for the same code commit. Browser screenshots were generated against the local production build in GitHub Actions; an authenticated manual inspection of the external Vercel preview was not performed.
+- Manual keyboard/screen-reader/200% zoom, full-site accessibility, SEO/performance and legal review remain separate QA/launch tasks.
+
+## 32.6 Latest handoff instruction
+
+Continue from the `stage` branch and this section. The new hero implementation is complete for the requested scope. The next action is user review of the deployed stage preview. Do not redesign another homepage section, change the production alias or connect real property data without explicit instruction/approval.
+
+---
+
+**New-chat opening instruction:** Read this file and `docs/AGENTS.md`. The current stage head contains the approved Editorial Asset Canvas + Marketplace Discovery homepage hero (commit `acf45df21274fdf32b66260a6ff27c51cbcada5c`). Frontend CI and Chromium hero QA are green. Review the current stage preview and collect the user's feedback on the hero only. Keep the header and homepage sections below the hero unchanged; do not start the next section until requested. The marketplace search/category controls only hand off selections to `/properties`; live inventory/search are not connected. Preserve the frontend-only and no-fabricated-data boundaries.

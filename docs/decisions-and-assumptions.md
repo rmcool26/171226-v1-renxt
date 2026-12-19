@@ -1,6 +1,6 @@
 # Renxt — Decisions and Assumptions Register
 
-**Last updated:** 17 December 2026  
+**Last updated:** 19 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt
 
 This is the running record of confirmed inputs, working assumptions, recommendations, approvals and unresolved client decisions. An entry marked “proposed” or “pending” is not an approved business fact or brand decision.
@@ -381,3 +381,21 @@ Review the three hero directions before the next homepage section is changed. No
 | O09 | Reference screenshot | `references/renxt-homepage-reference.webp` is absent from the repository and task upload. Document the dependency; do not substitute unrelated imagery. | Open |
 
 See `docs/company-discovery.md`, `docs/legal-and-claims-register.md` and `docs/deployment-handoff.md` for the complete client/legal inputs required before launch.
+
+
+---
+
+## 23. Editorial Asset Canvas + Marketplace Discovery homepage hero — 19 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| H10 | Approved homepage hero | User approved the uploaded full-size concept: editorial serif-led message at left, architectural visual with three overlapping property/investment/documents cards at right, marketplace discovery and a Discover / Understand / Review sequence. | Approved 19 Dec 2026 |
+| H11 | Hero headline and actions | Use “See the property. Understand the investment.” with “Go beyond the listing”, Explore properties and How it works. Preserve the existing global site navigation. | Implemented |
+| H12 | Evidence-card interaction | The Property / Your Interest / The Documents cards are selectable buttons. Selection updates the active card and explanatory copy; no unverified property data is shown. | Implemented |
+| H13 | Marketplace handoff | Hero search carries a query to `/properties?q=...`; Residential, Hospitality and Commercial links carry `type` to the marketplace route. The destination echoes the selection and states that live search/inventory are not connected. | Implemented — handoff only, not live search |
+| H14 | Illustrative photo | The hero uses an Unsplash architectural photo for visual demonstration. It is not a Renxt property listing or a client-owned asset; use approved client photography for production where required. | Implemented — illustrative only |
+| H15 | Homepage scope boundary | Change the hero only. Keep the global site header/navigation and all homepage sections below the hero unchanged. The marketplace route may show the query/type selection and the honest disconnected-inventory notice. | Preserved |
+| H16 | Implementation verification | Frontend CI run 50471576036 and Chromium hero QA run 50471576070 passed. Chromium coverage: 16/16 state/theme/canvas combinations, 18 viewport widths, six interaction/accessibility-related checks, zero failures and zero browser errors. Contrast checks passed for sampled heading/body/CTA pairs in light and dark theme. | Verified 19 Dec 2026 |
+| H17 | Deployment truth | The Vercel status check reported success for commit `acf45df21274fdf32b66260a6ff27c51cbcada5c`. Do not claim an authenticated manual visual review of the external stage alias or production promotion. | Vercel check green; production not promoted |
+
+The hero is a frontend-only preview. No live listing feed, property search service, legal instrument, investor account, investment/payment flow or transaction verification was connected.

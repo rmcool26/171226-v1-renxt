@@ -1,7 +1,7 @@
 # Renxt — Stage 11 Implementation Notes
 
 **Stage:** 11 — Website implementation  
-**Status:** **Frontend implementation committed; section-level hero QA being extended — see latest dated addendum below.**  
+**Status:** Frontend implementation committed; the current homepage hero was replaced with the approved Editorial Asset Canvas + Marketplace Discovery design on 19 December 2026. Frontend CI and the Chromium hero QA suite passed for the latest hero commit; see Section 10.  
 **Prepared:** 17 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Branch:** stage  
@@ -375,3 +375,57 @@ After that verified checkpoint, the responsive breakpoints were tightened (outer
 The current model is a detailed isometric vector interpretation of Option 02. It matches the exploded layer composition and is clearly illustrative, but it is more schematic than the board's softly rendered 3D model. This is the remaining visual-fidelity difference. No actual Renxt property imagery or facts are represented.
 
 No page section after the homepage hero was changed. Wait for user review before any further section work.
+
+
+---
+
+## 10. Approved Editorial Asset Canvas + Marketplace Discovery hero — 19 December 2026
+
+The user approved the uploaded full-size reference image and authorised implementation on the `stage` branch. This supersedes the previously implemented Property Anatomy hero as the current homepage hero. No section beneath the homepage hero was changed.
+
+### Design implemented
+
+- Expressive editorial serif headline: “See the property. Understand the investment.”
+- Eyebrow: “Go beyond the listing”.
+- A concise marketplace proposition with the primary Explore properties action and secondary How it works link.
+- An illustrative architectural photograph as the visual anchor, layered with three information cards: The property / Asset and location; Your interest / Investment structure; The documents / Terms, approvals and more.
+- Selecting a card updates its selected state and explanatory copy. The controls are native buttons with accessible names, `aria-pressed`, visible focus and touch-sized targets.
+- A secondary proof row identifies property information, Renxt publication review and key documents.
+- A marketplace search handoff and supported property-type links (Residential, Hospitality, Commercial).
+- A Discover / Understand / Review sequence beneath the main visual.
+- Responsive desktop, tablet and mobile layouts; reduced-motion handling; preview-only loading, empty and error states.
+
+### Functional behavior and product boundary
+
+- The search form submits the entered query to `/properties?q=...`; type links navigate to `/properties?type=...`.
+- The marketplace route now echoes a valid search/type selection and clearly explains that live inventory/search are not connected. It does not show fabricated search results or claim that a filter ran against real listings.
+- Property cards and the architectural image are illustrative only. The image is an Unsplash photograph, not a supplied or approved Renxt property listing. Replace it with client-owned or appropriately licensed Renxt photography before production if the client requires a proprietary asset.
+- The investment structure is neutral explanatory wording. No specific legal instrument, title holder, return, fee, valuation, availability, location or property record is asserted.
+- The global site header, existing public navigation and every homepage section below the hero remain unchanged.
+- No backend, search API, listing feed, authentication, transaction verification, file upload, investment, payment or admin service was connected.
+
+### Files changed on the implementation commit
+
+- `src/components/home-hero.tsx`
+- `src/app/globals.css`
+- `src/app/(public)/properties/page.tsx` (safe query/type handoff and disconnected-service notice)
+- `scripts/qa/hero-preview.mjs` (expanded hero browser verification)
+
+### Verification
+
+- Implementation commit: `acf45df21274fdf32b66260a6ff27c51cbcada5c`.
+- Frontend CI [run 50471576036](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576036): passed dependency installation, ESLint, production build and TypeScript.
+- Chromium hero QA [run 50471576070](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576070): passed.
+- 16/16 state/theme/canvas combinations passed.
+- 18/18 viewport widths from 320px to 1920px passed with no horizontal overflow; card tap targets passed.
+- Evidence-card selection, explanatory text updates, search and category handoff, and reduced-motion checks passed.
+- Zero automated failures and zero browser errors.
+- Computed contrast results (normal-text checks): light heading 14.00:1, body 5.66:1, primary CTA 9.74:1; dark heading 15.87:1, body 10.22:1, primary CTA 11.81:1.
+- Five screenshots and JSON report are in [GitHub Actions artifact 17303082426](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50471576070/artifacts/17303082426), available until 2 January 2027.
+- GitHub Vercel status check for this commit reported success. The preview alias remains `https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/` and may require Vercel SSO. The browser screenshots came from the local production build in GitHub Actions, not a manual authenticated session on the external Vercel URL.
+
+### Remaining launch/QA boundary
+
+This is a tested frontend preview, not a live marketplace. Automated hero checks do not replace manual keyboard/screen-reader testing, 200% zoom, full-site axe/SEO/performance QA, or legal review. Live property inventory and client-approved property imagery remain dependencies.
+
+**Current status:** New hero implemented on `stage`; source CI, Chromium hero QA and Vercel status check are green. The homepage hero is complete for this implementation task. Wait for the user's live preview review and do not start another homepage section until the user explicitly requests it.
