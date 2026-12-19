@@ -294,7 +294,15 @@ async function main() {
     try {
       const reduced = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
       const reducedPage = await reduced.newPage();
-      await reducedPage.goto(reviewUrl("ideal", "light", "desktop"), { waitUntil: "networkidle" });
+      await reducedPage.goto(reviewUrl("loading", "light", "desktop"), { waitUntil: "networkidle" });
+      const spinner = await reducedPage.locator(".renxt-asset-state__mark").evaluate((node) => ({
+        animation: getComputedStyle(node).animationName,
+        active: node.getAnimations().filter((animation) => animation.playState === "running").length,
+      }));
+      const spinnerPassed = spinner.animation === "none" && spinner.active === 0;
+      if (!spinnerPassed) fail("Reduced-motion loading state", JSON.stringify(spinner));
+      result.interactionChecks.push({ name: "Reduced motion removes the loading spinner loop", passed: spinnerPassed, detail: JSON.stringify(spinner) });
+
       await reducedPage.goto(BASE_URL + "/", { waitUntil: "networkidle" });
       await reducedPage.waitForFunction(() => document.querySelector(".renxt-asset-canvas")?.getAttribute("data-autoplay") === "false");
       const motion = await reducedPage.locator(".renxt-asset-canvas").evaluate((node) => ({

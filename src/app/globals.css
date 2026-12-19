@@ -2394,7 +2394,8 @@ p { color: var(--renxt-muted-green); }
   .renxt-journey { grid-template-columns: minmax(0,1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .renxt-asset-orbit { animation: none !important; }
+  .renxt-asset-orbit,
+  .renxt-asset-state__mark { animation: none !important; }
   .renxt-anatomy-copy > *,
   .renxt-anatomy-visual-wrap,
   .renxt-asset-state__mark,
