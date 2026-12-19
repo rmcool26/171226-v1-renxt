@@ -101,6 +101,12 @@ async function main() {
             if (state === "error" && await hero.locator('[role="alert"]').count() === 0) fail(name, "error state has no alert region");
             if (await hero.locator('form[role="search"][action="/properties"]').count() !== 1) fail(name, "marketplace search route missing");
             if (await hero.locator('.renxt-category-link[href*="type="]').count() !== 3) fail(name, "expected three supported property-type paths");
+            if (await page.locator(".home-category").count() !== 3) fail(name, "complete homepage property category section is missing");
+            if (await page.locator(".home-review-item").count() !== 4) fail(name, "four investment information areas are missing");
+            if (await page.locator(".home-process-step").count() !== 4) fail(name, "four-stage Renxt process is missing");
+            if (await page.locator(".home-route-card").count() !== 2) fail(name, "investor and owner/agent pathways are missing");
+            if (await page.locator(".home-faq__item").count() !== 4) fail(name, "homepage FAQ accordions are missing");
+            if (await page.locator(".home-close").count() !== 1) fail(name, "final conversion section is missing");
             if (await hero.locator(".renxt-asset-orbit").count() !== 1) fail(name, "dotted orbit missing");
             if (await hero.locator(".renxt-slider-toggle").count() !== 1) fail(name, "carousel pause/play control missing");
             if (await hero.locator(".renxt-asset-canvas__photo").count() !== 3) fail(name, "three separate image slides are not rendered");
@@ -155,6 +161,29 @@ async function main() {
       result.interactionChecks.push({
         name: "All three evidence cards update selection and the matching hero image",
         passed: !result.failures.some((entry) => entry.name.startsWith("Evidence card")),
+      });
+
+      const faqSummary = page.locator(".home-faq__item summary").first();
+      await faqSummary.click();
+      const faqOpened = await page.locator(".home-faq__item").first().evaluate((node) => node.open);
+      await faqSummary.click();
+      const faqClosed = !(await page.locator(".home-faq__item").first().evaluate((node) => node.open));
+      if (!faqOpened || !faqClosed) fail("Homepage FAQ disclosure", "native FAQ disclosure did not open and close");
+      result.interactionChecks.push({
+        name: "Homepage FAQ items open and close with native disclosure controls",
+        passed: faqOpened && faqClosed,
+      });
+
+      const txInput = page.locator(".home-transaction #transaction-id");
+      await txInput.fill("QA-ONLY-NOT-A-REAL-ID");
+      await page.locator(".home-transaction .form-actions button").click();
+      const txMessage = await page.locator(".home-transaction .form-message").textContent();
+      if (!txMessage?.includes("not connected") || !txMessage.includes("No record was requested or verified")) {
+        fail("Homepage transaction form", "preview form did not show the safe disconnected message");
+      }
+      result.interactionChecks.push({
+        name: "Homepage Transaction ID lookup remains a local non-verifying preview",
+        passed: Boolean(txMessage?.includes("not connected") && txMessage.includes("No record was requested or verified")),
       });
       await buttons.nth(0).focus();
       await buttons.nth(1).press("Enter");
@@ -234,7 +263,6 @@ async function main() {
         const metrics = await page.evaluate(() => {
           const hero = document.querySelector(".renxt-hero");
           const header = document.querySelector(".site-header");
-          const journey = document.querySelector(".renxt-journey");
           const layout = document.querySelector(".renxt-anatomy-layout");
           const scene = document.querySelector(".renxt-asset-canvas");
           const cards = [...document.querySelectorAll(".renxt-anatomy-layer")];
@@ -244,7 +272,6 @@ async function main() {
             document: document.documentElement.scrollWidth,
             headerBottom: Math.round(header?.getBoundingClientRect().bottom || 0),
             heroBottom: Math.round(hero?.getBoundingClientRect().bottom || 0),
-            journeyBottom: Math.round(journey?.getBoundingClientRect().bottom || 0),
             heroHeight: Math.round(hero?.getBoundingClientRect().height || 0),
             columns: getComputedStyle(layout).gridTemplateColumns.trim().split(" ").filter(Boolean).length,
             cards: cards.length,
@@ -258,8 +285,8 @@ async function main() {
         if (metrics.document > metrics.viewport + 1) fail("Responsive width " + width, JSON.stringify(metrics));
         if (metrics.columns !== expectedColumns) fail("Hero layout breakpoint " + width, JSON.stringify(metrics));
         if (metrics.cards !== 3) fail("Evidence cards at " + width, JSON.stringify(metrics));
-        if (width > 1100 && (metrics.heroBottom > metrics.viewportHeight + 1 || metrics.journeyBottom > metrics.viewportHeight + 1)) {
-          fail("Above-the-fold composition at " + width + "px", JSON.stringify(metrics));
+        if (width > 1100 && metrics.heroBottom > metrics.viewportHeight + 1) {
+          fail("Desktop hero exceeds the first viewport at " + width + "px", JSON.stringify(metrics));
         }
         if (width <= 640 && metrics.smallestCard < 44) fail("Touch target at " + width, JSON.stringify(metrics));
       }
@@ -267,7 +294,7 @@ async function main() {
         name: "Responsive layout, no horizontal overflow, desktop first-screen fit and mobile tap targets",
         passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 &&
           metrics.columns === (metrics.viewport > 1100 ? 2 : 1) && metrics.cards === 3 &&
-          (metrics.viewport <= 1100 || (metrics.heroBottom <= metrics.viewportHeight + 1 && metrics.journeyBottom <= metrics.viewportHeight + 1)) &&
+          (metrics.viewport <= 1100 || metrics.heroBottom <= metrics.viewportHeight + 1) &&
           (metrics.viewport > 640 || metrics.smallestCard >= 44)),
         detail: JSON.stringify(viewportResults),
       });
@@ -384,12 +411,12 @@ async function main() {
         const selectors = [
           ".site-header",
           ".renxt-hero",
-          ".home-review",
-          ".home-marketplace",
-          ".home-access",
-          ".home-record",
-          ".home-trust",
-          ".home-owner",
+          ".home-discovery",
+          ".home-understanding",
+          ".home-process",
+          ".home-transaction",
+          ".home-pathways",
+          ".home-close",
           ".site-footer",
         ];
         const sections = selectors.map((selector) => {
