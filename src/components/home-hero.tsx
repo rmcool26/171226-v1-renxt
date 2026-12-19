@@ -297,7 +297,7 @@ export function HomeHero({ state, theme, viewport, reviewMode }: HeroProps) {
               <div className="renxt-anatomy-layout">
                 <div className="renxt-anatomy-copy">
                   <Eyebrow>Go beyond the listing</Eyebrow>
-                  <h1 id="renxt-home-heading"><span>See the property.</span><span>Understand the</span><span>investment.</span></h1>
+                  <h1 id="renxt-home-heading"><span>See the property.</span>{" "}<span>Understand the</span>{" "}<span>investment.</span></h1>
                   <p className="renxt-anatomy-lead">
                     A real-estate investment marketplace that gives you a clearer view of the asset, your interest and the documents that matter.
                   </p>
