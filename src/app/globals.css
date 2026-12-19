@@ -2174,7 +2174,7 @@ p { color: var(--renxt-muted-green); }
   .renxt-anatomy-layer__icon svg { width: 23px; height: 23px; }
   .renxt-anatomy-layer__copy strong { font-size: 13px; }
   .renxt-anatomy-layer__copy small { font-size: 9px; }
-  .renxt-asset-canvas__caption { inset-inline-start: 4%; inset-block-end: 38%; gap: 5px; max-width: 72%; padding: 6px 8px; font-size: 8px; }
+  .renxt-asset-canvas__caption { inset-inline-start: 4%; inset-block-start: 4%; inset-block-end: auto; gap: 5px; max-width: 72%; padding: 6px 8px; font-size: 8px; }
   .renxt-asset-state { inset-inline: 3%; inset-block-end: 2%; padding: 12px; }
   .renxt-anatomy-layer-detail { min-height: 0; margin-top: 9px; font-size: 10px; }
   .renxt-discovery-search { grid-template-columns: 22px minmax(0,1fr) auto; gap: 7px; min-height: 55px; padding-inline-start: 10px; }
@@ -2210,7 +2210,7 @@ p { color: var(--renxt-muted-green); }
   .renxt-asset-canvas__backplate { inset-block: 4% 35%; }
   .renxt-anatomy-layers { inset: auto 3% 15% 3%; }
   .renxt-anatomy-layer { min-height: 61px; padding: 8px 10px; }
-  .renxt-asset-canvas__caption { inset-block-end: 38%; max-width: 72%; }
+  .renxt-asset-canvas__caption { inset-block-start: 4%; inset-block-end: auto; max-width: 72%; }
   .renxt-discovery-row { grid-template-columns: minmax(0,1fr); }
   .renxt-journey { grid-template-columns: minmax(0,1fr); }
   .renxt-journey__intro { padding-block: 16px 9px; font-size: 22px; }

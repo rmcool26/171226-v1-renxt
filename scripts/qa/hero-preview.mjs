@@ -193,6 +193,25 @@ async function main() {
       });
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      const mobileCaption = await page.locator(".renxt-asset-canvas").evaluate((scene) => {
+        const caption = scene.querySelector(".renxt-asset-canvas__caption")?.getBoundingClientRect();
+        const firstCard = scene.querySelector(".renxt-anatomy-layer")?.getBoundingClientRect();
+        return {
+          captionPresent: Boolean(caption && caption.width > 0 && caption.height > 0),
+          captionBottom: caption ? Math.round(caption.bottom) : 0,
+          firstCardTop: firstCard ? Math.round(firstCard.top) : 0,
+          overlaps: Boolean(caption && firstCard && caption.bottom > firstCard.top),
+        };
+      });
+      if (!mobileCaption.captionPresent || mobileCaption.overlaps) {
+        fail("Mobile illustrative disclaimer visibility", JSON.stringify(mobileCaption));
+      }
+      result.interactionChecks.push({
+        name: "Illustrative property disclaimer remains visible above the mobile evidence cards",
+        passed: mobileCaption.captionPresent && !mobileCaption.overlaps,
+        detail: JSON.stringify(mobileCaption),
+      });
+
       const mobileShot = path.join(OUTPUT_DIR, "editorial-actual-mobile-390.png");
       await page.locator(".renxt-hero-theme").screenshot({ path: mobileShot });
       result.screenshots.push(path.basename(mobileShot));
