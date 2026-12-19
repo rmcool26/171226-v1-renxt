@@ -352,6 +352,81 @@ async function main() {
     await page.screenshot({ path: desktopViewportShot });
     result.screenshots.push(path.basename(desktopViewportShot));
 
+    // Full homepage review captures: inspect the complete public page, not only the hero.
+    const homepageScreens = [
+      { width: 1440, height: 900, name: "homepage-full-desktop-1440.png", fullPage: true },
+      { width: 390, height: 844, name: "homepage-full-mobile-390.png", fullPage: true },
+    ];
+    for (const capture of homepageScreens) {
+      await page.setViewportSize({ width: capture.width, height: capture.height });
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      await page.screenshot({
+        path: path.join(OUTPUT_DIR, capture.name),
+        fullPage: capture.fullPage,
+      });
+      result.screenshots.push(capture.name);
+    }
+
+    const pageWidths = [320, 390, 650, 768, 850, 900, 1024, 1050, 1180, 1280, 1440, 1648, 1920];
+    result.homepageLayoutChecks = [];
+    for (const width of pageWidths) {
+      await page.setViewportSize({ width, height: width <= 650 ? 844 : width <= 1024 ? 768 : 900 });
+      await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+      const layout = await page.evaluate(() => {
+        const selectors = [
+          ".site-header",
+          ".renxt-hero",
+          ".home-review",
+          ".home-marketplace",
+          ".home-access",
+          ".home-record",
+          ".home-trust",
+          ".home-owner",
+          ".site-footer",
+        ];
+        const sections = selectors.map((selector) => {
+          const node = document.querySelector(selector);
+          if (!node) return { selector, present: false };
+          const rect = node.getBoundingClientRect();
+          const styles = getComputedStyle(node);
+          return {
+            selector,
+            present: true,
+            top: Math.round(rect.top + window.scrollY),
+            height: Math.round(rect.height),
+            width: Math.round(rect.width),
+            scrollWidth: node.scrollWidth,
+            clientWidth: node.clientWidth,
+            background: styles.backgroundColor,
+            heading: node.querySelector("h1,h2")?.textContent?.replace(/\s+/g, " ").trim().slice(0, 100) || "",
+          };
+        });
+        return {
+          viewport: window.innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          pageHeight: document.documentElement.scrollHeight,
+          sections,
+          brokenImages: [...document.images].filter((img) => img.complete && img.naturalWidth === 0).map((img) => img.currentSrc || img.src),
+        };
+      });
+      result.homepageLayoutChecks.push(layout);
+      if (layout.documentWidth > width + 1) fail("Homepage horizontal overflow " + width, JSON.stringify(layout));
+      for (const section of layout.sections) {
+        if (!section.present) fail("Homepage section missing " + section.selector, "Expected a complete homepage section.");
+        if (section.present && section.scrollWidth > section.clientWidth + 1) {
+          fail("Homepage section internal overflow " + width + " / " + section.selector, JSON.stringify(section));
+        }
+      }
+      if (layout.brokenImages.length) fail("Homepage broken image assets " + width, JSON.stringify(layout.brokenImages));
+    }
+
+    await page.setViewportSize({ width: 1648, height: 928 });
+    await page.goto(BASE_URL + "/", { waitUntil: "networkidle" });
+    await page.waitForTimeout(450);
+    const desktopViewportShot = path.join(OUTPUT_DIR, "homepage-hero-1648x928.png");
+    await page.screenshot({ path: desktopViewportShot });
+    result.screenshots.push(path.basename(desktopViewportShot));
+
     result.summary = {
       combinationsChecked: result.combinationsChecked,
       combinationsExpected: states.length * themes.length * canvases.length,
@@ -360,10 +435,12 @@ async function main() {
       browserErrors: result.browserErrors.length,
       assetFailures: result.assetFailures.length,
       interactionChecks: result.interactionChecks.length,
+      homepageLayoutWidthsChecked: result.homepageLayoutChecks.length,
       screenshots: result.screenshots.length,
       allChecksPassed: result.failures.length === 0 && result.browserErrors.length === 0 && result.assetFailures.length === 0 &&
         result.combinationsChecked === states.length * themes.length * canvases.length &&
-        result.viewportChecks.length === widthsToCheck.length,
+        result.viewportChecks.length === widthsToCheck.length &&
+        result.homepageLayoutChecks.length === pageWidths.length,
     };
     fs.writeFileSync(path.join(OUTPUT_DIR, "hero-preview-report.json"), JSON.stringify(result, null, 2));
     console.log("\nEDITORIAL MARKETPLACE HERO QA\n" + JSON.stringify(result.summary, null, 2));
