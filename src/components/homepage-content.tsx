@@ -1,33 +1,7 @@
 import Link from "next/link";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { TransactionLookupForm } from "@/components/preview-forms";
-
-const categories = [
-  {
-    number: "01",
-    name: "Residential",
-    detail: "Homes, apartments and residential buildings.",
-    href: "/properties?type=Residential",
-    imageClass: "home-category__image--residential",
-    imageLabel: "Contemporary residential building framed by trees",
-  },
-  {
-    number: "02",
-    name: "Commercial",
-    detail: "Offices, retail and mixed-use spaces.",
-    href: "/properties?type=Commercial",
-    imageClass: "home-category__image--commercial",
-    imageLabel: "Contemporary glass commercial building",
-  },
-  {
-    number: "03",
-    name: "Hospitality",
-    detail: "Hotels, resorts and serviced assets.",
-    href: "/properties?type=Hospitality",
-    imageClass: "home-category__image--hospitality",
-    imageLabel: "Landscaped hospitality resort",
-  },
-] as const;
+import { PropertyDiscovery } from "@/components/property-discovery";
 
 const reviewAreas = [
   { number: "01", title: "The property", copy: "Identity, location, current use and the condition of the asset.", icon: "property" },
@@ -61,16 +35,6 @@ const questions = [
     answer: "Yes. An owner or an authorised agent can start a property submission for Renxt review. Submission does not guarantee approval or publication.",
   },
 ] as const;
-
-function CategoryIcon({ type }: { type: "Residential" | "Commercial" | "Hospitality" }) {
-  if (type === "Residential") {
-    return <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m3 12 11-9 11 9v13H3zM10 25V15h8v10" /></svg>;
-  }
-  if (type === "Commercial") {
-    return <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V8l8-5 8 5v17M19 25V5h6v20M1 25h26M7 12h.1M14 12h.1M7 17h.1M14 17h.1M22 9h.1M22 14h.1M22 19h.1" /></svg>;
-  }
-  return <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V5h22v20M1 25h26M7 9h4M17 9h4M7 14h4M17 14h4M11 25v-6h6v6" /></svg>;
-}
 
 function ReviewIcon({ type }: { type: (typeof reviewAreas)[number]["icon"] }) {
   if (type === "property") {
@@ -108,51 +72,7 @@ function ArchitectureStack() {
 export function HomepageContent() {
   return (
     <>
-      <section className="home-discovery page-section" id="property-types" aria-labelledby="home-discovery-title">
-        <Container>
-          <div className="home-section-heading home-discovery__heading">
-            <div>
-              <SectionMarker number="01" />
-              <Eyebrow>Explore the marketplace</Eyebrow>
-              <h2 id="home-discovery-title">Explore by property type.</h2>
-            </div>
-            <p>
-              Start with the kind of property you want to understand. Browse
-              approved listings when marketplace inventory is available.
-            </p>
-          </div>
-          <div className="home-category-grid">
-            {categories.map((category) => (
-              <Link
-                className="home-category"
-                href={category.href}
-                key={category.name}
-                aria-label={"Explore " + category.name.toLowerCase() + " properties"}
-              >
-                <div
-                  className={"home-category__image " + category.imageClass}
-                  role="img"
-                  aria-label={category.imageLabel}
-                >
-                  <span className="home-category__number">{category.number}</span>
-                </div>
-                <div className="home-category__body">
-                  <span className="home-category__icon"><CategoryIcon type={category.name} /></span>
-                  <span className="home-category__copy">
-                    <strong>{category.name}</strong>
-                    <small>{category.detail}</small>
-                  </span>
-                  <span className="home-category__arrow" aria-hidden="true">→</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="home-discovery__foot">
-            <span>Looking for a particular place or property?</span>
-            <Link href="/properties">Search all properties <span aria-hidden="true">↗</span></Link>
-          </div>
-        </Container>
-      </section>
+      <PropertyDiscovery />
 
       <section className="home-understanding page-section" id="understand" aria-labelledby="home-understanding-title">
         <Container>

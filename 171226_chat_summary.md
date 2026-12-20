@@ -2,7 +2,7 @@
 
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
-**Prepared / latest update:** 19 December 2026  
+**Prepared / latest update:** 20 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 19 December 2026):** The user approved the full Editorial Marketplace homepage concept and it is implemented on stage. Latest code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
+**Current project status (updated 20 December 2026):** The user approved the full Editorial Marketplace homepage concept. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -2085,3 +2085,54 @@ Code commit: c39c4f5f48abeaf5a3783434dce22d63b4175d74.
 - Vercel status check for code commit: success. Production not promoted. Screenshots are from the local production build in GitHub Actions; no authenticated manual interaction session on the SSO-protected external preview is claimed.
 
 **Next authorised action:** User review of the complete stage homepage. Do not promote production or connect live services. Full-site axe/screen-reader/200% zoom, cross-browser, SEO/performance and legal launch review remain open.
+
+
+---
+
+# 36. 20 December 2026 — Property Discovery section implementation
+
+The user approved the refined hybrid direction for the homepage's Property Discovery section and requested implementation plus a summary update. The approved combination uses the earlier editorial collage direction for the typography and architectural image treatment, paired with the interactive category finder.
+
+## 36.1 Implemented experience
+
+- Replaced the previous equal-width three-card grid with a two-part editorial layout: a left-hand section introduction and a large architectural image with three overlaid category controls.
+- Added three keyboard-accessible category tabs: Residential, Commercial and Hospitality. Arrow keys, Home and End move between tabs; the active tab uses the single tab panel below the image.
+- Selecting a category updates the illustrative image, selected category description, image index and the single primary category CTA.
+- The CTA routes to the existing category-filtered marketplace URLs: `/properties?type=Residential`, `/properties?type=Commercial` and `/properties?type=Hospitality`.
+- At 650px and below, category tabs move into the document flow below the image instead of covering it. The selected category panel stacks its action beneath the text.
+- Kept the existing Renxt token palette, serif editorial heading treatment, compact controls and restrained motion. Reduced-motion users do not receive the image transition animation.
+
+## 36.2 Copy and product boundaries
+
+- Section eyebrow: “Explore opportunities”.
+- Heading: “Find the right property type.”
+- Intro copy directs visitors to select a category and review the information available for each listing.
+- Category labels describe only property types: homes and apartments; offices and mixed-use spaces; hotels and resorts.
+- Added explicit visible imagery note: “Illustrative imagery · Not a Renxt listing”.
+- Added category-level note that property information and supporting documents vary by listing.
+- Removed any implication that the imagery represents active inventory or that all listings are reviewed/verified. No live listing counts, prices, yields, valuations, property addresses or availability were introduced.
+- Inventory, search data and backend category results remain disconnected. The existing routes are navigation targets only.
+
+## 36.3 Source changes
+
+- `src/components/property-discovery.tsx` — new client component for category selection, keyboard interaction, selected-state content and category-specific links.
+- `src/components/homepage-content.tsx` — imports the new component and replaces only the previous Property Discovery section. The subsequent investment-information, process, transaction, investor/owner, FAQ and closing sections are unchanged.
+- `src/app/globals.css` — removes the old category-grid styling and adds the editorial image composition, tab states, category detail panel and responsive/reduced-motion rules.
+- `171226_chat_summary.md` — this handoff entry and the updated top-level latest-update date.
+
+## 36.4 Design decisions and trade-offs
+
+- The image remains the visual anchor; the tabs float over it on desktop to combine editorial storytelling and clear category choice without repeating a set of cards.
+- Selection is explicit rather than hover-only, so touch and keyboard users can use the same interaction.
+- The selected summary and CTA remain outside the image so the current category and its route are readable and actionable.
+- On mobile, tabs become a horizontal row beneath the image. This preserves image legibility, though it introduces a slightly taller section.
+- Category changes are local UI state only; they do not imply that listings have loaded or been filtered from a live inventory service.
+
+## 36.5 Verification status
+
+- The GitHub source files were read from the latest `stage` branch before editing; the branch head was checked before the commit and updated with an expected-head guard.
+- Automated install, lint, TypeScript and production-build checks are delegated to the repository's push-triggered GitHub Actions workflow. Their result must be checked after the commit; do not describe these checks as passed unless the workflow reports success.
+- A local build and browser interaction pass could not be run in this editing environment because the public GitHub host was not resolvable from the shell. The pushed CI and deployed preview are the authoritative next verification points.
+- Production was not promoted. No backend or external service was connected.
+
+**Current section status:** Implemented on `stage`; verify the resulting CI run and preview before beginning the next homepage section.
