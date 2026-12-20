@@ -101,7 +101,12 @@ async function main() {
             if (state === "error" && await hero.locator('[role="alert"]').count() === 0) fail(name, "error state has no alert region");
             if (await hero.locator('form[role="search"][action="/properties"]').count() !== 1) fail(name, "marketplace search route missing");
             if (await hero.locator('.renxt-category-link[href*="type="]').count() !== 3) fail(name, "expected three supported property-type paths");
-            if (await page.locator(".home-category").count() !== 3) fail(name, "complete homepage property category section is missing");
+            const discoveryTabs = page.locator('.home-discovery__option[role="tab"]');
+            if (await discoveryTabs.count() !== 3) fail(name, "expected three selectable Property Discovery tabs");
+            if (await page.locator('.home-discovery__selector[role="tablist"]').count() !== 1) fail(name, "Property Discovery tab list is missing");
+            if (await page.locator(".home-discovery__image").count() !== 1) fail(name, "one active illustrative category image is missing");
+            if (await discoveryTabs.first().getAttribute("aria-selected") !== "true") fail(name, "Residential should be the initial selected category");
+            if (await page.locator(".home-discovery__action").getAttribute("href") !== "/properties?type=Residential") fail(name, "initial category CTA should lead to the Residential route");
             if (await page.locator(".home-review-item").count() !== 4) fail(name, "four investment information areas are missing");
             if (await page.locator(".home-process-step").count() !== 4) fail(name, "four-stage Renxt process is missing");
             if (await page.locator(".home-route-card").count() !== 2) fail(name, "investor and owner/agent pathways are missing");
@@ -185,6 +190,36 @@ async function main() {
         name: "Homepage Transaction ID lookup remains a local non-verifying preview",
         passed: Boolean(txMessage?.includes("not connected") && txMessage.includes("No record was requested or verified")),
       });
+
+      const discoveryTabs = page.locator('.home-discovery__option[role="tab"]');
+      await discoveryTabs.nth(1).click();
+      const commercialSelected = await discoveryTabs.nth(1).getAttribute("aria-selected");
+      const commercialPanel = await page.locator(".home-discovery__detail-copy h3").textContent();
+      const commercialHref = await page.locator(".home-discovery__action").getAttribute("href");
+      const commercialImage = await page.locator(".home-discovery__image").getAttribute("class");
+      if (commercialSelected !== "true" || commercialPanel !== "Commercial" ||
+          commercialHref !== "/properties?type=Commercial" || !commercialImage?.includes("commercial")) {
+        fail("Property Discovery commercial selection", "tab, image, panel and CTA did not update together");
+      }
+      await discoveryTabs.nth(1).press("ArrowRight");
+      const hospitalitySelected = await discoveryTabs.nth(2).getAttribute("aria-selected");
+      const hospitalityPanel = await page.locator(".home-discovery__detail-copy h3").textContent();
+      const hospitalityFocus = await page.evaluate(() => document.activeElement?.id);
+      if (hospitalitySelected !== "true" || hospitalityPanel !== "Hospitality" ||
+          hospitalityFocus !== "home-discovery-tab-hospitality") {
+        fail("Property Discovery arrow-key selection", "ArrowRight did not select and focus the next tab");
+      }
+      await discoveryTabs.nth(2).press("Home");
+      const residentialSelected = await discoveryTabs.nth(0).getAttribute("aria-selected");
+      const residentialHref = await page.locator(".home-discovery__action").getAttribute("href");
+      if (residentialSelected !== "true" || residentialHref !== "/properties?type=Residential") {
+        fail("Property Discovery Home-key selection", "Home did not return selection and CTA to Residential");
+      }
+      result.interactionChecks.push({
+        name: "Property Discovery updates image, panel and route; tabs support arrow keys and Home",
+        passed: !result.failures.some((entry) => entry.name.startsWith("Property Discovery")),
+      });
+
       await buttons.nth(0).focus();
       await buttons.nth(1).press("Enter");
       if (await page.locator("#renxt-anatomy-art").getAttribute("data-active-layer") !== "interest") {
@@ -266,6 +301,9 @@ async function main() {
           const layout = document.querySelector(".renxt-anatomy-layout");
           const scene = document.querySelector(".renxt-asset-canvas");
           const cards = [...document.querySelectorAll(".renxt-anatomy-layer")];
+          const discoveryImage = document.querySelector(".home-discovery__image");
+          const discoverySelector = document.querySelector(".home-discovery__selector");
+          const discoveryTabs = [...document.querySelectorAll(".home-discovery__option")];
           return {
             viewport: window.innerWidth,
             viewportHeight: window.innerHeight,
@@ -277,6 +315,11 @@ async function main() {
             cards: cards.length,
             smallestCard: cards.length ? Math.round(Math.min(...cards.map((card) => card.getBoundingClientRect().height))) : 0,
             sceneWidth: Math.round(scene?.getBoundingClientRect().width || 0),
+            discoveryTabCount: discoveryTabs.length,
+            discoverySelectorPosition: discoverySelector ? getComputedStyle(discoverySelector).position : "missing",
+            discoveryImageBottom: Math.round(discoveryImage?.getBoundingClientRect().bottom || 0),
+            discoveryTabsTop: discoveryTabs.length ? Math.round(Math.min(...discoveryTabs.map((tab) => tab.getBoundingClientRect().top))) : 0,
+            smallestDiscoveryTab: discoveryTabs.length ? Math.round(Math.min(...discoveryTabs.map((tab) => tab.getBoundingClientRect().height))) : 0,
           };
         });
         viewportResults.push(metrics);
@@ -285,6 +328,11 @@ async function main() {
         if (metrics.document > metrics.viewport + 1) fail("Responsive width " + width, JSON.stringify(metrics));
         if (metrics.columns !== expectedColumns) fail("Hero layout breakpoint " + width, JSON.stringify(metrics));
         if (metrics.cards !== 3) fail("Evidence cards at " + width, JSON.stringify(metrics));
+        if (metrics.discoveryTabCount !== 3) fail("Property Discovery tabs at " + width, JSON.stringify(metrics));
+        if (width <= 650 && metrics.discoverySelectorPosition !== "static") fail("Property Discovery mobile tabs at " + width, JSON.stringify(metrics));
+        if (width > 650 && metrics.discoverySelectorPosition !== "absolute") fail("Property Discovery desktop tabs at " + width, JSON.stringify(metrics));
+        if (width <= 650 && metrics.discoveryTabsTop < metrics.discoveryImageBottom) fail("Property Discovery mobile tabs overlap image at " + width, JSON.stringify(metrics));
+        if (width <= 640 && metrics.smallestDiscoveryTab < 44) fail("Property Discovery tap target at " + width, JSON.stringify(metrics));
         if (width > 1100 && metrics.heroBottom > metrics.viewportHeight + 1) {
           fail("Desktop hero exceeds the first viewport at " + width + "px", JSON.stringify(metrics));
         }
@@ -294,8 +342,12 @@ async function main() {
         name: "Responsive layout, no horizontal overflow, desktop first-screen fit and mobile tap targets",
         passed: viewportResults.every((metrics) => metrics.document <= metrics.viewport + 1 &&
           metrics.columns === (metrics.viewport > 1100 ? 2 : 1) && metrics.cards === 3 &&
-          (metrics.viewport <= 1100 || metrics.heroBottom <= metrics.viewportHeight + 1) &&
-          (metrics.viewport > 640 || metrics.smallestCard >= 44)),
+          metrics.discoveryTabCount === 3 &&
+          metrics.discoverySelectorPosition === (metrics.viewport <= 650 ? "static" : "absolute") &&
+          (metrics.viewport > 650 || metrics.discoveryTabsTop >= metrics.discoveryImageBottom) &&
+          (metrics.viewport > 640 || metrics.smallestCard >= 44) &&
+          (metrics.viewport > 640 || metrics.smallestDiscoveryTab >= 44) &&
+          (metrics.viewport <= 1100 || metrics.heroBottom <= metrics.viewportHeight + 1)),
         detail: JSON.stringify(viewportResults),
       });
       await page.setViewportSize({ width: 390, height: 844 });
