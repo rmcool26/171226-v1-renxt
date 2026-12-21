@@ -764,3 +764,56 @@ Do not redesign the next homepage section until the user selects a hero directio
 - Remove the picker, unused variants and the `__variant` parameter handling.
 - Run the applicable component stress tests and responsive/accessibility checks.
 - Show a result for review before starting the next section.
+
+
+---
+
+# 8. 21 December 2026 — Trust-led investor design system baseline and full-page concept review
+
+**Status:** Design-system baseline locked for concept/prototype phase; three complete homepage HTML concepts created for user review. Production implementation is not approved.
+
+## 8.1 Product-model update
+
+The user's latest clarification states that Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This supersedes earlier draft language describing the token as only a contractual interest.
+
+The reference model's published terms describe investors directly owning a proportional share of the property, registered with DLD, with ownership represented in tokenized form. The terms identify PRYPCO FZE as the licensed broker-dealer and describe DLD token issuance, Ctrl Alt minting/custody infrastructure and Zand client money arrangements. The third-party provider disclosure additionally names Kraken Prime, Onfido, Focal, Affiniax Partners, TAP Payment Services, PRYPCO Real Estate LLC and Ctrl Alt. These are PRYPCO Mint disclosures; Renxt-specific legal and commercial agreements must determine the exact relationship and final public wording.
+
+Reference pages reviewed 21 December 2026:
+- https://prypco.com/mint
+- https://prypco.com/mint/terms-and-conditions
+- https://prypco.com/mint/third-party-providers
+- https://prypco.com/mint/broker-dealer-disclosure
+- https://prypco.com/mint/virtual-asset-standards
+- https://prypco.com/mint/complaint-handling-policy
+
+## 8.2 Locked foundations
+
+The following are locked for the concept phase and should be reused across all Renxt public and workspace experiences:
+
+| Foundation | Locked value / rule |
+|---|---|
+| Brand identity | Existing Stage 04 Renxt logo and open-boundary R mark |
+| Core palette | Pine #244B40; Ink #172723; Paper #F5F3EC; Chalk #FCFBF7; Sage #D9E3DA; Muted Green #596C63; Clay #82442F; Border #D7DED6 |
+| Typeface | Inter / Inter Display only; no new display font |
+| Type behavior | Sentence case; disciplined weights; tabular numerals for money, dates and comparable values |
+| Grid | 12 columns desktop; max content width 1240px; responsive 26px tablet / 18px mobile gutters |
+| Spacing | 4px base unit; 8px common rhythm |
+| Shape | 3px controls; 4px cards; up to 8px large panels; thin dividers; minimal shadow |
+| Information design | Property facts, source/date, ownership records, fees, risk, document indexes and clear status labels |
+| Accessibility | Visible focus, semantic landmarks, labelled controls, reduced-motion support and keyboard access |
+
+Prototype stylesheet: `public/design-prototypes/renxt-system.css`.
+
+## 8.3 Three full-page concepts
+
+1. **Investor Ledger** — institutional/data-led: structured marketplace records, investor checklist, ownership-record flow, process table and governance disclosures. Strength: professional, accountable, information-rich. Trade-off: can feel formal and less emotionally engaging if not balanced with property context.
+2. **Property Dossier** — editorial/property-first: property-led storytelling, evidence index, ownership explanation, document chronology and governance. Strength: makes the underlying asset and its evidence tangible. Trade-off: discovery/search mechanics are less prominent.
+3. **Market Desk** — marketplace/research-first: search and filter workspace, structured opportunity rows, comparison fields and a trust centre. Strength: gives investors a practical tool rather than a brochure. Trade-off: requires real, consistently structured listing data to avoid an empty or sparse experience.
+
+All concepts use the same tokens and evidence boundaries. Property images are illustrative and labelled; no prices, yields, performance, testimonials, live inventory or working transaction verification are invented. The search action in the Market Desk is only a prototype demonstration and does not query a live marketplace.
+
+Preview hub: `/design-prototypes/`.
+
+## 8.4 Design decision and implementation gate
+
+The previous homepage direction is rejected and is not a production baseline. The current three concepts are alternatives for user review. No production application components, existing routes, APIs, integrations or backend behavior were changed in this stage. Next step is user selection and refinement of one complete page direction, then a dedicated property-detail design before any Next.js implementation.
