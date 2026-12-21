@@ -1752,3 +1752,19 @@ Do not ask the client to re-answer items already established in conversation: th
 **Stage 06 result:** The repository now has the content strategy, page outlines, draft copy, interface microcopy, SEO metadata, reusable content inventory, asset dependencies and a precise list of claims requiring client verification.
 
 **Next prompt:** docs/prompts/07_UX_WIREFRAMES.md. Do not begin Stage 07 until the client instructs the next stage.
+
+
+---
+
+## 21 December 2026 — Product-model correction
+
+The user's latest clarification confirms Renxt uses the same underlying ownership structure, rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This supersedes the earlier contractual-interest-only working language. Content should explain direct proportional fractional property ownership recorded through DLD, with tokenisation as the digital record/infrastructure layer, and must clearly distinguish the roles of the broker-dealer, title registry, tokenisation/custody infrastructure, bank/client-money arrangements, KYC/AML provider, payment provider and property manager.
+
+PRYPCO Mint's published terms and disclosures are the reference set (accessed 21 December 2026):
+- https://prypco.com/mint/terms-and-conditions
+- https://prypco.com/mint/third-party-providers
+- https://prypco.com/mint/broker-dealer-disclosure
+- https://prypco.com/mint/virtual-asset-standards
+- https://prypco.com/mint/complaint-handling-policy
+
+Do not copy PRYPCO wording. Before public release, map each legal entity, licence, provider and operational claim to the actual Renxt agreements and obtain counsel-approved wording. Never imply regulatory endorsement or guaranteed returns/liquidity.
