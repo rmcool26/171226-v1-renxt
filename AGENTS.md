@@ -470,3 +470,20 @@ Do not treat the homepage as a standalone marketing page. It is the entry to a c
 - When generated visual concepts introduce inaccurate text, provider names, financial values, legal claims or fake UI states, explicitly reject those elements and do not present the image as approved design.
 - Preserve the current brand palette and typeface unless the user approves a design-system revision. If design-system instructions conflict, identify the conflict and follow the latest explicit decision until resolved.
 - A refined design direction remains a proposal until final approval. Do not implement it in Next.js before that approval.
+
+
+## 30. Reference-led homepage design implementation — 21 December 2026
+
+When the user supplies or selects a specific homepage screenshot as the preferred visual direction and explicitly asks for implementation:
+
+- Treat the screenshot as the primary design specification, not a loose moodboard. Translate its composition, visual hierarchy, image-to-content balance, section order, density, contrast, editorial rhythm, navigation placement and CTA treatment into the actual page.
+- First write down the screenshot's visible design grammar: asymmetric columns, section adjacency, image scale/cropping, dark/light surface sequence, card density, typography scale, spacing rhythm and mobile reading order. Then map those properties to the existing Renxt tokens and components.
+- Do not substitute a familiar abstract editorial layout, wireframe, diagram-first research desk or generic card grid when the selected reference is a photographic, image-led marketplace composition.
+- Preserve the recognisable visual character of the reference while creating original Renxt content and assets. Do not copy another brand's identity, exact text, logos or proprietary imagery.
+- If the screenshot is a composite or one desktop capture, treat its dimensions as approximate and derive responsive behavior from content. State any assumptions and compare the rendered page at desktop, tablet and mobile widths.
+- The reference may contain illustrative or invented proof. Never copy metrics, yields, customer counts, property names, listing details, licence badges, partner logos, legal statements, app-store badges or ownership claims unless they are verified and approved for Renxt.
+- In particular, do not describe a contractual token as direct title, registered fractional ownership or a DLD-recorded property share unless the exact instrument and official registration evidence support that wording. Do not claim a regulatory authorisation or named provider relationship from a visual reference alone.
+- Where a reference uses a proof element that Renxt cannot substantiate, preserve the design role but replace it with a truthful equivalent (for example, a document index instead of invented partner logos, or an investor-workspace preview clearly labelled as a preview instead of fabricated portfolio figures).
+- Use actual property inventory only when connected and approved for publication. Otherwise label property imagery as illustrative and do not fabricate a featured listing.
+- Before finishing, render and inspect the implementation against the supplied screenshot. A source-code change or successful build alone is not visual verification.
+- When the user says the current result does not match the selected screenshot, stop repeating the previous composition. Re-read the screenshot and the selected direction before editing. If the reference's factual claims conflict with Renxt's approved legal model, preserve the visual structure and correct the claims rather than silently copying them.
