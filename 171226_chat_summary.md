@@ -2403,3 +2403,67 @@ The user approved ("approve all") new rules for `AGENTS.md`: section 30 (design 
 
 **Next step (new chat):** read `AGENTS.md` and this entry, then plan the whole homepage section by section (section 30D) for the user's approval. The hero's QA update and rendered check are still open.
 
+
+
+---
+
+# 45. 21 December 2026 — UAE ownership-model clarification, design system lock and three homepage prototypes
+
+## 45.1 Latest user decisions
+
+- Launch market: UAE.
+- User explicitly confirmed Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint.
+- This latest clarification supersedes the previous contractual-interest-only model description. Use the PRYPCO Mint published direct fractional property ownership / DLD registration / tokenized record model as the product design baseline.
+- The user asked to establish the design system before implementation and to compare complete full-page HTML concepts before selecting a direction.
+- The earlier `feat/investor-discovery-homepage` remains rejected and must not be merged.
+
+## 45.2 External reference research
+
+Reviewed PRYPCO Mint's current public website and published documents on 21 Dec 2026:
+- https://prypco.com/mint
+- https://prypco.com/mint/terms-and-conditions
+- https://prypco.com/mint/third-party-providers
+- https://prypco.com/mint/broker-dealer-disclosure
+- https://prypco.com/mint/virtual-asset-standards
+- https://prypco.com/mint/complaint-handling-policy
+
+The published terms describe direct proportional ownership registered with DLD and tokenized ownership records; the reference materials name PRYPCO FZE as broker-dealer and identify provider roles/entities including DLD, Ctrl Alt, Zand Bank, Kraken Prime, Onfido, Focal, Affiniax Partners, TAP Payment Services and PRYPCO Real Estate LLC. These are PRYPCO's published disclosures. The exact Renxt relationship, licence scope and permitted public naming still need mapping to executed Renxt agreements and legal sign-off. Do not imply regulatory endorsement.
+
+## 45.3 Design system locked for concept phase
+
+- Existing Stage 04 Renxt brand/logo retained.
+- Inter / Inter Display only.
+- Palette: Pine `#244B40`, Ink `#172723`, Paper `#F5F3EC`, Chalk `#FCFBF7`, Sage `#D9E3DA`, Muted Green `#596C63`, Clay `#82442F`, Border `#D7DED6`.
+- 12-column desktop grid; 1240px max content width; 4px spacing base; 3–8px radii; thin dividers; minimal shadows.
+- Financial-product information patterns: tabular numerals, clear data labels, source/date metadata, structured document indexes, status labels, risks and disclosures.
+- Shared prototype stylesheet: `public/design-prototypes/renxt-system.css`.
+
+## 45.4 Three complete HTML concepts created
+
+1. Investor Ledger — institutional/data-led; emphasizes records, governance and investor checklist.
+2. Property Dossier — editorial/property-first; emphasizes the asset, title record, document evidence and accountability.
+3. Market Desk — research/marketplace-first; emphasizes discovery, filters and structured property information.
+
+Prototype hub: `/design-prototypes/`. Individual files:
+- `public/design-prototypes/01-investor-ledger.html`
+- `public/design-prototypes/02-property-dossier.html`
+- `public/design-prototypes/03-market-desk.html`
+
+The prototypes are separate from the Next.js application. Imagery is illustrative and labelled; no live inventory, returns, pricing, testimonials or operational status is invented. Search interactions are demonstrations only.
+
+## 45.5 Documentation updated
+
+- `AGENTS.md` — section 31 adds the updated ownership model, locked design-system baseline, full-page prototype review and approval gate.
+- `docs/08-ui-design-system.md` — records design system baseline and all three directions.
+- `docs/design-direction-review.md` — compares the concepts and records a recommendation (Investor Ledger with selective Property Dossier storytelling; Market Desk may inform /properties).
+- `docs/decisions-and-assumptions.md` — records UAE and product-model decisions.
+- `docs/legal-and-claims-register.md` — records the latest reference evidence and publication controls.
+- `docs/00-project-context.md`, `docs/05-sitemap-and-ux-architecture.md`, `docs/06-content-strategy-and-copy.md`, and `docs/sitemap.md` — updated to supersede the previous contractual-only wording.
+
+## 45.6 Branch and status
+
+- New isolated branch: `design/renxt-investor-platform-system`, created from `stage`.
+- All new prototypes and design documentation are committed to that branch.
+- No production Next.js components/routes, APIs, integrations or backend behavior have been changed.
+- No merge to `stage` or production deployment has occurred.
+- Next step: deploy/verify the prototype preview and perform desktop/mobile rendered QA, then present the three concepts for user selection. No homepage implementation until the user approves a complete direction.
