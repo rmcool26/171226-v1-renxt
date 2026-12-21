@@ -10,8 +10,9 @@ const navLinks = [...publicLinks, { href: "/portfolio", label: "Portfolio" }];
 const homeNavLinks = [
   { href: "/properties", label: "Properties" },
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/list-your-property", label: "For Owners" },
   { href: "/portfolio", label: "For Investors" },
+  { href: "/trust", label: "Trust & Review" },
+  { href: "/list-your-property", label: "For Owners" },
   { href: "/trust", label: "Trust & Review" },
 ];
 
@@ -50,7 +51,7 @@ export function SiteHeader() {
           {isHome ? (
             <>
               <Link href="/login" className="home-header-login">Log in</Link>
-              <Link href="/register" className="button button--small home-header-start">Get started <span aria-hidden="true">↗</span></Link>
+              <Link href="/properties" className="button button--small home-header-start">Explore properties <span aria-hidden="true">↗</span></Link>
             </>
           ) : (
             <>
@@ -72,7 +73,7 @@ export function SiteHeader() {
             {isHome ? (
               <>
                 <Link href="/login" onClick={() => setMenuOpen(false)}>Log in<span aria-hidden="true">↗</span></Link>
-                <Link href="/register" onClick={() => setMenuOpen(false)}>Get started<span aria-hidden="true">↗</span></Link>
+                <Link href="/properties" onClick={() => setMenuOpen(false)}>Explore properties<span aria-hidden="true">↗</span></Link>
               </>
             ) : (
               <>
