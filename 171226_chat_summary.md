@@ -2462,3 +2462,39 @@ Header navigation is investor-first: Properties, How It Works, For Investors, Tr
 - Full-page Investor Discovery Desk direction: clarified by user and implementation explicitly authorised.
 - Current implementation: source committed on feature branch; verification pending.
 - Next authorised step: inspect the feature-branch CI results, obtain the actual branch preview URL, and run desktop/mobile rendered QA. Fix any build, layout, interaction or accessibility regressions before presenting the preview. Do not merge to `stage` or production without user approval.
+
+
+---
+
+# 43. 21 December 2026 — Homepage redesign build corrections and preview readiness
+
+## 43.1 Corrections made after the first feature-branch build attempts
+
+- Corrected JSX apostrophe escaping in the homepage and property-category copy after ESLint reported `react/no-unescaped-entities`.
+- Added the missing section heading ID pass-through in `SectionIntro` after Vercel's TypeScript check reported an undefined `id` identifier.
+- Added responsive grid placement overrides so both connectors in the contractual relationship diagram stack vertically on narrow screens.
+- Added explicit `aria-labelledby` targets for the investor advantage, contractual explainer and investor journey section headings; the contractual diagram is exposed as a labelled group.
+- Corrected the homepage title template to avoid a duplicate Renxt suffix, and aligned root Open Graph/Twitter defaults with the UAE marketplace positioning.
+
+## 43.2 Final relevant source changes
+
+- `src/components/homepage-content.tsx` — section heading IDs, accessible contractual diagram group, escaped investor possessive and `SectionIntro` id prop destructuring.
+- `src/components/property-discovery.tsx` — escaped Renxt possessive.
+- `src/app/globals.css` — mobile connector stacking.
+- `src/app/(public)/page.tsx` and `src/app/layout.tsx` — page/default/social metadata.
+
+## 43.3 Verification evidence
+
+- GitHub Actions frontend checks on commit `b577d3ab5b011b73dc26545562205fe3e1a3b145`: ESLint completed successfully; the production build step was not reached in that run due to the then-current TypeScript error. Earlier runs failed on the now-corrected JSX apostrophe issue or were cancelled by newer commits.
+- Vercel deployment for final code commit `db1e7f246daf9a9806bde0698a8fb0a551022350` is **READY**: `https://171226-v1-renxt-b44r09ner-rmcool26s-projects.vercel.app`. Its successful Next.js production build includes compilation and TypeScript validation.
+- The deployed homepage HTML was fetched successfully (HTTP 200) and checked for the new investor hero, category discovery section, contractual explainer and corrected title `Explore UAE Property Opportunities | Renxt`.
+- GitHub Actions frontend check for commit `db1e7f246daf9a9806bde0698a8fb0a551022350` is queued/pending at the time of this update: `https://github.com/rmcool26/171226-v1-renxt/actions/runs/50815688875`.
+- No full rendered browser screenshot, mobile viewport sweep, keyboard/accessibility audit or route interaction suite has yet been run against this new feature preview. Do not claim these have passed.
+
+## 43.4 Current branch state and next step
+
+- Branch: `feat/investor-discovery-homepage`.
+- Latest code commit: `db1e7f246daf9a9806bde0698a8fb0a551022350`.
+- Latest successful Vercel deployment: `dpl_8GJPDPR6AWVahDee5bbA7aoMstrG` (preview only).
+- The redesign remains isolated from `stage`; no PR, merge, production promotion or production deployment has occurred.
+- Next authorised step: complete the feature-branch CI result and conduct rendered desktop/mobile browser QA against the preview. Then present the working preview for the user's design review. Do not merge to `stage` until the user approves the result.
