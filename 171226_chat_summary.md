@@ -4,14 +4,14 @@
 
 **Prepared / latest update:** 21 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
+**Active working branch:** `feat/investor-discovery-homepage` (full homepage redesign; branched from `stage` after user clarified the intended Investor Discovery Desk direction)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 21 December 2026):** The user confirmed UAE as the launch market, selected a contractual token model and identified PRYPCO Mint as a product reference. The investor-first sitemap and homepage sequence are recorded as the approved UX working architecture. The user selected the Investor Discovery Desk hero direction and explicitly asked to proceed with implementation. The hero has now been implemented on `stage` in `src/components/home-hero.tsx` and `src/app/globals.css`; build/lint/typecheck/browser QA are pending. Existing homepage sections below the hero remain unchanged. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
+**Current project status (updated 21 December 2026):** The user clarified that “Investor Discovery Desk” means a complete marketplace-led homepage inspired by the uploaded iVest reference screenshot, not merely a text-led hero with a search panel. The prior stage hero-only implementation is superseded for this redesign. A fresh feature branch `feat/investor-discovery-homepage` was created from `stage`. On this branch the complete homepage has been rebuilt with an illustrated marketplace hero, investor-information advantage grid, category-led property discovery cards, contractual-interest explainer, investor journey, Transaction ID preview, FAQ, investor CTA and discreet owner/agent pathway. Home navigation now prioritises investors and property discovery. The new branch-specific frontend CI trigger is configured; build/lint/typecheck and rendered browser QA are pending. No production deployment or merge has occurred. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -2388,3 +2388,77 @@ No routes, packages, APIs, integrations, authentication, property data or lower 
 - Implementation: committed to `stage`; verification pending.
 - Lower homepage sections: unchanged and not reopened.
 - Next authorised step: inspect CI/build/typecheck/lint and deployed browser QA for this hero, fix any regressions, then report the verified result. Do not promote to production.
+
+
+---
+
+# 42. 21 December 2026 — Full homepage Investor Discovery Desk redesign
+
+## 42.1 User clarification and scope correction
+
+The user reviewed the first implementation and explained that Option 2 was intended as a **complete marketplace-led homepage direction**, with the uploaded iVest screenshot as the visual reference—not a simple text-led hero followed by a search box. The previous hero-only approach did not satisfy the agreed design intent. The user explicitly authorised proceeding without further clarification if the intent was understood; no blocking question remained after reviewing the two supplied screenshots.
+
+A new branch, `feat/investor-discovery-homepage`, was created from `stage` to isolate the complete redesign. This branch retains the existing Next.js architecture, route structure, brand assets, tokens and working non-homepage application, but replaces the homepage composition rather than carrying forward the prior hero layout.
+
+## 42.2 Full-page design implemented
+
+The homepage now follows a richer, investor-first marketplace narrative:
+
+1. **Illustrated investor hero** — editorial proposition, property discovery CTA, category quick links and a bespoke architectural skyline illustration.
+2. **Investor information advantage** — six concise information areas: property, contractual interest, documents, costs/fees, risks/restrictions and transaction records. These are due-diligence topics, not unsupported performance benefits.
+3. **Property category discovery** — three image-like architectural illustration cards for Residential, Commercial and Hospitality, each linking to the existing `/properties?type=` route. Cards are explicitly conceptual, not active inventory.
+4. **Contractual interest explainer** — a visual relationship between the property, contractual agreement and digital token, with an explicit note that the agreement/legal structure determines rights.
+5. **Investor journey** — Explore, Understand, Make an informed decision.
+6. **Transaction ID preview** — retains the existing local-only preview form and its non-verification disclosure.
+7. **FAQ** — explains contractual model boundaries, no implied direct title, disconnected services and transaction lookup limits.
+8. **Investor closing CTA** — primary property-discovery action.
+9. **Secondary owner/agent pathway** — discreetly positioned below the investor CTA.
+
+Header navigation is investor-first: Properties, How It Works, For Investors, Trust & Review, For Owners. The home primary CTA is Explore properties; login remains available.
+
+## 42.3 Factual and design safeguards
+
+- No invented property inventory, prices, yields, returns, funding progress, customer counts, trust statistics, certifications or testimonials.
+- Property-category art and skyline are custom inline vector illustrations, not stock photography or claimed active listings.
+- Contractual wording does not state or imply direct registered ownership. The exact rights, income entitlements, transfer and exit terms remain governed by offering-specific legal documents and require client/legal confirmation.
+- The current public site remains a frontend preview; property inventory/search, investment execution, payments, token allocation, authentication and Transaction ID lookup remain disconnected.
+- The existing approved Renxt palette, logo, Inter typography and semantic tokens are retained.
+- No dependencies or backend services were added.
+
+## 42.4 Files changed on feature branch
+
+- `src/components/home-hero.tsx` — replaced the prior hero-only search composition with a marketplace-led illustrated hero.
+- `src/components/homepage-content.tsx` — replaced the old homepage sequence with the full investor-first page narrative and contractual-interest explanation.
+- `src/components/property-discovery.tsx` — replaced the single selected-category panel with three category discovery cards and conceptual architectural illustrations.
+- `src/app/globals.css` — added the full-page design system, responsive layouts and reduced-motion handling; previous styles are retained for non-homepage routes/components.
+- `src/components/site-header.tsx` — reordered homepage navigation and made Explore properties the primary home CTA; corrected a duplicate Trust & Review link.
+- `src/app/(public)/page.tsx` — updated homepage title and description metadata.
+- `.github/workflows/frontend-checks.yml` — enabled frontend checks for feature branches and pull requests targeting stage as well as main.
+- `171226_chat_summary.md` — this entry and current-state handoff.
+
+## 42.5 Branch and commits
+
+- Branch: `feat/investor-discovery-homepage` (created from `stage`).
+- Hero: `6e801e8682aed6f0fda3cc64b540a84d23838a1a`.
+- Homepage content: `27b110119871ebdbd6ccdce5c9e1dba4fd52246e`.
+- Category discovery: `cf095c239f886c2990e5bcc49912f65e38cd1c52`.
+- Full-page CSS: `cdd411714d3f3492fb5d033a0134e546f4425187`.
+- Header navigation: `9a097bedcbc79a707aead637a4f2cf7d560f09af`, then duplicate-link correction `20fdc5ab4216ab627ada20842648c38ed08e0167`.
+- Contractual flow layout corrections: `29a91a7b983843663fa5676b919fa54b23d5072a` and `ddb3eb81cdddb12de26f93a18dcad3c6a4450788`.
+- Homepage metadata: `a6d8e29c54277839c18e73e08e1539a1e1ca41f5`.
+- Feature-branch CI trigger: `5dbc173fad5ce10afa02a5ee621ff9c54a57f1a7`.
+- Summary commit: pending this write.
+
+## 42.6 Verification status
+
+- Repository instructions, project summary, approved sitemap/content/design documentation, existing components, header/footer, and relevant project-local layout/writing skills were inspected.
+- Source changes are committed on the isolated feature branch.
+- Frontend CI has been configured to run on feature branches. No final build, lint or typecheck result is available yet at the time of this entry.
+- No rendered browser QA, screenshot inspection of the new branch, responsive overflow audit or accessibility audit has been completed yet.
+- No production deployment or merge has occurred. A branch preview URL must be obtained from the deployment provider rather than guessed.
+
+## 42.7 Approval and next step
+
+- Full-page Investor Discovery Desk direction: clarified by user and implementation explicitly authorised.
+- Current implementation: source committed on feature branch; verification pending.
+- Next authorised step: inspect the feature-branch CI results, obtain the actual branch preview URL, and run desktop/mobile rendered QA. Fix any build, layout, interaction or accessibility regressions before presenting the preview. Do not merge to `stage` or production without user approval.
