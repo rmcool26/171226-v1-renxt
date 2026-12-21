@@ -2,7 +2,7 @@
 
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
-**Prepared / latest update:** 20 December 2026  
+**Prepared / latest update:** 21 December 2026  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2139,3 +2139,47 @@ The user approved the refined hybrid direction for the homepage's Property Disco
 - Production was not promoted. No backend or external service was connected.
 
 **Current section status:** Implemented on `stage`; verify the resulting CI run and preview before beginning the next homepage section.
+
+
+---
+
+# 37. 21 December 2026 — Repository instruction consolidation and approved workflow
+
+The user approved the proposed `AGENTS.md` structure. The existing repository rules were preserved and promoted into a root-level instruction file, with the approved Renxt-specific working agreement added.
+
+## 37.1 Files changed
+
+- `AGENTS.md` — created as the authoritative repository-wide instruction file. It contains the complete previous `docs/AGENTS.md` rules, unchanged, followed by eight Renxt-specific sections:
+  1. Project understanding and product boundaries.
+  2. Working and communication rules.
+  3. Full-page UX and information architecture.
+  4. Mandatory section-by-section design process.
+  5. Design research and inspiration.
+  6. Skills, libraries and design engineering.
+  7. Anti-AI-slop design and content audit.
+  8. Implementation, QA and documentation.
+- `docs/AGENTS.md` — replaced with a short pointer to the root authoritative file, avoiding two competing instruction copies.
+- `171226_chat_summary.md` — updated this handoff entry and the latest-update date.
+
+## 37.2 Preserved and clarified rules
+
+- All 20 existing instruction sections, including stage control, inspect-before-editing, source integrity, brand/design, copy, UX, motion, development, privacy/security, approval gates, testing, reporting and summary maintenance, were retained in root `AGENTS.md`.
+- Added the current Renxt product boundaries and explicit warning not to imply disconnected backend capabilities are live.
+- Recorded the approved section workflow: research, three genuinely distinct directions, recommendation, visual concepts, user selection, refinement, final approval, then implementation and QA.
+- Added guidance for the user's supplied design galleries and skills/libraries, with a requirement to inspect relevance, compatibility and licensing rather than install everything.
+- Added a practical anti-AI-slop audit for copy, visuals, interactions and brand distinctiveness.
+- No application code, packages, design assets, routes, integrations or runtime behavior were changed.
+
+## 37.3 Repository state and verification
+
+- Branch: `stage`.
+- Root instruction creation commit: `e236e3c5d3f5d73f3d9bf2ea9d4a5d108a40821a`.
+- Documentation pointer commit: `a299b49ad15458a2a8b7d0bf3beefe793291fe07`.
+- This summary update is being committed as the final sequential file update; its resulting commit SHA is recorded in the response and can be added here in a subsequent handoff if needed.
+- The changes were written through the GitHub repository contents API. The resulting files should be fetched from the branch to verify their saved contents. No application build, lint, type-check or browser QA was run because no application source changed.
+
+## 37.4 Approval state and next authorised step
+
+- The proposed instruction structure is approved and now recorded in the repository.
+- The existing homepage implementation and section approvals are unchanged.
+- The next design task must follow the approved section-by-section process in root `AGENTS.md`; do not implement a new section before its final design approval.
