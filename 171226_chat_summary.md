@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 21 December 2026  
-**Latest entry:** section 49 (desktop grid placement refined to match the selected reference's staggered two-column rhythm). Read section 48 and root `AGENTS.md` first.  
+**Latest entry:** section 51 (visual review attempt identified a protected-preview access blocker and source-level mismatches against the selected reference). Read section 51 and root `AGENTS.md` first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `design/renxt-investor-platform-system` (isolated homepage redesign preview; do not merge or promote without user approval)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2648,3 +2648,42 @@ User to review the preview against the supplied reference. After feedback, compl
 - Review URL: https://171226-v1-renxt-igg6rabmj-rmcool26s-projects.vercel.app/
 - No merge to `stage` or production; the work remains on the isolated design branch.
 - Next: user review of the preview, then visual QA / refinements based on feedback.
+
+
+# 51. 21 December 2026 — Visual QA attempt and reference mismatch diagnosis
+
+## User request
+- User rejected the current homepage again and asked whether it looks like a real website, requested complete visual review and correction, and said to ask first if clarification is needed.
+- User's preferred screenshot remains the primary visual benchmark. The user expects the implemented homepage to reproduce or improve the overall visual character, not merely reuse its palette and section labels.
+
+## What was inspected
+- Re-read root `AGENTS.md`, especially sections 5, 8, 15, 20, 24–28, 30 and 31/32 design-specific direction; re-read `docs/design-direction-review.md`, `src/components/investment-atlas-home.tsx`, `src/app/globals.css`, `src/components/site-header.tsx`, and this summary.
+- Attempted to open the latest preview in a browser using the Vercel desktop. The preview redirects to Vercel login / SSO. No account credentials were supplied, and no attempt was made to bypass access controls.
+- The browser could not access the protected preview. Therefore no rendered screenshot, page interaction, responsive visual inspection or browser QA can honestly be claimed from this attempt.
+- Source-level comparison against the user's selected screenshot reveals the following gaps:
+  1. Hero currently uses a full-bleed background photo with a uniform green overlay; the selected reference uses a deliberate split between a dark editorial copy area and a large architectural/city image area with a distinctive curved/diagonal boundary.
+  2. Homepage header is constrained to 52% of the viewport even though navigation and actions need the full page width; this is likely to crowd the nav and does not match the reference's full-width masthead.
+  3. The advantage area is a generic four-card icon grid with repetitive text blocks rather than the more deliberate right-side benefit composition and clear section-to-section rhythm in the reference.
+  4. The process illustration is made from generic CSS plates/building bars, not a bespoke, high-quality architectural/property visual.
+  5. Discovery uses only a search row and three small category tiles; it lacks the visual weight, property imagery and featured-property storytelling of the selected reference.
+  6. The evidence register is a minimal replacement panel, not yet a designed, inspectable trust/evidence composition.
+  7. Investor workspace is a gradient panel with a CSS phone mockup rather than the polished image-led product presentation in the reference.
+  8. Remote Unsplash background images are still placeholders, not approved Renxt property assets. Their loading and crop cannot be verified while preview access is blocked.
+- These are source-level observations and likely visual consequences, not a substitute for a rendered screenshot audit.
+
+## Decision / status
+- Do not create another speculative redesign or make more homepage code edits until the actual rendered preview can be visually inspected.
+- The design intent is understood; no additional preference question is needed. The immediate blocker is access to the deployed preview in a browser.
+- Ask the user to either (a) temporarily make the Vercel preview deployment publicly accessible (disable deployment protection for this preview only), or (b) provide full-page desktop and mobile screenshots of the exact preview URL. Do not request passwords, cookies or access tokens.
+- Once accessible, inspect 1440px desktop, 768px tablet and 390px mobile, compare the rendered page section-by-section to the supplied screenshot, and then make one cohesive correction pass on the isolated branch.
+- Keep branch `design/renxt-investor-platform-system`; do not merge to `stage` or production without approval.
+
+## Files changed in this review
+- `171226_chat_summary.md` — added this entry only.
+- No application code, routes, styles or functionality changed during this review.
+
+## Preview under review
+https://171226-v1-renxt-igg6rabmj-rmcool26s-projects.vercel.app/
+
+## Next authorised step
+Obtain publicly accessible preview or user-provided rendered screenshots, then complete rendered visual QA and revise the homepage as one coherent reference-led composition.
