@@ -356,3 +356,14 @@ Before approving a substantial design or completing a page/section, audit both c
 - Do not update the summary with invented commit hashes, preview URLs, screenshots, test outcomes or approvals. When a value is not available, state that it is unknown or not run.
 - Keep the summary's historical entries intact. Add dated entries and mark superseded state as historical rather than silently rewriting the past.
 
+
+
+## 29. Investor-first stakeholder priority — user clarification, 21 December 2026
+
+- The primary audience and primary conversion journey for the Renxt website is the **investor exploring tokenized-property investment opportunities**.
+- Property owners and agents are a secondary, supply-side stakeholder. Their listing journey must remain clear and accessible, but must not dominate the homepage, primary navigation, hero message or first-screen calls to action.
+- Prioritise investor tasks in this order: discover available property offerings; compare assets and offering terms; understand the token and legal/economic rights; inspect due-diligence and risk documents; understand fees, income/distribution assumptions and exit/transfer constraints; complete eligibility/onboarding and investment steps only where the actual product supports them; then manage holdings and transaction records.
+- Use Groww and Zerodha Kite as references for clear investor-first product navigation, discovery, research tools and portfolio-oriented information hierarchy; use 99acres for property discovery, search and filtering; use PRYPCO Mint as a tokenized-property journey reference. Learn from the relevant patterns without copying their UI or assuming Renxt has the same features, legal structure, geography, eligibility, regulatory status or integrations.
+- The public homepage should lead with investing and discovering tokenized property. Owner/agent listing should be a secondary navigation item or supporting pathway, not a co-equal hero CTA.
+- The investor-facing sitemap must distinguish public marketing/discovery pages from authenticated investor workspace pages. Do not imply that portfolio, wallet, transaction, KYC, payment, token transfer, income or resale functions are live unless implemented and verified.
+- The tokenization model, legal rights represented by a token, issuing/custody structure, jurisdiction, eligible investor categories and available exit/transfer mechanisms are client-confirmation items. Never infer them from competitor examples.
