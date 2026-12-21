@@ -3648,7 +3648,7 @@ p { color: var(--renxt-muted-green); }
 .site-header--home .nav-link:hover,.site-header--home .home-header-login:hover{color:#d9e3da}
 .site-header--home .button--small{background:#0b5a43;border-color:#0b5a43;color:#fff}
 .site-header--home .mobile-menu-trigger span{background:#fff}
-.renxt-reference-home{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"hero advantages" "discovery process" "feature records" "feature portal";gap:16px;padding:0 16px 16px;background:#f6f5ef;align-items:stretch}
+.renxt-reference-home{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"hero advantages" "discovery process" "feature records" ". portal";gap:16px;padding:0 16px 16px;background:#f6f5ef;align-items:stretch}
 .renxt-reference-home>section{min-width:0;overflow:hidden}
 .ref-kicker{display:block;margin:0 0 14px;color:#d7e2d9;font-size:9px;font-weight:650;letter-spacing:.17em;line-height:1.35}
 .ref-kicker--dark{color:#6a776e}
