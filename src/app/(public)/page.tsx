@@ -3,9 +3,9 @@ import { HomeHero } from "@/components/home-hero";
 import { HomepageContent } from "@/components/homepage-content";
 
 export const metadata: Metadata = {
-  title: "Renxt | Property Marketplace",
+  title: "Renxt | Explore UAE Property Opportunities",
   description:
-    "Explore property listings reviewed for publication by Renxt. Understand the property information, legal interest, costs and documents before deciding what to do next.",
+    "Explore UAE property categories and understand the contractual interest, documents, costs and risks behind each opportunity.",
 };
 
 export default async function HomePage({
