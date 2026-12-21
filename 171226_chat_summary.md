@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 20 December 2026):** The user approved the full Editorial Marketplace homepage concept. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
+**Current project status (updated 21 December 2026):** The user confirmed UAE as the launch market, selected a contractual token model and identified PRYPCO Mint as a product reference. The investor-first sitemap and homepage sequence are now recorded as the approved UX working architecture. The next active task is three distinct investor-first homepage hero concepts; no hero direction has been selected or implemented. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -2219,3 +2219,89 @@ The following must not be inferred from competitor platforms: launch jurisdictio
 ## 38.5 Next authorised step
 
 Review and approve the proposed investor-first sitemap and confirm the launch market/legal token model before treating the architecture as final. After sitemap approval, define the homepage section sequence and then restart the visual design process at the hero. No homepage code was changed in this task.
+
+
+---
+
+# 39. 21 December 2026 — UAE contractual model and investor-first website direction
+
+The user confirmed:
+- Launch market: UAE.
+- Token model category: contractual.
+- PRYPCO Mint is the reference company/product for the intended model.
+- Primary website audience: investors interested in tokenized property. Owners/agents are secondary.
+- User asked to proceed with the investor-first recommendation and start working on the website.
+
+## 39.1 Product language and legal boundary
+
+Working UX definition:
+“A Renxt token is a digital record of an investor's contractual interest in a specific property-linked investment. The investor's rights and obligations are set out in the applicable investment agreement; the token alone must not be described as a registered share of the property or as direct title ownership.”
+
+This is approved working product language only, not a legal classification or final contractual definition. The exact issuer/obligor, instrument, rights, income and sale-proceeds mechanics, deductions, fees, term, redemption/exit, transferability, custody/recording method, governing law, dispute process, eligibility and UAE regulatory treatment remain client/legal inputs.
+
+PRYPCO Mint is used as a UX journey reference only. Do not carry over its direct-property-ownership or Dubai Land Department registration claims to Renxt.
+
+## 39.2 Sitemap and information architecture
+
+The investor-first UX working architecture is recorded in:
+- `docs/05-sitemap-and-ux-architecture.md` — revision 3 addendum.
+- `docs/sitemap.md` — concise public and portal sitemap.
+- `docs/decisions-and-assumptions.md` — confirmed inputs, approved working assumptions and outstanding legal/product questions.
+
+The public experience prioritises Explore properties, How it works, Understand the investment, Learn/FAQs, About and Sign in. Explore properties is the primary CTA. List a property is secondary.
+
+Public information architecture covers property discovery/detail, contractual-interest explanation, fees, risks/disclosures, documents/transparency, education, transaction lookup, company information, FAQs/contact and legal pages. Planned investor workspace areas cover investments, transactions, distributions, documents and profile. Owner/agent and admin workspaces remain in scope but secondary to the public investor journey.
+
+Homepage sequence for the next design cycle:
+1. Investor-led hero.
+2. Property discovery.
+3. Contractual-interest explanation.
+4. Opportunity evaluation (asset facts, offering terms, approved financial assumptions, fees and documents).
+5. How investing works.
+6. Transparency, documents and risk.
+7. Investor workspace preview.
+8. Transaction records.
+9. FAQs and final investor CTA.
+10. Secondary owner/agent route.
+
+This is a structural UX direction. Existing homepage code remains unchanged until the hero and subsequent sections pass the established design-selection, refinement and final-approval process.
+
+## 39.3 Hero exploration started
+
+Reviewed current hero implementation and brand guidance. Existing hero baseline is the Editorial Marketplace composition with an asset/property/interest/documents selector, investor-oriented copy, marketplace search and category links. The next iteration should make the contractual nature of the interest clearer and use investor discovery as the primary first action.
+
+Three hero approaches are being explored:
+1. Asset-first editorial — strong architectural image, concise investor proposition, compact information layer.
+2. Investor discovery desk — product-led property discovery, category controls and marketplace entry.
+3. Contract clarity — property, investment agreement and token record explained as a simple relationship diagram.
+
+Initial recommendation: asset-first editorial, with contractual explanation visible in the first screen. Discovery desk is the alternative if marketplace exploration should dominate. Contract clarity is the alternative if understanding the legal/economic relationship is the key first-time visitor barrier.
+
+Visual concepts were generated for exploration, but some generated mockups contain invented property names, prices, yields, funding percentages, availability badges, and unsupported claims such as “regulated/compliant”, “verified” or “income-generating”. These are **not Renxt facts and must not be copied**. All such generated sample content is rejected; any selected visual direction must be redrawn using neutral illustrative imagery and factual, client-approved content. No visual option has been selected, refined, finally approved or implemented.
+
+## 39.4 Files changed and repository state
+
+- `docs/05-sitemap-and-ux-architecture.md` — revision 3 update and UAE/contractual/investor-first addendum.
+- `docs/sitemap.md` — replaced with investor-first public and portal sitemap.
+- `docs/decisions-and-assumptions.md` — recorded UAE, contractual model category, audience priority, working token definition and legal/product dependencies.
+- `171226_chat_summary.md` — this entry and current status.
+- Application code, styles, assets, dependencies, routes and integrations were not changed.
+
+Branch: `stage`. Documentation commits:
+- Stage 05 IA update: `ddd4bb318b17c7e4e0f01a7a0bee1fb5b55cafa5`.
+- Sitemap update: `2758c2fbd22a6f528f6e412148911e0267f6d170`.
+- Decision register update: `219c1b164fe7e7ceec5f80e2770b5d9eef13c2f8`.
+- Summary update commit: record after commit is returned.
+
+No application build, lint, typecheck or browser QA was run because no application code changed. Documentation was written through the GitHub contents API; rendered website QA was not performed in this task. Production was not promoted and no backend/service was connected.
+
+## 39.5 Approval and next authorised step
+
+- UAE launch market and contractual model category: client-confirmed.
+- Investor-first stakeholder priority: client-confirmed.
+- Sitemap and homepage sequence: approved as UX working architecture to proceed.
+- Exact contractual rights and UAE legal/regulatory claims: pending client documents and qualified legal review.
+- Hero visual direction: pending user selection.
+- Implementation: not authorised until the selected hero is refined and explicitly approved.
+
+**Next authorised step:** Present the three materially different investor-first hero directions with a clean visual concept for each, explicitly excluding invented listing and investment data. Wait for the user's selection; then refine that direction and obtain final approval before implementation.
