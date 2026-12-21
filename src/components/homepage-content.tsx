@@ -67,7 +67,7 @@ function ContractMap() {
         <span className="contract-map__icon">§</span>
         <span className="contract-map__label">THE AGREEMENT</span>
         <strong>Contractual terms</strong>
-        <small>Defines the investor's rights and obligations</small>
+        <small>Defines the investor&apos;s rights and obligations</small>
       </div>
       <div className="contract-map__connector"><span>recorded as</span><i /></div>
       <div className="contract-map__token">
