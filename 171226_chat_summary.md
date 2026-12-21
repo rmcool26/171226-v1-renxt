@@ -2530,3 +2530,53 @@ Exploratory generated images included unsupported provider names, legal claims, 
 
 ## Next authorised step
 Create and present a high-fidelity, accurate visual refinement of the Renxt Investment Atlas homepage, centred on Market Desk 01 / Explore. Obtain final design approval before Next.js implementation.
+
+
+# 47. 21 December 2026 — Investment Atlas homepage implementation started
+
+## User authorization
+- User said: "ok proceed and start implementation" following the Investment Atlas refinement proposal.
+- Implemented the homepage on the isolated branch `design/renxt-investor-platform-system`. No production branch merge or promotion.
+
+## Scope delivered
+- Replaced the public homepage composition with a new `InvestmentAtlasHome` experience.
+- Added `src/components/investment-atlas-home.tsx`.
+- Replaced `src/app/(public)/page.tsx` to render the new experience and update page metadata.
+- Appended the Investment Atlas design rules and responsive layouts to `src/app/globals.css`.
+- Updated `src/components/site-header.tsx` so homepage navigation prioritises Explore, How It Works, For Investors and Trust & Review; header primary action now goes to Explore properties. Owner/agent listing remains accessible through its dedicated page and footer.
+- Kept the existing brand palette, typography and common header/footer; no dependencies added.
+
+## Implemented homepage structure
+1. Asymmetric editorial hero with custom architectural elevation illustration, section index and single primary CTA.
+2. Central 01 / Explore research workspace: property-type and location controls, architectural study canvas, explicit no-live-inventory notice, and interactive Asset / Ownership / Terms / Documents dossier tabs.
+3. Architectural asset storytelling and property-information annotations.
+4. Contractual-interest explanation distinguishing underlying property, legal instrument and digital record.
+5. Submission, review, publication and investor-review lifecycle rail.
+6. Evidence register showing property, interest, financial, risk and transaction record categories.
+7. Investor-first closing CTA.
+
+## Content and capability safeguards
+- No fictitious listings, rents, returns, valuations, minimum investments, provider names or performance claims.
+- Architectural artwork is original illustrative SVG and labelled as a visual study, not a live property.
+- Filter controls only demonstrate discovery selection; live inventory and backend search are not connected.
+- Dossier content is explanatory structure, not actual offering terms or legal advice.
+- The diagram explicitly distinguishes property, contractual interest and token/digital record; exact legal terminology remains subject to approved Renxt documents.
+- No investment, KYC, payment, transaction verification, token custody or portfolio service has been fabricated.
+
+## QA status
+- Vercel deployment for commit `9e2c355cc410694fc25168d2a59df8f0ce945509` reached READY.
+- Preview HTML fetched successfully. Confirmed new hero, research desk and dossier rendered; previous homepage headline no longer present.
+- Latest navigation commit `bcf95ee9453a480634542d31b3308fce78b73526` is building at time of this entry.
+- Vercel build logs for the latest commit show Next.js production compile succeeded and TypeScript completed without errors; deployment was still building during this check.
+- Browser screenshot-based visual QA, device emulation, keyboard interaction review and accessibility audit are not yet complete.
+- No local lint command or standalone lint run performed.
+
+## Links and commits
+- Branch: `design/renxt-investor-platform-system`
+- Component commit: `6ccf02d3a700e6baf5c70bf60882293be224b4c1`
+- Homepage route commit: `4e3af8d4015a5c08c5ae98c9a20c0b6636e259f6`
+- CSS commit: `9e2c355cc410694fc25168d2a59df8f0ce945509`
+- Header navigation commit: `bcf95ee9453a480634542d31b3308fce78b73526`
+
+## Next step
+Finish deployment verification for the latest commit, inspect the actual desktop/mobile rendering and interactions, correct issues, and update the implementation summary. Keep the work on the preview branch until user review; do not merge to production automatically.
