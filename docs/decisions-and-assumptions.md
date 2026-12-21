@@ -439,3 +439,22 @@ Verification: source commit b3036fdbc7339bf80dcc3721213a0075897e5bb1; frontend C
 | H35 | Production boundary | Implement and verify on stage only. No production promotion or live-service integration without a separate instruction. | Preserved |
 
 Verification on code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74: Frontend CI run 50516418650 and Chromium homepage/hero QA run 50516418685 passed. Coverage: 16 hero variants, 21 hero viewport widths, 13 full-homepage widths and 13 interaction/accessibility checks; zero failures, browser errors or failed image assets. See docs/11-implementation-notes.md Section 10.3 and docs/11-qa-and-test-report.md Section 17.
+
+
+## 7. UAE launch and contractual-interest direction — 21 December 2026
+
+| ID | Item | Current record | Status |
+|---|---|---|---|
+| C10 | Launch market | UAE. | Confirmed by client, 21 Dec 2026. |
+| C11 | Token model category | Contractual. Client identifies PRYPCO Mint as a same-model product reference. | Confirmed category only; exact instrument and rights pending. |
+| C12 | Audience priority | Investors interested in tokenized property are primary; owners/agents are secondary. | Confirmed by client, 21 Dec 2026. |
+| A01 | Working token explanation | A token is a digital record of an investor's contractual interest in a property-linked investment; the investment agreement defines rights and obligations. Do not describe it as a registered property share or direct title ownership. | Approved working UX language; not legal classification. |
+| R07 | PRYPCO Mint reference boundary | Use its investor journey and information hierarchy as UX inspiration. Its published direct-property-ownership/DLD registration claims are specific to its own model and must not be reused as Renxt claims. | Observed reference boundary. |
+| P01 | Public navigation | Investor-first: Explore properties, How it works, Understand the investment, Learn/FAQs, About, Sign in; Explore properties is primary CTA; List a property is secondary. | Approved to proceed as UX architecture. |
+| P02 | Homepage sequence | Investor-led hero; discovery; contractual-interest explanation; opportunity evaluation; investment process; documents/risks; investor workspace preview; transaction records; FAQs/final CTA; secondary owner/agent route. | Approved to proceed as structural direction; visual design approval remains separate. |
+| L11 | Exact contractual instrument and parties | Issuer/obligor, legal instrument, rights against issuer/entity, governing law and investor remedies not supplied. | [CLIENT INPUT REQUIRED] / UAE-qualified legal review. |
+| L12 | Economic rights | Rental/income entitlement, sale proceeds, deductions, fees, payment waterfall, term, redemption/exit and transferability not supplied. | [CLIENT INPUT REQUIRED] / legal and commercial confirmation. |
+| L13 | Custody and record | Token issuance, register, custody, ledger/network, reconciliation and authoritative transaction source not supplied. | [CLIENT INPUT REQUIRED]. |
+| L14 | UAE regulatory and eligibility | Licensing/authorisation, offering restrictions, eligible investor categories, residency and marketing limitations not supplied or verified. | [CLIENT INPUT REQUIRED] / UAE-qualified legal review. |
+
+The UAE and contractual category are client-confirmed. The working token explanation and sitemap do not determine legal classification, create investor rights or establish regulatory approval. Do not publish legal or financial claims until supported by Renxt's own agreements and qualified review.
