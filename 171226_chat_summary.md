@@ -2621,9 +2621,11 @@ Finish deployment verification for the latest commit, inspect the actual desktop
 - This summary update follows the implementation commits.
 
 ## Verification status
-- Source updates are committed to the isolated preview branch.
-- Build, lint, type-check, Vercel deployment and rendered visual QA for this new revision have not yet been verified at the time of writing.
-- Desktop, tablet, mobile, navigation destinations, remote image loading, keyboard focus and reduced-motion behavior still require QA.
+- Vercel deployment for commit `411e88342441f8a1122364ba29a4c26cb045e4ac` reached READY at https://171226-v1-renxt-ptk0j3otm-rmcool26s-projects.vercel.app/.
+- Vercel build log confirms Next.js 16.5.3 production compilation succeeded, TypeScript completed, and static page generation completed for all 22 pages.
+- Preview HTML fetch succeeded (43,918 characters); verified the new hero, advantages, process, search, and investor workspace content are present.
+- No browser screenshot or actual rendered visual comparison was performed; do not describe this as screenshot QA.
+- Lint was not run separately. Desktop/tablet/mobile visual inspection, remote image loading, navigation click-through, keyboard focus, reduced-motion and accessibility checks remain open.
 
 ## Next authorised step
-Verify the new revision's build/deployment, inspect rendered desktop and mobile screenshots against the supplied reference, fix any implementation mismatches, then provide the preview for user review. Do not merge to `stage` or production without explicit approval.
+User to review the preview against the supplied reference. After feedback, complete browser-based desktop/mobile visual QA and correct any mismatches. Do not merge to `stage` or production without explicit approval.
