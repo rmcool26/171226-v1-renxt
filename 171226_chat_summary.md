@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 21 December 2026  
-**Latest entry:** section 48 (homepage rebuilt to match the user's selected photographic split-layout reference; `AGENTS.md` section 30 added). Read section 48 and root `AGENTS.md` first.  
+**Latest entry:** section 49 (desktop grid placement refined to match the selected reference's staggered two-column rhythm). Read section 48 and root `AGENTS.md` first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `design/renxt-investor-platform-system` (isolated homepage redesign preview; do not merge or promote without user approval)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2629,3 +2629,11 @@ Finish deployment verification for the latest commit, inspect the actual desktop
 
 ## Next authorised step
 User to review the preview against the supplied reference. After feedback, complete browser-based desktop/mobile visual QA and correct any mismatches. Do not merge to `stage` or production without explicit approval.
+
+
+# 49. 21 December 2026 — Refined asymmetric desktop grid placement
+
+- Refined `src/app/globals.css` so the featured-property story occupies its own left-column row while the evidence register and investor-workspace preview occupy the corresponding right-column rows, matching the supplied reference's staggered composition rather than stretching the feature panel across both rows.
+- Commit: `e89e28cb302cfc39606401ef7088a2a8fc979bdf`.
+- Build/deployment verification for this final CSS adjustment is pending.
+- No content, routes, or backend behavior changed.
