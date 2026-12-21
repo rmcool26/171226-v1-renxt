@@ -2305,3 +2305,37 @@ No application build, lint, typecheck or browser QA was run because no applicati
 - Implementation: not authorised until the selected hero is refined and explicitly approved.
 
 **Next authorised step:** Present the three materially different investor-first hero directions with a clean visual concept for each, explicitly excluding invented listing and investment data. Wait for the user's selection; then refine that direction and obtain final approval before implementation.
+
+
+---
+
+# 40. 21 December 2026 — Investor-first homepage hero concepts prepared
+
+The next authorised design step from section 39 was completed: three materially different homepage hero directions were explored as visual concepts. No direction has been selected or finally approved.
+
+## 40.1 Concepts presented
+
+1. **Asset-first editorial** — warm Paper/Chalk canvas, strong architectural photography, editorial headline, investor-first Explore Properties action, and a concise strip directing attention to asset details, investment terms, documents and risks. Best alignment with the approved “Clarity before commitment” identity.
+2. **Investor discovery desk** — more product-led composition that foregrounds property discovery, category/marketplace entry and opportunity browsing. Stronger marketplace orientation, but risks making the homepage feel like a live inventory product before approved listings/data are available.
+3. **Contractual-interest explainer** — a more explanatory composition that gives the contractual-interest concept and supporting terms/documentation greater prominence alongside property imagery. Strongest for first-time understanding, but needs a clearer, more ownable diagram and must not imply title ownership.
+
+## 40.2 Content integrity and image limitations
+
+- Generated visuals are concept references only, not production-ready designs or assets.
+- Some generated images include invented property names, investment amounts, funding statuses, yields, availability, “regulated/compliant” language, or direct-ownership wording. These are explicitly rejected and must not be copied into Renxt UI or public copy.
+- Any final direction must use neutral illustrative imagery clearly labelled as illustrative until client-owned/licensed asset photography is supplied. No invented inventory, figures, returns, availability, compliance or legal claims.
+- Preserve the approved Pine/Ink/Paper/Chalk/Sage/Clay identity, Inter typography and restrained editorial character. Dark/lime or unrelated logo treatments in generated images are not approved brand changes.
+
+## 40.3 Files and implementation status
+
+- No application code, styles, routes, assets or dependencies changed.
+- The concepts were presented in the conversation only; generated mockups have not been added to the repository or treated as licensed production assets.
+- No build, lint, type-check or browser QA was run because no source code changed.
+- Sitemap and investor-first homepage sequence remain approved as working UX architecture under section 39.
+
+## 40.4 Approval state and next authorised step
+
+- UAE launch market, contractual model category and investor-first priority remain client-confirmed.
+- Sitemap and homepage section sequence remain approved as working architecture.
+- Hero direction is still awaiting user selection. The recommended starting point is **Asset-first editorial**, with contractual-interest explanation visible above the fold and the marketplace as the primary action.
+- After selection, refine the chosen direction and obtain explicit final design approval before implementing it.
