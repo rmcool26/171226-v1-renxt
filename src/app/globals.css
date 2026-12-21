@@ -3640,16 +3640,17 @@ p { color: var(--renxt-muted-green); }
 
 
 
-/* Reference-led homepage composition: asymmetric two-column editorial marketplace. */
-.site-header--home{position:absolute;z-index:40;inset-block-start:0;inset-inline-start:0;width:52%;color:#fff;background:transparent}
+/* Reference-led homepage: full-width, sequential section composition. */
+.site-header--home{position:absolute;z-index:40;inset-block-start:0;inset-inline-start:0;width:100%;color:#fff;background:transparent}
 .site-header--home .site-header__inner{width:calc(100% - 64px);min-height:68px}
 .site-header--home .site-header__brand img{filter:brightness(0) invert(1)}
 .site-header--home .nav-link,.site-header--home .home-header-login{color:#fff}
 .site-header--home .nav-link:hover,.site-header--home .home-header-login:hover{color:#d9e3da}
 .site-header--home .button--small{background:#0b5a43;border-color:#0b5a43;color:#fff}
 .site-header--home .mobile-menu-trigger span{background:#fff}
-.renxt-reference-home{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-areas:"hero advantages" "discovery process" "feature records" ". portal";gap:16px;padding:0 16px 16px;background:#f6f5ef;align-items:stretch}
-.renxt-reference-home>section{min-width:0;overflow:hidden}
+.renxt-reference-home{display:block;width:100%;padding:0 0 24px;background:#f6f5ef}
+.renxt-reference-home>section{display:block;width:100%;min-width:0;overflow:hidden;margin:0 0 16px}
+.renxt-reference-home>section:last-child{margin-bottom:0}
 .ref-kicker{display:block;margin:0 0 14px;color:#d7e2d9;font-size:9px;font-weight:650;letter-spacing:.17em;line-height:1.35}
 .ref-kicker--dark{color:#6a776e}
 .ref-hero{grid-area:hero;position:relative;isolation:isolate;display:flex;min-height:520px;align-items:center;background:#193d32;color:#fff}
@@ -3753,7 +3754,7 @@ p { color: var(--renxt-muted-green); }
 .ref-portal__copy p{margin:0 0 17px;color:#f0f2eb;font-size:11px;line-height:1.6}
 .ref-portal__copy small{display:block;margin-top:11px;color:rgba(255,255,255,.82);font-size:8px;line-height:1.45}
 @media(max-width:1120px){
- .renxt-reference-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .renxt-reference-home{display:block}
  .ref-advantages{padding-inline:22px}
  .ref-benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ref-benefit{min-height:126px}
@@ -3768,7 +3769,8 @@ p { color: var(--renxt-muted-green); }
 @media(max-width:760px){
  .site-header--home{width:100%}
  .site-header--home .site-header__inner{width:calc(100% - 36px)}
- .renxt-reference-home{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "advantages" "process" "discovery" "records" "feature" "portal";gap:12px;padding:0 12px 12px}
+ .renxt-reference-home{display:block;padding:0 0 12px}
+ .renxt-reference-home>section{margin-bottom:12px}
  .ref-hero{min-height:590px}
  .ref-hero__content{padding:112px 26px 65px}
  .ref-hero h1{font-size:clamp(43px,9.5vw,62px)}
