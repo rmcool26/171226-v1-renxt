@@ -3,68 +3,80 @@ import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { TransactionLookupForm } from "@/components/preview-forms";
 import { PropertyDiscovery } from "@/components/property-discovery";
 
-const reviewAreas = [
-  { number: "01", title: "The property", copy: "Identity, location, current use and the condition of the asset.", icon: "property" },
-  { number: "02", title: "The legal interest", copy: "Title holder, legal instrument, rights and restrictions.", icon: "legal" },
-  { number: "03", title: "The numbers", copy: "Fees, costs and any income figures, with their source and date.", icon: "numbers" },
-  { number: "04", title: "Documents and exit", copy: "Supporting records, holding conditions, transfer and exit terms.", icon: "documents" },
+const reviewItems = [
+  { number: "01", title: "The property", copy: "Understand the asset, its location, use and the information supplied with the listing.", mark: "⌂" },
+  { number: "02", title: "The contractual interest", copy: "Read what the agreement says you may receive, and the conditions attached to it.", mark: "§" },
+  { number: "03", title: "The documents", copy: "Review the available agreements, supporting records and their dates.", mark: "▤" },
+  { number: "04", title: "Costs and fees", copy: "Look for the costs, deductions and charges that apply to the specific opportunity.", mark: "＋" },
+  { number: "05", title: "Risks and restrictions", copy: "Consider the risks, eligibility rules, holding conditions and limits on exit or transfer.", mark: "↗" },
+  { number: "06", title: "The transaction record", copy: "Understand what a public Transaction ID can show—and what it cannot prove.", mark: "⌕" },
 ] as const;
 
-const processSteps = [
-  { number: "01", title: "Submit", copy: "An owner or agent provides property information and supporting material." },
-  { number: "02", title: "Review", copy: "Renxt reviews the submission. More information or changes may be requested." },
-  { number: "03", title: "Publish", copy: "Only listings approved for publication appear in the marketplace." },
-  { number: "04", title: "Explore", copy: "Visitors review the property details and information made available." },
+const journey = [
+  { number: "01", title: "Explore", copy: "Browse property categories and open the information available for each published listing." },
+  { number: "02", title: "Understand", copy: "Review the asset, contractual interest, documents, costs, risks and relevant conditions." },
+  { number: "03", title: "Make an informed decision", copy: "Use the available information and independent advice to decide whether to take a next step." },
 ] as const;
 
 const questions = [
   {
-    question: "What does approved for publication mean?",
-    answer: "It means Renxt has approved the listing to appear in the public marketplace. It is not, by itself, a guarantee of title, valuation, legal compliance, investment performance or suitability.",
+    question: "What does a Renxt token represent?",
+    answer: "Renxt is working with a contractual-interest model. The exact rights attached to a token—including any income entitlement, obligations, restrictions and exit terms—must be set out in the relevant approved investment agreement. A token should not be assumed to represent direct registered ownership of the property.",
   },
   {
-    question: "What should I review before considering a property?",
-    answer: "Review the property information, the legal interest being offered, costs and fees, risks, restrictions and supporting documents. Check the source and date of important figures, and seek independent advice where appropriate.",
+    question: "Does a token mean I directly own part of the property?",
+    answer: "Not necessarily. Under the working Renxt model, the token is associated with a contractual investment interest. The relevant agreement and legal structure determine the rights; do not assume direct title or a registered ownership share.",
   },
   {
-    question: "Does a Transaction ID prove ownership?",
-    answer: "No. A Transaction ID is intended to help locate an approved public transaction record. It does not, by itself, prove identity, title, legal ownership, payment settlement or investment outcome.",
+    question: "Are property listings and investment services live?",
+    answer: "This website is a frontend preview. Live property inventory, investment onboarding, payment, token allocation and account services are not connected in this preview.",
   },
   {
-    question: "Can an owner or agent submit a property?",
-    answer: "Yes. An owner or an authorised agent can start a property submission for Renxt review. Submission does not guarantee approval or publication.",
+    question: "What does Renxt approval of a listing mean?",
+    answer: "It means the listing has been approved for publication by Renxt. It is not, by itself, a guarantee of title, legal compliance, valuation, investment performance or suitability.",
+  },
+  {
+    question: "Can I check a Transaction ID?",
+    answer: "The public lookup interface is shown as a preview, but it is not connected to a live transaction-record service. A Transaction ID alone does not prove identity, title, ownership or payment settlement.",
   },
 ] as const;
 
-function ReviewIcon({ type }: { type: (typeof reviewAreas)[number]["icon"] }) {
-  if (type === "property") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 14 13-10 13 10v14H3zM11 28V17h10v11" /></svg>;
-  }
-  if (type === "legal") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 8v8c0 7-5 11-12 14C9 27 4 23 4 16V8zM11 16l3 3 7-8" /></svg>;
-  }
-  if (type === "numbers") {
-    return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M23.5 5.5 8.5 26.5M10 10a4 4 0 1 0 0-.1M22 22a4 4 0 1 0 0-.1" /></svg>;
-  }
-  return <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h12l7 7v19H8zM20 3v8h7M13 17h9M13 22h9" /></svg>;
-}
-
-function SectionMarker({ number }: { number: string }) {
-  return <div className="home-section-marker" aria-hidden="true"><span>{number}</span><i /></div>;
-}
-
-function ArchitectureStack() {
+function SectionIntro({ number, eyebrow, title, copy, dark = false }: {
+  number: string; eyebrow: string; title: string; copy: string; dark?: boolean;
+}) {
   return (
-    <div className="home-anatomy-visual" role="img" aria-label="Illustrative architectural image layered with a property plan. Not a Renxt listing.">
-      <div className="home-anatomy-visual__sheet home-anatomy-visual__sheet--back" />
-      <div className="home-anatomy-visual__sheet home-anatomy-visual__sheet--middle">
-        <svg viewBox="0 0 320 240" aria-hidden="true">
-          <path d="M35 35h250v170H35zM35 85h250M110 35v170M210 35v170M35 145h250" />
-          <path d="M48 48h48v26H48zM124 98h72v36h-72zM224 48h48v26h-48zM48 158h48v34H48zM224 158h48v34h-48z" />
-        </svg>
+    <div className={dark ? "investor-section-intro investor-section-intro--dark" : "investor-section-intro"}>
+      <div className="investor-section-intro__eyebrow"><span>{number}</span><Eyebrow>{eyebrow}</Eyebrow></div>
+      <h2>{title}</h2>
+      <p>{copy}</p>
+    </div>
+  );
+}
+
+function ContractMap() {
+  return (
+    <div className="contract-map" aria-label="Illustrative relationship between a property, a contractual agreement and a digital token">
+      <div className="contract-map__property">
+        <span className="contract-map__icon">⌂</span>
+        <span className="contract-map__label">THE ASSET</span>
+        <strong>Property</strong>
+        <small>Underlying real estate</small>
       </div>
-      <div className="home-anatomy-visual__photo"><span>Illustrative property view</span></div>
-      <div className="home-anatomy-visual__caption">PROPERTY / INTEREST / DOCUMENTS</div>
+      <div className="contract-map__connector"><span>described by</span><i /></div>
+      <div className="contract-map__agreement">
+        <span className="contract-map__icon">§</span>
+        <span className="contract-map__label">THE AGREEMENT</span>
+        <strong>Contractual terms</strong>
+        <small>Defines the investor's rights and obligations</small>
+      </div>
+      <div className="contract-map__connector"><span>recorded as</span><i /></div>
+      <div className="contract-map__token">
+        <span className="contract-map__icon">◈</span>
+        <span className="contract-map__label">THE DIGITAL RECORD</span>
+        <strong>Token</strong>
+        <small>Associated with the contractual interest</small>
+      </div>
+      <p className="contract-map__note">Conceptual illustration only. The agreement and applicable legal structure—not the token in isolation—determine the rights.</p>
     </div>
   );
 }
@@ -72,168 +84,100 @@ function ArchitectureStack() {
 export function HomepageContent() {
   return (
     <>
-      <PropertyDiscovery />
-
-      <section className="home-understanding page-section" id="understand" aria-labelledby="home-understanding-title">
+      <section className="investor-advantage page-section" aria-labelledby="investor-advantage-title">
         <Container>
-          <div className="home-understanding__grid">
-            <div className="home-understanding__intro">
-              <SectionMarker number="02" />
-              <Eyebrow>Before you decide</Eyebrow>
-              <h2 id="home-understanding-title">Know what you are considering.</h2>
-              <p>
-                Go beyond the listing. Review the key information that helps
-                you understand the asset, the interest and the terms.
-              </p>
-              <Link className="home-text-link" href="/trust">
-                Understand listing review <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-            <ArchitectureStack />
-            <div className="home-review-list" aria-label="Four areas to review">
-              {reviewAreas.map((area) => (
-                <article className="home-review-item" key={area.number}>
-                  <span className="home-review-item__icon"><ReviewIcon type={area.icon} /></span>
-                  <div>
-                    <span className="home-review-item__number">{area.number}</span>
-                    <h3>{area.title}</h3>
-                    <p>{area.copy}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="investor-advantage__heading">
+            <SectionIntro number="01" eyebrow="A clearer way to explore" title="Your property research, with the important details in view." copy="A property opportunity is more than a photograph or a headline. Know what to look for before you make a decision."/>
+            <div className="investor-advantage__aside"><span className="investor-advantage__aside-mark">R.</span><p>Know the asset.<br/>Understand the interest.</p><small>THE RENXT APPROACH</small></div>
           </div>
-          <p className="home-understanding__note">
-            The legal structure, fees, income terms and exit conditions depend
-            on each property and its approved documents. Check the source and
-            date of important information.
-          </p>
+          <div className="investor-review-grid" id="understand">
+            {reviewItems.map((item) => (
+              <article className="investor-review-card" key={item.number}>
+                <div className="investor-review-card__top"><span>{item.number}</span><i aria-hidden="true">{item.mark}</i></div>
+                <h3>{item.title}</h3>
+                <p>{item.copy}</p>
+              </article>
+            ))}
+          </div>
         </Container>
       </section>
 
-      <section className="home-process page-section" id="how-it-works" aria-labelledby="home-process-title">
+      <PropertyDiscovery />
+
+      <section className="investor-structure page-section" aria-labelledby="investor-structure-title">
         <Container>
-          <div className="home-process__heading">
-            <div>
-              <SectionMarker number="03" />
-              <Eyebrow>The Renxt process</Eyebrow>
-              <h2 id="home-process-title">How Renxt works.</h2>
+          <div className="investor-structure__layout">
+            <div className="investor-structure__copy">
+              <SectionIntro number="03" eyebrow="Understand the interest" title="A property is the asset. The agreement defines the interest." copy="Renxt's working model is contractual. Before considering an opportunity, understand the relationship between the underlying property, the agreement and the digital token."/>
+              <Link className="investor-inline-link" href="/risk-disclosure">Review investment risks <span aria-hidden="true">↗</span></Link>
             </div>
-            <p>
-              A simple route from property submission to publication, so
-              visitors can review the information made available.
-            </p>
+            <ContractMap />
           </div>
-          <ol className="home-process__steps">
-            {processSteps.map((step) => (
-              <li className="home-process-step" key={step.number}>
-                <span className="home-process-step__number">{step.number}</span>
-                <div><h3>{step.title}</h3><p>{step.copy}</p></div>
+        </Container>
+      </section>
+
+      <section className="investor-journey page-section" id="how-it-works" aria-labelledby="investor-journey-title">
+        <Container>
+          <div className="investor-journey__heading">
+            <SectionIntro number="04" eyebrow="The investor journey" title="Explore first. Understand before you decide." copy="A considered process starts with the property information and the terms attached to the specific opportunity."/>
+          </div>
+          <ol className="investor-journey__steps">
+            {journey.map((step) => (
+              <li className="investor-journey-step" key={step.number}>
+                <span className="investor-journey-step__number">{step.number}</span>
+                <div className="investor-journey-step__line" aria-hidden="true" />
+                <h3>{step.title}</h3>
+                <p>{step.copy}</p>
               </li>
             ))}
           </ol>
-          <div className="home-process__note">
-            Publication approval is not a guarantee of title, valuation, legal
-            compliance, investment performance or suitability.
-            <Link href="/how-it-works">See the full process <span aria-hidden="true">↗</span></Link>
-          </div>
+          <div className="investor-journey__foot"><span>Review the documents and consider independent advice before making an investment decision.</span><Link href="/how-it-works">See how Renxt works <span aria-hidden="true">↗</span></Link></div>
         </Container>
       </section>
 
-      <section className="home-transaction page-section" id="verify-transaction" aria-labelledby="home-transaction-title">
-        <Container className="home-transaction__panel">
-          <div className="home-transaction__intro">
-            <SectionMarker number="04" />
-            <Eyebrow>Transaction records</Eyebrow>
-            <h2 id="home-transaction-title">Check a transaction record.</h2>
-            <p>
-              Have a Transaction ID? Use the public lookup preview to see how
-              a record check will work.
-            </p>
-          </div>
-          <div className="home-transaction__lookup">
-            <TransactionLookupForm />
-            <p className="home-transaction__disclaimer">
-              The lookup service is not connected in this preview. No ID is
-              sent or verified. A public record does not, by itself, prove
-              identity, title, ownership or settlement.
-            </p>
-            <Link className="home-text-link" href="/trust">
-              Read about verification and its limits <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div className="home-transaction__art" aria-hidden="true" />
-        </Container>
-      </section>
-
-      <section className="home-pathways page-section" id="choose-your-route" aria-labelledby="home-pathways-title">
+      <section className="investor-record page-section" id="verify-transaction" aria-labelledby="investor-record-title">
         <Container>
-          <div className="home-pathways__grid">
-            <div className="home-pathways__routes">
-              <div className="home-pathways__heading">
-                <SectionMarker number="05" />
-                <Eyebrow>Choose your route</Eyebrow>
-                <h2 id="home-pathways-title">Where would you like to start?</h2>
-              </div>
-              <div className="home-route-cards">
-                <article className="home-route-card home-route-card--investor">
-                  <div className="home-route-card__image" role="img" aria-label="Illustrative contemporary commercial architecture" />
-                  <div className="home-route-card__body">
-                    <span>For investors</span>
-                    <h3>Start with the property.</h3>
-                    <p>Explore published properties and review the information available for each listing.</p>
-                    <ButtonLink href="/properties" variant="text">Explore properties</ButtonLink>
-                  </div>
-                </article>
-                <article className="home-route-card home-route-card--owner">
-                  <div className="home-route-card__image" role="img" aria-label="Illustrative timber and concrete residential architecture" />
-                  <div className="home-route-card__body">
-                    <span>For owners and agents</span>
-                    <h3>Put a property forward.</h3>
-                    <p>Submit property information for Renxt review. Publication follows the review process.</p>
-                    <ButtonLink href="/list-your-property" variant="text">List your property</ButtonLink>
-                  </div>
-                </article>
-              </div>
-              <p className="home-pathways__note">
-                A property submission does not guarantee approval or publication.
-              </p>
+          <div className="investor-record__panel">
+            <div className="investor-record__copy">
+              <Eyebrow>Transaction records</Eyebrow>
+              <h2 id="investor-record-title">Have a Transaction ID?</h2>
+              <p>Use the public lookup interface to find the transaction record associated with an ID.</p>
+              <span className="investor-record__note">Preview only · Live record lookup is not connected</span>
             </div>
-
-            <aside className="home-faq" aria-labelledby="home-faq-title">
-              <div className="home-faq__heading">
-                <Eyebrow>Help and information</Eyebrow>
-                <h2 id="home-faq-title">Questions, answered.</h2>
-              </div>
-              <div className="home-faq__list">
-                {questions.map((item) => (
-                  <details className="home-faq__item" key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
-              <Link className="home-text-link" href="/faqs">
-                View all frequently asked questions <span aria-hidden="true">↗</span>
-              </Link>
-            </aside>
+            <div className="investor-record__form"><TransactionLookupForm/><p>A public record does not, by itself, prove identity, title, ownership or payment settlement.</p></div>
+            <div className="investor-record__watermark" aria-hidden="true">R.</div>
           </div>
         </Container>
       </section>
 
-      <section className="home-close" aria-labelledby="home-close-title">
-        <Container className="home-close__inner">
-          <div>
-            <Eyebrow>Start here</Eyebrow>
-            <h2 id="home-close-title">Start with the information.</h2>
-          </div>
-          <p>Explore property listings and review the details available before deciding what to do next.</p>
-          <div className="home-close__actions">
-            <ButtonLink href="/properties" variant="secondary">Explore properties</ButtonLink>
-            <Link href="/how-it-works">How Renxt works <span aria-hidden="true">↗</span></Link>
+      <section className="investor-faq page-section" aria-labelledby="investor-faq-title">
+        <Container>
+          <div className="investor-faq__layout">
+            <div className="investor-faq__intro">
+              <Eyebrow>Questions before you explore</Eyebrow>
+              <h2 id="investor-faq-title">Good decisions start with clear answers.</h2>
+              <p>Read the key points about property listings, contractual interests and the limits of this preview.</p>
+              <Link className="investor-inline-link" href="/faqs">Visit all FAQs <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="investor-faq__list">
+              {questions.map((item) => (
+                <details className="investor-faq-item" key={item.question}>
+                  <summary>{item.question}<span aria-hidden="true">+</span></summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </Container>
       </section>
+
+      <section className="investor-closing">
+        <Container className="investor-closing__inner">
+          <div><Eyebrow>Start with the asset</Eyebrow><h2>Explore property.<br/><em>Read the interest.</em></h2></div>
+          <div className="investor-closing__action"><p>Take a closer look at the information available before deciding what comes next.</p><ButtonLink href="/properties">Explore properties</ButtonLink></div>
+        </Container>
+      </section>
+      <section className="investor-owner-note" aria-label="For property owners and agents"><Container><span>Are you a property owner or agent?</span><Link href="/list-your-property">Find out how to submit a property <span aria-hidden="true">↗</span></Link></Container></section>
     </>
   );
 }
