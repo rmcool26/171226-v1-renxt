@@ -101,3 +101,13 @@ These are temporary and reversible; they are not statements of fact.
 Work will proceed using `docs/prompts/00` through `docs/prompts/13` in order. Each stage will be completed, documented and reported before moving to the next. Material decisions about ownership claims, audience, regulated activity, functionality, spend and public launch require client input/approval. No framework, design, logo, sitemap, UI or application code is created in Stage 00.
 
 **Next prompt:** `docs/prompts/01_DISCOVERY_AND_SCOPE.md` — do not begin until the client provides the critical answers or explicitly authorizes documented assumptions for unresolved points.
+
+---
+
+## 8. Client clarification — UAE and PRYPCO Mint-equivalent model (21 December 2026)
+
+The client confirmed the launch market is the UAE and explicitly stated that Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This latest clarification supersedes the earlier open question and earlier contractual-interest-only working language.
+
+The PRYPCO Mint reference terms describe proportional direct property ownership registered with the Dubai Land Department, represented in tokenised form. Its public terms/disclosures identify the broker-dealer, tokenisation/custody, client-money/banking, KYC/AML, payment and property-management roles. See the latest reference pages in docs/legal-and-claims-register.md.
+
+Treat this as the client-confirmed product-model direction for design and information architecture. The exact Renxt operating relationship and the public use of entity names, licence numbers and provider claims must be checked against the executed Renxt agreements and approved by qualified counsel before launch.
