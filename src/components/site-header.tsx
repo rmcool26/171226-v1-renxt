@@ -13,7 +13,6 @@ const homeNavLinks = [
   { href: "/portfolio", label: "For Investors" },
   { href: "/trust", label: "Trust & Review" },
   { href: "/list-your-property", label: "For Owners" },
-  { href: "/trust", label: "Trust & Review" },
 ];
 
 export function SiteHeader() {
