@@ -2175,7 +2175,7 @@ The user approved the proposed `AGENTS.md` structure. The existing repository ru
 - Branch: `stage`.
 - Root instruction creation commit: `e236e3c5d3f5d73f3d9bf2ea9d4a5d108a40821a`.
 - Documentation pointer commit: `a299b49ad15458a2a8b7d0bf3beefe793291fe07`.
-- This summary update is being committed as the final sequential file update; its resulting commit SHA is recorded in the response and can be added here in a subsequent handoff if needed.
+- The summary entry was first committed in `9dbcef28cd4c44ad6cb5f051eb61d63bd9f5a715`; a subsequent metadata-only commit records this identifier. The final branch head is reported in the handoff response.
 - The changes were written through the GitHub repository contents API. The resulting files should be fetched from the branch to verify their saved contents. No application build, lint, type-check or browser QA was run because no application source changed.
 
 ## 37.4 Approval state and next authorised step
