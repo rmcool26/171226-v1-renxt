@@ -11,7 +11,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 21 December 2026):** The user confirmed UAE as the launch market, selected a contractual token model and identified PRYPCO Mint as a product reference. The investor-first sitemap and homepage sequence are now recorded as the approved UX working architecture. The next active task is three distinct investor-first homepage hero concepts; no hero direction has been selected or implemented. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
+**Current project status (updated 21 December 2026):** The user confirmed UAE as the launch market, selected a contractual token model and identified PRYPCO Mint as a product reference. The investor-first sitemap and homepage sequence are recorded as the approved UX working architecture. The user selected the Investor Discovery Desk hero direction and explicitly asked to proceed with implementation. The hero has now been implemented on `stage` in `src/components/home-hero.tsx` and `src/app/globals.css`; build/lint/typecheck/browser QA are pending. Existing homepage sections below the hero remain unchanged. On 20 December, the Property Discovery section was redesigned and implemented as an interactive Residential / Commercial / Hospitality category finder on stage. Latest full-homepage code checkpoint: c39c4f5f48abeaf5a3783434dce22d63b4175d74; Property Discovery implementation commit: c8e820d3e2980d953514d5a59ea987781f357217; QA and handoff update commit: 9ab2dc1b2dd2e36bf84d11396b03d819393e1567. Complete page order: hero; Residential/Commercial/Hospitality discovery; four investment-information topics; Submit/Review/Publish/Explore timeline; local Transaction ID lookup preview; investor and owner/agent routes; FAQ; closing CTA; footer. The visual uses Renxt tokens, spacious editorial typography and varied section compositions. Frontend CI run 50516418650 and Chromium local-production full-homepage QA run 50516418685 passed: 16/16 hero combinations, 21 hero widths, 13 homepage widths, 13 interaction/accessibility checks, zero failures, zero browser errors and zero failed image assets. No horizontal document overflow from 320px through 1920px. Full desktop/mobile and first-viewport screenshots plus JSON report are in artifact 17320664983. Vercel status check for the code commit is green. Live property inventory/search, accounts/authentication, file upload, investment/payment and authoritative Transaction ID lookup remain disconnected; imagery is illustrative. Stage preview: https://171226-v1-renxt-git-stage-rmcool26s-projects.vercel.app/ (Vercel SSO may be required). Production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -2339,3 +2339,52 @@ The next authorised design step from section 39 was completed: three materially 
 - Sitemap and homepage section sequence remain approved as working architecture.
 - Hero direction is still awaiting user selection. The recommended starting point is **Asset-first editorial**, with contractual-interest explanation visible above the fold and the marketplace as the primary action.
 - After selection, refine the chosen direction and obtain explicit final design approval before implementing it.
+
+
+---
+
+# 41. 21 December 2026 — Investor Discovery Desk hero implementation
+
+The user selected **Option 2: Investor discovery desk** and explicitly instructed implementation to begin. The selected direction was translated into the existing Next.js homepage, preserving the approved Renxt identity and the existing homepage sections below the hero.
+
+## 41.1 Implemented experience
+
+- Replaced the prior editorial-image-led hero with a marketplace-first discovery composition.
+- Investor proposition leads with UAE property opportunities and the instruction to understand the contractual interest.
+- Added a property search field that hands a query to the existing `/properties?q=` route. This is a route handoff only; it does not perform live search.
+- Added Residential, Commercial and Hospitality category links to the existing `/properties?type=` route.
+- Added a concise three-part due-diligence strip: property, contractual interest, and documents.
+- Preserved the primary Explore properties action and secondary How Renxt works link.
+- Used approved Paper/Chalk/Pine/Ink/Clay/Muted Green design tokens, editorial typography, restrained borders and responsive layout.
+- Explicitly stated that live listings, search results and investment services are not connected. No property inventory, prices, yields, funding statuses, performance, legal ownership or regulatory claims were introduced.
+- The existing page-provided preview state is retained for non-default review states; no new backend behavior was added.
+
+## 41.2 Files changed
+
+- `src/components/home-hero.tsx` — replaced the prior hero composition with the Investor Discovery Desk.
+- `src/app/globals.css` — appended responsive desktop/tablet/mobile styling and reduced-motion behavior for the new hero.
+- `171226_chat_summary.md` — this handoff entry and latest project status.
+
+No routes, packages, APIs, integrations, authentication, property data or lower homepage sections were changed. No production deployment or promotion was requested or performed.
+
+## 41.3 Repository state
+
+- Branch: `stage`.
+- Hero component commit: `38d29e28a0d6b05faac9a313dfab489d73306634`.
+- Hero CSS commit: `7ea27fe51d119a772755aa386e3e57939702f25c`.
+- Summary commit: record after this update.
+
+## 41.4 Verification and limitations
+
+- Source files were fetched from the current `stage` branch before modification.
+- No local package install/build/lint/typecheck or browser session was available through the repository editing tool. No such checks are claimed as passed.
+- GitHub Actions checks may run automatically from the branch commits; their status must be inspected before reporting verified QA.
+- Responsive rules and reduced-motion handling are included in source, but rendered responsive QA remains pending.
+- Live property search/inventory, investment onboarding and services remain disconnected. The category/search controls are navigation handoffs only.
+
+## 41.5 Approval and next step
+
+- Investor Discovery Desk: user-selected and implementation explicitly requested.
+- Implementation: committed to `stage`; verification pending.
+- Lower homepage sections: unchanged and not reopened.
+- Next authorised step: inspect CI/build/typecheck/lint and deployed browser QA for this hero, fix any regressions, then report the verified result. Do not promote to production.
