@@ -99,3 +99,56 @@ This is a design recommendation, not a selection on the user's behalf.
 ## Next step
 
 User reviews all three complete prototypes and selects one direction or a hybrid. Refine that selection and obtain final design approval. Then design the property detail page before implementing the approved public design system in Next.js.
+
+
+## 21 December 2026 — User critique and refined direction (not approved)
+
+### User feedback
+The user selected a hybrid: Investor Ledger as the structural base, Property Dossier storytelling, and Market Desk discovery patterns. The user specifically liked Market Desk's 01 / Explore section, but rejected all three prior concepts as basic, conventional and lacking creative thought. The prior concepts are rejected as a homepage visual direction and must not be implemented.
+
+### Reference research inspected
+- One Page Love: https://onepagelove.com/ — curated websites, sections and typefaces; emphasizes giving design agents actual website references.
+- Minimal Gallery AI: https://minimal.gallery/tag/ai/ — current AI-tagged product, design and experimental sites.
+- Minimal Gallery Finance: https://minimal.gallery/tag/finance/ — finance examples including Old Tom Capital.
+- Minimal Gallery Real Estate: https://minimal.gallery/tag/real-estate/ — property and architecture examples.
+- Awwwards AI Powered Web Projects: https://www.awwwards.com/awwwards/collections/ai-powered-web-projects/ — 15 projects; many are experimental interactions, not direct finance UX references.
+- Framer AI Gallery: https://www.framer.com/community/gallery/categories/ai/ — product pages and product-demonstration patterns, including Petra Labs.
+- Framer RealFrame: https://www.framer.com/marketplace/templates/realframe/ — editorial property-investment presentation.
+- Seven52 Equity case study: https://seven52.agency/case-studies/equity-real-estate — investor-oriented property discovery and information architecture.
+
+Useful principles: demonstrate the product interface rather than only describing it; make discovery expose meaningful filters and research metadata; use architectural photography, plans and annotations to explain property; build financial trust through sources, dates, roles, terms, evidence and risk information; use motion to connect filters, images, dossier tabs and evidence, not as decoration.
+
+### Proposed direction: Renxt Investment Atlas
+Status: design proposal for refinement and final approval only. Not approved and not implemented.
+
+The homepage should feel like an investment research instrument with the visual character of an architectural publication. Market Desk's Explore canvas becomes the primary homepage experience.
+
+Page architecture:
+1. Asymmetric editorial masthead with a large approved architectural image, slim vertical section index, clear investor proposition and one primary action. Avoid a centered headline with paired buttons.
+2. 01 / Explore: expansive research canvas, not a card grid. Compact filter rail for property type, location, status and available evidence; large active property image/architectural view; persistent dossier panel with Asset, Ownership, Terms and Documents tabs. Image annotations reveal asset facts only when supported by real listing data. Empty/illustrative states are explicit until live approved inventory exists.
+3. 02 / Read the asset: full-width editorial property story with architectural image, floorplan/elevation/diagram and marginal annotations. Claims sit beside source/date labels and evidence links.
+4. 03 / Understand ownership: one precise diagram separating property, registered ownership record and tokenised record. Use only counsel-approved Renxt terminology.
+5. 04 / Follow the investment: lifecycle rail showing actual stages and responsible parties; avoid a generic three-card process.
+6. 05 / Inspect accountability: structured responsibility register with links to disclosures. No partner logo strip or implied endorsement.
+7. 06 / Read before deciding: fees, risks, restrictions, income/distribution basis and exit conditions as an editorial disclosure index, not a generic FAQ grid.
+8. Closing: restrained architectural image and one route back to the marketplace. Owner/agent path remains secondary.
+
+Visual signature:
+- Retain approved Pine/Ink/Paper/Chalk/Sage palette and Inter family during refinement.
+- Create distinction through scale, weight, line length, labels and composition rather than an unapproved typeface.
+- Architectural grid, section numbers, fine measurement lines, document annotations, cropped photography, offset panels and a consistent left-edge index.
+- Flat tactile surfaces, thin rules and restrained corners. No glassmorphism, glow, purple/blue gradients, generic 3D or floating blobs.
+- Use authentic licensed property imagery supplied/approved by Renxt. Until then, label all visual stand-ins and never imply they are active listings.
+- Mobile becomes a focused search-and-dossier flow, not a compressed desktop sidebar.
+
+Anti-slop audit of the previous concepts:
+- High: repeated section heading + explanatory paragraph + cards/table composition; too close to a generic landing-page template.
+- High: generic property imagery and repeated rectangular listing panels; no recognisable Renxt-specific visual language.
+- High: provider table used as a generic trust section instead of an inspectable accountability experience.
+- High: weak relationship between homepage storytelling and the property discovery product.
+- Medium: section numbers/eyebrows used decoratively rather than as meaningful information architecture.
+- High: exploratory generated images contained unsupported provider relationships, sample financial metrics and implied legal claims. Those images are rejected and not approved for use.
+
+Design-system conflict: AGENTS section 30(E) asks for a distinctive headline font test, while section 31.2 locks Inter as the sole type family. This refinement preserves the later explicit Inter lock and explores typography through hierarchy and composition only.
+
+Approval boundary: this is a written design proposal only. No application code, production component, route, backend or integration is changed. The user must approve the refined visual design before implementation.
