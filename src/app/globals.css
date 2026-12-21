@@ -3407,3 +3407,233 @@ p { color: var(--renxt-muted-green); }
   .home-discovery__option-arrow,
   .home-discovery__action { transition: none !important; }
 }
+
+
+/* Investor discovery desk — homepage hero */
+.renxt-discovery-hero {
+  padding: clamp(42px,6vw,76px) 0 54px;
+  background: var(--renxt-paper);
+}
+.renxt-discovery-hero__intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(220px,.36fr);
+  align-items: end;
+  gap: 48px;
+  padding-bottom: clamp(34px,4.5vw,58px);
+}
+.renxt-discovery-hero__copy { max-width: 760px; }
+.renxt-discovery-hero__copy .eyebrow { margin-bottom: 18px; }
+.renxt-discovery-hero__copy h1 {
+  max-width: 780px;
+  margin: 0 0 20px;
+  font-size: clamp(44px,5.6vw,72px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+.renxt-discovery-hero__copy h1 span { color: var(--renxt-pine); }
+.renxt-discovery-hero__lead {
+  max-width: 650px;
+  margin: 0;
+  color: #465a51;
+  font-size: clamp(16px,1.55vw,19px);
+  line-height: 1.65;
+}
+.renxt-discovery-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 27px;
+}
+.renxt-discovery-hero__actions .button { min-width: 190px; justify-content: space-between; }
+.renxt-discovery-hero__text-link {
+  color: var(--renxt-pine);
+  font-size: 13px;
+  font-weight: 650;
+}
+.renxt-discovery-hero__text-link:hover { color: var(--renxt-clay); text-decoration: underline; text-underline-offset: 4px; }
+.renxt-discovery-hero__principle {
+  display: flex;
+  min-height: 164px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 17px 0 0 22px;
+  border-left: 1px solid var(--renxt-border);
+}
+.renxt-discovery-hero__principle-index,
+.renxt-discovery-hero__principle-foot {
+  color: var(--renxt-muted-green);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.renxt-discovery-hero__principle p {
+  margin: 18px 0;
+  color: var(--renxt-ink);
+  font-size: clamp(19px,2vw,25px);
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.renxt-marketplace-desk {
+  position: relative;
+  padding: clamp(22px,3.2vw,38px);
+  border: 1px solid var(--renxt-border);
+  background: var(--renxt-chalk);
+}
+.renxt-marketplace-desk__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.renxt-marketplace-desk__eyebrow {
+  color: var(--renxt-clay);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.renxt-marketplace-desk__top h2 {
+  margin: 8px 0 0;
+  font-size: clamp(24px,3vw,34px);
+  letter-spacing: -.045em;
+}
+.renxt-marketplace-desk__market {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 4px;
+  color: var(--renxt-muted-green);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.renxt-marketplace-desk__market i {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--renxt-clay);
+}
+.renxt-marketplace-search {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: stretch;
+  min-height: 76px;
+  border: 1px solid #bdcbbf;
+  background: #fff;
+}
+.renxt-marketplace-search__field {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 12px 19px;
+}
+.renxt-marketplace-search__icon { flex: 0 0 24px; color: var(--renxt-pine); }
+.renxt-marketplace-search__icon svg {
+  display: block; width: 23px; height: 23px; fill: none;
+  stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+}
+.renxt-marketplace-search__input { display: grid; gap: 2px; min-width: 0; }
+.renxt-marketplace-search__input > span {
+  color: var(--renxt-ink); font-size: 12px; font-weight: 650;
+}
+.renxt-marketplace-search__input input {
+  width: 100%; min-width: 0; padding: 0; border: 0; outline: 0;
+  color: var(--renxt-ink); background: transparent; font-size: 13px;
+}
+.renxt-marketplace-search__input input::placeholder { color: #78877d; opacity: 1; }
+.renxt-marketplace-search__input input:focus-visible { outline: 0; }
+.renxt-marketplace-search:focus-within { border-color: var(--renxt-pine); box-shadow: 0 0 0 2px rgba(36,75,64,.12); }
+.renxt-marketplace-search button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 20px;
+  min-width: 178px; padding: 0 22px; border: 0; background: var(--renxt-pine);
+  color: #fff; font-size: 13px; font-weight: 650;
+}
+.renxt-marketplace-search button:hover { background: #1b3c33; }
+.renxt-marketplace-categories {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 18px;
+  border-top: 1px solid var(--renxt-border);
+  border-bottom: 1px solid var(--renxt-border);
+}
+.renxt-marketplace-category {
+  display: grid;
+  grid-template-columns: 34px minmax(0,1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 18px;
+  transition: background var(--motion-micro) var(--motion-enter);
+}
+.renxt-marketplace-category + .renxt-marketplace-category { border-left: 1px solid var(--renxt-border); }
+.renxt-marketplace-category:hover { background: #f0f2eb; }
+.renxt-marketplace-category__number {
+  align-self: start;
+  color: var(--renxt-clay);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.renxt-marketplace-category__copy { display: grid; gap: 4px; min-width: 0; }
+.renxt-marketplace-category__copy strong { color: var(--renxt-ink); font-size: 14px; font-weight: 650; }
+.renxt-marketplace-category__copy small { color: var(--renxt-muted-green); font-size: 11px; line-height: 1.45; }
+.renxt-marketplace-category__arrow { justify-self: end; color: var(--renxt-pine); font-size: 17px; }
+.renxt-marketplace-disclaimer {
+  margin: 14px 0 0;
+  color: var(--renxt-muted-green);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.renxt-discovery-status {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline;
+  margin-top: 14px; padding: 12px 14px; border-left: 2px solid var(--renxt-clay);
+  background: #f3eee8; color: var(--renxt-ink); font-size: 11px;
+}
+.renxt-discovery-status span { color: var(--renxt-muted-green); }
+.renxt-discovery-hero__assurance {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 22px;
+  padding-top: 25px;
+}
+.renxt-discovery-hero__assurance > div {
+  display: grid;
+  grid-template-columns: 26px minmax(0,1fr);
+  column-gap: 10px;
+  align-items: baseline;
+}
+.renxt-discovery-hero__assurance > div > span {
+  grid-row: 1 / span 2;
+  color: var(--renxt-clay);
+  font-size: 10px;
+  font-weight: 700;
+}
+.renxt-discovery-hero__assurance strong { color: var(--renxt-ink); font-size: 12px; font-weight: 650; }
+.renxt-discovery-hero__assurance small { color: var(--renxt-muted-green); font-size: 10px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .renxt-discovery-hero__intro { grid-template-columns: minmax(0,1fr) 210px; gap: 28px; }
+  .renxt-discovery-hero__copy h1 { font-size: clamp(42px,6.6vw,62px); }
+  .renxt-marketplace-category { padding-inline: 12px; }
+}
+@media (max-width: 680px) {
+  .renxt-discovery-hero { padding: 42px 0 42px; }
+  .renxt-discovery-hero__intro { grid-template-columns: minmax(0,1fr); gap: 25px; padding-bottom: 30px; }
+  .renxt-discovery-hero__copy h1 { font-size: clamp(39px,10vw,52px); }
+  .renxt-discovery-hero__lead { font-size: 15px; }
+  .renxt-discovery-hero__principle { min-height: 0; padding: 12px 0 12px 15px; }
+  .renxt-discovery-hero__principle p { margin: 9px 0; font-size: 18px; }
+  .renxt-marketplace-desk { padding: 20px 16px; }
+  .renxt-marketplace-desk__top { display: block; margin-bottom: 17px; }
+  .renxt-marketplace-desk__market { margin-top: 9px; }
+  .renxt-marketplace-search { grid-template-columns: minmax(0,1fr); }
+  .renxt-marketplace-search__field { min-height: 70px; }
+  .renxt-marketplace-search button { min-height: 48px; justify-content: space-between; }
+  .renxt-marketplace-categories { grid-template-columns: minmax(0,1fr); margin-top: 12px; }
+  .renxt-marketplace-category { min-height: 70px; padding: 13px 8px; }
+  .renxt-marketplace-category + .renxt-marketplace-category { border-left: 0; border-top: 1px solid var(--renxt-border); }
+  .renxt-discovery-hero__assurance { grid-template-columns: minmax(0,1fr); gap: 13px; padding-top: 20px; }
+  .renxt-discovery-hero__assurance > div { grid-template-columns: 26px minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .renxt-marketplace-category, .renxt-marketplace-search button { transition: none !important; }
+}
