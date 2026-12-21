@@ -3,9 +3,9 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 21 December 2026  
-**Latest entry:** section 42 (design and anti-slop rules added to `AGENTS.md`). Read it first.  
+**Latest entry:** section 48 (homepage rebuilt to match the user's selected photographic split-layout reference; `AGENTS.md` section 30 added). Read section 48 and root `AGENTS.md` first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
+**Active working branch:** `design/renxt-investor-platform-system` (isolated homepage redesign preview; do not merge or promote without user approval)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
@@ -2580,3 +2580,50 @@ Create and present a high-fidelity, accurate visual refinement of the Renxt Inve
 
 ## Next step
 Finish deployment verification for the latest commit, inspect the actual desktop/mobile rendering and interactions, correct issues, and update the implementation summary. Keep the work on the preview branch until user review; do not merge to production automatically.
+
+
+# 48. 21 December 2026 — Homepage rebuilt against the user's selected visual reference
+
+## User feedback and design correction
+- User rejected the earlier abstract, diagram-led Investment Atlas implementation and supplied a preferred homepage screenshot.
+- The supplied reference's defining visual language is a photographic, asymmetric two-column homepage: dark Dubai hero on the left; light benefit grid on the right; dark process panel; property discovery/search; evidence/trust information; featured property storytelling; and investor workspace/app-style presentation.
+- This is now the active homepage design reference. The earlier Atlas composition is superseded for homepage presentation; its implementation remains historical on this branch until this replacement is reviewed.
+
+## Implementation completed
+- Rebuilt `src/components/investment-atlas-home.tsx` as a photographic split-layout homepage.
+- Replaced the appended Atlas-only CSS in `src/app/globals.css` with responsive styles for the new composition.
+- Updated `src/components/site-header.tsx` to match the reference's Properties / How It Works / For Investors / For Owners / About navigation and Get started CTA.
+- Added root `AGENTS.md` section 30 to explicitly require screenshot-led composition translation when the user selects a visual reference. It also distinguishes visual structure from claims that must be independently approved.
+- No new dependencies or routes added.
+
+## Design implementation
+1. Full-height dark photographic UAE/Dubai hero with overlaid headline, CTAs and information markers.
+2. Light four-part benefit grid explaining property information, contractual interest, costs/conditions and records.
+3. Dark process panel with an original layered visual and Explore / Review / Decide steps.
+4. Property discovery/search area and Residential / Commercial / Hospitality image tiles.
+5. Evidence/document section replacing unsupported ecosystem logos with a truthful equivalent.
+6. Property storytelling feature using explicitly illustrative photography, not a fabricated active listing.
+7. Investor workspace preview styled as a device mockup, clearly labelled as a preview and not connected.
+
+## Factual safeguards
+- Did not copy unsupported figures (assets under management, property counts, investor counts or target returns) from the reference image.
+- Did not claim direct/fractional title ownership, DLD-recorded ownership or specific licence/partner badges. The agreed Renxt instrument is contractual; public language must not imply direct title unless approved evidence supports it.
+- Did not invent a live featured property, actual partner logos, App Store / Google Play availability or connected portfolio/account data.
+- Photography is illustrative and labelled as such. Live property inventory, search and investor services remain unconnected in this preview.
+- Reference photography uses Unsplash image URLs as visual placeholders; production asset licensing and replacement/approval should be checked before launch.
+
+## Files and commits
+- Branch: `design/renxt-investor-platform-system`
+- `src/components/investment-atlas-home.tsx` — `5c0877fc58677e615df4da5055cee79a35582d31`
+- `src/app/globals.css` — `b71236e691a56c1275e8bcdd9d02516635a1423a`
+- `src/components/site-header.tsx` — `fc045e05811e533cc2f02d7e693d9d0df58ca3d0`
+- `AGENTS.md` — `2e11b00e0044e53f4962d78c441a3a573a039e37`
+- This summary update follows the implementation commits.
+
+## Verification status
+- Source updates are committed to the isolated preview branch.
+- Build, lint, type-check, Vercel deployment and rendered visual QA for this new revision have not yet been verified at the time of writing.
+- Desktop, tablet, mobile, navigation destinations, remote image loading, keyboard focus and reduced-motion behavior still require QA.
+
+## Next authorised step
+Verify the new revision's build/deployment, inspect rendered desktop and mobile screenshots against the supplied reference, fix any implementation mismatches, then provide the preview for user review. Do not merge to `stage` or production without explicit approval.
