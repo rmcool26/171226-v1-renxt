@@ -458,3 +458,26 @@ Verification on code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74: Frontend C
 | L14 | UAE regulatory and eligibility | Licensing/authorisation, offering restrictions, eligible investor categories, residency and marketing limitations not supplied or verified. | [CLIENT INPUT REQUIRED] / UAE-qualified legal review. |
 
 The UAE and contractual category are client-confirmed. The working token explanation and sitemap do not determine legal classification, create investor rights or establish regulatory approval. Do not publish legal or financial claims until supported by Renxt's own agreements and qualified review.
+
+
+---
+
+## 6. User-confirmed product-model update — 21 December 2026
+
+| ID | Decision | Record | Status |
+|---|---|---|---|
+| C10 | Launch market | UAE. | Confirmed by user. |
+| C11 | PRYPCO Mint model equivalence | User explicitly confirmed Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. | User-confirmed project requirement; exact Renxt/PRYPCO entity relationship and legal wording still require agreement mapping/counsel sign-off before publication. |
+| C12 | Ownership/token model | Latest clarification supersedes the earlier contractual-interest-only wording. Prototype around PRYPCO Mint's published model: direct proportional fractional property ownership registered with DLD, with tokenisation as the digital record/infrastructure layer. | Confirmed as intended product model by user; do not publish provider/licence claims until Renxt's agreements and approved wording are mapped. |
+| D08 | Design system | Retain Stage 04 brand palette and Inter/Inter Display; lock 12-column desktop grid, 1240px content width, 4px spacing base, restrained 3–8px radii and financial-product information patterns. | Approved to use as concept baseline. |
+| D09 | Full-page prototypes | Compare three complete standalone HTML concepts before selecting and implementing the homepage. | User-directed and underway. |
+
+### 6.1 PRYPCO reference evidence reviewed 21 December 2026
+
+- PRYPCO Mint terms: https://prypco.com/mint/terms-and-conditions
+- Third-party providers: https://prypco.com/mint/third-party-providers
+- Broker-dealer disclosure: https://prypco.com/mint/broker-dealer-disclosure
+- VA standards: https://prypco.com/mint/virtual-asset-standards
+- Complaints policy: https://prypco.com/mint/complaint-handling-policy
+
+The PRYPCO Mint terms state that investors directly own proportional property interests registered with DLD and describe the tokenized ownership record. The reference documents name specific regulated and operational entities. Those published facts describe PRYPCO Mint. Renxt's confirmed equivalence is a client instruction; final copy must reflect the actual Renxt contractual relationship and not imply that PRYPCO's licence is a separate Renxt licence or that a regulator endorses investment outcomes.
