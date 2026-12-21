@@ -8,9 +8,8 @@ import { publicLinks } from "@/lib/site";
 
 const navLinks = [...publicLinks, { href: "/portfolio", label: "Portfolio" }];
 const homeNavLinks = [
-  { href: "/properties", label: "Properties" },
+  { href: "/properties", label: "Explore" },
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/list-your-property", label: "For Owners" },
   { href: "/portfolio", label: "For Investors" },
   { href: "/trust", label: "Trust & Review" },
 ];
@@ -50,7 +49,7 @@ export function SiteHeader() {
           {isHome ? (
             <>
               <Link href="/login" className="home-header-login">Log in</Link>
-              <Link href="/register" className="button button--small home-header-start">Get started <span aria-hidden="true">↗</span></Link>
+              <Link href="/properties" className="button button--small home-header-start">Explore properties <span aria-hidden="true">↗</span></Link>
             </>
           ) : (
             <>
