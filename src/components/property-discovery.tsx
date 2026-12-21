@@ -19,7 +19,7 @@ export function PropertyDiscovery() {
       <Container>
         <div className="investor-property-types__heading">
           <div><span className="investor-section-index">02</span><Eyebrow>Explore property categories</Eyebrow><h2 id="investor-property-types-title">Start with the kind of property you want to understand.</h2></div>
-          <p>Explore the categories represented in Renxt's property marketplace. Published listings and their supporting information will vary.</p>
+          <p>Explore the categories represented in Renxt&apos;s property marketplace. Published listings and their supporting information will vary.</p>
         </div>
         <div className="investor-category-grid">
           {categories.map((category) => (
