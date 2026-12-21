@@ -3,14 +3,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Renxt | Property Marketplace",
+    default: "Renxt | UAE Property Marketplace",
     template: "%s | Renxt",
   },
   description:
-    "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+    "Explore UAE property categories and understand the contractual interest, documents, costs and risks behind each opportunity.",
   applicationName: "Renxt",
   openGraph: {
-    title: "Renxt | Property Marketplace",
+    title: "Renxt | UAE Property Marketplace",
     description:
       "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
     siteName: "Renxt",
