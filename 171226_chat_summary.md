@@ -2635,5 +2635,16 @@ User to review the preview against the supplied reference. After feedback, compl
 
 - Refined `src/app/globals.css` so the featured-property story occupies its own left-column row while the evidence register and investor-workspace preview occupy the corresponding right-column rows, matching the supplied reference's staggered composition rather than stretching the feature panel across both rows.
 - Commit: `e89e28cb302cfc39606401ef7088a2a8fc979bdf`.
-- Build/deployment verification for this final CSS adjustment is pending.
+- Vercel deployment for this CSS adjustment reached READY (deployment `dpl_BHp7cffG89YLCiWvoi34yLjvomLC`); preview URL: https://171226-v1-renxt-igg6rabmj-rmcool26s-projects.vercel.app/.
 - No content, routes, or backend behavior changed.
+
+
+# 50. 21 December 2026 — Final homepage build and preview verification
+
+- Vercel preview for UI commit `e89e28cb302cfc39606401ef7088a2a8fc979bdf` reached READY.
+- Production build compiled successfully; TypeScript completed; static generation completed. The final source commit's CSS-only layout change was included in this successful build.
+- Preview HTML fetch succeeded (43,918 characters). Verified presence of hero, benefits, process, discovery, and investor workspace content.
+- Rendered screenshot comparison and interactive browser testing were not performed. This remains explicitly unverified.
+- Review URL: https://171226-v1-renxt-igg6rabmj-rmcool26s-projects.vercel.app/
+- No merge to `stage` or production; the work remains on the isolated design branch.
+- Next: user review of the preview, then visual QA / refinements based on feedback.
