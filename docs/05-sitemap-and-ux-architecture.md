@@ -1,8 +1,8 @@
 # Renxt — Sitemap and UX Architecture
 
 **Stage:** 05 — Sitemap and UX architecture  
-**Revision:** 2 — Updated after client clarification and portal walkthrough  
-**Status:** Frontend architecture revised; final product/legal terminology remains subject to client discovery  
+**Revision:** 3 — UAE launch, contractual-interest language and investor-first hierarchy (21 December 2026)  
+**Status:** Investor-first UX working architecture approved to proceed; precise contractual rights and UAE legal terminology remain subject to client/legal confirmation  
 **Prepared:** 17 December 2026  
 **Approved brand direction:** Clarity before commitment  
 **Brand line:** “Know the asset. Understand the interest.”  
@@ -940,3 +940,117 @@ The page varies composition: photo-led category discovery; asymmetric editorial 
 Implementation: src/app/(public)/page.tsx and src/components/homepage-content.tsx. Shared hero: src/components/home-hero.tsx. Shared footer: src/components/site-footer.tsx.
 
 Product boundary: search/type selection is a local navigation handoff only. No live property data, auth, upload, investment/payment or authoritative Transaction ID source is connected. Property photography and plan imagery are illustrative.
+
+
+---
+
+## 19. 21 December 2026 — UAE launch and investor-first architecture clarification
+
+The client has confirmed the intended launch market as the **UAE** and described Renxt's token model as **contractual**, using PRYPCO Mint as a product reference. The client also confirmed that the website should primarily serve investors interested in tokenized property; owners and agents are a secondary audience.
+
+### 19.1 Product-language boundary
+
+For UX and information architecture, use this cautious working description:
+
+> A Renxt token is a digital record of an investor's contractual interest in a specific property-linked investment. The investor's rights and obligations are set out in the applicable investment agreement; the token alone must not be described as a registered share of the property or as direct title ownership.
+
+This is a **product-language assumption for design**, not a legal classification or final contractual definition. The precise issuer/obligor, instrument, payment waterfall, income entitlement, sale proceeds, fees, term, redemption/exit, transferability, custody/recording method, governing law, dispute process and investor eligibility remain [CLIENT INPUT REQUIRED] and require UAE-qualified legal review.
+
+PRYPCO Mint is a journey and UX reference only. Its published direct-property-ownership and Dubai Land Department registration statements are specific to PRYPCO's own structure and must not be carried into Renxt copy, page labels, UI diagrams or investor explanations.
+
+### 19.2 Approved audience priority and navigation
+
+Primary audience: prospective investors evaluating property-linked contractual investment opportunities.
+
+Secondary audience: property owners and agents submitting assets.
+
+Recommended public navigation:
+- Explore properties
+- How it works
+- Understand the investment
+- Learn / FAQs
+- About Renxt
+- Sign in
+- Primary CTA: Explore properties
+- Secondary pathway: List a property (visually quieter and not a co-equal hero CTA)
+
+### 19.3 Investor-first public information architecture
+
+- Home
+- Explore properties — `/properties`
+- Property detail — `/properties/[propertySlug]`
+  - Asset overview and location
+  - Offering summary and availability state, only when backed by approved listing data
+  - Contractual interest summary with a plain-language explanation and link to governing documents
+  - Financial assumptions, fees, income/distribution mechanics and scenarios only when approved and substantiated
+  - Asset documents, due diligence, risk factors and responsible parties
+  - Term, exit, redemption and transfer restrictions
+  - Investor eligibility and next-step requirements, once confirmed
+- How it works — end-to-end investor journey
+- Understand the investment — what the token records, the contractual parties, rights, limitations and what it does not represent
+- Fees and costs
+- Risks and disclosures
+- Documents and transparency
+- Learn / Insights
+- Transaction ID lookup — only show authoritative verification status when connected to the approved source of truth
+- About Renxt
+- FAQs
+- Contact
+- List your property — secondary supply-side pathway
+- Terms, Privacy and Risk Disclosure
+
+### 19.4 Authenticated investor workspace
+
+- Investor overview
+- My investments and investment detail
+- Contractual interest / token records and related agreements
+- Transactions and payment records
+- Income / distribution history and statements
+- Documents
+- Profile, eligibility/verification status and settings
+- Notifications
+
+These are planned frontend information areas. Do not present them as live or authenticated until their services and permissions are implemented and verified.
+
+### 19.5 Secondary owner / agent and internal administration
+
+Owner/agent workspace:
+- Overview and submission status
+- Submit property (existing seven-step intake concept retained pending approved intake checklist)
+- Properties and property details
+- Requested changes and resubmission
+- Owner/agent profile, authority and documents
+
+Renxt admin/reviewer workspace:
+- Dashboard
+- Property submissions and review
+- Owner/agent records
+- SPV/company records only where confirmed by the final structure
+- User and role management
+- Offering/token records
+- Transaction records
+- Distribution records
+- Settings and audit history
+
+Role permissions, review statuses and the legal purpose of any SPV/entity remain client-confirmation items.
+
+### 19.6 Investor-first homepage sequence to guide the next design stage
+
+1. Investor-led hero: communicate the property-linked investment proposition; primary CTA is Explore properties.
+2. Property discovery: browse available property opportunities by category and meaningful filters supported by real inventory.
+3. Understand the contractual interest: explain the relationship between the property, contractual parties, token record and investor rights.
+4. Evaluate an opportunity: property facts, offering terms, financial assumptions, fees and documents, using only approved listing data.
+5. How investing works: eligibility, review, commitment, payment and record issuance only as confirmed and supported.
+6. Transparency, documents and risk: make due diligence, disclosures, limitations and exit terms discoverable.
+7. Investor workspace preview: explain what investors can review after investing; do not imply connected portfolio functionality.
+8. Transaction records: public Transaction ID lookup only when its authoritative source is connected; otherwise label the current preview honestly.
+9. FAQs and final investor CTA.
+10. Owner/agent listing pathway as a secondary route near the footer.
+
+The existing implemented homepage is a prior approved design baseline. This sequence is the new investor-first structural direction for the next design cycle; do not change the homepage code until its section design is approved through the required three-option, refinement and final-approval process.
+
+### 19.7 Sitemap status and next step
+
+The client said to proceed with the investor-first recommendation. Treat the audience priority, UAE launch market and cautious contractual-interest product language as confirmed working direction. The sitemap above is the approved **UX working architecture**, subject to the legal/product dependencies listed above. No direct-title ownership, guaranteed income, regulatory approval, liquidity, transferability or live service claim is approved by this decision.
+
+**Next authorised design task:** restart the homepage at the hero using three materially different investor-first concepts, with a visual concept for each. Present the recommendation and wait for the user's selection; do not implement until the selected direction is refined and explicitly approved.
