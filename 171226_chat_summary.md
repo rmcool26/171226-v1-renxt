@@ -2183,3 +2183,39 @@ The user approved the proposed `AGENTS.md` structure. The existing repository ru
 - The proposed instruction structure is approved and now recorded in the repository.
 - The existing homepage implementation and section approvals are unchanged.
 - The next design task must follow the approved section-by-section process in root `AGENTS.md`; do not implement a new section before its final design approval.
+
+
+---
+
+# 38. 21 December 2026 — Investor-first stakeholder direction clarified
+
+The user clarified the website's stakeholder priority: Renxt should primarily serve investors interested in tokenized property. Property owners and agents remain important, but their listing journey is secondary.
+
+## 38.1 Confirmed direction
+
+- Primary audience: investors exploring tokenized-property opportunities.
+- Secondary audience: property owners and agents who want to submit/list assets.
+- Homepage hierarchy, hero message, primary navigation, calls to action and content order must reflect investor priority.
+- Reference products named by the user: Groww, Zerodha Kite, 99acres and PRYPCO. Use Groww/Kite for investor product clarity and portfolio/discovery patterns, 99acres for property discovery/search, and PRYPCO Mint for tokenized-property journey patterns. These are references, not feature or regulatory parity claims.
+
+## 38.2 Strategic recommendation and current sitemap decision
+
+- Recommend finalising the complete sitemap and investor journey before redesigning the homepage hero or proceeding directly to the second homepage section.
+- The proposed hierarchy is: public investor-facing website and marketplace first; authenticated investor workspace second; secondary owner/agent listing journey third; Renxt reviewer/admin workspace as a separate operational area.
+- The detailed proposed sitemap is presented in the current conversation for review. It is a proposal, not an approved final information architecture.
+- Existing homepage section approvals and implementations remain unchanged pending sitemap approval.
+
+## 38.3 Important unresolved client facts
+
+The following must not be inferred from competitor platforms: launch jurisdiction/market, legal instrument and rights represented by each token, issuer/asset-holding structure, custody/recording model, investor eligibility, payment/onboarding requirements, income/distribution mechanics, and transfer/resale/exit constraints.
+
+## 38.4 Research notes
+
+- Groww's current product navigation separates Stocks, F&O, Mutual Funds and related tools, with product discovery and research content. Source: https://groww.in/ (accessed 21 December 2026).
+- Zerodha Kite describes instrument search, portfolio/marketwatch, charting, alerts and order-management workflows. Source: https://zerodha.com/products/kite (accessed 21 December 2026).
+- PRYPCO Mint's published investor guide describes a sequence of account creation, identity verification, property discovery, property-level details/documents, investment amount, payment and token allocation. Its eligibility and legal model are specific to its own market and must not be copied as Renxt facts. Source: https://help.prypco.com/mint/en/articles/13627737-how-to-invest-in-tokenized-real-estate-on-prypco-mint (accessed 21 December 2026).
+- 99acres is a property discovery/search marketplace with buyer/renter/owner/dealer pathways and filters. Reference: https://www.99acres.com/ (accessed 21 December 2026).
+
+## 38.5 Next authorised step
+
+Review and approve the proposed investor-first sitemap and confirm the launch market/legal token model before treating the architecture as final. After sitemap approval, define the homepage section sequence and then restart the visual design process at the hero. No homepage code was changed in this task.
