@@ -3,6 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 21 December 2026  
+**Latest entry:** section 42 (design and anti-slop rules added to `AGENTS.md`). Read it first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2388,3 +2389,17 @@ No routes, packages, APIs, integrations, authentication, property data or lower 
 - Implementation: committed to `stage`; verification pending.
 - Lower homepage sections: unchanged and not reopened.
 - Next authorised step: inspect CI/build/typecheck/lint and deployed browser QA for this hero, fix any regressions, then report the verified result. Do not promote to production.
+
+---
+
+# 42. 21 December 2026 — Design exploration and anti-slop rules approved
+
+The user approved ("approve all") new rules for `AGENTS.md`: section 30 (design options, inspiration links, skills, page plan, anti-slop audit) and a two-approval gate for new or redesigned sections, one approval for small changes (section 24).
+
+- Fonts: Inter stays for body text; test a more distinctive headline font in the next design options. No font change is approved yet.
+- Approval gates override "change the code directly".
+- Files changed: `AGENTS.md`, `171226_chat_summary.md`. Base: `stage` at `365f1ca`. Supplied to the user to commit; commit SHA unknown.
+- Checks: at `365f1ca`, local lint (one warning), build and type-check passed. Browser QA not run. `scripts/qa/hero-preview.mjs` still expects the earlier `editorial-marketplace` hero, so it needs updating for the Investor Discovery Desk.
+
+**Next step (new chat):** read `AGENTS.md` and this entry, then plan the whole homepage section by section (section 30D) for the user's approval. The hero's QA update and rendered check are still open.
+

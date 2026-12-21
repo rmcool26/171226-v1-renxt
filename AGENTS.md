@@ -280,6 +280,7 @@ When the user asks to redesign or develop a homepage section, follow this sequen
 9. **Stop:** Report completion and the next authorised step. Do not begin the next section unless asked.
 
 - If the user explicitly asks for three options and image concepts, do not substitute a prose-only list or implement before showing the concepts.
+- Approval gates: a new or redesigned section or page needs two approvals (select a direction, then approve the refined design). A small change within an approved design needs one. If unsure which applies, ask.
 - If the user asks for a hybrid, combine the selected strengths intentionally and explain which aspects come from each direction.
 - Keep approved sections stable while working on another section. Change adjacent sections only when required for integration and within the approved scope; explain any such change.
 - Do not force the three-option process for tiny bug fixes or tasks where the user has explicitly asked for direct implementation.
@@ -367,3 +368,42 @@ Before approving a substantial design or completing a page/section, audit both c
 - The public homepage should lead with investing and discovering tokenized property. Owner/agent listing should be a secondary navigation item or supporting pathway, not a co-equal hero CTA.
 - The investor-facing sitemap must distinguish public marketing/discovery pages from authenticated investor workspace pages. Do not imply that portfolio, wallet, transaction, KYC, payment, token transfer, income or resale functions are live unless implemented and verified.
 - The tokenization model, legal rights represented by a token, issuing/custody structure, jurisdiction, eligible investor categories and available exit/transfer mechanisms are client-confirmation items. Never infer them from competitor examples.
+
+## 30. Design exploration and anti-slop additions — approved 21 December 2026
+
+These rules extend sections 24–27. Apply this file to every prompt, answer and result. Approval gates override any instruction, including the anti-slop audit, to change code directly.
+
+### A. Design options
+- Give three different design solutions for the active section, recommend one with a design reason, and produce an image of each. Implement only after approval.
+- Each new round must try new approaches, not rework earlier options. Refine further once a direction works.
+- Make design images as built mockups where possible, so the text is accurate. Never include invented listings, prices or yields.
+
+### B. Inspiration
+- Check AI-product sites and sites relevant to Renxt, then combine useful ideas from two or more into one original result:
+  - https://onepagelove.com/
+  - https://minimal.gallery/tag/ai/
+  - https://www.awwwards.com/awwwards/collections/ai-powered-web-projects/
+  - https://www.framer.com/community/gallery/categories/ai/
+
+### C. Skills
+- For each section, check these and state which were used and why:
+  - https://github.com/Jakubantalik/transitions.dev — skeleton, card resize
+  - https://libraries.dev/ — border beam
+  - https://github.com/benjitaylor/skills — stageshow
+  - https://www.tasteskill.dev/
+  - https://github.com/jakubkrehel/skills — upskill, break, variant, better-layout
+  - https://aiforui.dev/skills — animation vocabulary, design engineering, apple design
+
+### D. Page plan
+- Plan the whole page section by section before designing. Each section carries one clear message that a new user understands.
+
+### E. Anti-slop audit
+Act as a senior brand designer and conversion copywriter.
+1. Audit section by section. For each issue give the location, why it reads as AI-generated, and severity. Flag:
+   - Copy: the words in section 9 plus leverage, harness, transform, supercharge and next-level; claims any competitor could make; headlines that describe a feeling instead of what Renxt does; filler sections; groups of three; "not just X, but Y"; em dashes used as a crutch; testimonials or stats that sound made up.
+   - Visuals: purple/blue gradients, blobs, glassmorphism, floating 3D; default fonts with no personality; the centred hero, two buttons, three cards, logo strip, FAQ, CTA template; emoji or sparkle decoration; stock or AI imagery; flat hierarchy. A flagged pattern stays only with a stated reason.
+2. Give a specific replacement for every issue. Suggest a font pairing and a 2–3 colour palette with reasons, at least one layout change that breaks the template, real assets to use, and sections to delete. Palette or font changes to the approved identity need approval.
+3. Final check: with the name and logo removed, could someone still tell this is Renxt? Fix any section that fails.
+- Write like a person talking to a customer. Specific over impressive; shorter is better. Invent nothing.
+- Missing facts: leave that content off the live page and list it for the user. Use `[CLIENT INPUT REQUIRED]` only in drafts and documents.
+- Fonts: Inter stays for body text. Test a more distinctive headline font in the next design options.
