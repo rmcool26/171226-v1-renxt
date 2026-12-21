@@ -4094,7 +4094,7 @@ p { color: var(--renxt-muted-green); }
  .investor-category-card__body p{min-height:0}
  .contract-map{grid-template-columns:minmax(0,1fr);gap:9px;padding:15px}
  .contract-map__property,.contract-map__agreement,.contract-map__token{grid-column:1;grid-row:auto;min-height:0;align-items:flex-start;text-align:left;padding:15px}
- .contract-map__connector{grid-column:1;grid-row:auto;display:flex;align-items:center;justify-content:center;gap:8px}
+ .contract-map__connector,.contract-map__connector:nth-of-type(2),.contract-map__connector:nth-of-type(4){grid-column:1;grid-row:auto;display:flex;align-items:center;justify-content:center;gap:8px}
  .contract-map__connector i{width:1px;height:16px}
  .contract-map__note{grid-column:1}
  .investor-journey__steps{grid-template-columns:minmax(0,1fr);gap:22px}
