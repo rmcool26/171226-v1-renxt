@@ -108,7 +108,7 @@ export function HomepageContent() {
         <Container>
           <div className="investor-structure__layout">
             <div className="investor-structure__copy">
-              <SectionIntro number="03" eyebrow="Understand the interest" title="A property is the asset. The agreement defines the interest." copy="Renxt's working model is contractual. Before considering an opportunity, understand the relationship between the underlying property, the agreement and the digital token."/>
+              <SectionIntro number="03" eyebrow="Understand the interest" title="A property is the asset. The agreement defines the interest." copy="Renxt&apos;s working model is contractual. Before considering an opportunity, understand the relationship between the underlying property, the agreement and the digital token."/>
               <Link className="investor-inline-link" href="/risk-disclosure">Review investment risks <span aria-hidden="true">↗</span></Link>
             </div>
             <ContractMap />
