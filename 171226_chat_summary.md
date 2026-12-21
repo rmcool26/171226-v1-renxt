@@ -2708,12 +2708,12 @@ Obtain publicly accessible preview or user-provided rendered screenshots, then c
 
 ## Verification status
 - Source inspection confirms the page wrapper is now `display:block`, direct sections are full-width blocks in DOM order, and the home header is width 100%.
-- Vercel preview deployment for commit `570589c6bd5046ede91a090025562e05d16f5042` was observed in BUILDING state at the time of this summary update. Final READY/build status is pending.
+- Vercel preview deployment for commit `570589c6bd5046ede91a090025562e05d16f5042` reached READY (deployment `dpl_GjxesjZpkBFSZhU5S1Ee7bHuSnhL`). The preview HTML fetch succeeded (43,918 characters) and contains the hero, advantages, process and discovery sections. This confirms deployment and server-rendered content, but not browser screenshot/layout QA.
 - Browser screenshot/rendered QA was not performed; do not claim visual inspection is complete.
 - No production deployment or merge to `stage`.
 
 ## Preview
-- Pending deployment completion; intended preview URL: https://171226-v1-renxt-e615v9snu-rmcool26s-projects.vercel.app/
+- READY preview: https://171226-v1-renxt-e615v9snu-rmcool26s-projects.vercel.app/
 
 ## Next authorised step
-- Confirm preview build reaches READY and inspect the full-width section flow at desktop and mobile widths. Then provide the updated preview to the user. Do not merge to `stage` or production without explicit approval.
+- User to inspect the full-width preview and provide visual feedback. Browser screenshot/layout QA at desktop and mobile remains outstanding. Do not merge to `stage` or production without explicit approval.
