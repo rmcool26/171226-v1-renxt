@@ -2475,3 +2475,14 @@ The prototypes are separate from the Next.js application. Imagery is illustrativ
   `https://171226-v1-renxt-5c611k9ni-rmcool26s-projects.vercel.app`
 - Prototype hub and all three HTML pages were fetched successfully from that deployment; shared CSS was also fetched and checked for the expected Renxt design tokens.
 - Rendered screenshot inspection, keyboard traversal, accessibility tooling and device-emulation QA have not yet been completed. The deployment is ready for visual review, but these checks are not claimed as passed.
+
+
+### 45.8 Final prototype content update
+
+- Added a named responsibility/provider disclosure section and investor FAQ section to all three full-page concepts.
+- The provider block distinguishes PRYPCO Mint's disclosed broker-dealer, DLD register, tokenisation/custody infrastructure, client-money bank, KYC/AML, payment, operations, risk-screening and audit roles. It is explicitly labelled as reference disclosure pending Renxt agreement/legal mapping.
+- The latest preview route fetch returned the three updated HTML pages with the provider and FAQ sections present:
+  - `/design-prototypes/01-investor-ledger.html`
+  - `/design-prototypes/02-property-dossier.html`
+  - `/design-prototypes/03-market-desk.html`
+- Latest branch deployment is building while route fetches succeed; do not claim the newest commit's deployment state is READY until confirmed.
