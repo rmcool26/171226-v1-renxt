@@ -2,7 +2,7 @@
 
 **Working architecture:** Approved to proceed, 21 December 2026  
 **Launch market:** UAE  
-**Product-language model:** Contractual property-linked investment interest; precise legal instrument and rights remain subject to client and UAE legal confirmation.  
+**Product-language model:** PRYPCO Mint-equivalent direct proportional fractional property ownership registered with DLD, represented in tokenised form, per latest client clarification. Exact Renxt operating entity/provider relationships and public legal wording require agreement mapping and counsel approval.  
 **Detailed architecture:** [docs/05-sitemap-and-ux-architecture.md](./05-sitemap-and-ux-architecture.md)
 
 ## Public investor website
@@ -57,7 +57,7 @@
 
 ## Product and implementation boundaries
 
-- The token is described in working UX copy as a digital record of a contractual interest. The investment agreement—not the token alone—defines the rights and obligations. Do not imply direct registered property ownership.
+- The latest client clarification supersedes earlier contractual-interest-only wording. Design around direct proportional fractional property ownership registered with DLD, with tokenisation as the digital record/infrastructure layer. The registered title record and governing legal documents define the investor's rights; do not imply a token alone creates or guarantees ownership.
 - Exact issuer/obligor, economic rights, distribution mechanics, fees, term, exit, transferability, custody/recording, eligibility and regulatory treatment remain **[CLIENT INPUT REQUIRED]**.
 - All investor, owner and admin workspaces are planned frontend areas. Do not imply authentication, KYC, payment, investment execution, transaction verification, distributions or transfer services are live unless connected and verified.
 - Only approved listings may appear as available opportunities. Never invent listing data, yields, prices, valuation or performance.
