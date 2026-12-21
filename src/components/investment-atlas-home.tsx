@@ -9,9 +9,9 @@ const benefits = [
 ];
 
 const propertyTypes = [
-  { name: "Residential", detail: "Apartments and communities", query: "Residential", image: "atlas-type--residential" },
-  { name: "Commercial", detail: "Offices, retail and business", query: "Commercial", image: "atlas-type--commercial" },
-  { name: "Hospitality", detail: "Hotels and serviced stays", query: "Hospitality", image: "atlas-type--hospitality" },
+  { name: "Residential", detail: "Apartments and communities", query: "Residential", image: "ref-type--residential" },
+  { name: "Commercial", detail: "Offices, retail and business", query: "Commercial", image: "ref-type--commercial" },
+  { name: "Hospitality", detail: "Hotels and serviced stays", query: "Hospitality", image: "ref-type--hospitality" },
 ];
 
 const process = [
