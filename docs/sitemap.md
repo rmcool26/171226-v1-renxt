@@ -1,20 +1,64 @@
-# Renxt — Sitemap
+# Renxt — Investor-first sitemap
 
-Detailed IA remains in [`docs/05-sitemap-and-ux-architecture.md](./05-sitemap-and-ux-architecture.md).
+**Working architecture:** Approved to proceed, 21 December 2026  
+**Launch market:** UAE  
+**Product-language model:** Contractual property-linked investment interest; precise legal instrument and rights remain subject to client and UAE legal confirmation.  
+**Detailed architecture:** [docs/05-sitemap-and-ux-architecture.md](./05-sitemap-and-ux-architecture.md)
 
-## Public
-`/`; `/properties`; `/properties/[propertySlug]`; `/properties/[propertySlug]/invest`; `/how-it-works`; `/process`; `/trust`; `/verify-transaction`; `/verify-transaction/[transactionId]`; `/list-your-property`; `/about`; `/faqs`; `/contact`; `/risk-disclosure`; `/terms`; `/privacy`.
+## Public investor website
 
-## Account entry
-`/login`; `/register`; `/forgot-password`; `/verify-account`; `/account-type`.
+- `/` — Investor-led homepage.
+- `/properties` — Explore property-linked investment opportunities.
+- `/properties/[propertySlug]` — Asset, offering terms, contractual interest, documents, financial assumptions, risks and exit/transfer information.
+- `/how-it-works` — Investor journey.
+- `/understand-the-investment` — Token record, contractual parties, investor rights and limitations.
+- `/fees-and-costs` — Approved fee schedule and cost explanations.
+- `/risks-and-disclosures` — Investment risks and required disclosures.
+- `/documents-and-transparency` — Due-diligence approach, document types and responsible parties.
+- `/learn` — Educational content and insights.
+- `/verify-transaction` — Transaction ID lookup, only authoritative when connected to the approved source.
+- `/about`, `/faqs`, `/contact`.
+- `/list-your-property` — Secondary owner/agent acquisition route.
+- `/terms`, `/privacy`, `/risk-disclosure`.
 
-## Investor preview
-`/portfolio`; `/portfolio/overview`; `/portfolio/investments` and detail; `/portfolio/transactions`; `/portfolio/distributions`; `/portfolio/documents`; `/portfolio/settings`.
+## Shared account entry
 
-## Owner / agent preview
-`/owner`; `/owner/dashboard`; `/owner/properties`; `/owner/properties/new`; `/owner/profile`; `/owner/verification`; `/owner/documents`; `/owner/activity`; `/owner/settings`; dynamic property detail/edit/history templates.
+- `/login`
+- `/register`
+- `/forgot-password`
+- `/verify-account`
+- `/account-type`
 
-## Admin / reviewer preview
-`/admin`; `/admin/dashboard`; property, owner, SPV, user and role management; property/token/SPV review queues; investment/token and distribution records; settings and detail templates.
+## Investor workspace (planned frontend)
 
-All account/workspace routes are visual previews, not authentication or authorisation enforcement.
+- `/investor` — Overview.
+- `/investor/investments` and `/investor/investments/[investmentId]`.
+- `/investor/transactions`.
+- `/investor/distributions`.
+- `/investor/documents`.
+- `/investor/profile` and `/investor/settings`.
+
+## Owner / agent workspace (secondary)
+
+- `/owner` — Overview and submission status.
+- `/owner/properties`, `/owner/properties/new`, property detail/edit/history.
+- `/owner/profile`, `/owner/verification`, `/owner/documents`, `/owner/settings`.
+
+## Renxt admin / reviewer workspace
+
+- `/admin` — Dashboard.
+- Property submissions and review.
+- Owner/agent management.
+- SPV/company records only where supported by the confirmed legal structure.
+- User and role management.
+- Offering/token records.
+- Transaction and distribution records.
+- Settings and audit history.
+
+## Product and implementation boundaries
+
+- The token is described in working UX copy as a digital record of a contractual interest. The investment agreement—not the token alone—defines the rights and obligations. Do not imply direct registered property ownership.
+- Exact issuer/obligor, economic rights, distribution mechanics, fees, term, exit, transferability, custody/recording, eligibility and regulatory treatment remain **[CLIENT INPUT REQUIRED]**.
+- All investor, owner and admin workspaces are planned frontend areas. Do not imply authentication, KYC, payment, investment execution, transaction verification, distributions or transfer services are live unless connected and verified.
+- Only approved listings may appear as available opportunities. Never invent listing data, yields, prices, valuation or performance.
+- PRYPCO Mint informs journey design only; its legal ownership model is not Renxt's.
