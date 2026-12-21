@@ -42,12 +42,12 @@ const questions = [
 ] as const;
 
 function SectionIntro({ number, eyebrow, title, copy, dark = false }: {
-  number: string; eyebrow: string; title: string; copy: string; dark?: boolean;
+  number: string; eyebrow: string; title: string; copy: string; id?: string; dark?: boolean;
 }) {
   return (
     <div className={dark ? "investor-section-intro investor-section-intro--dark" : "investor-section-intro"}>
       <div className="investor-section-intro__eyebrow"><span>{number}</span><Eyebrow>{eyebrow}</Eyebrow></div>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       <p>{copy}</p>
     </div>
   );
@@ -55,7 +55,7 @@ function SectionIntro({ number, eyebrow, title, copy, dark = false }: {
 
 function ContractMap() {
   return (
-    <div className="contract-map" aria-label="Illustrative relationship between a property, a contractual agreement and a digital token">
+    <div className="contract-map" role="group" aria-label="Illustrative relationship between a property, a contractual agreement and a digital token">
       <div className="contract-map__property">
         <span className="contract-map__icon">⌂</span>
         <span className="contract-map__label">THE ASSET</span>
@@ -87,7 +87,7 @@ export function HomepageContent() {
       <section className="investor-advantage page-section" aria-labelledby="investor-advantage-title">
         <Container>
           <div className="investor-advantage__heading">
-            <SectionIntro number="01" eyebrow="A clearer way to explore" title="Your property research, with the important details in view." copy="A property opportunity is more than a photograph or a headline. Know what to look for before you make a decision."/>
+            <SectionIntro number="01" id="investor-advantage-title" eyebrow="A clearer way to explore" title="Your property research, with the important details in view." copy="A property opportunity is more than a photograph or a headline. Know what to look for before you make a decision."/>
             <div className="investor-advantage__aside"><span className="investor-advantage__aside-mark">R.</span><p>Know the asset.<br/>Understand the interest.</p><small>THE RENXT APPROACH</small></div>
           </div>
           <div className="investor-review-grid" id="understand">
@@ -108,7 +108,7 @@ export function HomepageContent() {
         <Container>
           <div className="investor-structure__layout">
             <div className="investor-structure__copy">
-              <SectionIntro number="03" eyebrow="Understand the interest" title="A property is the asset. The agreement defines the interest." copy="Renxt&apos;s working model is contractual. Before considering an opportunity, understand the relationship between the underlying property, the agreement and the digital token."/>
+              <SectionIntro number="03" id="investor-structure-title" eyebrow="Understand the interest" title="A property is the asset. The agreement defines the interest." copy="Renxt&apos;s working model is contractual. Before considering an opportunity, understand the relationship between the underlying property, the agreement and the digital token."/>
               <Link className="investor-inline-link" href="/risk-disclosure">Review investment risks <span aria-hidden="true">↗</span></Link>
             </div>
             <ContractMap />
@@ -119,7 +119,7 @@ export function HomepageContent() {
       <section className="investor-journey page-section" id="how-it-works" aria-labelledby="investor-journey-title">
         <Container>
           <div className="investor-journey__heading">
-            <SectionIntro number="04" eyebrow="The investor journey" title="Explore first. Understand before you decide." copy="A considered process starts with the property information and the terms attached to the specific opportunity."/>
+            <SectionIntro number="04" id="investor-journey-title" eyebrow="The investor journey" title="Explore first. Understand before you decide." copy="A considered process starts with the property information and the terms attached to the specific opportunity."/>
           </div>
           <ol className="investor-journey__steps">
             {journey.map((step) => (
