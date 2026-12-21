@@ -367,3 +367,55 @@ Before approving a substantial design or completing a page/section, audit both c
 - The public homepage should lead with investing and discovering tokenized property. Owner/agent listing should be a secondary navigation item or supporting pathway, not a co-equal hero CTA.
 - The investor-facing sitemap must distinguish public marketing/discovery pages from authenticated investor workspace pages. Do not imply that portfolio, wallet, transaction, KYC, payment, token transfer, income or resale functions are live unless implemented and verified.
 - The tokenization model, legal rights represented by a token, issuing/custody structure, jurisdiction, eligible investor categories and available exit/transfer mechanisms are client-confirmation items. Never infer them from competitor examples.
+
+
+## 30. Trust-first investment platform quality and full-page HTML design validation — user clarification, 21 December 2026
+
+The user has reviewed the complete Investor Discovery Desk implementation and explicitly judged it **not investable / not trust-inspiring**. The current feature-branch homepage is a rejected design exploration, not an approved final direction. Do not merge it to `stage` or treat its visual language as approved. The user specifically cited the lack of the confidence they associate with established investment platforms such as Zerodha Kite and Groww, and the generic/AI-generated appearance.
+
+### 30.1 Trust is a product and evidence problem, not a decorative style
+
+- Design for a cautious first-time investor evaluating whether Renxt is credible enough to entrust with money. The homepage must answer: who operates Renxt; what exactly is being offered; what legal/economic interest the investor receives; who holds/controls the underlying asset and funds; what due diligence has been done and by whom; what can go wrong; what fees apply; how income, exit, resale/transfer and complaints work; and how the investor can verify material records.
+- Do not try to manufacture trust with dark green palettes, badges, shields, lock icons, abstract architecture, generic claims, stock photos, glossy motion, testimonials, partner logos, statistics or certification graphics. These only appear when authentic, relevant, evidenced and approved.
+- Trust must be built through verifiable identity, accountable people/entities, clear legal structure, offering-specific evidence, accessible documents, transparent costs/risks, consistent terminology, operational explanations, support/contact routes and honest limitations.
+- Treat missing evidence as a blocking content gap, not a design problem to hide. Use visible `[CLIENT INPUT REQUIRED]` markers in internal prototypes and a content/evidence register. Never publish these markers or replace them with fabricated content.
+- Distinguish company credibility, platform security, property due diligence, legal rights, custody/payment handling, regulatory status and investment risk. Proof in one category does not prove another.
+- Do not claim or imply that Renxt is licensed, regulated, audited, insured, secure, partnered, custodian-backed, property-owning, escrow-backed or independently verified without specific evidence and client/legal approval.
+- Do not copy Groww, Zerodha, Kite, PRYPCO Mint or any other reference. Study their information hierarchy, restrained interface craft, disclosure patterns, navigation, data density and consistency; create an original Renxt product experience.
+
+### 30.2 Required trust and conversion audit before visual design
+
+Before producing a new homepage concept:
+1. Map the investor's trust questions and moments of doubt from first visit through property evaluation and the decision to proceed.
+2. Create a trust-evidence matrix with each proposed claim, the proof/document/owner needed, whether it is verified, and where it should appear. Separate company-level evidence from property/offering-level evidence.
+3. Identify missing client/legal/product facts that materially change the user journey. Ask concise clarifying questions before design when necessary.
+4. Reassess the sitemap and page depth. The homepage must not carry every trust detail itself; provide clear paths to substantive pages for the company, team, legal structure, risks, fees, due diligence, documents, complaints/support and offering details where the facts support them.
+5. Define meaningful conversion actions and their actual destinations. Never use fake performance figures, fake live inventory, nonfunctional controls or premature investment CTAs.
+
+### 30.3 Full-page design exploration must be testable in HTML
+
+When the user requests new homepage directions or a full-page redesign:
+- Do not treat a generated concept image as the implementation specification. Images may communicate mood/composition but cannot demonstrate real typography, content density, responsive behavior, navigation, interaction, accessibility or consistency across the full page.
+- First prepare materially different full-page design approaches with distinct product/UX strategies—not merely different hero treatments, colours or illustrations.
+- Build each shortlisted direction as a **standalone HTML/CSS/JS prototype** (or another explicitly agreed preview format) outside the production application. Each prototype must include the complete proposed homepage, realistic content hierarchy, navigation, responsive desktop/tablet/mobile behavior and only honest, clearly labelled interaction demonstrations.
+- Use the same approved content/evidence constraints across options so the comparison is fair. Do not insert fake property listings, investment metrics, testimonials or institutional proof to make a concept look more convincing.
+- Provide a clear comparison of each direction's investor journey, trust strategy, visual character, strengths, trade-offs and unresolved evidence dependencies.
+- Let the user inspect and select a full-page prototype. Refine the chosen one and obtain explicit final design approval.
+- Only after approval, translate the selected prototype into the existing Next.js codebase. Do not copy prototype code wholesale if it conflicts with the established architecture; reproduce the approved design and behavior in the project's components and tokens.
+- Keep prototypes isolated from production routes and deployment. Do not merge, deploy to production or replace the live/stage homepage without explicit approval.
+
+### 30.4 Craft and quality bar
+
+- Aim for the quality of a specialist digital product/brand agency working on a regulated or high-consideration financial product: deliberate grid and spacing, disciplined type system, precise alignment, strong content hierarchy, consistent interaction details, excellent responsive behavior, credible editorial imagery and polished empty/error/loading states where applicable.
+- Avoid a generic AI-generated landing-page recipe: oversized slogan + floating illustration + repeated three-card grids + vague feature tiles + decorative green gradients + generic FAQ. Every section needs a reason to exist and a distinct information-design treatment.
+- Use authentic product UI, property evidence and document previews only when they exist and are approved. If no real inventory is available, design an honest discovery experience around categories, example information architecture or clearly labelled demonstrations—never pretend it is live inventory.
+- Use photography only when it adds credible property/market context and its source/licence/usage is clear. Use custom illustration sparingly and only when it clarifies a concept.
+- Review the entire scroll experience at real desktop and mobile sizes, not only a cropped hero or a single full-page screenshot scaled to unreadable size.
+- Conduct a structured visual critique against the trust matrix and the user's references. Fix issues before presenting; do not ask the user to act as the first QA reviewer.
+- The user explicitly prefers an agency-level, considered result over speed or a quick code-first implementation. Do not rush to implement a visual direction before the content, trust model and full-page experience are coherent.
+
+### 30.5 Current status
+
+- The previously implemented `feat/investor-discovery-homepage` concept has been rejected by the user for insufficient credibility and generic/AI-generated appearance.
+- Treat that branch as a historical experiment/reference only. Do not merge it or assume its components, visual design or page structure are approved.
+- The next authorised work is discovery and a trust-evidence gap assessment, followed by distinct full-page HTML prototypes after any blocking client questions are answered. No new homepage implementation is authorised yet.
