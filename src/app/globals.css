@@ -3975,17 +3975,17 @@ p { color: var(--renxt-muted-green); }
 .investor-structure__copy .investor-section-intro{margin-bottom:22px}
 .investor-inline-link{display:inline-flex;align-items:center;gap:10px;color:var(--renxt-pine);font-size:12px;font-weight:700}
 .investor-inline-link:hover{text-decoration:underline;text-underline-offset:4px}
-.contract-map{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:10px;padding:clamp(20px,3vw,34px);border:1px solid var(--renxt-border);background:#f2f3ec}
+.contract-map{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr) 42px minmax(0,1fr);align-items:center;gap:8px;padding:clamp(20px,3vw,34px);border:1px solid var(--renxt-border);background:#f2f3ec}
 .contract-map__property,.contract-map__agreement,.contract-map__token{display:flex;min-width:0;min-height:180px;flex-direction:column;align-items:flex-start;justify-content:center;padding:19px;border:1px solid #d6ded5;background:#fffefa}
-.contract-map__agreement{grid-column:1/-1;grid-row:2;min-height:135px;align-items:center;text-align:center;background:#e4ece3;border-color:#cbd8cb}
+.contract-map__agreement{min-height:180px;align-items:flex-start;text-align:left;background:#e4ece3;border-color:#cbd8cb}
 .contract-map__property{grid-column:1;grid-row:1}
-.contract-map__token{grid-column:3;grid-row:1}
+.contract-map__token{grid-column:5;grid-row:1}
 .contract-map__icon{display:grid;width:34px;height:34px;place-items:center;margin-bottom:13px;border:1px solid #d2ddd1;border-radius:50%;color:var(--renxt-pine);font-size:18px}
 .contract-map__label{color:var(--renxt-clay);font-size:8px;font-weight:700;letter-spacing:.1em}
 .contract-map strong{margin-top:6px;color:var(--renxt-ink);font-size:15px}
 .contract-map small{margin-top:4px;color:#6b796f;font-size:10px;line-height:1.5}
-.contract-map__connector{grid-column:2;grid-row:1;display:grid;justify-items:center;gap:6px;color:#718076;font-size:8px;text-align:center}
-.contract-map__connector i{width:30px;height:1px;background:#93a497}
+.contract-map__connector{display:grid;justify-items:center;gap:6px;color:#718076;font-size:8px;text-align:center}
+.contract-map__connector i{width:28px;height:1px;background:#93a497}
 .contract-map__note{grid-column:1/-1;margin:4px 0 0;color:#69776d;font-size:10px;line-height:1.6}
 .investor-journey{padding-block:clamp(68px,7vw,92px);background:#e8eee6}
 .investor-journey__heading{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:39px}
