@@ -25,3 +25,25 @@
 Exact entity/jurisdiction, executed and approved legal instrument, title-holder evidence, regulatory filings where applicable, asset-level diligence and valuation records, approved fee/distribution/exit terms, operational records and written client/legal approval.
 
 A production risk disclosure must be approved by qualified counsel for the actual product and every offered jurisdiction.
+
+
+---
+
+## 21 December 2026 — Client clarification and reference-model update
+
+The user confirmed that Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This is the current client instruction and supersedes the prior generic/unknown contractual-interest-only assumption.
+
+PRYPCO Mint's published terms state that:
+- investors directly own a proportional share of the property, registered with Dubai Land Department;
+- property ownership is held in tokenized format, with the terms identifying DLD token issuance, Ctrl Alt tokenisation/minting and custody infrastructure;
+- PRYPCO FZE is the named broker-dealer, and the terms describe client money arrangements involving Zand Bank;
+- the third-party providers page lists Payward Trading Ltd (BVI) / Kraken Prime, Onfido, Focal, Affiniax Partners, TAP Payment Services L.L.C., PRYPCO Real Estate L.L.C. and Ctrl Alt Solutions DMCC.
+
+Sources:
+- https://prypco.com/mint/terms-and-conditions
+- https://prypco.com/mint/third-party-providers
+- https://prypco.com/mint/broker-dealer-disclosure
+- https://prypco.com/mint/virtual-asset-standards
+- https://prypco.com/mint/complaint-handling-policy
+
+**Publication control:** User confirmation establishes the intended Renxt model for design and information architecture. Before publishing exact company names, licence numbers, custody/banking statements, provider relationships, service claims or legal rights, map the Renxt operating arrangement to the executed agreements and obtain counsel-approved public wording. Do not copy PRYPCO's exact marketing/legal copy. Do not state or imply VARA endorses Renxt, a property or an investment outcome. Clearly distinguish the regulated broker-dealer, platform operator, property title record, tokenisation/custody infrastructure, bank/client-money account, KYC/AML and payment providers, and property manager.
