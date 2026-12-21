@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 21 December 2026  
-**Latest entry:** section 51 (visual review attempt identified a protected-preview access blocker and source-level mismatches against the selected reference). Read section 51 and root `AGENTS.md` first.  
+**Latest entry:** section 52 (fixed the homepage's desktop two-column page grid; all homepage sections now flow vertically at full width). Read section 52 and root `AGENTS.md` first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `design/renxt-investor-platform-system` (isolated homepage redesign preview; do not merge or promote without user approval)  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2687,3 +2687,33 @@ https://171226-v1-renxt-igg6rabmj-rmcool26s-projects.vercel.app/
 
 ## Next authorised step
 Obtain publicly accessible preview or user-provided rendered screenshots, then complete rendered visual QA and revise the homepage as one coherent reference-led composition.
+
+
+# 52. 21 December 2026 — Corrected homepage to full-width sequential sections
+
+## User feedback
+- User correctly identified that the previous homepage looked like a two-column microsite rather than a normal vertically flowing homepage.
+- Root cause found in `src/app/globals.css`: `.renxt-reference-home` was explicitly a two-column CSS grid with grid areas placing hero beside advantages, discovery beside process, and feature beside records. The header was also constrained to 52% width on desktop.
+- No clarification was necessary: the intended reading order is one full-width section after another.
+
+## Fix implemented
+- Changed `.renxt-reference-home` to a normal full-width block flow.
+- Each direct child section now occupies 100% width and follows DOM order with consistent vertical separation.
+- Removed desktop side-by-side page grid behavior and the mobile-only redundant grid-area definition.
+- Expanded the homepage overlay header to full width so navigation spans the page rather than the hero's left half.
+- Preserved the internal layouts inside sections (for example, process steps and property-category cards); these are section-level compositions, not a two-column page shell.
+- Updated file: `src/app/globals.css`.
+- Commit: `570589c6bd5046ede91a090025562e05d16f5042`.
+- Branch: `design/renxt-investor-platform-system`.
+
+## Verification status
+- Source inspection confirms the page wrapper is now `display:block`, direct sections are full-width blocks in DOM order, and the home header is width 100%.
+- Vercel preview deployment for commit `570589c6bd5046ede91a090025562e05d16f5042` was observed in BUILDING state at the time of this summary update. Final READY/build status is pending.
+- Browser screenshot/rendered QA was not performed; do not claim visual inspection is complete.
+- No production deployment or merge to `stage`.
+
+## Preview
+- Pending deployment completion; intended preview URL: https://171226-v1-renxt-e615v9snu-rmcool26s-projects.vercel.app/
+
+## Next authorised step
+- Confirm preview build reaches READY and inspect the full-width section flow at desktop and mobile widths. Then provide the updated preview to the user. Do not merge to `stage` or production without explicit approval.
