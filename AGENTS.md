@@ -407,3 +407,52 @@ Act as a senior brand designer and conversion copywriter.
 - Write like a person talking to a customer. Specific over impressive; shorter is better. Invent nothing.
 - Missing facts: leave that content off the live page and list it for the user. Use `[CLIENT INPUT REQUIRED]` only in drafts and documents.
 - Fonts: Inter stays for body text. Test a more distinctive headline font in the next design options.
+
+
+## 31. Trust-led investor product design system and prototype workflow — user-confirmed, 21 December 2026
+
+### 31.1 Current legal/product model supersedes earlier working language
+
+The user has explicitly clarified that Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This latest clarification supersedes earlier working language describing the token as merely a contractual investment claim.
+
+Use the PRYPCO Mint published model as the product-model baseline: proportional direct fractional property ownership recorded through the relevant Dubai Land Department register; tokenisation as the digital record/infrastructure layer; and the associated regulated broker-dealer, banking, KYC/AML, payment, tokenisation/custody and property-management roles. The exact Renxt-to-PRYPCO legal and commercial relationship and the permitted use of entity/provider names must still be mapped to executed agreements and counsel-approved wording before production publication. Do not present a PRYPCO licence as a Renxt licence or imply VARA endorsement of an investment.
+
+Source-of-truth reference pages reviewed 21 December 2026:
+- https://prypco.com/mint
+- https://prypco.com/mint/terms-and-conditions
+- https://prypco.com/mint/third-party-providers
+- https://prypco.com/mint/broker-dealer-disclosure
+- https://prypco.com/mint/virtual-asset-standards
+- https://prypco.com/mint/complaint-handling-policy
+
+PRYPCO Mint is a reference model, not permission to copy its brand, claims, text or UI. Where Renxt's legal documents or operational agreements differ, Renxt-specific documents govern.
+
+### 31.2 Design system baseline is locked for the concept phase
+
+- Retain the approved Stage 04 Renxt identity: Pine `#244B40`, Ink `#172723`, Paper `#F5F3EC`, Chalk `#FCFBF7`, Sage `#D9E3DA`, muted green `#596C63`, Clay `#82442F`, border `#D7DED6`.
+- Retain Inter / Inter Display as the sole type family. Do not introduce a decorative headline font or replace the approved identity typeface. Use disciplined weights and tabular numerals for financial data.
+- Use a 4px spacing base, 12-column desktop grid, max content width 1240px, responsive gutters, restrained 3–8px radii, thin dividers and minimal shadow.
+- Financial-product patterns: explicit data labels, source/date metadata, legible tables, clear statuses, structured document indexes, clear risk notices and role-specific navigation.
+- No gradients, glassmorphism, generic AI illustration, fake property photography, invented listing data, return figures, social proof, certification badges or invented live states.
+- This is the approved baseline for prototypes and the complete Renxt website; it may be refined only through a documented design-system revision, not arbitrary page-by-page styling.
+
+### 31.3 Full-page design review deliverables
+
+- Build three materially distinct, complete responsive homepage concepts as standalone HTML/CSS prototypes outside the Next.js application.
+- Each concept must use the same design tokens, approved product facts and evidence boundaries, but may differ in information architecture and product interaction strategy.
+- The prototypes must be accessible at desktop and mobile widths and contain complete page sections, not hero-only mockups.
+- Mark all non-live property imagery and sample structures as illustrative. Do not invent listing data or operational status.
+- Present a comparison of each concept's investor journey, trust strategy, strengths and trade-offs. Recommend one only after full-page critique.
+- No Next.js homepage implementation, merge to `stage` or production promotion until the user selects and explicitly approves a direction.
+- The previous `feat/investor-discovery-homepage` implementation is rejected and must not be merged. The current design exploration branch is `design/renxt-investor-platform-system`, based on `stage`.
+
+### 31.4 Sequence after prototype selection
+
+1. Lock the selected homepage direction and refine its full-page layout.
+2. Design the property detail/offering page as the next critical investor decision experience.
+3. Design ownership, legal structure, fees, risk, due diligence and provider disclosures.
+4. Complete the public website page system.
+5. Extend the same tokens/components to investor, owner/agent and admin workspaces.
+6. Only then implement and QA the approved system in Next.js.
+
+Do not treat the homepage as a standalone marketing page. It is the entry to a coherent investment product.
