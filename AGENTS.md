@@ -456,3 +456,17 @@ PRYPCO Mint is a reference model, not permission to copy its brand, claims, text
 6. Only then implement and QA the approved system in Next.js.
 
 Do not treat the homepage as a standalone marketing page. It is the entry to a coherent investment product.
+
+
+## 32. Reference-led design refinement after user critique — 21 December 2026
+
+- When a user rejects a design as generic, do not merely add visual effects or generate another conventional hero/cards page. Revisit the exact approved instructions and reference URLs, inspect real examples and identify principles that solve the user's task.
+- Record the actual reference pages inspected, what was learned, what is relevant to Renxt, and what should not be copied. A gallery/category page is not proof that every listed site was designed with AI; distinguish the collection's stated purpose from an individual site's process.
+- For Renxt, the homepage should behave like a property-investment research product. User feedback specifically identifies Market Desk 01 / Explore as the strongest existing element. Preserve and develop it as the main homepage experience, not as a small secondary section.
+- A refined hybrid may use Investor Ledger's evidence/accountability, Property Dossier's architectural storytelling, and Market Desk's search/discovery model, but must form one coherent product experience.
+- Prefer a distinctive, information-rich composition (research canvas, property dossier, annotated architecture, document/evidence index, responsibility register) over repeated marketing-card layouts.
+- Creative treatment must never compromise investor trust: no fake market metrics, invented listings, invented providers/relationships, false live states, fake legal assurances, unapproved logos or unsupported claims. Clearly label illustrative visual content.
+- Motion should explain relationships between search, property image, dossier tabs, evidence and ownership record; never add motion only to make a design look expensive.
+- When generated visual concepts introduce inaccurate text, provider names, financial values, legal claims or fake UI states, explicitly reject those elements and do not present the image as approved design.
+- Preserve the current brand palette and typeface unless the user approves a design-system revision. If design-system instructions conflict, identify the conflict and follow the latest explicit decision until resolved.
+- A refined design direction remains a proposal until final approval. Do not implement it in Next.js before that approval.
