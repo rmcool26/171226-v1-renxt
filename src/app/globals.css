@@ -3979,6 +3979,9 @@ p { color: var(--renxt-muted-green); }
 .contract-map__property,.contract-map__agreement,.contract-map__token{display:flex;min-width:0;min-height:180px;flex-direction:column;align-items:flex-start;justify-content:center;padding:19px;border:1px solid #d6ded5;background:#fffefa}
 .contract-map__agreement{min-height:180px;align-items:flex-start;text-align:left;background:#e4ece3;border-color:#cbd8cb}
 .contract-map__property{grid-column:1;grid-row:1}
+.contract-map__connector:nth-of-type(2){grid-column:2;grid-row:1}
+.contract-map__agreement{grid-column:3;grid-row:1}
+.contract-map__connector:nth-of-type(4){grid-column:4;grid-row:1}
 .contract-map__token{grid-column:5;grid-row:1}
 .contract-map__icon{display:grid;width:34px;height:34px;place-items:center;margin-bottom:13px;border:1px solid #d2ddd1;border-radius:50%;color:var(--renxt-pine);font-size:18px}
 .contract-map__label{color:var(--renxt-clay);font-size:8px;font-weight:700;letter-spacing:.1em}
