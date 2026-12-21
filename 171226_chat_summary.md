@@ -2505,3 +2505,46 @@ Header navigation is investor-first: Properties, How It Works, For Investors, Tr
 - GitHub Actions run `50815688875` completed successfully on `db1e7f246daf9a9806bde0698a8fb0a551022350`: dependency installation, ESLint, production build and TypeScript check all passed.
 - Vercel deployment `dpl_8GJPDPR6AWVahDee5bbA7aoMstrG` remains READY at the feature preview URL listed above.
 - Rendered visual QA, responsive viewport sweep, keyboard checks and accessibility scan remain outstanding. The preview is ready for user design review, but should not be represented as having passed those checks.
+
+
+---
+
+# 44. 21 December 2026 — User rejects Investor Discovery Desk implementation; trust-first redesign reset
+
+## 44.1 User's review and decision
+
+The user reviewed the full-page feature preview and gave a clear rejection: they would not invest through the site as presented. Their primary concern is the absence of institutional/product trust and the generic, AI-generated appearance. They compared the confidence they expect with established investment platforms such as Zerodha Kite and Groww. They emphasised that a company asking people to invest money must look credible and professionally built; a weak/generic website undermines confidence in the operator.
+
+This is a substantive product, evidence and design-quality critique—not a request to merely restyle the current page. The current `feat/investor-discovery-homepage` implementation is **not approved** and must not be merged into `stage` or production. Retain it only as a historical experiment/reference. Do not assume the previous Investor Discovery Desk visual treatment or homepage composition remains selected.
+
+## 44.2 New working approach
+
+The user asked whether the earlier image-based design direction was misunderstood and suggested that full-page directions could be implemented as standalone HTML prototypes, then the selected one integrated into the codebase after approval.
+
+The agreed next-step recommendation is:
+1. Start with an investor trust and evidence audit, not another round of visual styling.
+2. Map the questions a cautious investor needs answered: operator identity/accountability; contractual rights; asset ownership/holding and custody; property due diligence; offering documents; costs; risks; income/distribution; exit/transfer; complaint/support; transaction verification.
+3. Build a trust-evidence matrix that identifies what Renxt can prove today, what needs client/legal confirmation and what cannot be claimed.
+4. Reassess the sitemap and substantive trust/detail pages.
+5. Create multiple materially different full-page HTML/CSS/JS prototypes outside the production app, so the user can inspect actual content hierarchy, page rhythm, responsive layouts and interactions rather than approve a static generated image.
+6. Compare the prototypes with explicit strengths/trade-offs. Refine the user's selection and wait for final design approval.
+7. Only then implement the selected design in the existing Next.js codebase.
+
+Do not manufacture credibility through dark green colours, shields, locks, generic copy, stock photography, fake logos, invented statistics, testimonials, certifications, fake live inventory or unverified claims. Trust must be grounded in real operator information, legal/product explanations, property-specific evidence, clear risks and accountable support. Missing facts remain `[CLIENT INPUT REQUIRED]` in internal documents/prototypes.
+
+## 44.3 Repository instructions updated
+
+- `AGENTS.md` updated with new section 30: **Trust-first investment platform quality and full-page HTML design validation**.
+- Added mandatory trust/evidence audit before design; explicit distinctions between company credibility, platform security, property due diligence, legal rights, custody/payment, regulatory status and investment risk.
+- Added requirement for materially different full-page standalone HTML prototypes, fair content/evidence constraints, responsive behavior, honest interactions, user selection and final approval before Next.js integration.
+- Added agency-level craft expectations and explicit rejection of generic AI landing-page patterns.
+- Summary commit: pending this entry.
+
+## 44.4 Current state and guardrails
+
+- Current branch: `feat/investor-discovery-homepage`.
+- The previous feature preview remains a rejected experiment; do not merge it.
+- No new homepage design or implementation has started after the user's rejection.
+- No trust evidence matrix or client fact verification has yet been completed.
+- The new next step is a focused client clarification round for factual evidence that materially affects credibility and investor decision-making. Then proceed to trust audit and standalone HTML prototype concepts.
+- Do not ask for information already known: UAE launch market; contractual token model; PRYPCO Mint is a reference for the contractual model, not proof that Renxt has identical rights, structure, regulatory status or operations.
