@@ -3,7 +3,7 @@ import { HomeHero } from "@/components/home-hero";
 import { HomepageContent } from "@/components/homepage-content";
 
 export const metadata: Metadata = {
-  title: "Renxt | Explore UAE Property Opportunities",
+  title: "Explore UAE Property Opportunities",
   description:
     "Explore UAE property categories and understand the contractual interest, documents, costs and risks behind each opportunity.",
 };
