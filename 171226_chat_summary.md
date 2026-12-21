@@ -2486,3 +2486,47 @@ The prototypes are separate from the Next.js application. Imagery is illustrativ
   - `/design-prototypes/02-property-dossier.html`
   - `/design-prototypes/03-market-desk.html`
 - Latest branch deployment is building while route fetches succeed; do not claim the newest commit's deployment state is READY until confirmed.
+
+# 46. 21 December 2026 — Previous homepage concepts rejected; Investment Atlas refinement
+
+## User selection and feedback
+- User selected a hybrid: Investor Ledger as base, Property Dossier storytelling, Market Desk discovery patterns.
+- User specifically liked Market Desk 01 / Explore.
+- User rejected all three previous concepts as basic, conventional and lacking creative design thought. They are rejected as a homepage direction and must not be implemented.
+
+## Instructions and skills re-read
+- Read root AGENTS.md sections 24–31 and .agents/skills/README.md.
+- Read local skill instructions: variant, better-layout, better-typography, interface-review and better-interface.
+- Key requirements missed previously: reference-led exploration, explicit anti-AI-slop audit, distinct composition and a product experience rather than repeated landing-page sections.
+- Conflict found: AGENTS §30(E) asks to test a distinctive headline font; §31.2 locks Inter as sole type family. Keep the later explicit Inter lock unless user approves a system revision.
+
+## Reference research inspected
+One Page Love; Minimal Gallery AI, Finance and Real Estate; Awwwards AI Powered Web Projects; Framer AI Gallery; Framer RealFrame; Seven52 Equity real-estate case study. The research points to product demonstration, meaningful discovery metadata, architectural storytelling, and financial trust built through evidence, source/date, roles, terms and risk. Experimental effects are inspiration only, not a reason to compromise finance UX.
+
+## Proposed direction: Renxt Investment Atlas
+- Status: written proposal for refinement/final approval only. Not approved, not implemented.
+- Make Market Desk 01 / Explore the central homepage experience: compact filter rail + large active property/architectural view + persistent dossier panel (Asset, Ownership, Terms, Documents).
+- Investor Ledger contributes evidence, source/date annotations, statuses and inspectable responsibility register.
+- Property Dossier contributes architectural imagery, diagrams, floorplan/elevation and property narrative.
+- Visual signature: asymmetrical editorial composition, left-edge section index, architectural grid/measurement annotations, cropped authentic property imagery, offset panels and structured document/evidence index.
+- Remove repeated marketing card grids, generic logo strips, invented stats, fake social proof, generic FAQ/CTA templates and decorative motion.
+- Mobile becomes a focused search-and-dossier flow.
+- Retain approved palette and Inter family.
+- Full detail in docs/design-direction-review.md.
+
+## Generated concept caution
+Exploratory generated images included unsupported provider names, legal claims, invented financial metrics and generic decorative styling. They are rejected as final design references and must not be used as factual/content source.
+
+## Files updated
+- AGENTS.md — section 32 adds reference-led refinement and specific user feedback.
+- docs/design-direction-review.md — records research, critique, refined concept and approval boundary.
+- 171226_chat_summary.md — this entry.
+
+## Branch and status
+- Branch: design/renxt-investor-platform-system.
+- Documentation-only changes. No Next.js code, production route, backend, integration or prototype implementation changed.
+- No final design approval.
+- GitHub file updates completed. No build, browser or visual QA run because application code did not change.
+
+## Next authorised step
+Create and present a high-fidelity, accurate visual refinement of the Renxt Investment Atlas homepage, centred on Market Desk 01 / Explore. Obtain final design approval before Next.js implementation.
