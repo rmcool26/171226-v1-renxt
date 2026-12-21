@@ -2,7 +2,7 @@
 
 **Stage:** 05 — Sitemap and UX architecture  
 **Revision:** 3 — UAE launch, contractual-interest language and investor-first hierarchy (21 December 2026)  
-**Status:** Investor-first UX working architecture approved to proceed; precise contractual rights and UAE legal terminology remain subject to client/legal confirmation  
+**Status:** Investor-first UX working architecture approved to proceed; latest client clarification confirms PRYPCO Mint-equivalent direct fractional ownership model, with Renxt-specific entity/provider mapping and public wording subject to legal review  
 **Prepared:** 17 December 2026  
 **Approved brand direction:** Clarity before commitment  
 **Brand line:** “Know the asset. Understand the interest.”  
@@ -1054,3 +1054,14 @@ The existing implemented homepage is a prior approved design baseline. This sequ
 The client said to proceed with the investor-first recommendation. Treat the audience priority, UAE launch market and cautious contractual-interest product language as confirmed working direction. The sitemap above is the approved **UX working architecture**, subject to the legal/product dependencies listed above. No direct-title ownership, guaranteed income, regulatory approval, liquidity, transferability or live service claim is approved by this decision.
 
 **Next authorised design task:** restart the homepage at the hero using three materially different investor-first concepts, with a visual concept for each. Present the recommendation and wait for the user's selection; do not implement until the selected direction is refined and explicitly approved.
+
+
+---
+
+## 13. Product-model correction — 21 December 2026
+
+The user's latest clarification explicitly confirms that Renxt uses the same underlying legal structure, ownership rights, regulated entity, licence arrangements and operational providers as PRYPCO Mint. This supersedes prior draft language describing the token as only a contractual interest.
+
+Use the PRYPCO Mint published model as the design baseline: investors directly own a proportional property interest recorded with the Dubai Land Department; the tokenised record is supported by the stated tokenisation infrastructure; and the broker-dealer, client-money, custody, KYC/AML, payment and property-management roles are shown separately. The current PRYPCO terms and disclosures are the reference evidence, not a substitute for Renxt's executed agreements.
+
+**Public-content gate:** exact legal entity names, licence numbers, provider roles, title-registration wording and safeguarding/custody statements must be mapped to the actual Renxt operating relationship and approved by counsel before publication. A VARA licence does not imply endorsement of an investment outcome.
