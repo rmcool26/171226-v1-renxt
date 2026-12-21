@@ -41,7 +41,7 @@ const questions = [
   },
 ] as const;
 
-function SectionIntro({ number, eyebrow, title, copy, dark = false }: {
+function SectionIntro({ number, eyebrow, title, copy, id, dark = false }: {
   number: string; eyebrow: string; title: string; copy: string; id?: string; dark?: boolean;
 }) {
   return (
