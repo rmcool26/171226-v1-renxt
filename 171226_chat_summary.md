@@ -3230,3 +3230,48 @@ The user approved the recommended direction Option 01 and explicitly instructed 
 
 ### 64.6 Next authorised step
 Present the refined desktop and mobile design comps and request explicit final visual approval. If approved, implement only this exact direction; do not reinterpret or add new visual patterns. If the user flags a specific discrepancy, correct only that discrepancy and return for approval. After approval, source approved/licensed production photography, then implement and verify desktop/tablet/mobile, navigation, interactions, accessibility and build. Do not deploy to production without separate approval.
+
+
+## 65. Stake-informed public homepage implementation — 22 December 2026
+
+The user requested a final homepage that visibly reflects the Stake website's investor-first property-marketplace structure, while retaining Renxt's approved Property Anatomy direction. The prior Xapo-inspired homepage was not considered a sufficient Stake reference. Current Stake homepage and property page were inspected on 22 December 2026.
+
+### Implemented page direction
+- Hero with the approved Renxt line: “Know the asset. Understand the interest.” and a property-led architectural image.
+- Early four-stage public journey: Browse → Review → Understand → Decide.
+- Prominent property discovery section with a deliberate pre-launch empty state.
+- Property Anatomy section separating the physical asset from the contractual interest.
+- Review framework for property facts, contractual terms, costs/distributions, exit/transfer and risks.
+- Clear publication-review limitation and investor responsibility section.
+- Four FAQs, secondary property-owner/agent pathway, closing investor CTA and complete existing footer.
+- Compact investor-first navigation with Properties, How it works, Investment model, Trust, Verify transaction, owner pathway, Log in and Explore properties.
+
+### Content and asset safeguards
+- No approved live property opportunities are available in current project context. The page says so explicitly and does not fabricate property cards, prices, addresses, yields, valuations, returns, investor counts or testimonials.
+- No unsupported legal ownership, title/custody, regulatory, fees, distribution, liquidity/exit or protection claims.
+- Publication approval is distinguished from legal verification, title guarantee, investment recommendation and suitability.
+- Three local Unsplash images are labelled illustrative architecture, not Renxt listings. Image sources and photographer details are recorded in `docs/stake-informed-homepage-implementation.md`.
+
+### Files changed
+- `src/components/renxt-homepage.tsx`
+- `src/components/site-header.tsx`
+- `src/app/(public)/page.tsx`
+- `src/app/globals.css`
+- Three images in `public/images/`
+- `docs/stake-informed-homepage-implementation.md`
+- `docs/11-implementation-notes.md`
+
+### Verification and limitations
+- TypeScript passed.
+- Targeted ESLint passed for changed TSX files.
+- Production build passed; `/` is statically prerendered.
+- Chromium smoke tests at 1440px and 390px: all local images loaded; no JavaScript errors; no mobile horizontal overflow; no empty/hash-only homepage links.
+- Full repository lint still has four pre-existing errors in unrelated public routes and one existing unused-import warning in `properties/page.tsx`. No unrelated page was changed.
+- Full-page visual screenshot inspection and automated axe audit were not completed; do not claim them.
+- No dependency added.
+
+### Git / release
+- Source commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`.
+- Image and documentation commit pending at the time this summary was written.
+- Active branch: `feature-gpt`; `stage`, `main` and `live` untouched.
+- No production deployment. Preview deployment is the next step after final asset/documentation commit.

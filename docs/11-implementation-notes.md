@@ -561,3 +561,61 @@ The user explicitly approved the complete Editorial Marketplace concept and inst
 - Vercel status check for code commit c39c4f5f48abeaf5a3783434dce22d63b4175d74: success.
 
 **Current status:** The full approved homepage is implemented on stage and source/production-build browser QA is green. Await the user's full-page stage review. Do not promote production or connect disconnected services without separate authorisation. Manual screen-reader/200% zoom, cross-browser, SEO/performance and legal launch reviews remain separate tasks.
+
+
+---
+
+## 12. Stake-informed Renxt public homepage refresh — 22 December 2026
+
+The user explicitly requested that the homepage be corrected to reflect the actual Stake public website structure and implemented on `feature-gpt`. This refresh supersedes the prior Xapo-inspired homepage composition on this working branch while retaining the approved Renxt Property Anatomy concept and Territory A brand.
+
+### Reference patterns adapted
+- Current Stake homepage and properties page reviewed on 22 December 2026.
+- Adopted the sequence: proposition-led hero with property imagery; early four-stage journey; prominent property discovery; product/interest education; fee, exit and risk explanation; trust/disclosure; FAQ; secondary owner route; closing CTA.
+- Kept the page as original Renxt work. No Stake brand identity, copy, listing cards, metrics, testimonials, artwork or exact layout assets were copied.
+
+### Renxt page structure
+1. Hero: “Know the asset. Understand the interest.” with local architectural photo and a non-data evidence panel.
+2. Browse → Review → Understand → Decide.
+3. Property discovery with an honest no-approved-opportunities state.
+4. Property Anatomy: physical asset separated from contractual interest.
+5. Review property facts, contractual terms and risks.
+6. Clarify the limits of Renxt publication review.
+7. Four FAQs with factual answers.
+8. Secondary property owner/agent pathway.
+9. Closing investor CTA and existing footer.
+
+### Factual and visual controls
+- No approved live inventory was available in the project context. The marketplace explicitly states no approved opportunities are currently published; no sample property cards, addresses, prices, yields, investor counts, valuation, returns or testimonials were fabricated.
+- No unverified legal ownership, custody, regulation, investor rights, distribution, fees, exit, liquidity or protection claims were added.
+- The page explains that publication approval is not legal verification, title guarantee, investment recommendation or suitability confirmation.
+- Three Unsplash architectural photographs were downloaded into `public/images/` under the Unsplash License; URLs, creator information and the date accessed are recorded in `docs/stake-informed-homepage-implementation.md`. Images are labelled illustrative and not Renxt listings.
+
+### Files changed
+- `src/components/renxt-homepage.tsx`
+- `src/components/site-header.tsx`
+- `src/app/(public)/page.tsx`
+- `src/app/globals.css`
+- `public/images/dubai-residential-street.jpg`
+- `public/images/residential-facade.jpg`
+- `public/images/residential-courtyard.jpg`
+- `docs/stake-informed-homepage-implementation.md`
+- `docs/11-implementation-notes.md`
+- `171226_chat_summary.md`
+
+### Verification
+- TypeScript passed.
+- Targeted ESLint for changed TSX passed.
+- Production build passed; homepage prerendered statically.
+- Chromium smoke test at desktop 1440px and mobile 390px passed: all three local images loaded, no page errors, no mobile horizontal overflow, no empty/hash-only links.
+- Full repository lint remains blocked by four existing errors in unrelated routes and one existing unused-import warning; those routes were not changed.
+- Full-page screenshot review and automated axe audit were not completed; no claim is made that those passed.
+- No new project dependency was added.
+
+### Git / deployment
+- Implementation source commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`.
+- Image assets and final documentation are being committed separately after the source implementation.
+- Only `feature-gpt` is in scope. No production deployment and no changes to `stage`, `main` or `live`.
+
+### Next
+Finish the asset/documentation commit, trigger a Vercel preview for the latest `feature-gpt` commit, and report the preview URL and validation limitations. Production promotion is not authorised.
