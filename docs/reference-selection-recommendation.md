@@ -193,3 +193,60 @@ The reference strategy was approved by the user. Three materially different, des
 
 ### Approval gate
 Choose one direction or request a refinement. No application code, routes, styles, packages, backend or deployment have been changed. Implementation remains blocked until the user approves the final visual direction.
+
+
+## Senior design review of the three homepage concepts — 22 December 2026
+
+### Decision
+The three concept boards are useful direction studies, but **none is approved as stakeholder-ready artwork**. Their fidelity is too schematic to represent a finished agency-level homepage proposal. Do not treat the user's earlier viewing of the boards as approval.
+
+The primary external UX benchmark remains **Stake** for the public homepage/property-discovery journey. Use **PRYPCO Mint** as the category/product-information reference and **SmartCrowd** for fees and risk information. This recommendation is supported by the existing UAE reference comparison and the fresh review of Stake's public marketplace and risk/fee information, PRYPCO Mint's published investor flow/terms, and SmartCrowd's public risk/fee material on 22 December 2026.
+
+### What the prior boards do and do not prove
+- Property Anatomy is the strongest strategic direction because it builds on the previously approved Property Anatomy / Property Discovery decision and makes the asset and investor decision central. However, its current visual execution is a wireframe-like mockup, not a sufficiently art-directed stakeholder design.
+- Investment Journey communicates due diligence clearly, but it leans toward an explainer/process page and does not make property discovery feel like the primary product task.
+- Discovery Desk gives the clearest marketplace signal, but its filter-first empty state makes the homepage feel like a blank search product when Renxt has no approved live inventory. Retain its marketplace mechanics for /properties, not as the homepage's dominant composition.
+
+### Senior design direction
+Develop a **Renxt-specific, Stake-informed Property Anatomy homepage**. Do not reproduce Stake's page, typography, palette, card styling, copy, metrics or commercial claims. Preserve the approved Renxt Territory A identity and Inter / Inter Display, Pine primary actions, Ink/Paper palette and the existing approved Property Anatomy decision.
+
+The homepage should read as a premium editorial investment product, not a generic fintech template:
+1. A strong, asymmetric property-led hero with authentic approved architectural photography when supplied. Until then, use a clearly labelled non-production image frame; do not fabricate a listing.
+2. A compact, purposeful route into Properties and the evidence investors need to inspect. Do not use a generic benefits strip or decorative feature-card grid.
+3. A property/interest explanation that distinguishes the underlying asset from the contractual interest. The precise rights and legal instrument remain unconfirmed, so do not state them as facts.
+4. Fees, risks and supporting documents presented as substantive decision information, not buried trust slogans. Actual values/terms remain omitted until approved.
+5. A concise investor journey grounded in the known Renxt workflow, with owner/agent listing secondary.
+6. A clear no-approved-opportunities state while inventory is unavailable. No invented featured property, price, yield, token minimum or urgency.
+7. A deliberate mobile composition with its own hierarchy, not a scaled desktop layout.
+
+### Anti-slop rejection list
+- No centred generic hero + two equal buttons + three feature cards + logo strip + FAQ + final CTA template.
+- No purple/blue gradient, glass panels, blobs, floating 3D, emoji/sparkle decoration, gratuitous animation or border-beam effects.
+- No stock/AI imagery presented as a Renxt asset; no CSS illustration in place of the approved photographic image frame.
+- No generic "invest with confidence" or interchangeable fintech claims. Every section must answer an investor question.
+- Do not change the approved palette or font system in this round. A display-font experiment may be proposed separately, not silently adopted.
+
+### Page plan before visual refinement
+Hero / investor proposition → Property Discovery (honest unavailable state until inventory is approved) → What the investor is evaluating (asset vs contractual interest; carefully caveated) → Evidence, fees and risks → How Renxt's confirmed public workflow works → Transaction ID lookup only if the authoritative service exists, otherwise a clearly gated explanation → Secondary owner/agent route → concise FAQs → closing route to Properties. Review this sequence against the approved full-page baseline before final design; do not add repetitive filler sections.
+
+### Research and skills audit
+- Stake Properties and its key-risk/fee material: reviewed for property discovery, lifecycle communication, risk and fee discoverability. Its SPV/share model, fee schedule, returns, holding periods, exit windows and regulatory claims are not Renxt facts.
+- PRYPCO Mint investor help and terms: reviewed for the depth of property-level facts, documents and product/legal explanation expected in this category. Its direct ownership, DLD token issuance, custody, VARA permissions, eligibility, payment and minimum-investment details are not Renxt facts.
+- SmartCrowd public fee and risk material: reviewed for separating fee stages and surfacing investment risks. Its SPV, DFSA, rates and performance claims are not Renxt facts.
+- One Page Love, Minimal Gallery AI, Awwwards AI collection and Framer AI gallery: inspiration sources only. They can inform composition and craft; they are not more relevant product benchmarks than the UAE investment platforms. No AI-gallery example is selected as the site to replicate.
+- Project-local better-layout, better-typography, better-writing, variant and interface-review guidance: apply to the next visual refinement. The prior exploration already checked the relevant local layout/typography/writing/interface-review skills.
+- Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI were reviewed in the prior research pass. No added library, animation or dependency is justified for a static homepage concept. No new package or skill installation is authorised.
+
+### Approval status and next step
+This is a design-lead recommendation, not final visual approval. The earlier three boards are not stakeholder-ready. Next authorised work is to produce a more art-directed desktop and mobile homepage proposal based on the Property Anatomy direction and Stake's marketplace information hierarchy, retaining Renxt's identity and factual constraints. Present the refined visual for stakeholder review and wait for explicit final approval before implementation.
+
+### Fresh public sources reviewed 22 December 2026
+- Stake Properties: https://getstake.com/properties
+- Stake key risks: https://getstake.com/legal/key-risks/properties
+- Stake fee information: https://help.getstake.com/en/articles/6768318-what-are-stake-s-fees
+- PRYPCO Mint investor journey: https://help.prypco.com/mint/en/articles/13627737-how-to-invest-in-tokenized-real-estate-on-prypco-mint
+- PRYPCO Mint terms: https://prypco.com/mint/terms-and-conditions
+- SmartCrowd key risks: https://www.smartcrowd.ae/key-risks/
+- SmartCrowd fee information: https://help-center.smartcrowd.ae/en/articles/7990467-what-are-smartcrowd-fees
+- Minimal Gallery AI: https://minimal.gallery/tag/ai/
+- Framer AI gallery: https://www.framer.com/community/gallery/categories/ai/
