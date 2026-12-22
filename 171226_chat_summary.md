@@ -2644,3 +2644,52 @@ This is a content/data-model clarification only. It does not change the route se
 ### 48.5 Next step
 
 Wait for the user's approval or rejection of the proposed marketplace/data-model clarification in discussion.md. If approved, update the requirements matrix and affected public copy, then proceed with the already approved public-site wireframing stage under the existing design approval gates. If rejected, preserve the current content/data plan and use the screenshot only as contextual reference.
+
+---
+
+## 49. Screenshot-derived data requirements approved and incorporated — 22 December 2026
+
+The user approved the proposed six-point plan clarification and instructed continuation of the approved public website plan. The screenshot is strictly a product/listing-data reference; its design must not influence the planned Renxt public website.
+
+### 49.1 Approved data/content updates
+
+Updated the public data requirements, stakeholder register and public copy master:
+- Added optional Primary / Secondary Marketplace taxonomy, with secondary discovery hidden until legal and operational support is confirmed.
+- Separated property records from offer records.
+- Added listing reference, property title/slug, asset type, approved location, summary/media, marketplace type, listing/offer status, unit/token label, unit price/currency, total units, available units, availability timestamp and last-updated timestamp.
+- Replaced generic return percentages with typed gross rental yield, net rental yield, historical return and projected return measures. Each requires formula, period, cost basis, source, date, classification and publication approval.
+- Required clear unit/token definitions and availability freshness; stale/unreliable availability is suppressed.
+- Kept quarterly distributions as a stakeholder decision, not a public promise. No unsupported claim about title, deed stewardship, custody, property management, funding, allocation, transfer or liquidity.
+- Excluded aggregate capital/return/listing metrics until authoritative source, calculation, reporting date and publication approval exist.
+
+### 49.2 Files updated
+
+- docs/public-website-content-data-requirements.md — added Section 11, approved screenshot-derived listing and offer data clarification.
+- discussion.md — Section 14.2 marked approved and Section 15 records approved decisions and remaining stakeholder values.
+- docs/06-content-strategy-and-copy.md — added Section 15.13 to align public copy and field display rules.
+- 171226_chat_summary.md — this entry.
+
+Commits:
+- Requirements: dcdba78a734875e4a74192c07014d3f5b46b5e7e
+- Discussion: f81dea7be9911de47f33cbe41b2e9bbd201e6c11
+- Copy: b167a7480d2744c76c32ec47c45c9f893f213457
+- Summary commit follows this entry.
+
+### 49.3 Screenshot asset limitation
+
+- Source image was inspected from the user-uploaded conversation attachment at 637 × 2048 pixels.
+- Intended repository path: docs/references/renxt-listing-preview.webp.
+- The available GitHub file-writing action in this session supports UTF-8 text/base64 text, but no direct binary attachment handoff. The screenshot has not been committed. This remains an outstanding asset upload, not a completed task.
+- Do not claim the screenshot exists in the branch. Do not create a misleading text file with a .webp extension. The data/content clarification is complete and does not depend on committing the reference image.
+
+### 49.4 Verification and scope
+
+- Re-read latest root AGENTS.md, docs/AGENTS.md, current summary, Stage 05 sitemap, Stage 06 copy, public website requirements and discussion.md.
+- No application code, design, routes, design tokens, dependencies, backend integrations or deployments changed.
+- stage, main and live remain untouched.
+- No build, lint, type-check, browser or accessibility tests were run; this was a documentation-only change.
+- The supplied preview URL was previously inaccessible; screenshot data observations now supplement that limitation. The screenshot is not used as a visual reference.
+
+### 49.5 Next authorised step
+
+Continue the approved public website design sequence. The sitemap's Section 19.7 identifies the next design task as the homepage hero, explored through three materially different investor-first concepts. Preserve existing Renxt identity/tokens and approved downstream section decisions, including the Property Discovery hybrid and “02 — The Property Anatomy”. Show the concepts and recommendation, then wait for the user's selection; refine the selected direction and obtain final approval before implementation. Do not begin code implementation now.
