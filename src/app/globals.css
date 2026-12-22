@@ -3688,6 +3688,7 @@ p { color: var(--renxt-muted-green); }
   .investment-model-topics article { grid-template-columns: 36px minmax(0,1fr); }
 }
 
+
 /* Renxt homepage — Xapo-inspired editorial structure, expressed in Renxt tokens. */
 .site-header--home { border-bottom: 1px solid var(--renxt-border); background: var(--renxt-paper); }
 .site-header--home .site-header__inner { width: min(1240px, calc(100% - 64px)); min-height: 82px; gap: 30px; }
