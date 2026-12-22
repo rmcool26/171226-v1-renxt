@@ -51,12 +51,12 @@ Homepage sequence:
 
 ## Asset sourcing
 
-The three local architectural images were downloaded from Unsplash on 22 December 2026 under the Unsplash License:
+The three architectural images are served directly from the Unsplash CDN and were sourced on 22 December 2026 under the Unsplash License:
 - Hero / Dubai residential street: https://unsplash.com/photos/a-city-street-with-tall-buildings-and-palm-trees-DsCHv9hLAQA (photographer Kate Trysh).
 - Property discovery / residential facade: https://unsplash.com/photos/modern-apartment-building-with-glass-balconies-FPSVXh28BOI.
 - Property anatomy / residential courtyard: https://unsplash.com/photos/an-elegant-courtyard-with-decorative-arches-and-columns-mMsqYXAh9jA (photographer Kristina Tochilko).
 
-Local assets are stored in `public/images/`; source photos are not represented as Renxt inventory. Source page descriptions identify the images as free under the Unsplash License. This record is attribution and sourcing context, not a legal clearance opinion.
+The images are not represented as Renxt inventory. Source page descriptions identify the images as free under the Unsplash License. This record is attribution and sourcing context, not a legal clearance opinion.
 
 ## Files changed
 
@@ -64,9 +64,6 @@ Local assets are stored in `public/images/`; source photos are not represented a
 - `src/components/site-header.tsx` — navigation aligned to the investor-first public journey.
 - `src/app/(public)/page.tsx` — homepage metadata.
 - `src/app/globals.css` — responsive Stake-informed Renxt homepage styling.
-- `public/images/dubai-residential-street.jpg`
-- `public/images/residential-facade.jpg`
-- `public/images/residential-courtyard.jpg`
 
 Other public routes and workspace portals were not redesigned in this change. Existing page routes remain intact.
 

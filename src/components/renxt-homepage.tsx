@@ -52,7 +52,7 @@ export function RenxtHomepage() {
           <div className="stake-hero__visual">
             <div className="stake-hero__image-wrap">
               <Image
-                src="/images/dubai-residential-street.jpg"
+                src="https://images.unsplash.com/photo-1726533765305-4ed7738da1e9?auto=format&fit=crop&w=1600&q=85" unoptimized
                 alt="Contemporary residential buildings along a landscaped street in Dubai"
                 fill
                 priority
@@ -100,7 +100,7 @@ export function RenxtHomepage() {
       <section className="stake-discovery" aria-labelledby="stake-discovery-title">
         <div className="container stake-discovery__layout">
           <div className="stake-discovery__image">
-            <Image src="/images/residential-facade.jpg" alt="Contemporary residential building facade in Dubai" fill sizes="(max-width: 900px) 100vw, 50vw" />
+            <Image src="https://images.unsplash.com/photo-1788129114534-703903c7fef0?auto=format&fit=crop&w=1100&q=82" unoptimized alt="Contemporary residential building facade in Dubai" fill sizes="(max-width: 900px) 100vw, 50vw" />
             <span>Illustrative architecture · Not a Renxt property listing</span>
           </div>
           <div className="stake-discovery__content">
@@ -126,7 +126,7 @@ export function RenxtHomepage() {
           </div>
           <div className="stake-anatomy__visual">
             <div className="stake-anatomy__photo">
-              <Image src="/images/residential-courtyard.jpg" alt="Landscaped courtyard surrounded by contemporary residential architecture" fill sizes="(max-width: 900px) 100vw, 55vw" />
+              <Image src="https://images.unsplash.com/photo-1743790490997-c795ac6e1d4a?auto=format&fit=crop&w=1100&q=82" unoptimized alt="Landscaped courtyard surrounded by contemporary residential architecture" fill sizes="(max-width: 900px) 100vw, 55vw" />
               <span>Illustrative architecture</span>
             </div>
             <div className="stake-anatomy__details">

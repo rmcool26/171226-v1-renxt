@@ -3250,7 +3250,7 @@ The user requested a final homepage that visibly reflects the Stake website's in
 - No approved live property opportunities are available in current project context. The page says so explicitly and does not fabricate property cards, prices, addresses, yields, valuations, returns, investor counts or testimonials.
 - No unsupported legal ownership, title/custody, regulatory, fees, distribution, liquidity/exit or protection claims.
 - Publication approval is distinguished from legal verification, title guarantee, investment recommendation and suitability.
-- Three local Unsplash images are labelled illustrative architecture, not Renxt listings. Image sources and photographer details are recorded in `docs/stake-informed-homepage-implementation.md`.
+- Three Unsplash CDN images are labelled illustrative architecture, not Renxt listings. Image sources and photographer details are recorded in `docs/stake-informed-homepage-implementation.md`.
 
 ### Files changed
 - `src/components/renxt-homepage.tsx`
