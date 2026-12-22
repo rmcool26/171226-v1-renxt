@@ -1,38 +1,18 @@
 import type { Metadata } from "next";
-import { HomeHero } from "@/components/home-hero";
-import { HomepageContent } from "@/components/homepage-content";
 
 export const metadata: Metadata = {
   title: "Renxt | Property Marketplace",
   description:
-    "Explore property listings reviewed for publication by Renxt. Understand the property information, legal interest, costs and documents before deciding what to do next.",
+    "Explore property opportunities and review the asset, contractual interest, financial information and supporting documents.",
 };
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    __review?: string;
-    __state?: string;
-    __theme?: string;
-    __viewport?: string;
-  }>;
-}) {
-  const params = await searchParams;
-  const allowedStates = ["ideal", "loading", "empty", "error"] as const;
-  const selectedState = allowedStates.includes(
-    params.__state as (typeof allowedStates)[number],
-  )
-    ? (params.__state as (typeof allowedStates)[number])
-    : "ideal";
-  const selectedTheme = params.__theme === "dark" ? "dark" : "light";
-  const selectedViewport = params.__viewport === "mobile" ? "mobile" : "desktop";
-  const reviewMode = params.__review === "1";
-
+export default function HomePage() {
   return (
-    <>
-      <HomeHero state={selectedState} theme={selectedTheme} viewport={selectedViewport} reviewMode={reviewMode} />
-      <HomepageContent />
-    </>
+    <section className="v1-clean-slate" aria-labelledby="home-title">
+      <div className="container">
+        <h1 id="home-title">Home page reconstruction in progress</h1>
+        <p>The previous rejected homepage has been removed from the active route. The approved Public Website Wireframes V1.0 is the implementation reference.</p>
+      </div>
+    </section>
   );
 }
