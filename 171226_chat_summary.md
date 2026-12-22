@@ -3257,7 +3257,7 @@ The user requested a final homepage that visibly reflects the Stake website's in
 - `src/components/site-header.tsx`
 - `src/app/(public)/page.tsx`
 - `src/app/globals.css`
-- Three images in `public/images/`
+- Three Unsplash CDN image references in `src/components/renxt-homepage.tsx`
 - `docs/stake-informed-homepage-implementation.md`
 - `docs/11-implementation-notes.md`
 
@@ -3265,13 +3265,13 @@ The user requested a final homepage that visibly reflects the Stake website's in
 - TypeScript passed.
 - Targeted ESLint passed for changed TSX files.
 - Production build passed; `/` is statically prerendered.
-- Chromium smoke tests at 1440px and 390px: all local images loaded; no JavaScript errors; no mobile horizontal overflow; no empty/hash-only homepage links.
+- Chromium smoke tests at 1440px and 390px: all three Unsplash CDN images loaded; no JavaScript errors; no mobile horizontal overflow; no empty/hash-only homepage links.
 - Full repository lint still has four pre-existing errors in unrelated public routes and one existing unused-import warning in `properties/page.tsx`. No unrelated page was changed.
 - Full-page visual screenshot inspection and automated axe audit were not completed; do not claim them.
 - No dependency added.
 
 ### Git / release
 - Source commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`.
-- Image and documentation commit pending at the time this summary was written.
+- Source implementation commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`. Final image-source correction commit: `f720087c2d961d2432f920a091dd28eb5e56ff93`. Documentation commit: `b4b45c20af44c476fd8d35c4ac20df8271b584d4`.
 - Active branch: `feature-gpt`; `stage`, `main` and `live` untouched.
-- No production deployment. Preview deployment is the next step after final asset/documentation commit.
+- No production deployment. Preview deployment is the next step from the latest `feature-gpt` commit.

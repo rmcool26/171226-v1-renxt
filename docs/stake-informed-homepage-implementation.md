@@ -73,7 +73,7 @@ Other public routes and workspace portals were not redesigned in this change. Ex
 - Targeted ESLint for the three changed TSX files: passed.
 - Production build: passed; homepage is statically prerendered.
 - Chromium production server smoke test at 1440px and 390px: passed.
-- All three local architecture images loaded successfully in both viewport sizes.
+- All three Unsplash CDN architecture images loaded successfully in both viewport sizes.
 - No browser JavaScript errors.
 - No horizontal overflow at 390px.
 - No empty or hash-only anchor destinations detected in the homepage DOM.
