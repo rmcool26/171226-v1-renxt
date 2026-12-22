@@ -3,24 +3,24 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Renxt | Property Marketplace",
+    default: "Renxt | Property Investment Marketplace",
     template: "%s | Renxt",
   },
   description:
-    "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+    "Explore property opportunities and review the asset, contractual interest, financial information and documents made available for each listing.",
   applicationName: "Renxt",
   openGraph: {
-    title: "Renxt | Property Marketplace",
+    title: "Renxt | Property Investment Marketplace",
     description:
-      "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+      "Explore property opportunities and review the asset, contractual interest, financial information and documents made available for each listing.",
     siteName: "Renxt",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Renxt | Property Marketplace",
+    title: "Renxt | Property Investment Marketplace",
     description:
-      "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+      "Explore property opportunities and review the asset, contractual interest, financial information and documents made available for each listing.",
   },
 };
 
