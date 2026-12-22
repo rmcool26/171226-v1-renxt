@@ -3,16 +3,16 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 60 (Xapo-inspired Renxt homepage implementation). Read sections 57–60 before resuming.  
+**Latest entry:** section 61 (fresh homepage reference research and design-lead recommendation). Read sections 59–61 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Active working branch:** `feature-gpt` for the approved homepage implementation. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
+**Active working branch:** `feature-gpt` for the homepage reference research and next design proposal. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 22 December 2026):** UAE is the confirmed launch market; the token model category is contractual; investors are the primary audience and owners/agents are secondary. The user's latest priority is the public website. The public route set and sitemap were validated in Section 20 of `docs/05-sitemap-and-ux-architecture.md`; focused UAE references are recorded in `docs/competitor-analysis.md`; public page-by-page content/data requirements are now recorded in `docs/public-website-content-data-requirements.md` and aligned with `docs/06-content-strategy-and-copy.md`. This task is documentation-only on `feature-gpt`; no application code, routes, styles, dependencies, `stage`, `main` or `live` were changed. Investor workspace, owner dashboard, admin portal, KYC, payment/investment execution and backend integrations are outside the current public website priority. Live inventory/search and authoritative Transaction ID lookup remain disconnected unless separately implemented and verified. The repository default branch remains `stage`; production has not been promoted.
+**Current project status (updated 22 December 2026):** UAE is the confirmed launch market; the token model category is contractual; investors are the primary audience and owners/agents are secondary. The latest design-lead recommendation is to use Stake as the single primary public website benchmark for the next homepage proposal, retain Xapo only for premium art direction, use PRYPCO Mint for product/category education, and SmartCrowd for fee/risk information design. This is a recommendation only, not visual approval or implementation permission. The previous Xapo-inspired homepage is not a faithful replica and contains an explicit photography placeholder; see Section 61 and docs/reference-selection-recommendation.md. The public route set and sitemap remain documented in docs/05-sitemap-and-ux-architecture.md; public page-by-page content/data requirements remain in docs/public-website-content-data-requirements.md and docs/06-content-strategy-and-copy.md. Live inventory/search and authoritative Transaction ID lookup remain disconnected. A complete static front-end can be built without editorial placeholders, but production investment operations and unsupported listing/legal facts cannot be fabricated. No application source, routes, styles, dependencies, stage, main or live were changed by the latest research update; no production deployment was made. The repository default branch remains stage.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -3036,3 +3036,48 @@ The visual direction adapts Xapo's broad premium-finance page rhythm and editori
 ### 60.6 Approval state and next step
 The user authorised implementation of the Xapo-inspired homepage. Homepage implementation commit: `9348e01c56f4955a6313ad3c991c20f8b5a11d4e`; follow-up CSS cleanup commit: `ecbbc0b7f7dd315c8595369903ff9e90bbaf40ed`. The implementation is build-verified but not screenshot-verified. Await stakeholder review of the rendered homepage and approved Renxt property photography before further visual refinement. Do not redesign other routes or deploy without a separate instruction.
 
+
+ 
+## 61. Fresh homepage reference research and design-lead recommendation — 22 December 2026
+
+The user challenged the Xapo-inspired homepage implementation, asked whether it was a true replica, requested a fresh review of AGENTS.md Section 30 and agent.md, and asked for one decisive website recommendation before stakeholder design approval.
+
+### 61.1 Direct comparison verdict
+- The deployed preview HTML was fetched from the Vercel URL and returned HTTP 200.
+- The current Renxt page is not a replica of Xapo Bank. Its hero contains an explicit reserved photography frame; discovery is a no-approved-opportunities empty state; the rest is primarily text-led contractual-interest, evidence, process, owner-pathway and closing-CTA content.
+- Xapo's page includes a proposition-led hero, distinct product stories, member benefits, security/support narrative, institutional proof, membership conversion, testimonials, editorial content, newsletter and a substantial footer. The current Renxt page does not reproduce that section breadth, visual narrative or content rhythm.
+- A rendered browser screenshot comparison could not be run. The Vercel sandbox desktop had no browser binary; the page comparison is based on live reference page extraction and deployed HTML, not screenshot/pixel QA.
+
+### 61.2 Fresh research and recommendation
+- **Stake is the single primary public website benchmark** for the next Renxt homepage proposal: https://getstake.com/ and https://getstake.com/properties. Its investor-first property discovery, property-led presentation, lifecycle explanation and trust/risk destinations are closest to Renxt's intended marketplace tasks.
+- **Xapo Bank** remains a premium art-direction reference only: hero confidence, editorial pacing, distinct visual stories, considered negative space and detailed footer. It is not the primary product or information-architecture benchmark.
+- **PRYPCO Mint** remains the primary product/category and legal/commercial research reference required by agent.md: https://prypco.com/mint. Study its token education, property journey and document expectations; do not transfer its direct ownership, DLD, custody, VARA, gold, minimums, returns, eligibility or trading claims to Renxt.
+- **SmartCrowd** remains a supporting reference for fee-stage and risk disclosure presentation: https://www.smartcrowd.ae/smartcrowd-investment-fees-and-costs/ and https://www.smartcrowd.ae/key-risks/. Do not transfer its SPV, client-money, DFSA, fee or performance claims.
+- One Page Love, Minimal Gallery AI, Awwwards AI projects and Framer AI gallery were checked as Section 30 craft inspiration. They are not primary marketplace references.
+
+### 61.3 Next homepage plan
+The next visual proposal should cover, in order: investor proposition/hero; property discovery; property anatomy; contractual interest; documents/due diligence; fees/distributions/exit; risk/limitations; Renxt's confirmed process; operator/support; learn/FAQs; closing investor action; complete footer. Each section must answer one investor question. Owner/agent submission remains secondary. The detailed section plan and section-by-section anti-slop audit are recorded in docs/reference-selection-recommendation.md.
+
+### 61.4 Anti-slop and asset constraints
+- The current hero image placeholder is critical; replace it in the next design proposal with a fully art-directed, rights-cleared visual that is not misrepresented as an actual listing.
+- Remove or redesign the in-page index, generic numbered contractual-interest rows, repetitive evidence rows, owner-first process emphasis and repetitive closing CTA.
+- Retain Territory A: Pine #244B40, Ink #172723, Paper #F5F3EC, limited Clay #82442F and existing Sage. Keep Inter for body and Inter Display for the current display role. Test a more distinctive headline face only in design options; no unapproved font or palette change.
+- Do not use competitor screenshots/images as Renxt production assets, generated/stock imagery, fake property cards, fabricated listings, invented yields/prices/fees/rights, false proof, fake testimonials, badges or dead controls.
+- A static front-end can be complete without editorial placeholders. If approved inventory or legal facts are unavailable, use a designed, truthful pre-launch state. Static UI does not make live investment operations production-ready.
+
+### 61.5 Skills and resources
+- Reviewed project-local better-layout, better-typography, better-writing, variant and interface-review for the research/design stage.
+- Recorded viewport-audit and better-accessibility for implementation QA; neither is claimed as completed.
+- Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI remain optional technique references; no new dependency or decorative effect is justified by this research task.
+
+### 61.6 Files, branch and verification
+- Updated docs/reference-selection-recommendation.md with the refreshed reference decision, source roles, complete homepage section plan, anti-slop audit, asset constraints and approval gate.
+- Updated this summary. Documentation-only work on feature-gpt; no application source, routes, styles, packages or deployment changed.
+- Reference-recommendation document commit: d082cb91fdd229b75420bfcbb7544dd925d15368.
+- Preview URL reviewed by HTML fetch: https://171226-v1-renxt-72v4th6hs-rmcool26s-projects.vercel.app/ (HTTP 200).
+- External research pages reviewed on 22 December 2026: Xapo Bank, Stake, PRYPCO Mint, SmartCrowd, One Page Love, Minimal Gallery, Awwwards AI collection and Framer AI gallery.
+- No lint, type-check, build, visual screenshot comparison, responsive browser QA or accessibility audit was run because no application code changed and no browser binary was available.
+- stage, main and live remain untouched. No production deployment was made.
+
+### 61.7 Approval state and next authorised step
+The recommended primary reference is Stake, supported by Xapo art direction, PRYPCO Mint product education and SmartCrowd fee/risk information design. This is a recommendation, not final design approval. Next authorised stage: produce three materially different high-fidelity desktop/mobile homepage proposals per AGENTS.md Section 30, recommend one with rationale and trade-offs, and stop for explicit final visual approval. Do not implement until approved.
