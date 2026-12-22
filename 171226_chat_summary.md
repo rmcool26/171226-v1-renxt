@@ -2693,3 +2693,30 @@ Commits:
 ### 49.5 Next authorised step
 
 Continue the approved public website design sequence. The sitemap's Section 19.7 identifies the next design task as the homepage hero, explored through three materially different investor-first concepts. Preserve existing Renxt identity/tokens and approved downstream section decisions, including the Property Discovery hybrid and “02 — The Property Anatomy”. Show the concepts and recommendation, then wait for the user's selection; refine the selected direction and obtain final approval before implementation. Do not begin code implementation now.
+---
+
+## 50. Public website structural wireframe blueprint — 22 December 2026
+
+Following the user's approval to continue the public website plan, created `docs/public-website-wireframes.md` as a low-fidelity structural blueprint for the public investor journey.
+
+### 50.1 Scope
+- Covers Home, Properties, Property Detail, How it works, Investment model, Trust, FAQs, Contact, Legal and List your property.
+- Defines the global header/footer, content order, listing-card data order, page states, responsive reading order and the primary investor journey.
+- Incorporates the approved screenshot-derived data distinctions: primary/secondary marketplace gating, separate property and offer records, unit/token price and availability, typed financial measures and aggregate-metric restrictions.
+- Preserves the approved Property Anatomy hero direction and Property Discovery hybrid. The listing-preview screenshot is data context only.
+- Explicitly states this is a structural wireframe, not a visual design approval or code implementation instruction.
+
+### 50.2 Repository changes
+- Created `docs/public-website-wireframes.md` (commit `2e8eef2fcb99252222a99ab8b99cf8156f582173`).
+- Prior related commits: requirements `dcdba78a734875e4a74192c07014d3f5b46b5e7e`; discussion `f81dea7be9911de47f33cbe41b2e9bbd201e6c11`; public copy `b167a7480d2744c76c32ec47c45c9f893f213457`.
+- This summary update follows the wireframe document.
+
+### 50.3 Verification and limits
+- Read current root AGENTS.md, docs/AGENTS.md, project skill catalogue and relevant layout/interface/design instructions; reviewed current brand strategy/guidelines, design system, homepage hero component, homepage content, public homepage route and approved hero audit.
+- Read back the updated requirements, discussion, public copy and summary. The branch tree head matched the summary commit before creating this wireframe document; verify the final head after this update.
+- No code, routes, design tokens, dependencies, integrations or deployments changed. No build, lint, type-check, browser or accessibility tests were run because this was documentation-only.
+- The supplied screenshot is still not committed as a binary asset. Target path is `docs/references/renxt-listing-preview.webp`; the current GitHub file-writing action did not provide a direct binary attachment handoff. Do not claim otherwise.
+
+### 50.4 Next authorised step
+
+Review the structural wireframe blueprint. Once the page hierarchy is accepted, continue one public page/section at a time under root AGENTS.md section 24: explore materially different visual directions where required, recommend, show concepts, wait for selection, refine and obtain final approval before implementing. Preserve the already approved Property Anatomy hero and Property Discovery hybrid rather than reopening them without a user request. No code implementation is authorised by this blueprint.
