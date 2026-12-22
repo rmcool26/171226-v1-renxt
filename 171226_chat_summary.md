@@ -3274,4 +3274,4 @@ The user requested a final homepage that visibly reflects the Stake website's in
 - Source commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`.
 - Source implementation commit: `9215b0e4328462ab354ace3fd2e824064d6c4049`. Final image-source correction commit: `f720087c2d961d2432f920a091dd28eb5e56ff93`. Documentation commit: `b4b45c20af44c476fd8d35c4ac20df8271b584d4`.
 - Active branch: `feature-gpt`; `stage`, `main` and `live` untouched.
-- No production deployment. Preview deployment is the next step from the latest `feature-gpt` commit.
+- No production deployment. Vercel preview deployment `dpl_6cgddkzbGgkgWiXfFMjez6r1neYT` is READY at `https://171226-v1-renxt-l1t9wptte-rmcool26s-projects.vercel.app` from commit `d597a30f6ec91eabce9270a5d3ee73cce60f6be0`. Preview is protected by Vercel SSO; production has not been deployed.

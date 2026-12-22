@@ -2,7 +2,7 @@
 
 **Date:** 22 December 2026  
 **Branch:** `feature-gpt`  
-**Status:** Implemented on the public homepage; preview deployment pending.
+**Status:** Implemented on the public homepage; Vercel preview READY.
 
 ## Reference review
 
