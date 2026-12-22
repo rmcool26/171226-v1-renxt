@@ -1780,3 +1780,411 @@ The user has explicitly prioritised the **public website** as the current high-p
 **Detailed page-by-page requirements:** See `docs/public-website-content-data-requirements.md` for the public route purpose, content hierarchy, field schema, evidence/document requirements, states, SEO/indexation, release gates and prioritised client inputs. That document is the supporting content/data checklist for this public-site phase; this Stage 06 document remains the source for draft page copy and editorial voice.
 
 **Status:** Public website content/data requirements are defined. Publish-ready factual/legal copy is not complete. No wireframes, new visual directions, design-system changes, code or integrations are authorised by this update.
+
+
+---
+
+## 15. Public website copy — investor-first working master — 22 December 2026
+
+**Status:** Working copy complete for the approved public route set. It is suitable for content review and design planning, not legal publication. Any unresolved product, legal, financial or operational value is tracked in the root `discussion.md`. This section is the current public-copy master and overrides conflicting public-facing drafts in Section 4. Older portal copy remains historical/future-scope material and is not part of this public-site task.
+
+### 15.1 Public navigation and conversion hierarchy
+
+**Header**
+- Brand: Renxt
+- Primary navigation: Properties · How it works · Investment model · Trust
+- Utility navigation: FAQs · Contact
+- Secondary action: List your property
+- Primary CTA: Explore properties
+- Transaction lookup: show only when the live authoritative lookup is available; otherwise do not show a working CTA.
+
+**Footer**
+- Explore: Properties · How it works · Investment model
+- Understand: Trust · FAQs
+- Company: Contact
+- Participate: List your property
+- Legal: Terms · Privacy · Risk disclosure
+- Do not show Portfolio, Log in, mobile-app badges or private-workspace links as public marketing destinations in this phase.
+
+### 15.2 Home — /
+
+**Purpose:** Move an investor from the Renxt proposition into property discovery, then help them understand what to inspect before making a decision. Owner/agent submission is secondary.
+
+**Hero**
+- Eyebrow: PROPERTY INVESTMENT MARKETPLACE
+- H1: Know the asset. Understand the interest.
+- Body: Explore property opportunities on Renxt. Start with the asset, review the information and documents available, and understand the investment terms before deciding whether to proceed.
+- Primary CTA: Explore properties
+- Secondary CTA: Understand the investment model
+- Supporting line: Property details and investment terms are shown at offering level, subject to the information and documents approved for publication.
+- Visual direction: use the already approved Renxt visual system and approved Property Discovery direction. Use actual approved listing imagery only when supplied. Do not fabricate a property card or imply an illustrative asset is live inventory.
+
+**Property discovery introduction**
+- H2: Start with the property.
+- Body: Explore the properties currently listed on Renxt. Open an opportunity to review its location, property details, available documents and investment information.
+- CTA: Browse all properties
+- Empty inventory state: No property opportunities are available to view right now. Please check again later.
+- Do not replace the empty state with fabricated properties, sample yields or fictional availability.
+
+**Investor decision sequence**
+- H2: Look beyond the headline.
+- 01 — The asset: Understand the property, its location, use and available supporting information.
+- 02 — The interest: Read what the offering represents, who issues it and what rights and restrictions apply.
+- 03 — The numbers: Review the amount, fees and any income or return information with its source, date and calculation basis.
+- 04 — The risks and exit: Understand the material risks, holding conditions, transfer limits and exit process before proceeding.
+- CTA: Understand the investment model
+- Note: The exact legal and financial terms are specific to each approved offering.
+
+**How Renxt works**
+- H2: From property review to investor decision.
+- 01 — Submission: An owner or authorised agent submits property information and supporting material.
+- 02 — Renxt review: Renxt reviews the submission against its listing process.
+- 03 — Publication: Listings approved for publication can appear in the public marketplace.
+- 04 — Investor review: Investors can inspect the published information and documents for an opportunity.
+- Supporting note: Approval for publication is not, by itself, a guarantee of title, valuation, legal compliance, investment suitability or performance.
+- CTA: See how it works
+
+**Trust and evidence**
+- H2: Know what sits behind the listing.
+- Body: Review the source and date of important property information. Where documents are available, check what they cover and who prepared them. Renxt's publication status and the underlying evidence serve different purposes.
+- CTA: How to review a property
+- Do not show certification marks, regulator logos, partner logos, customer counts or trust statistics without approved evidence.
+
+**Secondary owner/agent route**
+- H2: Have a property to submit?
+- Body: Owners and authorised agents can submit property information for Renxt review. A submission does not guarantee approval, publication, investment or funding.
+- CTA: List your property
+
+**Homepage SEO**
+- Title: Renxt | Explore Property Investment Opportunities
+- Meta description: Explore property opportunities on Renxt. Review property information, available documents and the investment terms published for each listing.
+
+### 15.3 Properties — /properties
+
+**H1:** Explore properties
+
+**Intro:** Browse the property opportunities currently published on Renxt. Select a listing to review the asset, available supporting information and the investment terms provided for that opportunity.
+
+**Search**
+- Label: Search properties
+- Placeholder: Search by property name or location
+- Search action: Search
+- Clear action: Clear search
+
+**Filters — show only when the underlying published inventory supports them**
+- Location
+- Property type
+- Investment status
+- Investment amount (only when the approved offer amount/minimum is available and comparable)
+- Sort: Recently added; Property name A–Z
+- Price/amount sorting only after the displayed field and comparison basis are approved.
+- Do not add yield, return, occupancy or appreciation filters until the data is comparable, sourced, dated and approved.
+
+**Listing card**
+- Property name
+- Location
+- Property type
+- One-line property summary
+- Published investment status
+- Updated date
+- CTA: View opportunity
+- Optional fields: investment minimum, unit/token price, target amount, available allocation and income information. Show only when approved and accompanied by a clear definition, currency/unit, source and date.
+
+**States**
+- Loading: Loading property opportunities…
+- No inventory: No property opportunities are available to view right now. Please check again later.
+- No filter results: No properties match these filters. Try changing your search.
+- Error: We couldn't load property opportunities. Please try again.
+- Closed: This opportunity is no longer open for investment. Its public information may remain available for reference, if approved.
+- Do not show draft, submitted, under-review, changes-requested or rejected listings.
+
+**SEO**
+- Title: Explore Properties | Renxt
+- Meta description: Browse property opportunities published on Renxt. Review asset information, available documents and offering details.
+
+### 15.4 Property detail — /properties/[propertySlug]
+
+**Purpose:** This is the central investor decision page. It must present the property and its investment offering as related but distinct subjects.
+
+**Top section**
+- H1: {{property.name}}
+- Location: {{property.location_display}}
+- Category: {{property.asset_type}}
+- Status: {{property.public_offer_status}}
+- Updated: Last updated {{property.updated_at}}
+- Intro: Review the property information and investment terms available for this opportunity. Check the source and date of important figures and read the relevant documents before proceeding.
+
+**Section: The property**
+- H2: About the property
+- Body: {{property.description}}
+- Facts, where supplied and approved: property type, location/community, area and unit, configuration where relevant, use/condition, occupancy/operating status, completion status and photographs.
+- Show only relevant facts for the asset category. Do not force bedroom/bathroom fields onto hospitality or commercial assets.
+- Show source/date for material facts where available.
+
+**Section: The investment**
+- H2: What the offering represents
+- Body template: This opportunity is structured as {{approved_instrument_summary}}. Review the offering documents for the rights, obligations and restrictions that apply.
+- Required fields: instrument, issuer/obligor, title holder, investor rights, token/record meaning, governing jurisdiction, custody/record source and restrictions.
+- If any required field is unapproved, show a neutral “Investment structure details are being finalised” state and do not invite the visitor to invest.
+
+**Section: Offering terms**
+- H2: Investment details
+- Fields, only when approved: offering target, minimum investment, unit/token definition and price, currency, allocation, fees, taxes, term/holding period, distribution policy and exit/transfer conditions.
+- Every displayed financial figure must carry its currency, unit, definition, source, date and whether it is an actual, current term, historical result or projection.
+- Intro: Review the terms for this opportunity. The figures shown should be read together with the offer documents and risk disclosure.
+- CTA: Review the offering documents
+- Investment CTA: Continue to investment review — only when legal, commercial, eligibility and operational gates are approved and the action is actually supported.
+- Disabled state: Investment details for this opportunity are not available yet.
+
+**Section: Valuation and evidence**
+- H2: Valuation and supporting information
+- Fields: valuation amount/currency, valuation date, valuer/provider, valuation basis/methodology, report link, source and publication permission.
+- Helper: A valuation reflects a particular date and basis. Review the report and its assumptions.
+- Do not label the property “verified” based solely on a listing review.
+
+**Section: Documents**
+- H2: Documents for this opportunity
+- Intro: Review the documents made available for this opportunity. Each document should identify its type, source, date and version.
+- Actions: View document · Download
+- Empty state: No public documents are available for this opportunity yet.
+- Never show confidential, personal, KYC, bank or restricted documents publicly.
+
+**Section: Risks, fees and exit**
+- H2: Before you decide
+- Body: Property investments involve risk. The value of a property and any income from it may change. You may not be able to exit or transfer an investment when you want to. Review the specific risks, fees, restrictions and exit terms in the approved documents for this opportunity.
+- Links: Risk disclosure · Fees and costs · Investment model
+- This is plain-language orientation, not a substitute for counsel-approved risk disclosure.
+
+**Section: Questions**
+- H2: Questions about this opportunity?
+- Body: Contact Renxt and include the property reference so the team can identify the listing you are asking about.
+- CTA: Contact Renxt
+
+**SEO**
+- Title: {{property.name}} | Property Opportunity | Renxt
+- Meta description: Review {{property.name}} on Renxt, including property information, available documents and published investment terms.
+- Index only approved public listings. Noindex drafts, private documents, restricted records and non-public offers.
+
+### 15.5 How it works — /how-it-works
+
+**H1:** How Renxt works
+
+**Intro:** Renxt brings property submissions, listing review and investor discovery into one process. Each public opportunity should give investors the information available to review before they decide what to do next.
+
+**01 — A property is submitted**
+An owner or authorised agent submits property information and the supporting documents requested by Renxt.
+
+**02 — Renxt reviews the submission**
+Renxt reviews the submission under its listing review process. The team may approve it for publication, request further information or decline publication.
+- Do not publish a promised review duration until an operational service level is approved.
+
+**03 — An approved opportunity is published**
+Only listings approved for publication by Renxt appear in the public marketplace. Publication approval describes the listing's publication status; it does not, on its own, confirm legal title, valuation, regulatory compliance or investment suitability.
+
+**04 — Investors review the opportunity**
+Investors can inspect the property details, investment structure, offering terms, available documents, fees and risks that have been approved for publication.
+
+**05 — Next steps depend on the live offering**
+Where an approved investment journey is available, the property page explains the applicable eligibility checks and next steps. Do not describe payment, allocation, wallet, token delivery or investment completion unless those services are connected and verified.
+
+**CTA:** Explore properties
+**Secondary CTA:** List your property
+
+**SEO**
+- Title: How Renxt Works | Renxt
+- Meta description: Learn how properties are submitted, reviewed for publication and presented for investor discovery on Renxt.
+
+### 15.6 Investment model — /investment-model
+
+**Status:** Publishable only as a neutral explainer until the instrument and terms receive stakeholder and UAE legal approval.
+
+**H1:** Understand the investment model
+
+**Intro:** Before considering a property opportunity, understand what the investment represents, which parties are involved, how costs and income are handled, and what restrictions apply. The exact terms must be read from the approved documents for each offering.
+
+**Section: What does an investment represent?**
+The investment interest, the rights attached to it and the entity responsible for issuing or recording it must be clearly identified in the offering documents.
+- Dynamic approved fields: legal instrument; issuer/obligor; property title holder; investor rights; token/record meaning; governing law; register/custody arrangements.
+- Until approved: “Renxt's final investment structure and the rights represented by each investment are being finalised. This page will be updated when the relevant terms are approved.”
+
+**Section: How is an opportunity funded?**
+Explain the approved offering target, unit or token definition, minimum, pricing, allocation and payment sequence. Do not publish a competitor's minimum or payment process as a Renxt term.
+
+**Section: Income and costs**
+Explain whether income is distributed, how it is calculated, the frequency, deductions, fees, taxes, expenses and whether figures are historical, current or projected. Do not describe income as guaranteed.
+
+**Section: Holding, transfer and exit**
+Explain the term, lock-in, transfer restrictions, available exit routes, conditions, fees and the possibility that a sale or transfer may not be available.
+
+**Section: Risks and eligibility**
+Show the approved risk disclosures and investor eligibility rules before an investment action. Do not say the offering is available to everyone.
+
+**CTA:** Explore properties
+**SEO:** Title: Investment Model | Understand Property Investment | Renxt
+**Meta description:** Understand the investment structure, costs, risks and terms that apply to Renxt property opportunities.
+
+### 15.7 Trust — /trust
+
+**H1:** Review the information behind each opportunity
+
+**Intro:** An informed decision starts with knowing where property information comes from, what Renxt's publication status means and which documents are available to inspect.
+
+**What publication approval means**
+A listing marked approved for publication has passed Renxt's publication review. This status should not be read as a guarantee of title, value, legal compliance, investment performance or suitability.
+- Publish the actual review checklist and its limits when approved.
+
+**Property information and evidence**
+Important information should identify its source and date. Where a third-party valuation or report is available, identify its author, date, basis and scope. Distinguish owner/agent-provided information from independent reports and Renxt-generated records.
+
+**Investment terms**
+The rights, parties, costs, income terms and exit restrictions should be stated in the approved documents for each opportunity. Do not rely on generic platform statements where the property-specific terms differ.
+
+**Transaction records**
+A public transaction lookup may be offered only when the authoritative record source and public fields are approved and connected. A record lookup is not, by itself, proof of identity, legal title, beneficial ownership or future performance.
+
+**Privacy**
+Public pages must not expose investor identity, contact details, KYC documents, bank/source-of-funds information or private account records.
+
+**SEO**
+- Title: Trust and Property Information | Renxt
+- Meta description: Understand Renxt listing publication status, property information sources and the documents available for review.
+
+### 15.8 FAQs — /faqs
+
+Use these answers only where the underlying product behavior is confirmed. Add the relevant legal/product answer after stakeholder approval.
+
+1. **What is Renxt?**  
+   Renxt is a property investment marketplace where visitors can explore opportunities published for public review and inspect the information made available for each listing.
+
+2. **How are properties added to Renxt?**  
+   An owner or authorised agent submits property information and supporting material. Renxt reviews the submission before it can be published.
+
+3. **Does approval mean a property is legally verified?**  
+   No. Approval for publication describes the listing's publication status. It should not be treated as a guarantee of title, valuation, legal compliance or investment suitability.
+
+4. **What does an investment represent?**  
+   The rights and legal structure depend on the approved offering documents. Review the specific instrument, issuer, title holder and investor rights before proceeding. [CLIENT INPUT REQUIRED: final instrument and approved wording.]
+
+5. **What is the minimum investment?**  
+   The minimum, if any, is specific to the approved offering and will be displayed with its currency and unit. [CLIENT INPUT REQUIRED: approved minimum and calculation rules.]
+
+6. **Will I receive rental income?**  
+   Any income or distribution depends on the terms, property performance, expenses and applicable documents. Frequency and calculation must be stated for the specific offering. [CLIENT INPUT REQUIRED: approved distribution policy.]
+
+7. **What fees will I pay?**  
+   Applicable fees and third-party costs should be itemised in the offering documents before an investment action. [CLIENT INPUT REQUIRED: Renxt fee schedule.]
+
+8. **Can I sell or transfer my investment?**  
+   Transfer and exit rights depend on the legal structure and offering terms. A sale may be restricted or unavailable when requested. [CLIENT INPUT REQUIRED: approved transfer and exit policy.]
+
+9. **Who can invest?**  
+   Eligibility depends on the applicable jurisdiction and approved offering rules. [CLIENT INPUT REQUIRED: investor categories, residency, age and restrictions.]
+
+10. **How can I check a Transaction ID?**  
+    The public lookup will be available only when Renxt's authoritative transaction source and public result fields are connected and approved. [CLIENT INPUT REQUIRED: source, status dictionary, public fields and privacy approval.]
+
+11. **Can I submit a property to Renxt?**  
+    Owners and authorised agents can submit property information for review. Submission does not guarantee approval or publication.
+
+12. **How can I contact Renxt?**  
+    Use the contact details published on the Contact page. [CLIENT INPUT REQUIRED: monitored support channel and operating hours.]
+
+**SEO**
+- Title: Property Investment FAQs | Renxt
+- Meta description: Find answers about Renxt property listings, investment information, documents, fees, risks and the review process.
+
+### 15.9 Contact — /contact
+
+**H1:** Contact Renxt
+
+**Intro:** Have a question about a property listing, the investment information published on Renxt or submitting a property? Send the team a message.
+
+**Form fields**
+- Name
+- Email address
+- Subject: Property opportunity · Investment information · Property submission · Website support · Other
+- Property reference (optional)
+- Message
+- Consent to be contacted: exact wording requires privacy approval.
+- CTA: Send message
+
+**Form states**
+- Required: Complete the required fields.
+- Invalid email: Enter a valid email address.
+- Sending: Sending your message…
+- Success: Your message has been sent. The Renxt team will respond using the contact details you provided.
+- Error: We couldn't send your message. Please try again or use the published support email.
+- Do not display a success state unless the form service confirms receipt.
+
+**Contact details**
+- Public email, phone, address and business hours: [CLIENT INPUT REQUIRED].
+- Form recipient, data controller, retention and privacy notice: [CLIENT INPUT REQUIRED].
+- Do not publish a non-monitored contact channel.
+
+**SEO**
+- Title: Contact Renxt
+- Meta description: Contact Renxt with questions about property opportunities, investment information or property submissions.
+
+### 15.10 Legal routes — /legal/terms, /legal/privacy, /legal/risk-disclosure
+
+These are required routes, but this content document does not draft substitute legal instruments.
+
+**Terms page**
+- H1: Terms and conditions
+- Intro placeholder: “These terms govern access to and use of the Renxt website and the services described in them.”
+- Required: contracting legal entity, company number/address, service description, account terms where relevant, intellectual property, disclaimers, liability, governing law, dispute process, amendments and contact.
+- Status: [CLIENT INPUT REQUIRED — counsel-approved terms for the correct entity and jurisdictions].
+
+**Privacy page**
+- H1: Privacy notice
+- Intro placeholder: “This notice explains how Renxt collects, uses, stores and shares personal information when you use the website or contact the team.”
+- Required: data controller, data categories, purposes, lawful basis, recipients/processors, cross-border transfers, retention, user rights, security description, cookies/tracking, contact and complaint process.
+- Status: [CLIENT INPUT REQUIRED — data map and counsel-approved privacy notice].
+
+**Risk page**
+- H1: Risk disclosure
+- Intro placeholder: “Property-related investments involve risk. Read the risks and the specific offering documents before making an investment decision.”
+- Required: instrument-specific, property-specific and jurisdiction-specific risks; loss/liquidity/valuation/tenant/operating/market/currency/counterparty risks as applicable; no unsupported universal boilerplate.
+- Status: [CLIENT INPUT REQUIRED — counsel-approved risk disclosure aligned to the actual investment instrument].
+
+### 15.11 List your property — /list-your-property
+
+**Positioning:** Secondary route. It must not compete with investor discovery in the main hero.
+
+**H1:** Submit a property for review
+
+**Intro:** Owners and authorised agents can submit property information for Renxt to review. The team will assess the submission before deciding whether it can be published.
+
+**What to prepare**
+- Property identity and location.
+- Ownership or authority-to-submit information.
+- Property facts and current use/status.
+- Valuation information and supporting reports, if available.
+- Legal and encumbrance information.
+- Photographs and other supporting documents.
+- [CLIENT INPUT REQUIRED: final required/optional intake checklist by asset type.]
+
+**What happens next**
+1. Submit the property information and supporting documents.
+2. Renxt reviews the submission.
+3. Renxt may request further information, approve the listing for publication or decline it.
+4. If approved, the public listing may be published with the information cleared for disclosure.
+
+**Important:** Submission does not guarantee acceptance, publication, investment, funding or a review time.
+
+**CTA:** Start property submission
+- Enable only when the submission form is connected and its privacy/consent language is approved. Otherwise use “Contact Renxt about a property submission”.
+
+**SEO**
+- Title: List a Property | Renxt
+- Meta description: Submit property information to Renxt for review and possible publication in the property marketplace.
+
+### 15.12 Public copy release rules
+
+- The public website is investor-first. The primary homepage CTA is “Explore properties”; owner/agent submission is secondary.
+- Do not present a live Transaction ID lookup, mobile app, investment execution, account, payment, wallet, token allocation or distribution service unless it is connected and verified.
+- Do not publish competitor-derived figures as Renxt values. See root `discussion.md` for stakeholder proposals and source-specific benchmarks.
+- Do not publish legal pages until the correct entity, jurisdiction and counsel-approved wording are supplied.
+- Do not publish financial figures without currency, unit, definition, source, date, calculation basis and approval.
+- Keep empty, unavailable and disconnected states explicit. Never fill an empty marketplace with sample listings or sample financial values.
+- This copy master is ready for stakeholder review and subsequent wireframing. It is not a claim that legal/commercial launch approvals are complete.
