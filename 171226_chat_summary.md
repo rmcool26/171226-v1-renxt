@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 62 (second-pass design-lead validation and full homepage plan). Read sections 59–62 before resuming.  
+**Latest entry:** section 63 (three homepage concept directions and design-lead recommendation). Read sections 61–63 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for the homepage reference research and next design proposal. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -3143,3 +3143,42 @@ Plan order: (1) investor proposition/hero, (2) property discovery, (3) property 
 
 ### 62.8 Next authorised stage
 Produce three materially different full-homepage design concepts, with desktop and mobile compositions, using one structural axis per option set. They must cover the full page plan, use accurate Renxt copy and truthful pre-launch discovery if inventory is not approved, and include trade-offs plus a design-lead recommendation. Present concept images for stakeholder review. Wait for selection, refine the selected direction, then wait for explicit final visual approval before implementation.
+
+
+## 63. Three homepage concept directions and design-lead recommendation — 22 December 2026
+
+The user approved the overall reference strategy and asked to proceed strictly according to AGENTS.md. Three materially different homepage directions have now been developed and documented. This is a concept/proposal stage only; do not implement until the user selects a direction and then approves the refined final visual design.
+
+### 63.1 Concepts
+1. **The Property Anatomy — recommended.** Asset-first editorial dossier. A property-led hero, honest pre-launch discovery state, distinct physical-property versus contractual-interest explanation, relationship diagram, due-diligence evidence hierarchy, fees/distributions, exit/transfer, risks, investor process, support, FAQs and full footer. Best fit for Renxt's investor questions and distinctive identity.
+2. **The Investor Journey.** Process-led narrative that guides visitors through Explore → Review → Understand → Decide. Best for category education and first-time investor comprehension. Risk: can become a generic financial-services explainer.
+3. **The Discovery Desk.** Marketplace-first research architecture. Best once real approved inventory and functioning search/filter controls exist. Current pre-launch lack of inventory makes it weaker for immediate showcase.
+
+### 63.2 Design-lead recommendation and qualitative scores
+- Recommend Option 01 — The Property Anatomy.
+- Option 01 best balances property-first UX, contractual model clarity, premium editorial quality, pre-launch credibility and scalability.
+- Qualitative scores (design judgement, not research metrics): Option 01 29/30; Option 02 25/30; Option 03 22/30.
+- Option 02 is the alternative if stakeholders prioritize category education. Option 03 should wait until actual approved inventory and functional discovery exist.
+
+### 63.3 Accurate copy and product truth
+- The document includes accurate sample hero copy and desktop/mobile composition descriptions for all three options.
+- Approved facts remain limited: contractual token model category; exact rights/obligations, custody, distributions, fees and exit/transfer terms are not confirmed in the project context.
+- No approved live inventory is available in current context. Each concept uses a designed pre-launch state rather than invented property listings, addresses, prices, yields, metrics or testimonials.
+- Public process language is limited to explore, review, understand and decide; do not imply KYC, payment, investment allocation, income, portfolio or exit execution is available.
+- Concept board imagery generated in chat is visual direction only. Generated architecture visuals are not production assets, and incidental text inside generated boards can be inaccurate. The written content rules in Section 10 of the reference recommendation take precedence. Do not present generated image text, fake listing cards or claims as Renxt-approved facts.
+
+### 63.4 Design-system constraints
+- Keep Territory A Pine #244B40, Ink #172723, Paper #F5F3EC, Sage and limited Clay #82442F.
+- Keep Inter body; headline exploration is only a concept-stage test and needs separate approval.
+- No fake property imagery/listings, invented legal or financial claims, false badges, dead search controls, fake dashboard or decorative AI patterns.
+- Static completeness remains possible using an intentional pre-launch discovery state.
+
+### 63.5 Files and commit
+- Updated `docs/reference-selection-recommendation.md` with Section 10: full option descriptions, accurate copy, desktop/mobile structure, trade-offs, comparison scoring and approval gate.
+- Commit on `feature-gpt`: `cc0ab0f120453e59e8f2171f2737fb5ba3ebf142`.
+- No application source, route, style, dependency, production asset or deployment changed.
+- No implementation, production build, lint, typecheck or browser QA performed.
+- `stage`, `main` and `live` untouched.
+
+### 63.6 Next step
+Present the three concept directions to the user for selection. The user's approval of the overall plan does not approve any specific visual direction. After selection, refine the chosen concept into a corrected full-page desktop/mobile design using exact Renxt content and verified links/assets, then wait for explicit final visual approval before implementation.
