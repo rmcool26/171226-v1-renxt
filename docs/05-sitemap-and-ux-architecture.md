@@ -1054,3 +1054,98 @@ The existing implemented homepage is a prior approved design baseline. This sequ
 The client said to proceed with the investor-first recommendation. Treat the audience priority, UAE launch market and cautious contractual-interest product language as confirmed working direction. The sitemap above is the approved **UX working architecture**, subject to the legal/product dependencies listed above. No direct-title ownership, guaranteed income, regulatory approval, liquidity, transferability or live service claim is approved by this decision.
 
 **Next authorised design task:** restart the homepage at the hero using three materially different investor-first concepts, with a visual concept for each. Present the recommendation and wait for the user's selection; do not implement until the selected direction is refined and explicitly approved.
+
+
+---
+
+## 20. Investor-first reference comparison and sitemap validation — 22 December 2026
+
+This section records the focused reference comparison and validates the existing Stage 05 architecture against the UAE launch market, the contractual-token working model and the investor-first priority. It supersedes earlier route-priority suggestions where they conflict, but does not reopen approved brand or homepage visual decisions.
+
+### 20.1 Sitemap validation outcome
+
+**Keep the four distinct product surfaces:** public website/marketplace, investor workspace, owner/agent workspace and Renxt admin/reviewer workspace. The architecture is directionally correct. The changes below reduce duplication and clarify launch priority rather than replacing the whole sitemap.
+
+| Priority | Surface / route | Decision | Release condition |
+|---|---|---|---|
+| P0 — public investor journey | `/`, `/properties`, `/properties/[propertySlug]` | Keep as the primary path from proposition to discovery to property/offer evaluation. | Only approved, published listings and approved facts/documents may appear. |
+| P0 — explain before commitment | `/how-it-works`, `/investment-model`, `/trust` | Keep one lifecycle explainer; provide a clear explanation of the contractual interest; make review evidence, fees, risk and exit information findable. | Contractual parties, rights, fees, income/distribution, term, exit and risk wording require client/legal approval. |
+| P0 — public record access | `/verify-transaction`, `/verify-transaction/[transactionId]` | Retain as a public route separate from personal investor transaction history. | Do not claim a record was verified until connected to the approved source of truth and public fields have privacy approval. |
+| P0 — launch/legal support | `/faqs`, `/contact`, `/legal/terms`, `/legal/privacy`, `/legal/risk-disclosure` | Keep discoverable; legal pages are required before relevant activity is offered. | Verified contact details and counsel-approved, jurisdiction-appropriate legal documents required. |
+| P1 — investor account and workspace | `/login`, `/register`, `/portfolio`, `/portfolio/investments`, `/portfolio/transactions`, `/portfolio/distributions`, `/portfolio/documents`, `/portfolio/settings` | Keep as the investor's private account area. `/portfolio` is the workspace root/login gate, not a separate public marketing page. | Authentication, permissions and each data source must be implemented and verified. |
+| P1 — investment commitment UI | `/properties/[propertySlug]/invest` | Retain as a planned frontend journey after public property review. | Gated by approved instrument/terms, eligibility, calculations, disclosures, payment and truthful transaction-result integrations. Do not fake a completed investment. |
+| P1 — owner/agent supply route | `/list-your-property`, `/owner/*` | Retain as a secondary public CTA and separate workspace. Preserve the seven-step intake concept from the walkthrough. | Exact intake fields, required documents, authority evidence, status rules and permissions need client approval. |
+| P2 — internal operations | `/admin/*` | Keep entirely separate from public navigation. Prioritise review queue and property approval; add SPV/entity, token/contractual-interest and distribution modules only where the final structure and roles require them. | Admin roles, permission matrix, legal entity model, audit requirements and workflow rules need confirmation. |
+
+### 20.2 Public navigation and route cleanup
+
+Recommended public navigation order:
+1. Explore properties (primary).
+2. How it works.
+3. Understand the investment.
+4. Trust / documents / risks.
+5. Learn / FAQs (FAQ first; defer a content hub until real content exists).
+6. Sign in / Portfolio.
+7. List your property (secondary visual weight).
+
+Route decisions:
+- Consolidate the old separate `/process` and `/how-it-works` concepts into one `/how-it-works` page. Put the owner submission → Renxt review → approved publication → investor evaluation lifecycle there; avoid duplicate process pages.
+- Keep `/investment-model` as the dedicated explanation of the contractual interest, issuer/obligor, relevant parties, investor rights, limitations and what the token record does or does not represent. Until approved legal wording is supplied, use only the cautious working explanation in Section 19.1.
+- Use `/trust` for the actual review/evidence standard, documents available, what Renxt checks and does not check, public-record boundaries and risk/disclosure access. Do not turn it into an unsupported “trusted/secure/verified” claim page.
+- Keep `/fees-and-costs` as a section within `/investment-model` and on each property detail until Renxt has enough approved fee content to justify a separate route.
+- Keep `/risk-disclosure` as the formal legal document under `/legal/risk-disclosure`; surface concise risk summaries in `/trust` and property details.
+- `/portfolio` is the authenticated investor workspace root. A signed-out visitor receives the account-entry gate; do not create a duplicate public Portfolio marketing page.
+- Defer `/learn` or `/insights` until Renxt has an editorial owner and a useful body of approved content. Do not create an empty blog destination.
+- Keep About as a secondary company-information route; it must contain verified company details only.
+
+### 20.3 Investor journey and property-detail priority
+
+The critical investor journey is:
+
+`Home → Properties → Property detail → Understand the contractual interest → Inspect documents, fees and risks → Eligibility/account gate → Supported investment step → Investor workspace / public transaction record`
+
+The property detail page is the central decision surface. Before an investor is asked to sign in or commit, show the approved public information in this order:
+
+1. Asset identity, location, category and current status.
+2. What is being offered and which contractual parties are involved.
+3. What the token/record represents, and what it does not represent.
+4. Approved financial terms and assumptions, each with source/date and clear historical vs projected labels.
+5. Fees, deductions and total-cost explanation.
+6. Income/distribution mechanics, timing and conditions only when contractually confirmed.
+7. Term, lock-in, exit, redemption and transfer restrictions.
+8. Due-diligence documents, valuation/title evidence and responsible-party information, with source/date and access permissions.
+9. Material risks and limitations.
+10. Eligibility and the actual next action.
+
+Do not hide essential offering terms or available evidence behind an account wall. Do not show missing data as zeros, estimates or invented placeholder metrics.
+
+### 20.4 Marketplace discovery filters
+
+Start with the smallest filter set supported by approved inventory:
+- Location / community.
+- Asset category: residential, hospitality or commercial.
+- Offering status, only after the status taxonomy and data source are approved.
+- Investment amount / unit range, only after real terms are approved.
+- Sort by an objective field such as recently published, only when timestamps are reliable.
+
+Do not add bedroom/bathroom filters as universal controls; they are unsuitable for some commercial and hospitality assets. Defer yield/return filters until values are comparable, sourced, dated and legally approved. Map view is optional, not a launch requirement; add only if there is enough geocoded inventory and a demonstrated investor task.
+
+### 20.5 Owner/agent and admin priority
+
+- Owner/agent remains a real workflow, not a generic contact form: listing entry, owner-vs-agent role, account/profile, seven-step property submission, document slots, review status, requested changes and resubmission. It is secondary in public navigation and follows the investor discovery path in the design/implementation sequence.
+- Admin/reviewer remains a separate operational portal. Start with the property review queue and property approval lifecycle. Do not make SPV Management a fixed requirement until Renxt confirms an SPV structure. Use “offering / contractual-interest records” as neutral planning language until the final token/legal terminology is approved.
+- The final admin module list and permissions must follow the approved role matrix, not the reference walkthrough alone.
+
+### 20.6 What remains unchanged / not approved
+
+- The four-surface product architecture remains.
+- The UAE launch market, contractual-token category and investor-first audience priority remain confirmed working decisions.
+- The existing approved brand identity and homepage section approval gates remain unchanged.
+- This validation does not approve a new homepage visual, a new design system, page copy publication, legal classification, investment terms, integrations or code implementation.
+- Live inventory, authentication, KYC, uploads, investment execution/payment, portfolio data, distributions and authoritative Transaction ID lookup remain disconnected unless separately implemented and verified.
+
+### 20.7 Stage result and next authorised step
+
+**Result:** The current sitemap is directionally sound, with route consolidation and explicit P0/P1/P2 priorities added. No wholesale sitemap replacement is needed.
+
+**Next stage:** define the page-by-page content and data requirements from this validated architecture. List the exact fields, documents, sources, states and client/legal inputs needed for each P0 page before detailed design-system work. Stop at that stage; do not begin wireframes or redesign without the user's next instruction.
