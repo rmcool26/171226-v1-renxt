@@ -290,3 +290,49 @@ The user approved the plan delta in Section 14.2. These are now requirements, no
 - Exclude aggregate homepage metrics until sourced, defined, dated and approved.
 
 **Repository image note:** The original screenshot was inspected from the uploaded conversation attachment (637 × 2048). It has not been committed as a binary file because the available repository file-writing action accepts UTF-8 text or base64 text only, and no direct binary attachment handoff is available in this session. Target path when upload is available: `docs/references/renxt-listing-preview.webp`. This limitation does not block the data/content work. Do not use a guessed sandbox link or claim the image is present in the branch.
+
+
+---
+
+## 16. Homepage “Know what you are considering” — selected direction and refinement
+
+**User decision:** On 22 December 2026, the user selected **The Due-Diligence Dossier** direction after reviewing the initial concept and explicitly asked for senior design judgement before proceeding.
+
+### 16.1 Design recommendation
+
+Proceed with a **digital editorial dossier**, not a literal physical binder as the visual language for the whole website.
+
+Rationale:
+- It gives the section a memorable and understandable mental model for the four investor review areas.
+- It turns abstract legal, financial and evidence topics into a clear review framework.
+- It differentiates this section from the Property Discovery marketplace experience.
+- A literal leather folder, binder rings and stationery aesthetic across the site would over-literalise the metaphor and risk making Renxt feel like a luxury stationery brand rather than a clear property-investment marketplace.
+
+### 16.2 Selected section content model
+
+1. Property — asset identity, location and verified property facts.
+2. Contractual interest — instrument, parties, rights and conditions.
+3. Financial terms — fees, costs and explicitly defined financial measures.
+4. Documents & exit — evidence, documents and transfer/exit conditions.
+
+Keep the section inside the approved Public Website Wireframes V1.0 structure. This decision applies to this homepage section only; it does not restyle the whole site, reopen the approved hero or Property Discovery section, or alter the sitemap.
+
+### 16.3 Refined visual concept presented
+
+A second visual concept was generated to show the recommended digital editorial treatment:
+- Four adjacent, softly layered evidence panels with restrained dossier tabs.
+- Deep-green active tab and typography, warm ivory surfaces and restrained bronze markers.
+- Property imagery appears only in the property panel.
+- Structured information rows communicate the other three categories without inventing values.
+- A left-side four-step explanation and existing discovery/process CTAs provide context.
+
+The generated concept is illustrative only. Any visible sample property, values or data-like rows are not verified Renxt data and must be replaced with approved dynamic data or neutral loading/empty states. Do not copy its exact text or imagery as production claims.
+
+### 16.4 Approval status and next gate
+
+- Direction selected: **The Due-Diligence Dossier**.
+- Refinement presented: **Digital Editorial Dossier**.
+- Final visual approval: **Pending**.
+- Implementation: **Not authorised yet**.
+
+Next: user reviews the refined concept and explicitly approves it or requests changes. Only after final approval may this section be implemented. Preserve all other approved homepage sections.
