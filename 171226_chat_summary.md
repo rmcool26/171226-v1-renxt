@@ -2754,3 +2754,22 @@ Presented a second visual concept with four softly layered evidence panels/tabs,
 - Implementation: not authorised.
 
 Next step: wait for the user's explicit approval or revision feedback on the refined visual concept. Once approved, implement only this section and verify responsive layout/accessibility/interactions. Do not proceed to another section without instruction.
+
+
+## 52. Public website V1.0 implementation started — 22 December 2026
+
+User approved V1.0 as the stakeholder baseline and asked for the full homepage beyond the hero thumbnail. Digital Editorial Dossier is rejected. Earlier section review was an assessment of existing homepage code, not a full homepage design.
+
+Implemented on feature-gpt:
+- Completed homepage content sequence with investor-first discovery, value proposition, four review areas, honest no-inventory state, confirmed publication lifecycle, trust/review, FAQs, secondary owner/agent pathway and discovery CTA.
+- Aligned public header/footer navigation with Properties, How it works, Investment model and Trust; removed private workspace links from public footer.
+- Improved Properties search/type controls and empty state; improved Property Detail decision-page structure without fabricated data or an investment CTA.
+- Reworked How it works, Trust, List your property and Contact to match confirmed scope and clearly disclose unavailable services.
+- Added Investment Model explainer and canonical legal routes; redirected legacy Process to How it works and disconnected Transaction ID routes to Trust.
+- Added responsive CSS for homepage, marketplace and detail layouts.
+
+Skills consulted/applied: better-layout, better-writing, better-typography, better-accessibility, better-colors, better-ui, better-motion and better-interface. No packages added. viewport-audit not run because GitHub could not be cloned from the environment and no browser was available.
+
+Verification: GitHub file updates completed. Local git clone failed because github.com DNS resolution was unavailable; build, lint, typecheck, rendered browser QA, viewport screenshots and manual keyboard/screen-reader checks were not run. No deployment. Live inventory, offering terms, transaction verification, submission service, contact channel and counsel-approved legal content remain unavailable/pending. stage, main and live untouched.
+
+Next: read back changed files and branch head, perform source-level route consistency checks, then hand to user for stakeholder review. Do not deploy without separate approval.
