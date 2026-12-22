@@ -4,13 +4,11 @@ const publicRoutes = [
   "/",
   "/properties",
   "/how-it-works",
-  "/process",
+  "/investment-model",
   "/trust",
-  "/verify-transaction",
-  "/list-your-property",
   "/faqs",
-  "/about",
   "/contact",
+  "/list-your-property",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
