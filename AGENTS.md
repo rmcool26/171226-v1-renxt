@@ -407,3 +407,13 @@ Act as a senior brand designer and conversion copywriter.
 - Write like a person talking to a customer. Specific over impressive; shorter is better. Invent nothing.
 - Missing facts: leave that content off the live page and list it for the user. Use `[CLIENT INPUT REQUIRED]` only in drafts and documents.
 - Fonts: Inter stays for body text. Test a more distinctive headline font in the next design options.
+
+## 31. Investor-first website priority — reaffirmed 22 December 2026
+
+- The **investor interested in investing in tokenized property is the primary website user** and the central audience for homepage strategy, navigation, information architecture, page content, visual hierarchy and conversion design.
+- Property owners and agents who want to list assets are a **secondary, supply-side audience**. Keep their route discoverable and usable, but do not give it equal prominence with the investor journey.
+- Start design decisions from the investor's questions and sequence: discover tokenized-property opportunities; understand and compare the underlying assets and offering terms; understand what the token legally and economically represents; inspect relevant documents and risks; understand fees, distributions and exit/transfer restrictions; then proceed through supported onboarding and investment steps.
+- The homepage's primary message and primary calls to action must speak to investing and discovering property opportunities. Owner/agent listing is a secondary pathway.
+- This priority is a stakeholder decision, not an agent hypothesis. Do not reverse it based on personal design preference or generic real-estate website conventions.
+- Continue to treat token rights, issuing/custody arrangements, investor eligibility, regulatory status, distribution terms and exit mechanisms as unconfirmed until supported by Renxt's own approved information. Never fill these gaps by borrowing PRYPCO Mint's terms.
+- Before any Renxt task, read this root-level `AGENTS.md` and the current `171226_chat_summary.md`. If uncertain about scope or product direction, return to these sources and the user's latest explicit instruction rather than inventing an answer.
