@@ -2902,3 +2902,28 @@ Recommendation:
 ### 57.5 Current approval gate and next authorised step
 Await the user's/stakeholder's decision on the reference strategy. No new homepage visual exploration or implementation is authorised by this research note alone. If approved, next: create three materially different homepage concepts, each desktop and mobile, using the existing approved Renxt brand and honest no-inventory constraints; recommend one and wait for direction selection and final design approval before implementation.
 
+
+
+## 58. Homepage design exploration — three concepts generated — 22 December 2026
+
+Reference strategy approved by user. This stage is design-only; no implementation is authorised until the user selects a direction and gives final design approval.
+
+### Design brief
+- Stake is the primary marketplace/property-journey UX reference; PRYPCO Mint informs token/legal explanation research; SmartCrowd informs fee/risk presentation.
+- Preserve approved Territory A brand system, Property Anatomy/Discovery direction and existing approved visual tokens. Inter remains body font; a distinctive headline face may be explored in concepts only, not silently adopted.
+- Three distinct desktop/mobile compositions are required, using the same Renxt facts and honest pre-inventory reality.
+- No fabricated property names, addresses, prices, minimums, yields, holding periods, investment statuses, company credentials, regulatory claims, testimonials, operating claims or financial performance.
+- Property imagery in concepts must be labelled as a non-production placeholder pending approved, rights-cleared Renxt photography.
+- Design must communicate actual product scope without assuming Renxt's legal or token model. No live investment execution CTA while terms and operating model remain unapproved.
+
+### Current generation QA
+- Concept 01 (editorial property anatomy / evidence-first): generated desktop + mobile composition. The hero photograph is explicitly labelled as awaiting approval; content focuses on reviewing property details, investment terms, fees and risks; honest no-properties state shown. This is the strongest candidate so far and stays closest to the approved identity.
+- Concept 02 and Concept 03: generated image outputs included invented property names, amounts, yield figures, operating claims and/or regulatory assertions despite the brief. These outputs are rejected and must not be shown to stakeholders as valid Renxt concepts. They are not approved design directions.
+- Because image generation did not reliably honour the no-fabrication constraint, the remaining concepts must be generated as text-accurate wireframe-like mockups using only approved copy and explicitly labelled image placeholders, or created as editable HTML/Figma mockups where text/data can be controlled. Do not use the rejected images.
+- No source code, routes, styles, packages or deployment were changed in this stage.
+
+### Next action
+Create two materially distinct concepts with strict content control:
+1. Editorial property dossier: asymmetric property-image frame, precise property/evidence annotations, explicit unavailable inventory state, and decision-support navigation.
+2. Investment journey / transparency architecture: strong vertical sequence showing asset → investor interest → fees → risks → review, without claiming a particular legal instrument or operating feature.
+Show both at desktop and mobile. Then run anti-slop audit against Section 30 and recommend one of the three. Wait for user approval before implementation.
