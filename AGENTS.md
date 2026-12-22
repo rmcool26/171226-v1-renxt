@@ -417,3 +417,119 @@ Act as a senior brand designer and conversion copywriter.
 - This priority is a stakeholder decision, not an agent hypothesis. Do not reverse it based on personal design preference or generic real-estate website conventions.
 - Continue to treat token rights, issuing/custody arrangements, investor eligibility, regulatory status, distribution terms and exit mechanisms as unconfirmed until supported by Renxt's own approved information. Never fill these gaps by borrowing PRYPCO Mint's terms.
 - Before any Renxt task, read this root-level `AGENTS.md` and the current `171226_chat_summary.md`. If uncertain about scope or product direction, return to these sources and the user's latest explicit instruction rather than inventing an answer.
+
+## 32. Renxt explained — product, users and website purpose (confirmed 22 December 2026)
+
+### What Renxt is
+- Renxt is being built as an **investor-first marketplace for discovering and investing in tokenized-property opportunities**. The website must help a prospective investor understand the property asset, the investment offering and the rights/risks attached to the token before deciding whether to proceed.
+- Renxt's launch market is recorded as the UAE. Treat this as the current project decision, not a licence to infer legal permissions or regulatory status.
+- The project has a contractual token model recorded as a business decision. The exact legal and economic rights represented by each token remain unconfirmed and must be obtained from the client/stakeholders.
+- PRYPCO Mint is the closest product/business reference supplied by the user for understanding the intended tokenized-property category and investor journey. It is a reference, not evidence that Renxt shares PRYPCO's legal structure, registrations, partners, eligibility rules, investment terms, minimums, returns, custody, payment rails or features.
+- Renxt should be understood as an investment marketplace, not a conventional property-brokerage website, a generic corporate brochure, or an owner-lead-generation website.
+
+### Who the website serves
+1. **Primary user — investor:** A person evaluating whether to invest in a tokenized-property offering. The experience must help them discover, assess, compare, understand and, only where the real product supports it, invest and manage their holdings.
+2. **Secondary user — property owner/agent:** A property owner or authorised agent who wants to submit a property for Renxt's review and possible listing. This supply-side route is important but must not dominate the homepage, main navigation or primary conversion path.
+3. **Operational user — Renxt reviewer/admin:** Reviews owner/agent submissions and controls which properties are approved for public discovery. Admin tooling is a supporting operational portal, not the main public website audience.
+
+### What Renxt is intended to do
+- Give investors a public route to discover approved property opportunities at `/properties`.
+- Present useful property and offering information so investors can assess the underlying asset and investment proposition.
+- Explain the token's confirmed legal/economic rights, fees, risks, distributions and exit/transfer restrictions in plain language. If those facts are not approved, do not invent or publish them.
+- Provide supporting documents and clear due-diligence information when supplied and approved.
+- Provide the appropriate investor journey and account/portfolio experience as the product becomes connected and verified.
+- Allow property owners/agents to submit property information for Renxt's review. Only Renxt-admin-approved listings may appear in the public marketplace.
+- Provide a public Transaction ID lookup that exposes only approved, non-sensitive public record fields. It must not expose investor identity, contact details, KYC documents, bank/source-of-funds information or private account data.
+
+### The primary investor's questions
+Every major public page and investor-facing screen should help answer, in an appropriate order:
+1. What is this property and where is it?
+2. What exactly is being offered to investors?
+3. What does one token represent legally and economically?
+4. What is the offering size, token price/minimum, fees and relevant financial information? Show only verified, approved values.
+5. What evidence supports the asset and its valuation? Which due-diligence documents can I inspect?
+6. What are the material risks, limitations, holding period, income/distribution terms and exit/transfer conditions?
+7. Who is eligible and what are the actual steps to invest?
+8. After investing, where can I see my holdings and public transaction records?
+
+### Product truth and boundaries
+- The current work is primarily frontend website/product experience. Do not drift into backend architecture or imply integrations are live.
+- Public marketing/discovery, public property detail, authenticated investor workspace, owner/agent submission and Renxt admin/reviewer experience are distinct surfaces. Keep their purposes and permissions clear.
+- A frontend preview is not a live investment platform. Authentication, KYC, property inventory, document storage, payments, investment execution, wallet/portfolio data, authoritative transaction verification and distributions are disconnected unless implementation and integration are specifically verified.
+- The public Transaction ID lookup is a record lookup, not automatically proof of legal title, beneficial ownership, investor identity, blockchain validation or future performance.
+- Never invent live listings, valuations, prices, yields, returns, token allocations, transaction records, regulatory approvals, licences, customer statistics, testimonials, legal rights or guarantees.
+- Never transfer PRYPCO Mint's claims or features onto Renxt. In particular, do not assume DLD registration, blockchain recording, a token ownership certificate, a minimum investment, investor eligibility, rental payout cadence or exit rights.
+- When essential business/legal information is missing, omit the claim from public-facing copy and list the precise stakeholder input needed. Draft documents may mark it `[CLIENT INPUT REQUIRED]`.
+
+### Design decision filter
+- The investor is the default audience for every homepage, navigation, sitemap, content, layout and conversion decision. The owner/agent journey is secondary and discoverable.
+- Prefer clarity of the asset, offering, evidence, risks and next action over visual novelty.
+- The design must feel like a credible investment product with property-specific discovery, not a generic fintech landing page or generic real-estate listing portal.
+- Use Groww/Kite only for investor-oriented hierarchy and decision-support patterns; use property portals only for search/discovery patterns; use tokenized-property platforms for category-specific offer and lifecycle patterns. Do not copy a full competitor site.
+
+## 33. Reference research and recommended inspiration system — reviewed 22 December 2026
+
+The following are research references, not approved design copies. The URLs and observations were reviewed for this project; re-check them when a future task depends on current live behavior.
+
+### Reference roles
+- **Primary product benchmark — PRYPCO Mint:** https://mint.prypco.com/ and https://help.prypco.com/mint/en/
+  - Closest category and UAE tokenized-property context supplied by the user.
+  - Study its investor journey, offering detail, document transparency, onboarding sequence and explanation of tokenization.
+  - Its help documentation describes account creation, identity verification, property browsing, offering details/documents, investment amount, payment and token allocation. These are PRYPCO-specific claims and must never be copied as Renxt facts.
+- **Primary marketplace UX reference — Stake:** https://getstake.com/properties
+  - Study property discovery, browse/invest/earn/sell journey communication, portfolio framing, property cards and the transition from marketing to investment product.
+  - Its current site presents UAE/Saudi real-estate investment, property categories and a browse/invest/earn/sell narrative. Its regulation, returns, minimums, payout cadence and exit terms are Stake-specific and not transferable to Renxt.
+- **Investor information architecture reference — Groww:** https://groww.in/
+  - Study how an investing product organises product categories, research tools, comparison, calculators, pricing/fees, education and portfolio-related tasks.
+  - Do not copy stock-trading terminology, market widgets or trading-first interface patterns that do not fit property investing.
+- **Property discovery reference — 99acres:** https://www.99acres.com/
+  - Use only for property search/filter taxonomy, location discovery, property attributes and listing information density. Its brokerage/listing lead-generation model is not Renxt's primary model.
+- **Secondary marketplace structure reference — Lofty:** https://www.lofty.ai/marketplace
+  - Study searchable/filterable inventory, property-level investment facts and how an individual asset is presented as an investable offering.
+  - Its U.S. market, ownership model, crypto/payment mechanics, claims and economics are not Renxt facts.
+- **Secondary investment-product reference — Fundrise:** https://fundrise.com/
+  - Study editorial education, investment thesis explanation and how complex private-market products are introduced to investors.
+  - It is a different product structure and market; do not reproduce its fund model.
+
+### What the research supports
+- A tokenized-property investor journey needs more than attractive property photography: investors need offering terms, asset information, due-diligence documents, clear process steps and risk/eligibility information. PRYPCO Mint's own published help flow explicitly includes property details and supporting documents before investment. Source: https://help.prypco.com/mint/en/articles/13627737-how-to-invest-in-tokenized-real-estate-on-prypco-mint
+- A useful property-investment marketplace separates browsing from the deeper investment decision and gives investors ways to filter and inspect available offerings. Stake and Lofty both expose property discovery experiences and a browse-to-invest narrative. Sources: https://getstake.com/properties and https://www.lofty.ai/marketplace
+- Investor platforms benefit from structured product navigation and decision-support tools, but Renxt should select only tools justified by its actual property offering and verified data. Groww's public navigation separates investment categories, screeners, comparison and calculators. Source: https://groww.in/stocks
+- Due diligence and approval should be treated as substantive product information, not decorative trust copy. PRYPCO Mint's published explanation describes review of property, location, rental demand, pricing, title/valuation and supporting materials; this describes PRYPCO's process only. Source: https://help.prypco.com/mint/en/articles/13627747-how-are-properties-selected-and-vetted
+
+### Recommended Renxt inspiration direction
+Use a **purpose-built hybrid**, not a one-site clone:
+1. PRYPCO Mint for category understanding and the broad tokenized-property investor journey.
+2. Stake for property-investment marketplace discovery and the progression from browse to invest.
+3. Groww for investor-first navigation, information hierarchy and decision-support clarity.
+4. 99acres only for the mechanics of property search and filters.
+5. Lofty/Fundrise as selective secondary references for offering cards and investor education.
+
+Do not combine every feature. Build only the smallest set of screens and information that answers Renxt investors' real questions.
+
+### How to use inspiration without getting distracted
+- Do not continue browsing inspiration galleries indefinitely. The four primary references above are enough to establish the first design brief; use secondary references only to answer a specific unresolved UX question.
+- Do not copy page layouts, copy, logos, images, code, distinctive visual systems or unsupported product claims.
+- Record each adopted principle, the Renxt user problem it solves and what must be different for Renxt.
+- Reference research does not replace competitor analysis, sitemap decisions, content requirements or legal/product confirmation.
+- Treat this reference set as the starting point for the next focused planning step, not as approval to implement or redesign anything.
+
+## 34. Recommended fastest practical project sequence — 22 December 2026
+
+To avoid distraction while reaching a usable website quickly, use this short, dependency-led sequence:
+
+1. **Lock the product facts and audience boundary (time-boxed):** investor primary, owner/agent secondary; UAE launch context; current contractual-token decision; list unresolved token/legal/economic facts. Do not reopen settled facts without new stakeholder input.
+2. **Focused competitor/reference analysis (time-boxed):** use PRYPCO Mint, Stake, Groww and 99acres for their specific roles in section 33. Produce a concise pattern/decision matrix, not a long trend report.
+3. **Finalize the investor-first sitemap and critical journeys:** public homepage, `/properties` discovery, property detail/offering, investment explainer/documents/risks, supported onboarding/investment path, investor workspace/portfolio, public Transaction ID lookup, and secondary owner/agent listing route. Keep admin/reviewer experience separate. Mark disconnected/future functionality honestly.
+4. **Define content and data requirements for each page:** what an investor needs to see, which facts/documents Renxt must supply, and which fields/states are unavailable. This prevents designing attractive but empty screens.
+5. **Finalize a lean design system foundation:** confirm existing Renxt identity/tokens first; define typography, colour semantics, spacing/grid, buttons, form controls, navigation, property/offering cards, data tables, document patterns and responsive rules. Do not invent a new brand system or over-engineer a component library.
+6. **Wireframe the key investor journeys:** homepage → marketplace → property detail → understand/review → supported investment action; include mobile and relevant empty/loading/error states.
+7. **Design and implement in priority order:** public investor-facing pages first, then investor workspace surfaces, then owner/agent and admin surfaces. Use approval gates required by section 24 for new visual directions.
+8. **Run focused QA and launch readiness:** test actual routes, content truth, responsiveness, accessibility basics, interactions and disconnected-state messaging.
+
+### Scope and speed controls
+- Keep competitor research to the reference decisions needed for the sitemap and visual direction. No endless inspiration browsing.
+- Do not finalize detailed design tokens before the sitemap and key page/content requirements are stable; the sitemap determines which components and data patterns the system needs.
+- Do not delay wireframes until every decorative design-system detail is perfect. Establish a small foundation, wireframe, then refine tokens/components against real screens.
+- Do not implement a competitor replica. Build a Renxt-specific experience using proven patterns.
+- At each step, produce the requested artifact, update `171226_chat_summary.md`, and stop at the next material approval gate.
