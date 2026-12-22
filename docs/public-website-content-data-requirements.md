@@ -514,3 +514,112 @@ The public site is ready for a given route only when:
 **Current stage result:** The public website's content structure and data dependencies are defined. This does not approve final publication copy, complete the legal/business inputs, connect any service, approve a redesign or authorise implementation.
 
 **Next stage after user approval:** finalise the public website content/copy using the approved facts and this requirements matrix. Only after content is stable should the project proceed to the next planned UX wireframe stage. Stop here.
+
+
+---
+
+## 11. Listing-preview data clarification — approved 22 December 2026
+
+The user approved the six proposed data/content clarifications derived from the supplied listing-preview screenshot. The screenshot is a product/data reference only; its visual design must not influence the planned public website design.
+
+### 11.1 Marketplace taxonomy
+
+Add a controlled `marketplace_type` field:
+- `primary`
+- `secondary`
+- `unspecified` (internal only; do not render as a public category)
+
+Do not expose a Secondary Marketplace tab/filter or imply resale/secondary liquidity until Renxt confirms the capability is legally permitted, operationally supported and populated with eligible offers. If not confirmed, keep the distinction internal or show only the available marketplace category.
+
+Discovery taxonomy may include:
+- Fractional property opportunities
+- All properties
+
+Only render categories supported by actual approved inventory. Do not treat “fractional” as a legal ownership description; explain the approved contractual interest on the detail page.
+
+### 11.2 Expanded listing and offer data contract
+
+Add these fields to the shared listing/offer schema. Fields remain nullable and hidden unless sourced, approved and relevant:
+
+| Field | Type / definition | Public display rule |
+|---|---|---|
+| `property_reference` | Stable human-readable public reference (e.g. TSTTKN001 is screenshot-only example) | Public if approved; never reuse screenshot example |
+| `property_title` | Approved listing title | Public |
+| `property_slug` | Stable URL slug | Public |
+| `asset_type` | Controlled asset category | Public |
+| `location_display` | Approved community/city/area text | Public |
+| `summary` | Short approved property/offer description | Public |
+| `media[]` | Image/video URL, source, licence/permission, alt text | Public only with usage rights |
+| `marketplace_type` | Primary / secondary / unspecified | Public only when supported |
+| `listing_status` | Publication lifecycle status | Public status only; internal review states hidden |
+| `offer_status` | Draft / upcoming / open / fully allocated / closed / withdrawn (exact public dictionary requires product approval) | Render only approved public states |
+| `unit_label` | Approved name for a token/unit/share | Must not imply direct property title |
+| `unit_price` | Numeric price | Show only with currency and unit definition |
+| `currency` | ISO currency code | Required whenever a monetary value is displayed |
+| `total_units` | Total units offered | Public only if approved |
+| `available_units` | Units remaining at source timestamp | Public only if live/reliable and clearly timestamped |
+| `availability_updated_at` | Source timestamp for availability | Show near availability |
+| `offer_target` | Total offering amount | Public only with currency, definition and approval |
+| `last_updated_at` | Last content/data update | Public |
+| `source_reference` | Internal evidence/source identifier | Internal; source attribution may be public if approved |
+
+A property and its offer are related but distinct records. A property may have more than one offer or marketplace context over time. Do not overwrite historical offer terms when an offer closes or a new one is created.
+
+### 11.3 Financial performance fields
+
+Never store or display one ambiguous `return` percentage. Use separate typed measures where applicable:
+
+- `gross_rental_yield`
+- `net_rental_yield`
+- `historical_return`
+- `projected_return`
+- `total_return` (only if its calculation is defined and approved)
+
+Each measure must include:
+- Numeric value and percentage unit.
+- Explicit definition and calculation formula.
+- Numerator/denominator and included/excluded costs.
+- Period and annualisation convention.
+- Property/offer scope.
+- Source document/data owner.
+- As-of date and reporting period.
+- Classification: actual, historical, current estimate or projection.
+- Approval owner and publication permission.
+
+A percentage must not appear as a standalone badge or headline. Historical results are not forecasts; projections are not guarantees. Do not use a generic “return” label when the source's meaning is unclear.
+
+### 11.4 Property detail and availability explanation
+
+The property detail page should distinguish:
+1. The underlying property and its facts.
+2. The offer/marketplace record.
+3. The unit/token/contractual interest being offered.
+4. The number of units offered and, only if reliable, currently available.
+5. The rights, costs, risks and transfer/exit conditions.
+
+Show unit price with currency and an approved definition of one unit. Explain whether availability is live, periodically refreshed or indicative. If the feed is stale/unavailable, suppress the quantity and show an unavailable state rather than stale inventory.
+
+### 11.5 Lifecycle language
+
+The screenshot describes a journey involving property dossier review, funding a share, Renxt stewardship and quarterly collection. This is not proof that the services are operational or that the legal instrument creates ownership.
+
+- Retain the client-provided quarterly-distribution concept only as an unresolved stakeholder proposal in `discussion.md`.
+- Do not state that investors receive quarterly rental income until the instrument, calculation, operating cashflow, conditions, deductions, timing and counsel-approved terms are confirmed.
+- Do not describe Renxt as deed steward, title holder, property manager, custodian or administrator unless the relevant entity and mandate are verified.
+- Do not promise that an investment can be funded, allocated, transferred or sold unless that journey is live and approved.
+
+### 11.6 Homepage aggregate metrics
+
+Do not use aggregate portfolio/capital values, return percentages or property counts from the screenshot. A homepage metric may be published only with:
+- authoritative data source and owner;
+- exact definition and calculation;
+- reporting date and refresh cadence;
+- inclusion/exclusion rules;
+- approval for public disclosure.
+
+Until then, omit aggregate metrics rather than showing placeholders.
+
+### 11.7 Screenshot handling
+
+The source screenshot was supplied in the conversation and inspected at 637 × 2048 pixels. The repository binary attachment could not be created through the available GitHub file-writing interface in this pass. Do not claim it is committed. The user-facing source reference is documented in `discussion.md`; attach the original image at `docs/references/renxt-listing-preview.webp` when a binary upload path is available. This is a repository asset task only and does not block the approved content/data clarification.
+
