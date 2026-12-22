@@ -1,0 +1,22 @@
+import Link from "next/link";
+import { ButtonLink, Container, Notice, PageIntro, SectionTitle } from "@/components/ui";
+
+export const metadata = { title: "Investment Model | Renxt", description: "Understand the information investors need to review before considering a Renxt property-linked opportunity." };
+
+const topics = [
+  ["The property", "The underlying asset, location, category and the property information supplied for review."],
+  ["The contractual interest", "The legal instrument, issuer or obligor, title holder, parties, rights and limitations that apply to the specific offering."],
+  ["The financial terms", "Unit definition, price, minimum, fees, costs and any income or performance measure with its calculation basis and date."],
+  ["Holding and exit", "Term, lock-in, transfer restrictions, exit conditions and the circumstances in which an exit may not be available."],
+];
+
+export default function InvestmentModelPage() {
+  return <Container className="page-main">
+    <PageIntro eyebrow="Investment model" title="Understand the interest before you consider an investment."><p>Property-linked opportunities can use different contractual structures. The legal and economic meaning of an investment unit must be explained in the approved documents for each specific offering.</p><div className="button-row page-intro__actions"><ButtonLink href="/properties">Explore properties</ButtonLink><ButtonLink href="/trust" variant="secondary">Understand publication review</ButtonLink></div></PageIntro>
+    <section className="page-section page-section--rule"><Notice tone="warning" title="Renxt's final investment structure is awaiting stakeholder and legal approval">The exact instrument, issuer or obligor, title holder, investor rights, custody or register arrangements, fees, income terms, eligibility and exit conditions have not been confirmed for public explanation. This page is an information framework, not a description of final contractual terms.</Notice></section>
+    <section className="page-section page-section--tight"><SectionTitle eyebrow="What to review" title="Four parts of an investment decision"><p>Before considering an offering, look for clear answers to each of these areas in the property detail and its supporting documents.</p></SectionTitle><div className="investment-model-topics">{topics.map(([title,copy],i)=><article key={title}><span>{String(i+1).padStart(2,"0")}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></section>
+    <section className="page-section page-section--subtle"><div className="two-column"><div><SectionTitle title="A token is not a complete explanation"><p>The word “token” alone does not establish property ownership, a share in a legal entity, a right to rental income or a right to sell or transfer an interest.</p></SectionTitle></div><div><Notice title="Read the actual offering documents">The specific instrument and investor rights must be stated clearly, with the relevant parties, governing law, obligations and limitations. Do not assume that another platform's structure applies to Renxt.</Notice></div></div></section>
+    <section className="page-section page-section--rule"><SectionTitle eyebrow="Costs and performance" title="Figures need context"><p>Any price, fee, yield, return or distribution statement must identify its currency, unit, definition, calculation method, period, source, date and whether it is historical or projected. No performance or income figure is published here without approved Renxt data.</p></SectionTitle><div className="investment-model-checklist"><p><strong>Before an offer can be described:</strong></p><ul className="rule-list"><li>Approved contractual instrument and parties</li><li>Unit/token definition and price methodology</li><li>Fees, taxes and other costs</li><li>Distribution policy and calculation basis, if applicable</li><li>Term, transfer restrictions and exit conditions</li><li>Eligibility, jurisdiction and risk disclosures</li></ul></div></section>
+    <section className="page-section page-section--tight"><Notice tone="warning" title="Not an offer or investment advice">This public website preview does not enable investment, accept funds or confirm eligibility. Review the final offering documents and seek independent professional advice before making an investment decision.</Notice><p style={{marginTop:20}}><Link className="inline-action" href="/legal/risk-disclosure">Read the risk disclosure status ↗</Link></p></section>
+  </Container>;
+}
