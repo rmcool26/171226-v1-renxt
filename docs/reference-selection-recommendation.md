@@ -506,3 +506,133 @@ This is the recommended homepage content plan. Each section has one job and one 
 Next step is to develop three materially different full-homepage design directions, with desktop and mobile compositions, using a single primary structural axis per option set. Each concept must have accurate Renxt copy, real asset strategy, complete page coverage, trade-offs and a senior recommendation. The concepts must be shown as reviewable images before implementation. The owner selects one, then receives a refined design for final approval. Only after that second approval may implementation begin.
 
 This update is research/documentation only. No source code, styles, routes, dependencies, branch protection or deployment is changed.
+
+
+---
+
+## 10. Three homepage design directions — 22 December 2026
+
+The user approved the reference strategy and asked to proceed with three materially different homepage concepts before implementation. These are design proposals only. No application code, routes, styles, assets or deployment are changed.
+
+### 10.1 Shared factual/content rules across all options
+
+- Hero proposition may say Renxt is a platform to explore and evaluate real-estate opportunities through a contractual investment model. It must not say investors own property, own SPV shares, receive guaranteed income, have an assured exit or can trade tokens unless approved Renxt documents confirm those facts.
+- Property discovery has no approved live inventory in the current project context. Show a deliberate pre-launch state: “No approved opportunities are currently published.” Follow with a useful explanation and optional notification/contact route only if the route is actually implemented. Do not create sample properties, cards, addresses, prices, yields, statuses or photos.
+- Do not show a simulated investor account, wallet, transaction, distribution or portfolio.
+- “How Renxt works” should describe only the confirmed public journey: explore published information; review property and contractual documents; understand fees, risks and terms; contact Renxt / follow the supported next step. Do not show investment execution, KYC, payment, allocation, income or exit as available product features.
+- Contractual-interest explanation must be a visual relationship diagram with the contractual instrument clearly distinguished from the physical property. Exact parties, rights, obligations, custody, distributions and exit/transfer are not public claims until counsel-approved source material is provided.
+- Generated concept-board architecture visuals are illustrative direction studies only, not production assets and not actual Renxt opportunities. The image-generation output can render inaccurate text; the exact copy and factual rules in this section take precedence over any incidental text visible inside the concept imagery. Final stakeholder comps must use corrected copy and no fictitious listing cards.
+
+### 10.2 Option 01 — The Property Anatomy (recommended)
+
+**Structural axis:** asset-first editorial dossier. The property is the narrative anchor, while the contractual instrument, documents and risks are explained around it. This combines Stake's property-led task hierarchy with Xapo's restrained editorial pacing and Renxt's contractual clarity.
+
+**Desktop composition**
+- Compact ivory navigation with Properties, How it works, Learn, For owners; one pine primary action.
+- Asymmetric hero: precise proposition on left; a single large architectural editorial image on right, captioned as illustrative editorial photography rather than a listed property.
+- Full-width Pine pre-launch discovery band immediately after the hero: no approved opportunities published; short explanation; clear next step, no fake cards.
+- Property anatomy section with a strong split image/text composition and a two-part explanation: physical property facts (when a real opportunity exists) versus contractual interest.
+- A distinctive horizontal relationship diagram: Property / Contractual instrument / Investor, with no unverified rights or implied title transfer.
+- Document and evidence section with a real-world document taxonomy, but no fake file rows, status labels or download actions. Use category-level explanation until actual approved documents exist.
+- Separate fees/distribution, exit/transfer and risk modules with visible “terms are defined in the relevant offering documents” only if legally approved; otherwise state that these details are not yet published and avoid suggesting a live offer.
+- Investor review process, operator/support, curated learning/FAQs, one closing action and complete footer.
+- Owner/agent pathway is a smaller secondary editorial strip, not a competing conversion band.
+
+**Mobile composition**
+- Keep headline and one primary CTA before the hero image.
+- Place the no-opportunities state directly after the hero, before longer explanations.
+- Convert the anatomy diagram into a vertically stacked, clearly labelled sequence with connector lines.
+- Use full-width document/risk modules and accordion only where content genuinely needs disclosure.
+- Avoid horizontal scrolling, tiny tables or decorative side rails.
+
+**Accurate sample hero copy**
+- Eyebrow: “RENXT · REAL ESTATE”
+- Headline: “Understand the property. Understand the terms.”
+- Supporting line: “Explore real-estate opportunities with clear property information and a transparent view of the contractual interest.”
+- Primary CTA: “Explore properties”
+- Secondary text link: “How Renxt works”
+
+**Why I recommend it:** It is specific to Renxt rather than a generic investment landing page. It creates a memorable visual system around the two questions an investor must answer: what is the asset, and what exactly is the contractual interest? It supports future live property data without inventing it today.
+
+**Risks/trade-offs:** It requires excellent architectural imagery and precise diagrams. If the photography is generic or the contract explanation is vague, the page will feel like a property brochure. The design must keep evidence and risk prominent.
+
+### 10.3 Option 02 — The Investor Journey
+
+**Structural axis:** process-led narrative. The homepage follows an investor's questions in a clear sequence rather than centring the property image or marketplace.
+
+**Desktop composition**
+- Deep Pine/Ink hero with a bold editorial headline and a simple typographic journey line, paired with one architectural crop rather than a large hero card.
+- A horizontal “Explore → Review → Understand → Decide” sequence that describes the supported public information journey, not a promise that Renxt executes investment, payments or returns.
+- Alternating light/dark editorial sections: what is published; what a contractual interest means; which documents matter; how fees/risks/exit are disclosed.
+- A central “Before you decide” evidence/risk panel with the strongest contrast on the page.
+- A pre-launch availability module presented as a clear status and next step, not a blank marketplace.
+- Investor support and FAQs, secondary owner route and a quiet footer.
+
+**Mobile composition**
+- Journey sequence becomes a vertical stepper with short descriptions.
+- Each question becomes a distinct editorial chapter with a persistent but unobtrusive “Explore properties” action.
+- The evidence/risk panel remains before the final CTA, not buried near the footer.
+
+**Accurate sample hero copy**
+- Eyebrow: “A CLEARER WAY TO EVALUATE”
+- Headline: “A property decision deserves more than a headline.”
+- Supporting line: “Review the asset information, contractual terms, documents and risks before deciding whether an opportunity is right for you.”
+- Primary CTA: “Explore properties”
+- Secondary text link: “Understand the process”
+
+**Why choose it:** Best for explaining a new category to first-time investors and reducing conceptual uncertainty. Strongest educational narrative.
+
+**Risks/trade-offs:** More process-led than property-led. Can feel like a corporate explainer or generic financial-services site if it lacks distinctive asset storytelling. Avoid progress bars, fake dashboard UI and invented investment lifecycle steps.
+
+### 10.4 Option 03 — The Discovery Desk
+
+**Structural axis:** marketplace-first information architecture. Discovery and research are the primary experience; the homepage feels like the entrance to a property research environment.
+
+**Desktop composition**
+- Bright, restrained header and a wide split hero with proposition plus a property-search/research motif. Do not render nonfunctional search or fake filters.
+- Immediately below, a deliberate “No approved opportunities currently published” discovery state with explanation and route to learn how opportunities are reviewed.
+- A strong “What to review” research framework: asset details, contractual interest, documents, fees and risks. This uses structured editorial rows/panels rather than listing cards.
+- A document-led evidence navigator and a clear distinction between property facts, contractual terms and risk factors.
+- A compact how-it-works and investor FAQ section; secondary owner submission and complete footer.
+
+**Mobile composition**
+- Hero collapses to a single column; discovery state remains above educational content.
+- Research categories become large stacked navigation rows; no multi-column data tables.
+- Filters/search are omitted until a real inventory and functioning query exist.
+
+**Accurate sample hero copy**
+- Eyebrow: “PROPERTY RESEARCH, MADE CLEAR”
+- Headline: “Explore opportunities with the detail to make an informed decision.”
+- Supporting line: “Renxt brings property information and contractual terms into one place, so you can review what matters before taking the next step.”
+- Primary CTA: “Explore properties”
+- Secondary text link: “What to review”
+
+**Why choose it:** Best if Renxt's near-term strategic priority is a searchable inventory and repeat property research.
+
+**Risks/trade-offs:** Without approved live inventory, it risks feeling empty. It can look like a conventional property portal and under-explain the contractual model. Do not display fabricated search filters, counts or property cards.
+
+### 10.5 Comparative design-lead score
+
+Scores are qualitative design judgement, not user-research metrics.
+
+| Criterion | 01 Property Anatomy | 02 Investor Journey | 03 Discovery Desk |
+|---|---:|---:|---:|
+| Distinctive Renxt identity | 5/5 | 4/5 | 3/5 |
+| Property-first marketplace fit | 5/5 | 3/5 | 5/5 |
+| Contractual model clarity | 5/5 | 5/5 | 4/5 |
+| Pre-launch credibility without inventory | 4/5 | 5/5 | 2/5 |
+| Premium editorial potential | 5/5 | 4/5 | 3/5 |
+| Scalability when real inventory arrives | 5/5 | 4/5 | 5/5 |
+| Overall recommendation | **29/30** | 25/30 | 22/30 |
+
+### 10.6 Design-lead recommendation
+
+**Recommend Option 01 — The Property Anatomy.**
+
+It has the strongest fit between Renxt's business, investor questions and desired premium visual quality. It can borrow the property-led UX discipline from Stake and the visual restraint of Xapo without copying either site. It also gives Renxt a distinctive visual asset that competitors cannot own: the clear separation between the physical property, the contractual interest and the evidence an investor reviews.
+
+Option 02 is the strongest alternative if stakeholder feedback says category education is more important than property discovery. Option 03 should be chosen only when real, approved property inventory and functioning discovery controls are available.
+
+### 10.7 Approval gate
+
+These are concept directions, not final approved UI. Stakeholder should select one direction. The selected direction must then be refined into a corrected full-page desktop/mobile design with exact Renxt copy, approved/rights-cleared production assets, verified navigation and footer links, and all relevant responsive states. Wait for explicit final visual approval before implementing. No application code or production deployment is authorised by approval of the overall plan alone.
