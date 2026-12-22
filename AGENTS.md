@@ -533,3 +533,18 @@ To avoid distraction while reaching a usable website quickly, use this short, de
 - Do not delay wireframes until every decorative design-system detail is perfect. Establish a small foundation, wireframe, then refine tokens/components against real screens.
 - Do not implement a competitor replica. Build a Renxt-specific experience using proven patterns.
 - At each step, produce the requested artifact, update `171226_chat_summary.md`, and stop at the next material approval gate.
+
+
+## 35. UAE reference comparison and sitemap validation — 22 December 2026
+
+The focused comparison and Stage 05 validation completed on 22 December 2026. Use the updated `docs/competitor-analysis.md` and Section 20 of `docs/05-sitemap-and-ux-architecture.md` as the current concise decision records.
+
+- For UAE tokenized/property-investment journey patterns, use PRYPCO Mint, Stake and SmartCrowd as the primary product references. They are not interchangeable legal/product models. Their token/title/SPV structures, regulatory permissions, minimums, fee rates, income timing, returns and exit facilities are platform-specific and must never be copied into Renxt.
+- Use Bayut and Property Finder for UAE-specific property discovery patterns: location/community search, property-type taxonomy, price/status filters and optional map-based exploration. These are conventional brokerage portals, not investment marketplaces. Do not import their agent-lead-generation hierarchy into Renxt.
+- Use Groww selectively for investor-oriented navigation, comparison/filter structure, calculator placement and clear fee disclosure. Avoid stock-trading features and terminology that do not fit property-linked contractual investments.
+- Use Lofty only as a secondary reference for property marketplace information density and filterable inventory. Its US market, legal/economic model, daily rent, share price and liquidity claims are not Renxt facts.
+- 99acres is no longer a primary property-discovery reference for the UAE launch. Retain it only if an India-specific asset/search scope is later approved.
+- The sitemap validation recommends one investor-first public journey: Home → Properties → Property detail → Understand the contractual interest / inspect evidence, fees and risks → supported onboarding/investment action → investor workspace / transaction record. Owner/agent submission remains secondary; admin/reviewer tools remain a separate internal surface.
+- Consolidate the duplicate `/process` and `/how-it-works` content into `/how-it-works`. Treat `/portfolio` as the authenticated investor workspace root, not a separate public marketing page. Keep investment execution and Transaction ID verification release-gated until their approved terms, data source and integrations exist.
+- This is a research and UX-architecture update only. It does not approve a visual redesign, design-system changes, code implementation, legal claims or production release. Follow the user's existing visual approval gates.
+- Source URLs, access date, observations and limitations are recorded in `docs/competitor-analysis.md`; route priorities and rationale are recorded in Section 20 of `docs/05-sitemap-and-ux-architecture.md`.
