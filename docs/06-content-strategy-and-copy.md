@@ -1752,3 +1752,31 @@ Do not ask the client to re-answer items already established in conversation: th
 **Stage 06 result:** The repository now has the content strategy, page outlines, draft copy, interface microcopy, SEO metadata, reusable content inventory, asset dependencies and a precise list of claims requiring client verification.
 
 **Next prompt:** docs/prompts/07_UX_WIREFRAMES.md. Do not begin Stage 07 until the client instructs the next stage.
+
+
+---
+
+## 14. Public website priority and content/data alignment — 22 December 2026
+
+The user has explicitly prioritised the **public website** as the current high-priority deliverable. This section narrows the active Stage 06 work; it does not delete the broader future portal copy already recorded in this document.
+
+**Active public route set**
+- Core investor pages: `/`, `/properties`, `/properties/[propertySlug]`, `/how-it-works`, `/investment-model`, `/trust`.
+- Public support: `/faqs`, `/contact`, `/legal/terms`, `/legal/privacy`, `/legal/risk-disclosure`.
+- Conditional public record service: `/verify-transaction` and result. Do not present as working until the authoritative source, public fields, status definitions, privacy approval and integration are verified.
+- Secondary route: `/list-your-property`.
+- Optional: `/about`, only after verified company facts are supplied.
+- Excluded from the current public-site focus: investor workspace, private account/authentication, owner dashboard, admin/reviewer portal, investment/payment execution and backend service work.
+
+**Reconciliation decisions**
+1. The earlier `/process` page is merged into `/how-it-works`; the separate route should not be created or maintained.
+2. `/investment-model` is a required public information route in the validated sitemap, but its definitive content is blocked pending the contractual instrument, parties, investor rights, economics, eligibility, UAE regulatory permissions and legal review. Do not fill the gap with competitor copy or general market assumptions.
+3. The homepage draft's mobile-app availability panel is not publishable until official app availability, supported platforms and store URLs are confirmed. Remove or withhold that panel from a production content release until then.
+4. The homepage Transaction ID CTA is conditional on the live authoritative lookup. If disconnected, remove the functional CTA or state clearly that the service is not available; do not imply a lookup occurred.
+5. Existing public copy remains a draft. The current UAE launch market is confirmed; investor eligibility, property jurisdictions, legal suitability and regulatory permissions are not thereby confirmed.
+6. The current public property inventory is not supplied in this content task. Do not invent property cards, prices, valuations, yields, transaction counts, images or supporting documents.
+7. The secondary `/list-your-property` route must explain submission and review without promising acceptance, publication, timing or investment funding.
+
+**Detailed page-by-page requirements:** See `docs/public-website-content-data-requirements.md` for the public route purpose, content hierarchy, field schema, evidence/document requirements, states, SEO/indexation, release gates and prioritised client inputs. That document is the supporting content/data checklist for this public-site phase; this Stage 06 document remains the source for draft page copy and editorial voice.
+
+**Status:** Public website content/data requirements are defined. Publish-ready factual/legal copy is not complete. No wireframes, new visual directions, design-system changes, code or integrations are authorised by this update.
