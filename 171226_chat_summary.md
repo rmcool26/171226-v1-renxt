@@ -2837,3 +2837,34 @@ Added root AGENTS.md Section 38, “Mandatory clean-room implementation against 
 - Rule committed to feature-gpt in 16d2c2772edf13bc37963010bf21e7453bd244a9.
 - No source files were deleted during this audit. No production deployment was made.
 - Next: perform the surgical source cleanup on feature-gpt. Inspect all active public routes, layouts, imported components, styles and assets; remove rejected visual implementation from active paths; retain approved foundation and docs. Then implement each of the nine V1.0 pages against the actual reference and compare rendered screenshots before reporting visual completion.
+
+
+## 56. First surgical cleanup pass — 22 December 2026
+
+Following the user's explicit approval of the cleanup approach, the rejected homepage implementation has been removed from the active home route on feature-gpt.
+
+### Changed / removed
+- src/app/(public)/page.tsx — removed the old HomeHero + HomepageContent composition and replaced it with a neutral temporary clean-slate state so the rejected design is no longer presented as the current website.
+- src/components/home-hero.tsx — deleted; it was the legacy hero imported by the active home route.
+- src/components/homepage-content.tsx — deleted; it contained the previous homepage implementation, including the failed V1.0 approximation.
+- src/app/globals.css — removed the failed .v1-* CSS block, including the CSS-drawn building and red ribbon/section styling. Existing general styles remain pending a full active-route dependency audit; they have not yet been declared clean.
+
+### Commits
+- 6d1939c66b03004f1bf22fd972c051d132679fda — remove rejected homepage from active render path.
+- 86f5c0f2f6c1e1556663f2411fe744b995eddf91 — remove legacy HomeHero component.
+- d94991d2ada682cfe12aa947f42449ce8b696c4f — remove failed HomepageContent component.
+- 2db2e5424cfb10f7d18c3f75007e35abc792087a — remove rejected V1 homepage styles.
+
+### Preserved
+- Root AGENTS.md and agent.md, chat summary and discussion history.
+- Approved V1.0 wireframe documentation, content/data requirements and competitor research.
+- Renxt brand SVGs and semantic token file under public/brand.
+- Next.js project configuration, dependencies and shared infrastructure pending dependency review.
+- stage, main and live remain untouched.
+
+### Remaining cleanup / verification
+- This is only the first surgical cleanup pass. The other public routes, shared header/footer, old CSS selectors and remaining components still require inspection against the V1.0 board before being retained or removed.
+- The old home route now intentionally shows a neutral reconstruction-in-progress message. It is not a finished public page.
+- No build, route QA or screenshot comparison was run after cleanup. Do not report the site as ready or deployed.
+- No deployment was made.
+- Next authorised step: finish the route-by-route source/dependency cleanup and rebuild the nine approved screens against the original V1.0 image, then run build and screenshot comparison.
