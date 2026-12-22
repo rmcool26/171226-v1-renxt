@@ -1,50 +1,14 @@
 import Link from "next/link";
 import { ButtonLink, Container, Notice, PageIntro, SectionTitle } from "@/components/ui";
 
+export const metadata = { title: "Trust and Review | Renxt", description: "Understand Renxt's public listing review, evidence expectations and the limits of publication approval." };
+
 export default function TrustPage() {
-  return (
-    <Container className="page-main">
-      <PageIntro eyebrow="Trust and transparency" title="Know what you can check.">
-        <p>Review the information attached to a property listing and check the public status of a transaction using its Transaction ID.</p>
-        <div className="button-row page-intro__actions">
-          <ButtonLink href="/verify-transaction">Verify a transaction</ButtonLink>
-          <ButtonLink href="/properties" variant="secondary">Explore properties</ButtonLink>
-        </div>
-      </PageIntro>
-
-      <section className="page-section page-section--rule">
-        <div className="two-column">
-          <SectionTitle title="A listing has a visible review status.">
-            <p>Owners and agents submit property information. Renxt reviews each submission before a listing can appear in the public marketplace.</p>
-          </SectionTitle>
-          <div>
-            <Notice title="Approved for publication">
-              This status means Renxt has approved the listing for publication. It should not be read as a guarantee of title, valuation, legal compliance, investment performance or suitability.
-            </Notice>
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section page-section--subtle">
-        <Container>
-          <SectionTitle eyebrow="Transaction records" title="A public record has limits.">
-            <p>The Transaction ID lookup is designed to show only the information Renxt has approved for public display.</p>
-          </SectionTitle>
-          <div className="card-grid" style={{ marginTop: 28 }}>
-            <article className="content-card"><span className="content-card__number">01 / PUBLIC</span><h3>What may be visible</h3><p>Approved transaction attributes, status, timestamp and related public property reference, where the authoritative record makes them available.</p></article>
-            <article className="content-card"><span className="content-card__number">02 / PRIVATE</span><h3>What stays private</h3><p>Investor identity, contact details, KYC documents, bank information, source-of-funds details and private account or wallet data.</p></article>
-            <article className="content-card"><span className="content-card__number">03 / LIMITS</span><h3>What it does not prove</h3><p>A Transaction ID does not, by itself, prove identity, legal ownership, title, suitability, payment settlement or future performance.</p></article>
-          </div>
-        </Container>
-      </section>
-
-      <section className="page-section page-section--rule">
-        <div className="text-panel">
-          <h3>Verification is not connected in this preview</h3>
-          <p>No transaction source, ID format, public field whitelist or authoritative status mapping has been supplied. This site cannot verify an actual record yet.</p>
-          <Link className="inline-action" href="/verify-transaction">Open Transaction ID lookup ↗</Link>
-        </div>
-      </section>
-    </Container>
-  );
+  return <Container className="page-main">
+    <PageIntro eyebrow="Trust and review" title="Understand what a listing review means."><p>Renxt reviews property submissions before approving listings for public display. Investors should also inspect the available evidence and the terms of each specific opportunity.</p><div className="button-row page-intro__actions"><ButtonLink href="/properties">Explore properties</ButtonLink><ButtonLink href="/risk-disclosure" variant="secondary">Read risk disclosure status</ButtonLink></div></PageIntro>
+    <section className="page-section page-section--rule"><div className="two-column"><SectionTitle title="Approved for publication"><p>This status indicates that Renxt has approved the listing to appear in the public marketplace.</p></SectionTitle><Notice tone="warning" title="Publication approval has limits">It does not, by itself, confirm legal title, valuation, regulatory compliance, investment suitability, future performance or the accuracy of every third-party statement.</Notice></div></section>
+    <section className="page-section page-section--subtle"><SectionTitle eyebrow="Review with context" title="What investors should be able to inspect"><p>When supplied and approved for public access, each property page should identify the source and date of important information.</p></SectionTitle><div className="card-grid" style={{marginTop:28}}><article className="content-card"><span className="content-card__number">01 / PROPERTY</span><h3>Asset information</h3><p>Property identity, location, category and material facts, with sources where available.</p></article><article className="content-card"><span className="content-card__number">02 / OFFER</span><h3>Contractual and financial terms</h3><p>The instrument, parties, unit definition, fees, costs, risks and restrictions for the specific offer.</p></article><article className="content-card"><span className="content-card__number">03 / EVIDENCE</span><h3>Supporting documents</h3><p>Available reports and records, with issuer, date, version and publication permissions.</p></article></div></section>
+    <section className="page-section page-section--rule"><div className="two-column"><div><SectionTitle title="What a public listing cannot promise"><p>Do not treat a marketplace listing or its publication status as a guarantee or a substitute for independent advice.</p></SectionTitle></div><div><ul className="rule-list"><li>Title or beneficial ownership</li><li>Valuation or future investment performance</li><li>Income, distribution timing or capital return</li><li>Liquidity, resale, transfer or exit availability</li><li>Regulatory approval or investor eligibility</li></ul><Link className="inline-action" href="/investment-model">Read the investment model overview ↗</Link></div></div></section>
+    <section className="page-section page-section--tight"><Notice tone="warning" title="Review policy details awaiting stakeholder approval">The final Renxt due-diligence checklist, review responsibilities, evidence standards and any independent reviewer appointments must be confirmed before they are described as formal controls.</Notice></section>
+  </Container>;
 }
