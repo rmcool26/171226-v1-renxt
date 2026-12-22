@@ -2,14 +2,14 @@ export const site = {
   name: "Renxt",
   line: "Know the asset. Understand the interest.",
   description:
-    "Explore property listings reviewed by Renxt, review the information available for each property and check a public transaction record by Transaction ID.",
+    "Explore property opportunities and review the asset, contractual interest, financial information and documents made available for each listing.",
 };
 
 export const publicLinks = [
   { href: "/properties", label: "Properties" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/investment-model", label: "Investment model" },
   { href: "/trust", label: "Trust" },
-  { href: "/verify-transaction", label: "Verify transaction" },
 ];
 
 export const workspaceLinks = [
