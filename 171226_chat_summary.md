@@ -2403,3 +2403,15 @@ The user approved ("approve all") new rules for `AGENTS.md`: section 30 (design 
 
 **Next step (new chat):** read `AGENTS.md` and this entry, then plan the whole homepage section by section (section 30D) for the user's approval. The hero's QA update and rendered check are still open.
 
+---
+
+## 43. Investor-first priority reaffirmed and root agent instructions — 22 December 2026
+
+- User supplied and asked us to review `AGENTS.md`. Confirmed that the repository already has this file at the root of `feature-gpt`; it is the binding project-wide working guide, not an optional reference.
+- Updated root `AGENTS.md` with section 31 to make the stakeholder decision explicit: the investor interested in tokenized-property investment is the primary website audience; property owners/agents are secondary supply-side users. Homepage messaging, primary navigation, information architecture, content and calls to action must prioritize the investor journey.
+- The investor journey starts with discovering opportunities, understanding/comparing the asset and offering, understanding token rights, inspecting due-diligence/risk documents, understanding fees/distributions/exit constraints, and only then using onboarding/investment functions that are actually supported.
+- Legal/economic token rights, issuer/custody structure, regulatory status, investor eligibility, distribution terms and exit/transfer mechanisms remain client-confirmation items. Do not infer them from PRYPCO Mint or any competitor.
+- Working rule reaffirmed: read root `AGENTS.md` and this summary before every resumed task; follow the latest user instruction, avoid assumptions, and stop at required approval gates.
+- **Branch:** `feature-gpt`. **Files:** `AGENTS.md`, `171226_chat_summary.md`. **AGENTS commit:** 84ccdef302c71f15b35a0df0dd9c2a3ec9e0ae5e. Summary commit will be recorded after this update.
+- **Verification:** Read the existing root `AGENTS.md` and summary from `feature-gpt`; updated the agent rules and this continuity record. No application code, `stage`, `main` or `live` was changed. No build or browser tests were run because this was a documentation-only update.
+- **Next authorised step:** use the investor-first priority for the next task the user explicitly requests; do not begin unrequested design or implementation.
