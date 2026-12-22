@@ -2230,11 +2230,6 @@ p { color: var(--renxt-muted-green); }
 }
 
 @media (max-width: 1180px) and (min-width: 1101px) {
-  .site-header--home .site-header__inner { width: calc(100% - 56px); gap: 18px; }
-  .site-header--home .site-header__brand img { width: 112px; }
-  .site-header--home .desktop-nav { margin-inline-start: 26px; gap: 15px; }
-  .site-header--home .nav-link { font-size: 11px; }
-  .site-header--home .site-header__actions { gap: 14px; }
   .renxt-hero .container { width: calc(100% - 64px); }
   .renxt-anatomy-layout { grid-template-columns: minmax(390px,.88fr) minmax(0,1.12fr); gap: 24px; }
   .renxt-anatomy-copy h1 { font-size: clamp(48px,4.5vw,60px); }
@@ -2256,8 +2251,6 @@ p { color: var(--renxt-muted-green); }
   .renxt-journey__step { padding-inline: 14px; column-gap: 10px; }
 }
 @media (max-width: 1100px) {
-  .site-header--home .site-header__inner { width: calc(100% - 48px); min-height: 68px; }
-  .site-header--home .site-header__brand img { width: 118px; }
   .renxt-hero { height: auto; min-height: 0; padding-top: 22px; }
   .renxt-hero .container { width: calc(100% - 48px); height: auto; }
   .renxt-anatomy-layout { grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -3781,7 +3774,6 @@ p { color: var(--renxt-muted-green); }
 .renxt-home-empty h3 { max-width: 600px; margin: 0 0 7px; font-size: 19px; font-weight: 550; letter-spacing: -.025em; }
 .renxt-home-empty p:not(.renxt-home-eyebrow) { max-width: 650px; margin: 0; color: var(--renxt-muted-green); font-size: 12px; line-height: 1.6; }
 .renxt-home-empty__link { display: inline-flex; gap: 14px; align-items: center; color: var(--renxt-pine); font-size: 11px; font-weight: 700; white-space: nowrap; }
-
 .renxt-home-interest { padding: 92px 0; background: var(--renxt-ink); color: var(--renxt-paper); }
 .renxt-home-interest__layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 10%; }
 .renxt-home-interest .renxt-home-eyebrow { color: #b8c4b8; }
@@ -3809,7 +3801,6 @@ p { color: var(--renxt-muted-green); }
 .renxt-home-review-row a { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--renxt-pine); font-size: 11px; font-weight: 700; }
 .renxt-home-review-row a:hover { color: var(--renxt-clay); }
 .renxt-home-evidence__disclaimer { max-width: 820px; margin: 24px 0 0; color: #65746a; font-size: 10px; line-height: 1.65; }
-
 .renxt-home-process { padding: 94px 0; background: var(--renxt-paper); }
 .renxt-home-process__layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 10%; }
 .renxt-home-process__intro > p:not(.renxt-home-eyebrow) { max-width: 440px; margin: 22px 0 24px; color: var(--renxt-muted-green); font-size: 13px; line-height: 1.7; }
