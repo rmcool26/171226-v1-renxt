@@ -268,7 +268,7 @@ The screenshot reveals a potentially important product distinction not explicit 
 
 **Recommended plan change:** Add the above data fields and marketplace distinction to the requirements matrix, but do not alter the approved visual direction, homepage layout, route set or design system. This is a content/data-model clarification, not a design update.
 
-**Approval status:** Pending user approval. No existing public copy or requirements were changed on the basis of this proposal. After approval, update docs/public-website-content-data-requirements.md and the affected copy sections; keep unresolved numeric/legal values in this register.
+**Approval status:** Approved by the user on 22 December 2026. The six data/content clarifications are now incorporated into `docs/public-website-content-data-requirements.md` and the public copy master. Unresolved numeric, legal and operational values remain proposals/client inputs in this register.
 
 ### 14.3 Scope exclusions
 
@@ -276,3 +276,17 @@ The screenshot reveals a potentially important product distinction not explicit 
 - Do not copy its visible aggregate metrics, percentage returns, token price, token count or sample property reference as Renxt production data.
 - Do not infer that a secondary market, resale liquidity, token transfer, investment funding, deed stewardship, portfolio or distribution service is operational merely because the screenshot depicts or describes it.
 - This screenshot is a data/context reference only, as explicitly instructed by the user.
+
+
+## 15. Approved screenshot-derived decisions and remaining values
+
+The user approved the plan delta in Section 14.2. These are now requirements, not pending design suggestions:
+
+- Model primary/secondary marketplace type, but do not expose secondary-market functionality until legal and operational support is confirmed.
+- Add a property reference and distinct property/offer fields, including offer status, unit price/currency/definition, total units, available units and availability timestamp.
+- Replace generic percentage-return fields with explicitly typed gross/net rental yield and historical/projected return measures, each with methodology, period, source, date and approval.
+- Explain unit/token pricing and availability without implying direct title ownership or guaranteed liquidity.
+- Keep quarterly distributions as a stakeholder proposal, not a public promise.
+- Exclude aggregate homepage metrics until sourced, defined, dated and approved.
+
+**Repository image note:** The original screenshot was inspected from the uploaded conversation attachment (637 × 2048). It has not been committed as a binary file because the available repository file-writing action accepts UTF-8 text or base64 text only, and no direct binary attachment handoff is available in this session. Target path when upload is available: `docs/references/renxt-listing-preview.webp`. This limitation does not block the data/content work. Do not use a guessed sandbox link or claim the image is present in the branch.
