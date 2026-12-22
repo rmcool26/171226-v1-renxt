@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/investment-model", label: "Investment model" },
   { href: "/trust", label: "Trust" },
+  { href: "/verify-transaction", label: "Verify transaction" },
 ];
 
 export function SiteHeader() {
@@ -44,7 +45,7 @@ export function SiteHeader() {
           })}
         </nav>
         <div className="site-header__actions">
-          <Link href="/list-your-property" className="header-owner-link">List your property</Link>
+          <Link href="/list-your-property" className="header-owner-link">For property owners</Link>
           <Link href="/login" className="home-header-login">Log in</Link>
           <Link href="/properties" className="button button--small">Explore properties <span aria-hidden="true">↗</span></Link>
         </div>
@@ -57,7 +58,7 @@ export function SiteHeader() {
       {menuOpen ? <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
         <div className="container mobile-nav__inner">
           {navLinks.map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<span aria-hidden="true">↗</span></Link>)}
-          <Link href="/list-your-property" onClick={() => setMenuOpen(false)}>List your property<span aria-hidden="true">↗</span></Link>
+          <Link href="/list-your-property" onClick={() => setMenuOpen(false)}>For property owners<span aria-hidden="true">↗</span></Link>
           <Link href="/login" onClick={() => setMenuOpen(false)}>Log in<span aria-hidden="true">↗</span></Link>
           <Link href="/properties" onClick={() => setMenuOpen(false)}>Explore properties<span aria-hidden="true">↗</span></Link>
         </div>
