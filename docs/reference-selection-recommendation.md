@@ -132,3 +132,64 @@ Approve or reject the following as a single reference strategy before a new visu
 **Stake is the primary UX reference for Renxt's marketplace and property detail; PRYPCO Mint is the token/legal explanation reference; SmartCrowd is the fees/risk reference. The approved Renxt brand system and previously approved Property Anatomy direction remain intact unless separately changed.**
 
 Once this reference strategy is approved, the next design task should be a new homepage exploration: three materially different, property-led compositions for the same Renxt facts and empty-inventory reality, shown at desktop and mobile, with one recommended direction. No implementation before the final visual approval.
+
+
+## Homepage design exploration — 22 December 2026
+
+The reference strategy was approved by the user. Three materially different, desktop/mobile homepage directions have now been prepared as controlled mockups. They are explorations, not implementation approval.
+
+### Option 01 — The Property Anatomy (recommended)
+- Editorial split hero: clear investor-facing headline and supporting explanation on the left; a labelled, non-production architectural image frame on the right.
+- A compact evidence navigation row: Property details, Investment terms, Fees and costs, Risks and limitations.
+- An explicit no-inventory state and a short decision sequence: Review the asset → Read the terms → Understand the risks → Decide with context.
+- Strength: most recognisably Renxt because it centres the asset and the investor's actual questions. It builds directly on the already approved Property Anatomy / Property Discovery direction and has the best balance of brand expression, product specificity and restraint.
+- Trade-off: less immediately marketplace-like than Stake; the Properties route must provide the dedicated browsing experience.
+
+### Option 02 — The Investment Journey
+- A strong editorial statement paired with a structured decision-path panel.
+- Four sequential information stages: The property, Your interest, The costs, The risks.
+- A supporting explanation row and a clear unavailable-opportunity state.
+- Strength: excellent for comprehension and trust; makes due diligence the organising principle.
+- Trade-off: more educational than discoverable; it risks making the homepage feel like a process explainer rather than a property platform.
+
+### Option 03 — The Discovery Desk
+- Marketplace-first layout with visible property filters, a refinement rail and a large honest empty-state panel.
+- Strength: most direct route into property discovery and closest to a conventional marketplace interaction model.
+- Trade-off: the empty state dominates when there is no live inventory, and the filter-first structure can feel generic without a real portfolio. Better suited to the Properties page than the homepage.
+
+### Senior design recommendation
+**Recommend Option 01 — The Property Anatomy.** It extends the previously approved design decision instead of resetting it, makes the asset and the investor's interest the defining Renxt idea, and still provides direct access to fees, terms and risk. Option 02's decision-path sequence can be selectively reused below the hero or on the Investment Model / Trust pages. Option 03 should inform the Properties route, not lead the homepage.
+
+### Section 30 anti-slop audit
+
+| Issue / location | Severity | Replacement / decision |
+|---|---|---|
+| Generic hero CTA pair | Medium | Keep one primary action, “Explore properties”, and one quieter explanatory route only where the layout needs it. |
+| Repeated four-item benefits strip | Medium | Option 01 replaces benefit clichés with four decision-relevant evidence destinations. |
+| Generic three-card listing grid | High while inventory is absent | Do not render fake listing cards. Use a clear empty state until approved listings exist. |
+| Stock/AI property imagery | High | Use a labelled neutral architectural placeholder in concept boards; replace only with approved, rights-cleared Renxt photography. |
+| Token, yield, regulated, protected, income or exit claims | Critical | Excluded unless Renxt's legal model, operations and evidence are approved. Do not borrow claims from Stake or PRYPCO Mint. |
+| Unclear difference from competitor | High | Anchor the experience in asset facts, the exact investor interest, fees, risks and source documents. |
+| Repeated rounded cards / decoration | Medium | Use thin dividers, aligned editorial sections and restrained 3–6 px corners from the brand guidelines. |
+| Typography novelty | Low / deferred | Keep Inter for body. A distinctive display face may be tested as a future visual variant only; no font change is approved in this round. |
+| Mobile overflow | High | The concept boards were checked and mobile headings/body copy were rewrapped to fit the device frame. Final responsive behaviour still needs implementation QA after approval. |
+
+### Design and skill use
+- Project-local `better-layout`: used to define hierarchy, alignment, responsive order and section rhythm.
+- `better-typography`: used for readable display/body hierarchy and concise mobile wrapping.
+- `better-writing`: used for specific, factual customer language and the explicit unavailable-inventory message.
+- `better-interface` and `interface-review`: used for the scoped critique and anti-slop review of the concepts.
+- One Page Love and Minimal Gallery: reviewed for editorial composition and restraint, not copied as product references.
+- Stake: used for property-first discovery and marketplace journey patterns.
+- PRYPCO Mint: used only as a reference for the importance of property-specific documents and terms; no token/legal mechanics transferred.
+- SmartCrowd: supporting reference for fee and risk discoverability.
+- Transitions.dev, Libraries.dev / Border Beam, Stageshow, Taste Skill and AI for UI were checked at the research stage. No motion, beam, skeleton, demo-showcase or added dependency is justified for these static homepage concepts. No new skills/packages were installed.
+
+### Content and asset constraints
+- No Renxt property, property address, price, investment minimum, yield, holding period, status, performance, company credentials, regulatory claims or testimonial is supplied by these concepts.
+- The architectural visual is a diagrammatic placeholder, not an actual property photograph.
+- No legal instrument, ownership chain, custody arrangement, distribution mechanism, liquidity promise or transaction service is assumed.
+- The concepts do not authorise live investment execution or a promise of an operating service.
+
+### Approval gate
+Choose one direction or request a refinement. No application code, routes, styles, packages, backend or deployment have been changed. Implementation remains blocked until the user approves the final visual direction.
