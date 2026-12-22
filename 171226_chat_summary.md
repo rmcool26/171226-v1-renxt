@@ -2808,3 +2808,32 @@ This is a focused homepage rebuild, not a verified full nine-page V1.0 replica. 
 - stage, main and live were not modified.
 - Next: complete page-by-page V1.0 alignment for Properties, Property Detail, How it Works, Investment Model, Trust, FAQs, Contact and List Your Property; correct shared header/footer; use the original wireframe image for screenshot comparison at desktop and mobile widths; run build/lint/typecheck and viewport checks; update this summary after verification.
 - Keep factual/legal/backend placeholders and gating intact. Stop for stakeholder review before deployment.
+
+## 55. Clean-room implementation rule and V1.0 reference audit — 22 December 2026
+
+### 55.1 Actual approved reference inspected
+The original user-uploaded image (conversation file image.webp, 1536 × 1024; file ID file_0000000095c48211b2c1a5c194987ba5) was materialized and visually inspected at full resolution. It is the approved Public Website — Wireframes (V1.0) nine-screen board:
+1. Home: compact nav; left headline “Invest in real estate with flexibility.”; right photographic architectural property visual with featured opportunity overlay; four-item benefits strip.
+2. Properties: marketplace tabs, horizontal filter controls, three photographic listing cards.
+3. Property Detail: large gallery and thumbnails, right-side property/investment facts and actions, six information tabs.
+4. How it Works: four numbered Discover / Invest / Earn / Track cards.
+5. Investment Model: layered translucent asset/token diagram, three explanatory rows and a separate highlights panel.
+6. Trust: left headline and three trust/review rows, right architectural photograph.
+7. FAQs: left category navigation and right accordion.
+8. Contact Us: left contact information and right form.
+9. List Your Property: left-aligned headline and CTA, right architectural photograph.
+The visual language is warm ivory, deep forest green, small bronze accents, fine borders, restrained corner radii, compact horizontal navigation and architectural photography. This is a visual design baseline, not merely a content outline.
+
+### 55.2 Confirmed implementation failure
+The previous homepage replacement was not a faithful V1.0 implementation. The actual route src/app/(public)/page.tsx continued to render the legacy HomeHero before HomepageContent; replacing only HomepageContent did not remove the rejected hero. The added homepage content also introduced a CSS-generated building illustration and a red ribbon/large red section treatment absent from the V1.0 board. No rendered screenshot comparison was completed. The two commits 049c370427adc1e62b31127df43a5303f8d1955c and 803c6b15e4fdf463be20f228b5eb9b4488fbfbeb must be treated as failed/rejected implementation, not V1.0 delivery.
+
+### 55.3 Branch audit
+At the audit point feature-gpt was 60 commits ahead of stage. The branch contained a mixture of approved documentation and research, framework/infrastructure, existing application source and rejected/obsolete visual implementation. A blanket deletion/reset would risk approved assets, brand tokens, research, content requirements and project history. Cleanup must therefore be surgical: remove old/rejected code from active route render paths and obsolete visual experiments, while preserving approved instructions, assets, tokens, research, content/data requirements, framework configuration and useful infrastructure. stage, main and live remain protected.
+
+### 55.4 New mandatory rule
+Added root AGENTS.md Section 38, “Mandatory clean-room implementation against approved visual references”. It requires exact reference inspection, route-to-reference mapping, render-tree/CSS audit, cleaning rejected active rendering paths before implementation, no visual improvisation, approved imagery, page-by-page screenshot comparison, responsive checks, honest completion claims, strict focus and branch protection. This rule is binding for all future implementation tasks.
+
+### 55.5 Current status and next authorised step
+- Rule committed to feature-gpt in 16d2c2772edf13bc37963010bf21e7453bd244a9.
+- No source files were deleted during this audit. No production deployment was made.
+- Next: perform the surgical source cleanup on feature-gpt. Inspect all active public routes, layouts, imported components, styles and assets; remove rejected visual implementation from active paths; retain approved foundation and docs. Then implement each of the nine V1.0 pages against the actual reference and compare rendered screenshots before reporting visual completion.
