@@ -636,3 +636,119 @@ Option 02 is the strongest alternative if stakeholder feedback says category edu
 ### 10.7 Approval gate
 
 These are concept directions, not final approved UI. Stakeholder should select one direction. The selected direction must then be refined into a corrected full-page desktop/mobile design with exact Renxt copy, approved/rights-cleared production assets, verified navigation and footer links, and all relevant responsive states. Wait for explicit final visual approval before implementing. No application code or production deployment is authorised by approval of the overall plan alone.
+
+
+---
+
+## 11. Refined Option 01 — The Property Anatomy — 22 December 2026
+
+The user selected and approved the design-lead recommendation (Option 01) and instructed that the selected design be followed without reinterpretation. This section records the refined full-page design proposal and the final visual-approval gate. No application implementation is authorised yet.
+
+### 11.1 Design lock
+- Selected direction: **01 — The Property Anatomy**.
+- Do not switch to Option 02 or 03, combine their structures, or introduce a new visual direction.
+- Preserve the asset-first editorial composition: asymmetric hero, deliberate pre-launch discovery band, property/contractual-interest distinction, evidence, financial terms, exit limitations, risk, investor process, support, secondary owner route and complete footer.
+- Preserve Renxt Territory A: Paper #F5F3EC, Pine #244B40, Ink #172723, Sage and limited Clay #82442F. Keep Inter for body text; the serif display treatment in the concept is a proposal, not a font-system change. Any actual headline-font change still needs explicit approval.
+- The selected concept is the sole basis for the next refinement. Do not add new hero variants or alternate design approaches.
+
+### 11.2 Desktop full-page composition
+1. Compact ivory header: Renxt wordmark, Properties, How it works, Learn, For owners, and one primary Explore properties action.
+2. Split hero: exact headline “Understand the property. Understand the terms.”; accurate supporting copy; one filled primary CTA and a quiet secondary link; architectural editorial image on the right.
+3. Full-width Pine discovery state immediately below hero: “No approved opportunities are currently published.” Explain that property information and contractual terms are shown when an opportunity is approved. No listing cards, fake search/filter controls or notification signup unless implemented.
+4. Property anatomy: image-led physical asset introduction and explicit distinction between the property and contractual instrument.
+5. Relationship diagram: Property → Contractual instrument → Investor. The diagram describes conceptual separation only; it must not imply title transfer, direct ownership, custody, fixed rights or an established legal relationship not confirmed in Renxt documents.
+6. Evidence section: three differentiated categories—property information, contractual terms, risk information. Category labels only; do not show fake files, dates, approval badges or downloads.
+7. Financial terms: fees and any distribution terms are reviewed in the relevant offering documents. Do not imply distributions are available or guaranteed.
+8. Exit/transfer: state that availability and restrictions must be confirmed in the relevant contractual documents. Do not promise liquidity, transfer or a resale facility.
+9. Risk panel: “Every investment involves risk.” Keep it visually prominent and direct visitors to actual risk disclosures when available.
+10. Investor review process: Explore published information → Review the property → Read the contractual terms → Make an informed decision. Do not show investment execution or post-investment account functions.
+11. Support and secondary owner/agent submission pathways.
+12. Complete footer: Explore, Understand, Company, Support and Legal groups, linking only to verified routes.
+
+### 11.3 Mobile composition
+- One-column responsive reflow; no miniature desktop columns.
+- Header becomes wordmark plus an accessible menu control.
+- Headline and primary action precede the architectural hero image.
+- Discovery state remains directly after the hero.
+- Property and contractual instrument become two vertically stacked, clearly labelled panels.
+- Evidence categories become three full-width stacked rows.
+- Financial terms, exit limitations and risk each receive separate full-width sections; no horizontal scrolling or compressed tables.
+- Investor steps become a vertical numbered sequence.
+- Support is followed by a quieter owner/agent pathway.
+- Footer stacks into readable link groups.
+- Tap targets, focus, keyboard navigation, screen-reader labels, contrast and 200% zoom must be checked during implementation QA; the visual comp is not evidence of accessibility compliance.
+
+### 11.4 Approved copy for the refined proposal
+
+**Hero**
+- Eyebrow: RENXT · REAL ESTATE
+- Heading: Understand the property. Understand the terms.
+- Body: Explore real-estate opportunities with clear property information and a transparent view of the contractual interest.
+- Primary action: Explore properties
+- Secondary action: How Renxt works
+
+**Discovery**
+- Heading: No approved opportunities are currently published.
+- Body: Property information and contractual terms will be presented when an opportunity has completed review.
+- No secondary action is required if the destination or notification mechanism is not implemented.
+
+**Property anatomy**
+- Heading: Start with the property.
+- Body: Understand the physical asset separately from the contractual interest connected to it.
+- Labels: The property; The contractual interest.
+
+**Evidence**
+- Heading: Know what you are reviewing.
+- Categories: Property information; Contractual terms; Risk information.
+
+**Financial terms**
+- Heading: Understand the financial terms.
+- Body: Applicable fees and any distribution terms must be reviewed in the relevant offering documents.
+
+**Exit**
+- Heading: Understand the limits before you decide.
+- Body: Availability, restrictions and any transfer or exit conditions must be confirmed in the relevant contractual documents.
+
+**Risk**
+- Heading: Every investment involves risk.
+- Body: Review the relevant risk information before deciding whether an opportunity is right for you.
+
+**Process**
+- Explore published information.
+- Review the property.
+- Read the contractual terms.
+- Make an informed decision.
+
+**Support and owner pathway**
+- Investor support: Questions before you decide? Get help understanding how Renxt works and what to review.
+- Secondary pathway: Have a property to submit? For property owners and agents.
+
+### 11.5 Asset and copy safeguards
+- Desktop concept uses architectural editorial imagery to communicate visual tone only. It is not an actual Renxt property listing, approved client asset or licensed production photograph.
+- Mobile concept uses a crop from the same generated concept image to preserve visual continuity; this crop is also illustrative and must not be used as a production listing image.
+- Generated image text can contain inaccuracies. The exact approved-copy block in Section 11.4 is authoritative; incidental generated text that implies income, ownership, investor protection, regulatory approval, rights, fees, returns, exit or live functionality is rejected.
+- No actual property cards are shown because no approved live inventory was provided.
+- The final production website needs approved, rights-cleared architectural photography or approved property photography. Do not ship generated imagery as real assets.
+
+### 11.6 Anti-slop review of this refinement
+- Retained: split hero because it gives the property image and investor proposition equal editorial weight; the dark discovery band because it makes the current pre-launch state immediately clear; the anatomy diagram because it clarifies a product-specific distinction; the separated risk/exit sections because they answer material investor questions.
+- Removed: fabricated property cards, property names, location tags, prices, yields, metrics, partner marks, testimonial blocks, investor dashboards, fake document rows and nonfunctional filters.
+- Avoided: generic three-card benefits, purple/blue gradients, blobs, glassmorphism, floating 3D, decorative logo strips, meaningless motion, emoji and repeated CTA bands.
+- Mobile is a genuine reflow rather than a scaled desktop screenshot.
+
+### 11.7 Skill/resource application
+- `better-layout`: mobile reflow and section grouping; preserve one-column reading order and clear spacing between groups.
+- `better-typography`: headline/body hierarchy, legible mobile measures and consistent type roles; retain current body font.
+- `better-writing`: exact factual copy, clear pre-launch empty state and consistent vocabulary.
+- `better-accessibility`: specify keyboard, focus, semantics, contrast, screen-reader and zoom checks for implementation.
+- `variant`: not used to create new alternatives in this refinement; the selected direction is locked and must not be reinterpreted.
+- `interface-review`: not run because no code change exists to review.
+- Transitions.dev: no transition pattern adopted; motion does not improve this static design proposal.
+- Libraries.dev / border beam: not adopted; it would add decoration without a product purpose.
+- Stageshow: not used; there is no verified live product UI to demonstrate.
+- Taste Skill: concept asset curation only; no stock imagery adopted.
+- AI for UI: no animation or Apple-style interaction pattern added because the selected editorial direction is intentionally restrained.
+- No new package, library or dependency was added.
+
+### 11.8 Approval gate and next step
+The selected direction is refined, but the user has not yet approved the refined final visual composition. Present the desktop and mobile proposal for review and wait. Do not implement, change the font system, source production photography, change the palette, or deploy until explicit final visual approval. After final approval, implement only this locked direction and perform the desktop/tablet/mobile, interaction, accessibility and build QA described in AGENTS.md Section 28.
