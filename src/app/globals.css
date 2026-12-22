@@ -3692,3 +3692,47 @@ p { color: var(--renxt-muted-green); }
   .home-owner-strip .button { width: 100%; }
   .home-value__item { grid-template-columns: 30px minmax(0,1fr); padding: 19px 16px; }
 }
+
+
+/* Public marketplace and investment-model layouts */
+.marketplace-toolbar { margin: 0 0 24px; padding: 22px; border: 1px solid var(--renxt-border); background: var(--renxt-chalk); }
+.marketplace-search-form { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(180px,.7fr) auto auto; align-items: end; gap: 14px; }
+.marketplace-search-form .field input, .marketplace-search-form .field select { min-height: 49px; font-size: 15px; }
+.marketplace-search-form .button { min-height: 49px; white-space: nowrap; }
+.marketplace-clear { min-height: 44px; display: inline-flex; align-items: center; color: var(--renxt-pine); font-size: 12px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.marketplace-selection { margin: 13px 0 0; font-size: 12px; }
+.breadcrumbs { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 30px; color: var(--renxt-muted-green); font-size: 12px; }
+.breadcrumbs a { color: var(--renxt-pine); text-decoration: underline; text-underline-offset: 3px; }
+.property-detail-preview { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px,.8fr); gap: 24px; align-items: stretch; }
+.property-detail-preview__visual { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: #f5f3ec; background: var(--renxt-pine); }
+.property-detail-preview__visual > span { font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.property-detail-preview__visual strong { font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px,3vw,42px); font-weight: 500; line-height: 1.1; }
+.property-detail-preview__summary { padding: 25px; border: 1px solid var(--renxt-border); background: var(--renxt-chalk); }
+.property-detail-preview__summary h2 { margin: 17px 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-weight: 500; }
+.property-detail-sections { margin-top: 28px; border-top: 1px solid var(--renxt-border); }
+.property-detail-sections article { display: grid; grid-template-columns: 40px minmax(0,1fr) minmax(145px,.45fr); gap: 16px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--renxt-border); }
+.property-detail-sections article > span:first-child { color: var(--renxt-clay); font-size: 12px; font-weight: 700; }
+.property-detail-sections h3 { margin: 0 0 5px; font-size: 17px; }
+.property-detail-sections p { margin: 0; font-size: 13px; line-height: 1.6; }
+.property-detail-sections__state { color: var(--renxt-muted-green); font-size: 11px; text-align: end; }
+.investment-model-topics { margin-top: 30px; border-top: 1px solid var(--renxt-border); }
+.investment-model-topics article { display: grid; grid-template-columns: 55px minmax(0,1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--renxt-border); }
+.investment-model-topics article > span { color: var(--renxt-clay); font-size: 13px; font-weight: 700; }
+.investment-model-topics h3 { margin: 0 0 7px; font-size: 19px; }
+.investment-model-topics p { max-width: 760px; margin: 0; font-size: 14px; line-height: 1.7; }
+.investment-model-checklist { max-width: 720px; margin-top: 24px; padding: 24px; background: #eef0e9; }
+.investment-model-checklist > p { margin-bottom: 12px; color: var(--renxt-ink); }
+@media (max-width: 900px) {
+  .marketplace-search-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .marketplace-search-form .button { width: 100%; }
+  .property-detail-preview { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .marketplace-toolbar { padding: 16px; }
+  .marketplace-search-form { grid-template-columns: 1fr; }
+  .marketplace-search-form .button { width: 100%; }
+  .property-detail-preview__visual { min-height: 220px; }
+  .property-detail-sections article { grid-template-columns: 32px minmax(0,1fr); gap: 10px; }
+  .property-detail-sections__state { grid-column: 2; text-align: start; }
+  .investment-model-topics article { grid-template-columns: 36px minmax(0,1fr); }
+}
