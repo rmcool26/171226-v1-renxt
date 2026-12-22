@@ -3034,5 +3034,5 @@ The visual direction adapts Xapo's broad premium-finance page rhythm and editori
 - The pre-existing local-only Next.js agent-rule edit to `AGENTS.md` and untracked `package-lock.json` were preserved in a local Git stash before synchronising the branch. No user changes were discarded.
 
 ### 60.6 Approval state and next step
-The user authorised implementation of the Xapo-inspired homepage. The implementation is build-verified but not screenshot-verified. Await stakeholder review of the rendered homepage and approved Renxt property photography before further visual refinement. Do not redesign other routes or deploy without a separate instruction.
+The user authorised implementation of the Xapo-inspired homepage. Implementation commit on `feature-gpt`: `9348e01c56f4955a6313ad3c991c20f8b5a11d4e`. The implementation is build-verified but not screenshot-verified. Await stakeholder review of the rendered homepage and approved Renxt property photography before further visual refinement. Do not redesign other routes or deploy without a separate instruction.
 
