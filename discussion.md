@@ -232,3 +232,47 @@ Stakeholders can approve individual items without approving the entire model at 
 - [ ] Official brand name and public company description.
 
 **After approval:** update the corresponding values in the Renxt content/data model and public copy. Do not change page structure or design solely because a numeric value changes; revisit the structure only if the approved product model materially changes the investor journey.
+
+---
+## 14. Supplied listing-preview screenshot — data observations and proposed plan delta
+
+**Reference asset:** docs/references/renxt-listing-preview.webp  
+**Source:** Screenshot supplied by the user on 22 December 2026. The user explicitly says this is for understanding the currently listed-property presentation/data only. Its visual design is not an instruction or reference for the planned public website design.
+
+### 14.1 Observable listing and marketplace information
+
+The screenshot visibly suggests the existing property-listing experience includes these concepts:
+
+- Marketplace separation: **Primary Marketplace** and **Secondary Marketplace**.
+- Listing discovery/filter concepts: **Fractional Properties** and **All Properties**.
+- Property identity: property/listing reference (example visible: TSTTKN001).
+- Asset presentation: property image, property title/reference, property category/type and a short description/location line.
+- Offer/availability: token/unit price, available token quantity or count, and an offer/status label.
+- Performance/financial display: a percentage return/yield-style field and a rental-yield-style field.
+- Property/offer detail action: a “View property”/details path.
+- A stated investor journey: browse property dossier, fund a share, Renxt stewardship/administration, and periodic collection/distribution. The screenshot uses quarterly wording.
+- Hero-level aggregate metrics are also visible (including a capital/portfolio figure, percentage and count), but they are not treated as approved Renxt facts and should not be reused without an authoritative source.
+
+These are observations of the supplied screenshot, not confirmation that each field is currently backed by the in-development backend or approved for public display. Small text and some figures are not reliably legible at the screenshot's resolution; no values are transcribed as Renxt facts.
+
+### 14.2 Proposed additions to the public website plan — approval required
+
+The screenshot reveals a potentially important product distinction not explicit in the current public copy master: a primary marketplace versus a secondary marketplace. I recommend the following limited updates, subject to your approval:
+
+1. **Property discovery model:** Add an optional marketplace type/category (primary, secondary) to listing data and discovery taxonomy. Show the secondary category only if Renxt confirms it is an actual launch capability; otherwise keep it hidden/marked unavailable.
+2. **Listing data contract:** Explicitly model property reference/ID, listing title, location, asset type, summary, image/media, listing/offer status, marketplace type, unit/token price and currency, total units, available units, and last-updated timestamp. Fields remain optional and hidden when not supplied/approved.
+3. **Financial display discipline:** Separate percentage fields by definition (for example, gross rental yield, net rental yield, projected return, historical return) and require calculation basis, period, source, as-of date, and actual/historical/projected label. Never show a bare percentage or a generic “return” badge.
+4. **Property detail:** Make token/unit availability and pricing explainable, with clear definitions and offer-level terms; do not imply that a token equals direct property title.
+5. **Lifecycle copy:** Retain the user-provided quarterly-distribution concept only as a stakeholder decision in discussion.md. Do not publish it as a universal promise until the instrument, cashflow, timing and legal terms are approved.
+6. **Homepage metrics:** Exclude aggregate capital, return and listing-count metrics until a source, calculation, date and publication approval are supplied.
+
+**Recommended plan change:** Add the above data fields and marketplace distinction to the requirements matrix, but do not alter the approved visual direction, homepage layout, route set or design system. This is a content/data-model clarification, not a design update.
+
+**Approval status:** Pending user approval. No existing public copy or requirements were changed on the basis of this proposal. After approval, update docs/public-website-content-data-requirements.md and the affected copy sections; keep unresolved numeric/legal values in this register.
+
+### 14.3 Scope exclusions
+
+- Do not copy the screenshot's layout, colours, typography, hero, card styling, section order, navigation or visual composition into the planned website.
+- Do not copy its visible aggregate metrics, percentage returns, token price, token count or sample property reference as Renxt production data.
+- Do not infer that a secondary market, resale liquidity, token transfer, investment funding, deed stewardship, portfolio or distribution service is operational merely because the screenshot depicts or describes it.
+- This screenshot is a data/context reference only, as explicitly instructed by the user.
