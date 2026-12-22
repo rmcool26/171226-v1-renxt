@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 45 (UAE reference comparison and sitemap validation). Read it first.  
+**Latest entry:** section 46 (public website content/data requirements and priority). Read it first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for current documentation/research work. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -12,7 +12,7 @@
 **Stage 10 architecture commit:** 13eb73634f6d99e743cf4675ec0c13e9204bfe65  
 **Stage 09 deliverable commit:** 162604240c53cacfda56ff620101f7508ce6c787  
 **Stage 07 wireframe commit:** 484cdb100dabd15edc3a59a05301caf2d9efdb5f  
-**Current project status (updated 22 December 2026):** UAE is the confirmed launch market; the token model category is contractual; investors are the primary audience and owners/agents are secondary. The investor-first sitemap remains the approved working architecture and has now been validated against a focused UAE competitor/reference comparison. The latest research and sitemap decisions are in `docs/competitor-analysis.md` and Section 20 of `docs/05-sitemap-and-ux-architecture.md`. This task is documentation/research only on `feature-gpt`; no application code, routes, styles, dependencies, `stage`, `main` or `live` were changed. Earlier homepage/Property Discovery implementation and QA history is retained below as historical project record; it must not be treated as newly verified on `feature-gpt` by this task. The repository default branch remains `stage`. Live inventory/search, authentication, uploads, investment/payment, portfolio/distribution data and authoritative Transaction ID lookup remain disconnected unless separately implemented and verified. Production has not been promoted.
+**Current project status (updated 22 December 2026):** UAE is the confirmed launch market; the token model category is contractual; investors are the primary audience and owners/agents are secondary. The user's latest priority is the public website. The public route set and sitemap were validated in Section 20 of `docs/05-sitemap-and-ux-architecture.md`; focused UAE references are recorded in `docs/competitor-analysis.md`; public page-by-page content/data requirements are now recorded in `docs/public-website-content-data-requirements.md` and aligned with `docs/06-content-strategy-and-copy.md`. This task is documentation-only on `feature-gpt`; no application code, routes, styles, dependencies, `stage`, `main` or `live` were changed. Investor workspace, owner dashboard, admin portal, KYC, payment/investment execution and backend integrations are outside the current public website priority. Live inventory/search and authoritative Transaction ID lookup remain disconnected unless separately implemented and verified. The repository default branch remains `stage`; production has not been promoted.
 **Working brand spelling:** Renxt (official spelling and pronunciation still require confirmation).
 
 ---
@@ -2495,3 +2495,41 @@ Appended Section 20 to `docs/05-sitemap-and-ux-architecture.md`. The current fou
 ### 45.5 Next authorised step
 
 Define page-by-page content and data requirements from the validated sitemap: exact content, fields, documents, sources, states, and client/legal inputs for each P0 page. Stop after that stage. Do not start wireframes, new visual concepts, design-system expansion or implementation until the user asks.
+
+
+---
+
+## 46. Public website content/data requirements and priority — 22 December 2026
+
+The user explicitly confirmed that the public website is now the high-priority task and approved proceeding under the root `AGENTS.md` workflow. This narrows the active work to public investor-facing routes, with owner/agent listing as a secondary route. Investor dashboard, owner dashboard, admin/reviewer portal, KYC, payments, investment execution, distributions and backend integrations are not part of the current task.
+
+### 46.1 Files created/updated
+
+- Created `docs/public-website-content-data-requirements.md`: page-by-page public route requirements for home, properties, property detail, how it works, investment model, trust, transaction lookup, FAQs, contact, legal pages, secondary listing submission and optional About; shared listing/financial/document data requirements; UI states; SEO/indexation; asset inventory; release gates; and prioritised client/legal inputs.
+- Updated `docs/06-content-strategy-and-copy.md` Section 14 to align existing draft copy with the current public-only priority and record route/content conflicts.
+- Updated root `AGENTS.md` Section 36 so future work follows the public website priority and its route boundaries.
+
+### 46.2 Key public-site decisions
+
+- P0 public investor path: Home → Properties → Property detail → How it works / Investment model / Trust → supported next step.
+- P0 support/legal: FAQs, Contact, Terms, Privacy and Risk Disclosure.
+- Transaction lookup remains conditional on authoritative source, status dictionary, public-field whitelist, privacy approval and working integration.
+- `/process` is consolidated into `/how-it-works`.
+- `/investment-model` is required in the sitemap but publication of definitive legal/economic claims is blocked pending approved instrument, parties, rights, fees, distributions, eligibility, regulatory permissions and UAE-qualified legal review.
+- Property details require approved asset facts, source/date attribution, document access permissions, valuation evidence and approved financial terms. No missing values may be fabricated or shown as zero.
+- The homepage mobile-app availability panel is withheld until official app status, device support and store URLs are confirmed.
+- Owner/agent `/list-your-property` remains secondary; no promise of acceptance, publication, response time or investment funding.
+- Optional About page is deferred until verified company facts are supplied.
+
+### 46.3 Verification and limits
+
+- Branch: `feature-gpt`; repository default remains `stage`.
+- Files changed: `AGENTS.md`, `docs/06-content-strategy-and-copy.md`, `docs/public-website-content-data-requirements.md`, `171226_chat_summary.md`.
+- Latest user scope was followed. No app code, design, wireframes, routes, visual assets, integrations, other branches or deployments changed.
+- Verification consists of reading current instructions and relevant Stage 05/06 documents, creating the requirements document and reading changed files back after commit. No build/lint/type-check/browser/accessibility tests were run because no application code changed.
+- Publish-ready factual/legal copy remains blocked by client/legal inputs; the requirements document records them explicitly.
+- No new visual direction or design-system decision was made or approved.
+
+### 46.4 Next authorised step
+
+Finalise public website page copy using approved facts and the new requirements matrix. Do not start wireframes, visual redesign, design-system expansion or implementation until the user explicitly asks and the required approval gates are satisfied.
