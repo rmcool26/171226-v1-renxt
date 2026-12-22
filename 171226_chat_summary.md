@@ -2773,3 +2773,13 @@ Skills consulted/applied: better-layout, better-writing, better-typography, bett
 Verification: GitHub file updates completed. Local git clone failed because github.com DNS resolution was unavailable; build, lint, typecheck, rendered browser QA, viewport screenshots and manual keyboard/screen-reader checks were not run. No deployment. Live inventory, offering terms, transaction verification, submission service, contact channel and counsel-approved legal content remain unavailable/pending. stage, main and live untouched.
 
 Next: read back changed files and branch head, perform source-level route consistency checks, then hand to user for stakeholder review. Do not deploy without separate approval.
+
+
+## 53. Public website V1.0 source consistency and SEO pass — 22 December 2026
+
+- Updated sitemap to include only the current public launch routes and removed the obsolete Process and disconnected Transaction ID lookup routes.
+- Updated root metadata and shared site description to remove the claim that public transaction lookup is available.
+- Re-read changed public components, route pages, canonical legal redirects, public sitemap, root AGENTS.md, discussion.md, wireframe and data-requirements documents. GitHub readback succeeded.
+- Current feature-gpt branch head at this check: dc084094710f9a90d71ed3cf8e02faffd88b9839.
+- Static source/route inspection only. Build, lint, typecheck and rendered QA remain not run because the environment could not resolve github.com for a local checkout and no browser was available.
+- No deployment. Stakeholder review is the next step; do not deploy without separate approval.
