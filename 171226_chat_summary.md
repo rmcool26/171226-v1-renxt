@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 63 (three homepage concept directions and design-lead recommendation). Read sections 61–63 before resuming.  
+**Latest entry:** section 64 (refined approved Property Anatomy visual proposal). Read sections 61–64 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for the homepage reference research and next design proposal. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -3182,3 +3182,51 @@ The user approved the overall reference strategy and asked to proceed strictly a
 
 ### 63.6 Next step
 Present the three concept directions to the user for selection. The user's approval of the overall plan does not approve any specific visual direction. After selection, refine the chosen concept into a corrected full-page desktop/mobile design using exact Renxt content and verified links/assets, then wait for explicit final visual approval before implementation.
+
+
+## 64. Refined Option 01 — The Property Anatomy — 22 December 2026
+
+The user approved the recommended direction Option 01 and explicitly instructed to replicate the selected design faithfully, avoid independent reinterpretation, clarify only genuine uncertainty and follow AGENTS.md. This is the second approval gate: refined design presentation before implementation.
+
+### 64.1 Design lock
+- Selected direction is **01 — The Property Anatomy**. No switch to other options, hybrid or new visual direction.
+- Preserve the asymmetric ivory hero, immediate Pine pre-launch discovery band, asset-versus-contractual-interest anatomy, relationship diagram, evidence categories, separate financial terms/exit/risk modules, investor review process, support, secondary owner path and complete footer.
+- Preserve approved palette: Paper #F5F3EC, Pine #244B40, Ink #172723, Sage and limited Clay #82442F. Inter body remains. Any actual display-font change requires approval.
+- No application code has been changed. Final visual approval remains pending.
+
+### 64.2 Refined visual proposal generated
+- Desktop long-page concept image: `/mnt/data/a_clean_elegant_website_homepage_mockup_for_renx.png` (1024 × 1536). It shows the complete editorial page sequence from header and hero through discovery, property anatomy, evidence, financial terms, exit, risk, process, support/owner route and footer.
+- Mobile reflow concept: `/mnt/data/renxt-property-anatomy-mobile-concept.png` (860 × 6430; 430 CSS-pixel layout at 2× rendering). It is a single-column mobile reflow with hero CTA before image, discovery state directly after hero, stacked property/contractual panels, evidence rows, separate financial/exit/risk modules, vertical investor process, support, secondary owner pathway and footer.
+- The mobile comp was assembled with exact copy and a crop from the desktop concept image to keep the visual direction consistent. It is a design mockup, not a live responsive browser capture.
+- The generated desktop concept image is illustrative; image-generation text may be inaccurate. Section 11.4 in `docs/reference-selection-recommendation.md` contains authoritative proposal copy. Incidental text implying unsupported ownership, income, investor protection, fees, returns, rights, regulatory approval, liquidity or live features is rejected.
+- Both architecture visuals are illustrative concept assets, not real Renxt listings or approved/licensed production photography.
+
+### 64.3 Exact proposal content and safeguards
+- Hero: “Understand the property. Understand the terms.” Supporting line: “Explore real-estate opportunities with clear property information and a transparent view of the contractual interest.” Primary action: “Explore properties”; secondary: “How Renxt works”.
+- Discovery: “No approved opportunities are currently published.” No invented property cards, search filters, listing names, prices, yields, locations or status badges.
+- Property anatomy: separate the physical property from the contractual instrument. No implied title transfer or direct ownership.
+- Evidence: property information, contractual terms and risk information. No fake documents or downloads.
+- Financial terms: applicable fees and any distribution terms must be reviewed in relevant offering documents.
+- Exit: availability and restrictions must be confirmed in relevant contractual documents; no liquidity promise.
+- Risk: prominent “Every investment involves risk.”
+- Process: explore published information, review the property, read contractual terms, make an informed decision. No KYC/payment/allocation/portfolio/income/exit execution claims.
+
+### 64.4 Skills and Section 30 application
+- Re-read local `better-layout`, `better-typography`, `better-writing`, `variant`, `better-accessibility` and `interface-review` skill instructions.
+- `better-layout`: one-column mobile reflow and group hierarchy.
+- `better-typography`: legible mobile measures and consistent type hierarchy; no unapproved font-system change.
+- `better-writing`: exact, truthful hero and empty-state copy.
+- `better-accessibility`: keyboard, focus, semantics, contrast, screen-reader and zoom checks are required during implementation.
+- `variant`: no new alternatives because the user selected and locked Option 01.
+- `interface-review`: not run; no code change exists.
+- Transitions.dev, Libraries.dev/border beam, Stageshow, Taste Skill and AI for UI checked against this refinement. No transition, border beam, demo UI, stock asset or animation adopted because none improves the approved editorial direction. No new package/library/dependency added.
+
+### 64.5 Files, commit and verification
+- Updated `docs/reference-selection-recommendation.md` with Section 11: locked design, desktop structure, mobile reflow, exact copy, asset safeguards, anti-slop review, skill application and final approval gate.
+- Documentation commit on `feature-gpt`: `d5bca9c781d25a26ac63fcf147b5c9c9537259d9`.
+- Updated mobile concept image generated and visually inspected in this session. Desktop concept image generated in prior turn and visually inspected.
+- No application source, route, CSS, dependency or production asset changed. No lint/typecheck/build/browser QA performed. No deployment made.
+- `stage`, `main`, `live` untouched.
+
+### 64.6 Next authorised step
+Present the refined desktop and mobile design comps and request explicit final visual approval. If approved, implement only this exact direction; do not reinterpret or add new visual patterns. If the user flags a specific discrepancy, correct only that discrepancy and return for approval. After approval, source approved/licensed production photography, then implement and verify desktop/tablet/mobile, navigation, interactions, accessibility and build. Do not deploy to production without separate approval.
