@@ -2,10 +2,10 @@
 
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
-**Prepared / latest update:** 21 December 2026  
-**Latest entry:** section 42 (design and anti-slop rules added to `AGENTS.md`). Read it first.  
+**Prepared / latest update:** 22 December 2026  
+**Latest entry:** section 45 (UAE reference comparison and sitemap validation). Read it first.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Active working branch:** `stage` (latest homepage work; older historical entries may refer to `main`)  
+**Active working branch:** `feature-gpt` for current documentation/research work. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
@@ -2439,3 +2439,59 @@ The user approved ("approve all") new rules for `AGENTS.md`: section 30 (design 
 - **Verification:** Read the existing root `AGENTS.md`; appended the product definition, reference research and sequence guidance. No app code or other branches changed. No build/browser tests run because this was documentation and research only.
 - **Approval status:** Reference strategy and project sequence are recommendations, not approval to redesign or implement. No visual direction or new design system was approved in this task.
 - **Next authorised step:** prepare the concise investor-first competitor/reference comparison and validate the sitemap/page priorities before detailed visual design.
+
+
+---
+
+## 45. UAE competitor/reference comparison and investor-first sitemap validation — 22 December 2026
+
+The user approved the project sequence and instructed that it be followed strictly under root `AGENTS.md`. This task completed the next authorised step: a focused competitor/reference comparison and validation of the existing sitemap/page priorities. No visual design or application implementation was started.
+
+### 45.1 Research comparison completed
+
+Updated `docs/competitor-analysis.md` with a concise comparison of:
+- PRYPCO Mint — closest UAE tokenized-property category and investor-journey reference.
+- Stake — primary UAE property-investment marketplace/lifecycle reference.
+- SmartCrowd — UAE adjacent platform for investment-structure, fees, risks and exit explanation.
+- Bayut and Property Finder — UAE property-search taxonomy and discovery patterns only.
+- Groww — investor navigation, filters, calculators and fee transparency patterns.
+- Lofty — secondary US marketplace information-density reference only.
+
+Key correction: 99acres is not a primary property-discovery reference for a UAE launch. Bayut and Property Finder provide more relevant local search patterns. 99acres can remain a secondary reference only if India-specific asset scope is approved.
+
+Observed patterns: property-level facts and evidence; clear offering/lifecycle sequence; available/funded/exited status; fees and exit information; location/community filters; structured investor navigation. Platform-specific claims and models (DLD registration, SPV/share structure, DFSA status, fees, minimums, payout cadence, returns, transfer windows and liquidity) must not be copied into Renxt.
+
+Sources were reviewed on 22 December 2026. Only public websites/help content were inspected; no authenticated competitor account, private app workflow, transaction execution or independent verification of platform claims was performed. Full source URLs and evidence limits are recorded in the comparison document.
+
+### 45.2 Sitemap validation completed
+
+Appended Section 20 to `docs/05-sitemap-and-ux-architecture.md`. The current four-surface architecture remains directionally correct; no wholesale replacement is needed. Changes/clarifications:
+- P0: public investor discovery and evaluation — Home, `/properties`, property detail, `/how-it-works`, `/investment-model`, `/trust`, public transaction lookup, FAQs, contact and approved legal pages.
+- P1: investor account/workspace and investment commitment UI; owner/agent listing and workspace remain secondary but in scope.
+- P2: separate internal admin/reviewer workspace, starting with property review; SPV/entity modules remain conditional on confirmed structure.
+- Consolidate `/process` into `/how-it-works`.
+- Treat `/portfolio` as the authenticated investor workspace root/login gate, not a separate public marketing page.
+- Make property detail the central decision surface; do not hide approved asset/offer facts, evidence, fees, risks or restrictions behind sign-in.
+- Keep investment execution and public Transaction ID verification release-gated until approved terms, source-of-truth data, privacy and integrations exist.
+- Use UAE-specific filters only where inventory supports them; defer yield/return filters and map view until data quality and user need justify them.
+- Preserve the existing owner/agent seven-step intake concept pending the approved intake checklist.
+
+### 45.3 Repository changes and verification
+
+- Branch: `feature-gpt`. Repository default branch remains `stage`; `stage`, `main` and `live` were not modified.
+- Files updated in this task: `AGENTS.md`, `docs/competitor-analysis.md`, `docs/05-sitemap-and-ux-architecture.md`, `171226_chat_summary.md`.
+- No application code, visual assets, routes, design tokens, dependencies, integrations or deployments changed.
+- Documentation updates were committed through the GitHub repository file workflow; exact commit SHAs are recorded in the final handoff after read-back.
+- Verification: read the latest root `AGENTS.md`, `docs/AGENTS.md`, current summary, Stage 02 research, current competitor references, Stage 05 sitemap and relevant decision/content documents; reviewed current public competitor/help pages; fetched changed files after commit to verify content. No build, lint, type-check, browser or accessibility tests were run because no application code changed.
+
+### 45.4 Decisions and remaining inputs
+
+- Keep PRYPCO Mint, Stake and SmartCrowd as UAE property-investment references; Bayut/Property Finder as property-discovery references; Groww for investor information architecture; Lofty as secondary only.
+- Do not clone any competitor or transfer its legal/economic claims.
+- The contractual issuer/obligor, investor rights, fees, income/distribution, term, exit/transfer, custody/record, eligibility and UAE regulatory permissions remain client/legal inputs.
+- Property inventory, asset images, valuation evidence, document permissions, Transaction ID source/status fields, investor data permissions, owner intake fields and admin role matrix remain client inputs.
+- No new visual direction or design-system decision was approved.
+
+### 45.5 Next authorised step
+
+Define page-by-page content and data requirements from the validated sitemap: exact content, fields, documents, sources, states, and client/legal inputs for each P0 page. Stop after that stage. Do not start wireframes, new visual concepts, design-system expansion or implementation until the user asks.
