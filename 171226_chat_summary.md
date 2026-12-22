@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 46 (public website content/data requirements and priority). Read it first.  
+**Latest entry:** section 57 (Stake-led reference recommendation and branch integrity check). Read sections 55–57 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for current documentation/research work. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2868,3 +2868,37 @@ Following the user's explicit approval of the cleanup approach, the rejected hom
 - No build, route QA or screenshot comparison was run after cleanup. Do not report the site as ready or deployed.
 - No deployment was made.
 - Next authorised step: finish the route-by-route source/dependency cleanup and rebuild the nine approved screens against the original V1.0 image, then run build and screenshot comparison.
+
+
+## 57. Public website reference selection research and branch integrity — 22 December 2026
+
+### 57.1 User-supplied Claude note reviewed
+Read the attached file “Renxt homepage reference approval note.md”. It proposes Stake as the primary journey/property-information reference, retains PRYPCO Mint for token/legal explanations, and recommends a property-first homepage with visible cost and risk information. Its approval table is blank, so it is a proposal, not a stakeholder approval.
+
+### 57.2 Research recommendation
+Created `docs/reference-selection-recommendation.md` with the public-source research, design-agency recommendation, trade-offs, brand guardrails, Section 30 skill/gallery review and approval request.
+
+Recommendation:
+- Stake is the single primary UX reference for marketplace discovery and property detail.
+- PRYPCO Mint remains the primary product/legal-model research reference under `agent.md`; its token and ownership mechanics are not Renxt facts.
+- SmartCrowd is a supporting reference for fees, costs, risk and lifecycle explanations.
+- Do not replicate Stake's entire homepage, brand, marketing claims, legal structure, returns, fees, holding period or liquidity terms.
+- None of the three earlier concepts should be presented as stakeholder-ready based on the critical gaps documented in the Claude note.
+- Retain approved Territory A identity, Inter / Inter Display, Pine primary CTA and the existing Property Anatomy / Property Discovery decisions unless the user explicitly approves a change. The Claude note's Clay CTA and Schibsted headline type are proposals only.
+- If no approved live Renxt property exists, do not create a fake hero listing. Use an honest empty/pre-launch state until actual approved property facts, terms and photography are supplied.
+
+### 57.3 Branch integrity
+- Verified `feature-gpt` HEAD before research: `b5bdb187c91a014ce592659e8a1dc642cf728118`.
+- GitHub compare reports `feature-gpt` is 67 commits ahead and 0 behind `stage`; merge base equals the current `stage` HEAD `36659f5c6858cc097c64fc68b8ec07a014ed5005`. No merge/rebase is needed.
+- Additional branches present: `design/renxt-investor-platform-system`, `feat/investor-discovery-homepage`, `feature/homepage-investor-trust-refresh`, `stage`, `main`, `live`. No branch was switched, merged, deleted or modified.
+- `feature-gpt` remains the only working branch. No code, route, style, dependency or deployment changes were made in this research task.
+
+### 57.4 Sources and skills checked
+- Public pages reviewed: Stake Properties, Stake key risks and fees; PRYPCO Mint terms and investor help; SmartCrowd investment structure, fees and risks; Minimal Gallery AI; Taste Skill; AI for UI; Transitions.dev; Libraries.dev / Border Beam.
+- Read relevant project-local guidance: `variant`, `better-layout`, `better-typography`, `better-writing`, `interface-review`, and `better-interface`.
+- No new skills or npm packages were installed. Border Beam is not recommended for static property cards; motion examples are optional and not part of this research-stage output.
+- Sources were inspected on 22 December 2026. The recommendation is UX research, not legal advice or a full visual/responsive screenshot audit of every competitor state.
+
+### 57.5 Current approval gate and next authorised step
+Await the user's/stakeholder's decision on the reference strategy. No new homepage visual exploration or implementation is authorised by this research note alone. If approved, next: create three materially different homepage concepts, each desktop and mobile, using the existing approved Renxt brand and honest no-inventory constraints; recommend one and wait for direction selection and final design approval before implementation.
+
