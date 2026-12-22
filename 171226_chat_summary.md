@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 61 (fresh homepage reference research and design-lead recommendation). Read sections 59–61 before resuming.  
+**Latest entry:** section 62 (second-pass design-lead validation and full homepage plan). Read sections 59–62 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for the homepage reference research and next design proposal. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -3081,3 +3081,65 @@ The next visual proposal should cover, in order: investor proposition/hero; prop
 
 ### 61.7 Approval state and next authorised step
 The recommended primary reference is Stake, supported by Xapo art direction, PRYPCO Mint product education and SmartCrowd fee/risk information design. This is a recommendation, not final design approval. Next authorised stage: produce three materially different high-fidelity desktop/mobile homepage proposals per AGENTS.md Section 30, recommend one with rationale and trade-offs, and stop for explicit final visual approval. Do not implement until approved.
+
+
+## 62. Second-pass design-lead validation and full homepage plan — 22 December 2026
+
+The user repeated the request for a candid 20-year-agency-style design recommendation and strict adherence to root `AGENTS.md` Section 30. This pass re-opened the actual root `agent.md`, the full `AGENTS.md` Sections 24–32, project skill catalogue and selected local skill instructions, and current official competitor/reference pages. This is not an implementation task.
+
+### 62.1 Direct verdict
+- The previous Renxt homepage is not a faithful Xapo Bank replica and is not stakeholder-ready; this was already established in Section 61 and the live preview HTML review.
+- Do not use Xapo as the primary product/site template. It is a premium-finance art-direction reference only.
+- Do not implement any direction until the two approval gates are satisfied.
+
+### 62.2 Final benchmark recommendation
+- **Single primary website/UX benchmark: Stake** — https://getstake.com/ and https://getstake.com/properties. Its investor-first website hierarchy, property opportunity presentation, browse/invest/earn/sell journey, dedicated property discovery, exit education, trust and risk content are the best overall public website model for Renxt's investor-first marketplace.
+- **Primary product/category/business-model research reference: PRYPCO Mint** — https://prypco.com/mint. This remains mandatory under root agent.md. It is the closest tokenized-property comparator and source for understanding category education, property details, supporting documents and investor journey.
+- **Xapo Bank** — https://www.xapobank.com/en — premium art direction only: proposition-led hero, premium visual pacing, distinct product stories, whitespace and editorial craft.
+- **SmartCrowd** — https://www.smartcrowd.ae/ — supporting fee/risk disclosure and investment structure information design.
+- **Groww/Zerodha Kite** and **99acres** remain secondary references for investor research/navigation and property search/filtering respectively, per AGENTS.md Section 29.
+- Crucial legal/model distinction: Stake's current terms describe investor shares in a prescribed company/SPV that owns the property; PRYPCO Mint's current terms describe a direct fractional ownership model/tokenised title. Renxt's contractual token model and exact rights are unconfirmed. Neither competitor's structure, fees, returns, custody, permissions, minimums, title, liquidity or exit terms may be transferred to Renxt.
+
+### 62.3 Live-site research
+Official pages checked on 22 December 2026:
+- Stake homepage and properties page; current Stake legal terms, terms PDF and key risk disclosure.
+- PRYPCO Mint current product page, terms, property token explainer, investment walkthrough and property vetting guidance.
+- SmartCrowd homepage and key risks.
+- Xapo Bank homepage.
+- One Page Love, Minimal Gallery AI, Awwwards AI-powered projects and Framer AI gallery.
+- Section 30 external design engineering resources: Transitions.dev, Libraries.dev, Stageshow, Taste Skill, Jakub Krehel skills and AI for UI.
+
+### 62.4 Section 30/local skill compliance
+- Read the exact Section 30 design options, inspiration, skills, page plan and anti-slop instructions.
+- Read `agent.md`, project-local `.agents/skills/README.md`, and relevant instructions for `variant`, `better-layout`, `better-typography`, `better-writing`, `better-interface`, `better-colors`, `better-accessibility`, `better-motion` and `interface-review`.
+- Research/design procedures applied: `variant` (three materially different approaches, not recolors), `better-layout` (distinct composition and responsive reading order), `better-typography` (Inter body and headline-font exploration), `better-writing` (specific truthful investor language), `better-interface` (minimum quality floor), `better-colors` (retain current semantic tokens), `better-accessibility` (baseline release requirement), and `better-motion` (motion only where useful).
+- `break`, `state-machine`, `viewport-audit`, and `interface-review` are reserved for real implementation/QA stages; not run in this research-only pass.
+- Transitions.dev: optional motion reference for card resize/skeleton; no animation or skeleton effect needed for current research.
+- Libraries.dev/border beam: checked, rejected as unnecessary decoration.
+- Stageshow: useful for realistic product UI stills/demos only when real, verified Renxt capabilities can be shown; do not fabricate dashboards or app states.
+- Taste Skill: reference curation and rendered review resource; no stock imagery recommendation.
+- Jakub Krehel skills: local installed skills are the active implementation procedures.
+- AI for UI: animation vocabulary/design engineering/Apple interaction principles only where useful, accessible and purposeful.
+- No external skill packs, packages or dependencies were installed.
+
+### 62.5 Full-page plan before visual design
+Plan order: (1) investor proposition/hero, (2) property discovery, (3) property anatomy, (4) contractual interest, (5) due diligence/evidence, (6) fees and cash-flow terms, (7) exit/transfer/liquidity, (8) risks/limitations, (9) investor process, (10) operator/support, (11) learning/FAQs, (12) closing investor action, (13) complete footer. Owner/agent submission is a visible but secondary pathway. Every section has one investor question and a distinct content/layout job. Full descriptions and design requirements are in `docs/reference-selection-recommendation.md` Section 9.6.
+
+### 62.6 Anti-slop and design constraints
+- Critical: remove the existing reserved-image hero placeholder. Use approved rights-cleared architecture/property photography or an original brand/editorial composition that is not misrepresented as an available property.
+- High: improve the generic hero proposition; redesign the no-inventory marketplace empty state; replace repeated numbered contractual-interest rows with a precise diagram; replace repetitive evidence rows with a differentiated document/evidence hierarchy; lead the process with investors rather than owner submission.
+- Medium: remove unnecessary in-page index, demote owner CTA, remove repetitive closing CTA and make footer information architecture complete.
+- Preserve Territory A Pine #244B40, Ink #172723, Paper #F5F3EC, Sage and limited Clay #82442F. Keep Inter body; test a more distinctive headline face in concepts only. Font/palette changes require approval.
+- No fabricated listing, photo, price, yield, return, minimum, fee, token right, investor metric, testimonial, badge, partner, document or liquidity claim. No generic gradients, blobs, glassmorphism, floating 3D, fake dashboard, logo strip, dead controls or placeholder copy.
+- Static visual completeness is achievable; live investment execution and legal/product facts cannot be faked.
+
+### 62.7 Files, commit and verification
+- Updated `docs/reference-selection-recommendation.md` with a second-pass comparison, final reference roles, Section 30 resource audit, skill audit, full-page plan, anti-slop audit, asset/identity constraints and approval gate.
+- Documentation-only commit on `feature-gpt`: `7b21398ab4fb68ddcbacbd2166a37bd801506e30`.
+- No application code, route, style, asset, package, dependency or deployment changed.
+- No image concepts were generated yet: this pass is the required reference selection and whole-page plan before the three concept directions. No browser-rendered comparison of competitor pages was claimed.
+- No lint/typecheck/build or responsive/browser QA run because no application source changed.
+- `stage`, `main` and `live` remain untouched. No production deployment made.
+
+### 62.8 Next authorised stage
+Produce three materially different full-homepage design concepts, with desktop and mobile compositions, using one structural axis per option set. They must cover the full page plan, use accurate Renxt copy and truthful pre-launch discovery if inventory is not approved, and include trade-offs plus a design-lead recommendation. Present concept images for stakeholder review. Wait for selection, refine the selected direction, then wait for explicit final visual approval before implementation.
