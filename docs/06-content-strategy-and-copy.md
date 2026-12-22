@@ -2188,3 +2188,17 @@ These are required routes, but this content document does not draft substitute l
 - Do not publish financial figures without currency, unit, definition, source, date, calculation basis and approval.
 - Keep empty, unavailable and disconnected states explicit. Never fill an empty marketplace with sample listings or sample financial values.
 - This copy master is ready for stakeholder review and subsequent wireframing. It is not a claim that legal/commercial launch approvals are complete.
+
+
+### 15.13 Listing and offer data clarification — approved
+
+The screenshot-derived listing fields are incorporated as content/data requirements, not as a visual reference.
+
+- Support a controlled Primary / Secondary Marketplace field. Display secondary marketplace discovery only when Renxt confirms legal permission, operating capability and actual eligible inventory.
+- Treat property and offer as separate records. Property-level fields include reference, title, asset type, approved location, summary and licensed media. Offer-level fields include marketplace type, public offer status, unit/token label, unit price and currency, total units, available units, availability timestamp and last-updated date.
+- Do not display a bare percentage or generic “return”. Distinguish gross rental yield, net rental yield, historical return and projected return. Each requires its formula, period, included costs, source, as-of date, classification and publication approval.
+- Explain what one unit represents and how availability is calculated/refreshed. Suppress stale or unreliable available-unit counts.
+- Do not imply that a token/unit is direct title ownership, that a secondary market guarantees liquidity, or that Renxt provides deed stewardship/property management/custody without verified mandates.
+- The quarterly distribution statement from the supplied reference remains a stakeholder decision; it is not publishable as a Renxt promise until approved terms and operating mechanics exist.
+- Do not use screenshot aggregate metrics on the homepage. Publish aggregate metrics only with authoritative source, definition, calculation, date and approval.
+- The screenshot is data context only. Do not reproduce its layout, typography, colours, composition, copy or section order.
