@@ -3,9 +3,9 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 59 (Senior design review and Stake-informed homepage recommendation). Read sections 57–59 before resuming.  
+**Latest entry:** section 60 (Xapo-inspired Renxt homepage implementation). Read sections 57–60 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
-**Active working branch:** `feature-gpt` for current documentation/research work. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
+**Active working branch:** `feature-gpt` for the approved homepage implementation. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
 **Stage 11 original build-verified commit:** 86fb7e12fc855117856e26e675486ea71bcd62d7  
 **Stage 12 QA automation/source commit:** 59af428fc6772fc67189b7dc1955c3c200679830  
@@ -2981,3 +2981,58 @@ The full-page working sequence for review is: investor proposition/hero → Prop
 
 ### 59.6 Approval and next authorised step
 The reference recommendation is decisive, but it is not final visual approval. Next: produce a higher-fidelity, art-directed desktop and mobile homepage proposal using Property Anatomy and Stake's property-first information hierarchy, within Renxt's approved brand and factual constraints. Show it for stakeholder review and wait for explicit final design approval before implementation. No app source, routes, CSS, dependencies or deployment were changed in this review.
+
+## 60. Xapo Bank-inspired Renxt homepage implementation — 22 December 2026
+
+The user explicitly selected https://www.xapobank.com/en as the homepage design reference and authorised direct implementation using Renxt assets and content. This supersedes the previous Stake-led homepage direction for the active homepage task. Scope was limited to the public homepage route and its shared header presentation; no other public routes were redesigned.
+
+### 60.1 Preflight and reference inspection
+- Re-read root `AGENTS.md`, `agent.md`, `docs/AGENTS.md`, `docs/agent.md`, and the current project summary before editing.
+- Read the Xapo Bank English homepage. Its observed structure: compact product/company/resources navigation; proposition-led hero; alternating editorial product/benefit sections; security/support narrative; proof/credentials and membership/payment content; testimonials; closing CTA; editorial content; newsletter and multi-column footer.
+- The source extraction exposed page content and section order. A full-resolution screenshot/browser inspection of the reference was not available in the sandbox; this limitation is recorded and no pixel-match claim is made.
+- Reference-to-code plan recorded in `docs/xapo-homepage-implementation.md`.
+- Active route before change was a temporary `v1-clean-slate` reconstruction notice. Shared header had an orphaned prior `.site-header--home` visual block. Both were isolated/removed from the new active homepage styling. Shared public layout and footer were retained.
+- Public marketplace route was inspected and confirmed to show an honest empty state because live inventory is disconnected.
+- Available assets: Renxt brand SVGs and `public/brand/renxt-tokens.css`. No approved property photography exists in `public/`; hero reserves a clearly labelled non-production photography frame. No Xapo or unlicensed third-party assets are used.
+- Scope: `/` only, plus home-specific shared header styling. No other page route, product flow, backend, data model, package or integration was changed.
+
+### 60.2 Implemented homepage structure
+1. Proposition-led split hero with primary Properties action and secondary How it works link.
+2. Compact in-page index for Property, Interest, Evidence and Process.
+3. Property discovery introduction and truthful no-approved-opportunities state.
+4. Contractual-interest explanation that explicitly avoids assuming token rights.
+5. Editorial review rows for property information, contractual terms, evidence and risks.
+6. Four confirmed workflow stages: property submission, publication review, approved publication and investor review.
+7. Secondary property owner/agent submission pathway.
+8. Closing investor CTA and existing multi-column footer.
+
+The visual direction adapts Xapo's broad premium-finance page rhythm and editorial alternation, but preserves Renxt's Territory A brand (Inter / Inter Display, Pine, Ink, Paper, Sage and limited Clay). Xapo copy, brand identity, assets, awards, testimonials, ratios, banking products, payment methods, protection claims and credentials were not copied.
+
+### 60.3 Files changed
+- `src/app/(public)/page.tsx`
+- `src/components/renxt-homepage.tsx` (new)
+- `src/components/site-header.tsx`
+- `src/app/globals.css`
+- `docs/xapo-homepage-implementation.md`
+- `171226_chat_summary.md`
+
+### 60.4 Skills and anti-slop
+- Applied project-local `better-layout`, `better-typography`, `better-writing` and `better-accessibility`; reviewed with `better-interface`.
+- No new font, palette, package, dependency, animation, newsletter collection or form integration was added.
+- Previously reviewed Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI; no effect or library was warranted for this static homepage.
+- Removed generic proof claims and omitted Xapo-specific testimonials, award badges, metrics and payment/membership claims. No fake listing, yield, price, investor benefit or legal right was added.
+
+### 60.5 Verification and limitations
+- Targeted ESLint for the changed route, homepage component and header: passed.
+- TypeScript check: passed.
+- Production build: passed; Next.js generated the static route table.
+- Full repository ESLint: still reports pre-existing errors in contact, how-it-works, investment-model and list-your-property, plus warnings. Those unrelated files were not changed.
+- `git diff --check`: passed.
+- Production server smoke test: homepage returned HTTP 200 and the expected hero, discovery, investment-model, evidence and process headings were present in the server-rendered HTML.
+- Rendered desktop/mobile browser screenshot comparison and browser interaction QA: not run because no browser binary was available in the sandbox. Build/source checks are not rendered visual QA.
+- No deployment was made. `stage`, `main` and `live` remain untouched.
+- The pre-existing local-only Next.js agent-rule edit to `AGENTS.md` and untracked `package-lock.json` were preserved in a local Git stash before synchronising the branch. No user changes were discarded.
+
+### 60.6 Approval state and next step
+The user authorised implementation of the Xapo-inspired homepage. The implementation is build-verified but not screenshot-verified. Await stakeholder review of the rendered homepage and approved Renxt property photography before further visual refinement. Do not redesign other routes or deploy without a separate instruction.
+

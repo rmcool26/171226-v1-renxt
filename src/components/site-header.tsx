@@ -29,8 +29,10 @@ export function SiteHeader() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
+  const isHome = pathname === "/";
+
   return (
-    <header className="site-header">
+    <header className={isHome ? "site-header site-header--home" : "site-header"}>
       <div className="container site-header__inner">
         <Link href="/" className="site-header__brand" aria-label="Renxt home" onClick={() => setMenuOpen(false)}>
           <Image src="/brand/logo-primary.svg" alt="Renxt" width={165} height={42} priority />
