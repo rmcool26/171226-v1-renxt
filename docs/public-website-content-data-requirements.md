@@ -623,3 +623,8 @@ Until then, omit aggregate metrics rather than showing placeholders.
 
 The source screenshot was supplied in the conversation and inspected at 637 × 2048 pixels. The repository binary attachment could not be created through the available GitHub file-writing interface in this pass. Do not claim it is committed. The user-facing source reference is documented in `discussion.md`; attach the original image at `docs/references/renxt-listing-preview.webp` when a binary upload path is available. This is a repository asset task only and does not block the approved content/data clarification.
 
+
+
+## 12. Implementation approval update — 22 December 2026
+
+The user's explicit approval to implement Public Website — Wireframes (V1.0) supersedes the earlier implementation exclusion in Section 1 for the current delivery stage. Scope is the nine public pages and gated legal routes; no private workspace, backend integration or investment execution. The homepage must extend beyond the hero thumbnail. The Dossier concept is rejected. All factual, financial, legal, privacy, operational and inventory guardrails remain in force. Frontend implementation approval is not legal approval or deployment approval.
