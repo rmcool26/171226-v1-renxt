@@ -3,7 +3,7 @@
 **Purpose:** This document is the continuity brief for a new ChatGPT conversation or another AI agent. Read it before doing any further work on Renxt. It records the user's instructions, confirmed product scope, design direction, stage history, repository state, corrections, current decisions, unresolved inputs and next authorised step.
 
 **Prepared / latest update:** 22 December 2026  
-**Latest entry:** section 57 (Stake-led reference recommendation and branch integrity check). Read sections 55–57 before resuming.  
+**Latest entry:** section 59 (Senior design review and Stake-informed homepage recommendation). Read sections 57–59 before resuming.  
 **Repository:** https://github.com/rmcool26/171226-v1-renxt  
 **Active working branch:** `feature-gpt` for current documentation/research work. The repository default branch remains `stage`; do not modify `stage`, `main` or `live` without explicit approval.  
 **Repository owner/name:** rmcool26/171226-v1-renxt  
@@ -2945,3 +2945,39 @@ Recommend **Option 01 — The Property Anatomy**. It extends the previously appr
 
 ### 58.7 Approval gate
 Await user selection or refinement request. Do not implement until the user explicitly approves the final visual direction. Continue on `feature-gpt` only; `stage`, `main` and `live` remain protected.
+
+
+## 59. Senior design review and reference-led homepage recommendation — 22 December 2026
+
+The user asked for a candid senior-agency design decision on the three homepage concepts, required a fresh review of root `AGENTS.md` Section 30 and instructed the agent to proceed with a clear recommendation.
+
+### 59.1 Instruction review
+- Re-read root `AGENTS.md`, including Sections 24–30 and the Renxt-specific Sections 31–38; re-read root `agent.md`.
+- Section 30 requires three materially different directions, research across the named inspiration sources, relevant skill checks, a full-page section plan and a section-by-section anti-slop audit. Sections 24–27 enforce selection/final-approval gates, research integrity and factual design.
+- Root `agent.md` requires PRYPCO Mint as the primary product/business/legal research reference, while explicitly prohibiting transfer of its legal or commercial claims to Renxt.
+
+### 59.2 Design-lead verdict
+- None of the three existing concept boards is approved as stakeholder-ready artwork. They are controlled direction studies and remain useful for strategic comparison, but their execution is too schematic for agency-level stakeholder presentation.
+- Property Anatomy remains the strongest underlying direction because it continues the previously approved Property Anatomy / Property Discovery decision and makes the asset and investor decision central.
+- Investment Journey is useful as an information-explanation pattern but is too process-led for the primary homepage composition.
+- Discovery Desk is better suited to the dedicated /properties route; a filter-first empty state dominates the homepage while no approved inventory exists.
+
+### 59.3 Reference decision
+- Stake is the single primary UX benchmark for the public homepage and property-discovery journey.
+- PRYPCO Mint is the category/product-information benchmark for tokenized-property explanation, property-level terms and documents.
+- SmartCrowd is the supporting reference for fees and risk communication.
+- Do not copy any competitor's brand, exact composition, content, legal structure, fees, returns, regulatory claims, minimums or exit terms. The reference roles are distinct and complement the approved Renxt identity.
+- Fresh public pages reviewed 22 December 2026: Stake Properties, Stake key risks and fee help; PRYPCO Mint investor help and terms; SmartCrowd key risks and fee help; Minimal Gallery AI and Framer AI gallery. One Page Love and Awwwards remain Section 30 inspiration inputs from the prior research pass. Galleries inform craft only; none is a better product benchmark than the UAE investment references.
+
+### 59.4 Recommended next homepage direction
+Develop a Renxt-specific, Stake-informed **Property Anatomy** homepage. Retain Territory A, Inter / Inter Display, Pine primary actions, Ink/Paper and the approved brand tokens. Use authentic, approved property photography when supplied; until then use an explicitly labelled non-production image frame. No invented property, offer, price, token minimum, yield, fee, legal right, company credential, regulator claim, testimonial or operating capability.
+
+The full-page working sequence for review is: investor proposition/hero → Property Discovery with honest unavailable state → asset vs contractual-interest explanation → evidence, fees and risks → confirmed Renxt workflow → Transaction ID only if an authoritative service exists (otherwise gated) → secondary owner/agent route → concise FAQs → closing route to Properties. Every section must answer one investor question; remove generic benefits strips and repeated feature-card patterns.
+
+### 59.5 Skills and anti-slop controls
+- Apply project-local better-layout, better-typography, better-writing, variant and interface-review guidance in the next visual refinement.
+- Previously reviewed Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI; none justifies a new dependency or decorative motion for this static concept. No package/skill was installed.
+- Reject generic centred-hero/two-equal-buttons/three-cards/logo-strip templates, purple/blue gradients, glassmorphism, blobs, floating 3D, emoji/sparkle decoration, unnecessary animation, stock/AI imagery presented as Renxt assets, generic claims and unsupported metrics.
+
+### 59.6 Approval and next authorised step
+The reference recommendation is decisive, but it is not final visual approval. Next: produce a higher-fidelity, art-directed desktop and mobile homepage proposal using Property Anatomy and Stake's property-first information hierarchy, within Renxt's approved brand and factual constraints. Show it for stakeholder review and wait for explicit final design approval before implementation. No app source, routes, CSS, dependencies or deployment were changed in this review.
