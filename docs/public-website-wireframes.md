@@ -212,3 +212,8 @@ At every step, the visitor should know:
 6. Do not begin the next section until the current section is approved and complete.
 
 **Current result:** The public website structural blueprint is ready for review. No visual design or code has been changed by this document.
+
+
+## 12. V1.0 implementation approval — 22 December 2026
+
+The user approved this V1.0 page structure as the public website implementation baseline. The Home thumbnail depicts only the hero; complete the homepage beyond it with the investor-first content sequence in this document. Implement the nine public routes and gated legal routes. Preserve Renxt identity and approved Property Anatomy / Property Discovery decisions where consistent. The Dossier visual direction is rejected. Do not invent listings, terms, figures, services or legal approvals. Frontend implementation is authorised; deployment is not.
