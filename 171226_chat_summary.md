@@ -2720,3 +2720,37 @@ Following the user's approval to continue the public website plan, created `docs
 ### 50.4 Next authorised step
 
 Review the structural wireframe blueprint. Once the page hierarchy is accepted, continue one public page/section at a time under root AGENTS.md section 24: explore materially different visual directions where required, recommend, show concepts, wait for selection, refine and obtain final approval before implementing. Preserve the already approved Property Anatomy hero and Property Discovery hybrid rather than reopening them without a user request. No code implementation is authorised by this blueprint.
+
+---
+
+## 51. Homepage dossier direction selected and refined — 22 December 2026
+
+The user selected **The Due-Diligence Dossier** for the homepage “Know what you are considering” section and asked for senior design judgement. Recommended a digital editorial dossier rather than making the whole website resemble a physical binder.
+
+### 51.1 Design decision
+
+- Treat the dossier as a section-level storytelling and information-organisation concept, not a new site-wide visual language.
+- Retain Public Website Wireframes V1.0 as the overall page structure.
+- Preserve the approved hero and Property Discovery hybrid.
+- Organise four investor review areas: Property; Contractual interest; Financial terms; Documents & exit.
+- Avoid literal leather/stationery styling as a site-wide motif; keep the section credible as part of a property-investment marketplace.
+
+### 51.2 Refined concept
+
+Presented a second visual concept with four softly layered evidence panels/tabs, warm ivory surfaces, deep-green active state and restrained bronze markers. The left column explains the four review areas and retains the discovery/process CTAs. All sample property imagery and data-like values are illustrative and must not become production claims.
+
+### 51.3 Repository updates
+
+- Added discussion.md Section 16 recording the selection, design rationale, content model, refined concept and approval gate.
+- Updated 171226_chat_summary.md with this decision and next step.
+- No code, design tokens, routes, dependencies, integrations or deployments changed.
+- No build, lint, type-check, browser or accessibility tests run; this is a design-concept/documentation update.
+
+### 51.4 Approval state
+
+- Direction selected: The Due-Diligence Dossier.
+- Refined concept shown: Digital Editorial Dossier.
+- Final visual approval: pending.
+- Implementation: not authorised.
+
+Next step: wait for the user's explicit approval or revision feedback on the refined visual concept. Once approved, implement only this section and verify responsive layout/accessibility/interactions. Do not proceed to another section without instruction.
