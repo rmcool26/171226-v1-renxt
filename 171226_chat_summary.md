@@ -2533,3 +2533,66 @@ The user explicitly confirmed that the public website is now the high-priority t
 ### 46.4 Next authorised step
 
 Finalise public website page copy using approved facts and the new requirements matrix. Do not start wireframes, visual redesign, design-system expansion or implementation until the user explicitly asks and the required approval gates are satisfied.
+
+
+---
+
+## 47. Public website copy finalisation and stakeholder discussion register — 22 December 2026
+
+The user approved the public website plan and clarified two execution rules: use the supplied listing-preview website as additional product context when accessible; and do not let unresolved stakeholder inputs block the copy/data stage. Research competitor patterns and values as discussion benchmarks, record unresolved choices in a root `discussion.md`, and make later approved value changes configurable rather than rebuilding page structures.
+
+### 47.1 Listing-preview inspection
+
+- Supplied preview: http://122.176.104.244:3016/
+- Attempted direct retrieval on 22 December 2026. The host/port returned a connection-refused error in the available inspection environment.
+- The user clarified that this preview exists to view properties listed from the backend while backend processes are under development.
+- Its actual screens, property fields, responsive behavior and listing states could not be inspected in this pass. This did not block the content work, as requested.
+- The limitation and revisit note are recorded in `discussion.md`. Do not claim that its interface was inspected.
+
+### 47.2 Public copy master
+
+Appended Section 15 to `docs/06-content-strategy-and-copy.md` as the current investor-first public copy master. It covers:
+- Public header/footer and conversion hierarchy.
+- Home, Properties, Property Detail, How It Works, Investment Model and Trust.
+- FAQs, Contact, Terms, Privacy, Risk Disclosure and secondary List Your Property route.
+- Page-specific copy, CTA labels, empty/error/availability states, SEO titles/descriptions and factual release rules.
+- Explicitly withholds live Transaction ID lookup, mobile app claims, unsupported investment actions, fabricated inventory and unapproved legal/financial values.
+
+Section 15 supersedes conflicting public-facing drafts in earlier sections. Existing portal copy remains historical/future scope and was not expanded.
+
+### 47.3 Stakeholder discussion register
+
+Created root `discussion.md` with:
+- Legal instrument, token meaning, issuer/title holder and record/custody questions.
+- Minimum investment and unit pricing benchmarks.
+- Entry, ongoing, property, KYC, payment and exit fee categories with competitor-published values.
+- Monthly versus quarterly income/distribution options.
+- Holding period, transfer and exit alternatives.
+- Investor eligibility and onboarding.
+- Property review/evidence policy.
+- Transaction ID source, status and public field whitelist.
+- Company/legal/support inputs and property-level data fields.
+- Approval checklist and source register.
+
+Competitor benchmarks recorded for discussion (not Renxt values):
+- PRYPCO Mint: AED 1,000 marketplace minimum; its published fee breakdown includes 2% platform fee, 2% DLD fee and 0.1% tokenisation fee capped at AED 850; a separate explainer describes monthly distributions and a 1% exit fee.
+- SmartCrowd: AED 500 Buy & Hold and AED 10,000 Flip minimums; published fee page describes 1.5% entry, 0.5% annual administration and 2.5% exit.
+- Stake: typical minimum from AED 500 subject to variation; its fee page describes acquisition, KYC/AML, annual administration and exit charges, with different rates for older/newer listing cohorts.
+
+All values are attributed to the relevant platform and source URLs in `discussion.md`. The user-provided Renxt brief's quarterly rental-income wording is retained as a client-provided discussion input; competitor monthly cadence is not substituted as a Renxt fact. No competitor regulatory status, legal structure, fees, minimums, returns, payout cadence or exit rights are copied into publishable Renxt claims.
+
+### 47.4 Files and verification
+
+- Branch: `feature-gpt`. Repository default remains `stage`; no other branch was changed.
+- Created: `discussion.md`.
+- Updated: `docs/06-content-strategy-and-copy.md`, `171226_chat_summary.md`.
+- Commits: discussion register `e4a9f542cc80a6bfd709762692f37451c3e9ea25`; public copy master `fcb482478a06c920fb88cc82f74e955f67de484d`. Summary commit follows this entry.
+- Read the latest root `AGENTS.md`, `docs/AGENTS.md`, current summary, Stage 06 copy, public website requirements, competitor analysis and decision register before editing.
+- No application code, visual design, wireframes, routes, design tokens, dependencies, backend integrations, deployments or production content were changed.
+- No build, lint, type-check, browser, accessibility or visual tests were run because this task changed documentation only.
+- Direct preview inspection was attempted but blocked by connection refusal. Competitor public pages/help sources were researched and their URLs/date/limits recorded.
+
+### 47.5 Decisions and next authorised step
+
+- The public website copy master is ready for stakeholder content review. Legal/economic terms remain proposals or client inputs in `discussion.md`, not publishable Renxt facts.
+- The next step in the approved sequence is **public website wireframing**, starting with the investor journey: Home → Properties → Property Detail → Investment Model / Trust → supported next action. Follow the existing visual approval gates and preserve approved Renxt design decisions. Do not implement code or invent a new visual direction before the required design approval.
