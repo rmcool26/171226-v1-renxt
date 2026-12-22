@@ -336,3 +336,8 @@ The generated concept is illustrative only. Any visible sample property, values 
 - Implementation: **Not authorised yet**.
 
 Next: user reviews the refined concept and explicitly approves it or requests changes. Only after final approval may this section be implemented. Preserve all other approved homepage sections.
+
+
+## 17. Public Website V1.0 implementation decision — 22 December 2026
+
+The user rejected the Digital Editorial Dossier and approved V1.0 as the stakeholder baseline. The earlier “Know what you are considering” review referred to the existing code in src/components/homepage-content.tsx and src/app/globals.css; it was not a complete homepage design. V1.0's Home thumbnail shows only the hero, so the homepage is being completed with the investor-first journey in docs/public-website-wireframes.md. Implement the nine public pages and gated legal routes, preserving Renxt's approved identity and approved Property Anatomy / Property Discovery directions where consistent. Do not invent property data, financial terms, legal rights, metrics, contact details or disconnected services. Competitor facts are discussion inputs only. Frontend implementation is approved; deployment is not.
