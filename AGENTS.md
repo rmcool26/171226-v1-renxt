@@ -548,3 +548,19 @@ The focused comparison and Stage 05 validation completed on 22 December 2026. Us
 - Consolidate the duplicate `/process` and `/how-it-works` content into `/how-it-works`. Treat `/portfolio` as the authenticated investor workspace root, not a separate public marketing page. Keep investment execution and Transaction ID verification release-gated until their approved terms, data source and integrations exist.
 - This is a research and UX-architecture update only. It does not approve a visual redesign, design-system changes, code implementation, legal claims or production release. Follow the user's existing visual approval gates.
 - Source URLs, access date, observations and limitations are recorded in `docs/competitor-analysis.md`; route priorities and rationale are recorded in Section 20 of `docs/05-sitemap-and-ux-architecture.md`.
+
+
+## 36. Public website is the current delivery priority — 22 December 2026
+
+The user's latest explicit instruction prioritises the **public website** as the high-priority product deliverable. Until the user changes this scope, sequence planning, content work and subsequent approved design/implementation tasks must focus on the public website first.
+
+- In-scope public routes: `/`, `/properties`, `/properties/[propertySlug]`, `/how-it-works`, `/investment-model`, `/trust`, `/verify-transaction` (conditional on a live authoritative source), `/faqs`, `/contact`, `/legal/terms`, `/legal/privacy`, `/legal/risk-disclosure`; `/list-your-property` is a secondary supply-side route; `/about` is optional and requires verified company facts.
+- Investor workspace, owner/agent dashboard, admin/reviewer portal, KYC, payments, investment execution, distributions and backend integrations are outside the current public-website content stage. Do not implement or design them as part of public website work unless separately requested.
+- The investor remains the primary public-site audience. Owners/agents remain secondary. The homepage primary CTA and visual hierarchy must favour property discovery.
+- Consolidate `/process` into `/how-it-works`. Do not create duplicate process pages.
+- Treat `/investment-model` as a legal/product-sensitive explanation. Do not publish definitive instrument, rights, fees, income, eligibility, regulatory, custody or exit claims until supported by Renxt documents and UAE-qualified legal approval.
+- Treat public Transaction ID lookup as unavailable/conditional until an authoritative source, public-field whitelist, status definitions, privacy approval and working integration exist. Never describe a mock/local result as verified.
+- Do not promote mobile-app availability until official app status, device support and store destinations are confirmed.
+- Use `docs/public-website-content-data-requirements.md` as the current route-by-route content/data checklist. Preserve and reconcile existing copy in `docs/06-content-strategy-and-copy.md`; do not create competing page copy.
+- This stage defines content and data needs only. It does not approve final copy, new visual concepts, design-system changes, wireframes, code, service integrations or production publication.
+- After content/data requirements are approved, proceed to the next authorised stage only. Follow the user's existing visual approval gates before redesigning or implementing any public page.
