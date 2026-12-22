@@ -2415,3 +2415,27 @@ The user approved ("approve all") new rules for `AGENTS.md`: section 30 (design 
 - **Branch:** `feature-gpt`. **Files:** `AGENTS.md`, `171226_chat_summary.md`. **AGENTS commit:** 84ccdef302c71f15b35a0df0dd9c2a3ec9e0ae5e. Summary commit will be recorded after this update.
 - **Verification:** Read the existing root `AGENTS.md` and summary from `feature-gpt`; updated the agent rules and this continuity record. No application code, `stage`, `main` or `live` was changed. No build or browser tests were run because this was a documentation-only update.
 - **Next authorised step:** use the investor-first priority for the next task the user explicitly requests; do not begin unrequested design or implementation.
+
+---
+
+## 44. Renxt product definition, inspiration research and recommended sequence — 22 December 2026
+
+- User asked to make the root `AGENTS.md` explain Renxt and its users clearly, review its Inspiration section, research suitable reference websites, and recommend the fastest practical sequence to avoid distraction.
+- Updated `AGENTS.md` with:
+  - Section 32: plain-language definition of Renxt, investor primary / owner-agent secondary / admin operational user, intended marketplace workflow, investor questions, frontend/product boundaries and strict anti-invention rules.
+  - Section 33: reference roles and researched inspiration system (PRYPCO Mint, Stake, Groww, 99acres, Lofty and Fundrise), evidence-backed UX principles, recommended hybrid direction and anti-distraction limits.
+  - Section 34: recommended delivery sequence: lock facts/audience → time-boxed reference analysis → investor-first sitemap/journeys → page content/data requirements → lean design system → wireframes → design/implementation by priority → focused QA.
+- External research reviewed 22 December 2026:
+  - PRYPCO Mint help: https://help.prypco.com/mint/en/articles/13627737-how-to-invest-in-tokenized-real-estate-on-prypco-mint ; its published journey describes account creation, identity verification, property details and documents, investment amount, payment and token allocation. These details are PRYPCO-specific.
+  - PRYPCO Mint vetting article: https://help.prypco.com/mint/en/articles/13627747-how-are-properties-selected-and-vetted ; describes PRYPCO's review and due-diligence approach. Not evidence of Renxt's process.
+  - Stake property marketplace: https://getstake.com/properties ; observed investor-focused browse/invest/earn/sell storytelling, property discovery and offering presentation. Its investment claims and terms are Stake-specific.
+  - Lofty marketplace: https://www.lofty.ai/marketplace ; observed search/filter-based investment property discovery and asset-level facts. U.S. model and economics are not transferable.
+  - Groww stocks/investing page: https://groww.in/stocks ; observed structured investor navigation, research tools, screeners, comparisons, calculators and pricing information. Use only relevant information architecture patterns.
+  - Fundrise: https://fundrise.com/ ; secondary reference for explaining private-market investment strategies and investor education.
+  - 99acres: https://www.99acres.com/ ; retained as a secondary reference only for property search, filters and property attributes. Current live search/filter UX was not independently inspected in this research pass; do not claim detailed 99acres UI findings.
+- Recommendation: do not clone one website. Use PRYPCO Mint as the closest category/product benchmark, Stake as the main property-investment marketplace UX reference, Groww for investor information hierarchy and decision support, and 99acres only for search/filter mechanics. Use Lofty/Fundrise only to answer specific secondary questions.
+- Recommended process is intentionally short. The current investor-first sitemap is a working baseline, but should be revalidated against the reference matrix and real investor tasks before final lock. Define content/data requirements before polishing the design system; establish a lean token/component foundation before wireframes, then refine against actual screens. Avoid endless inspiration browsing and avoid delaying wireframes for decorative system perfection.
+- **Branch:** `feature-gpt`. **Files:** `AGENTS.md`, `171226_chat_summary.md`. **AGENTS commit:** 0578595d30e4237884f1c5038eb0e8ffb172de17. Summary commit will be recorded after this update.
+- **Verification:** Read the existing root `AGENTS.md`; appended the product definition, reference research and sequence guidance. No app code or other branches changed. No build/browser tests run because this was documentation and research only.
+- **Approval status:** Reference strategy and project sequence are recommendations, not approval to redesign or implement. No visual direction or new design system was approved in this task.
+- **Next authorised step:** prepare the concise investor-first competitor/reference comparison and validate the sitemap/page priorities before detailed visual design.
