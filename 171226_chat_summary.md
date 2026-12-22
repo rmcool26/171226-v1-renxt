@@ -2596,3 +2596,50 @@ All values are attributed to the relevant platform and source URLs in `discussio
 
 - The public website copy master is ready for stakeholder content review. Legal/economic terms remain proposals or client inputs in `discussion.md`, not publishable Renxt facts.
 - The next step in the approved sequence is **public website wireframing**, starting with the investor journey: Home → Properties → Property Detail → Investment Model / Trust → supported next action. Follow the existing visual approval gates and preserve approved Renxt design decisions. Do not implement code or invent a new visual direction before the required design approval.
+
+---
+## 48. Listing-preview screenshot review and plan proposal — 22 December 2026
+
+The user supplied a full-page screenshot of the existing Renxt listing-preview website and clarified that it is **data/product context only**. Its visual design, layout, colours, typography, page structure and composition must not influence or update the planned public website design.
+
+### 48.1 Screenshot stored
+
+- Saved the supplied screenshot in the repository at docs/references/renxt-listing-preview.webp on feature-gpt.
+- This is a reference asset only. It is not approved public-site imagery or a design direction.
+
+### 48.2 Data observations
+
+The screenshot visibly suggests:
+- Primary Marketplace and Secondary Marketplace as distinct listing categories.
+- Fractional Properties / All Properties discovery controls.
+- Property/listing reference, title, location/summary, type/category and property image.
+- Offer status, unit/token price, available unit/token count and percentage-based financial fields.
+- Property detail action.
+- A quarterly collection/distribution description in the depicted lifecycle.
+- Aggregate capital/portfolio, percentage and count metrics in the hero.
+
+These are screenshot observations only. They do not prove that the backend supports the fields or that secondary trading, funding, stewardship, portfolio, distributions or any displayed metric are approved/live. No sample numeric values are reused.
+
+### 48.3 Proposed plan delta — awaiting user approval
+
+Added Section 14 to root discussion.md recommending:
+1. Optional primary / secondary marketplace type, shown only if Renxt confirms launch support.
+2. Explicit listing data fields: reference, title, location, asset type, summary, image, status, marketplace type, unit/token price and currency, total/available units and updated timestamp.
+3. Defined financial fields (gross/net yield, projected/historical return) with basis, period, source, as-of date and status labels.
+4. Clear token/unit pricing and availability explanations on property detail.
+5. Keep quarterly distributions as a stakeholder decision, not a universal public promise.
+6. Exclude aggregate homepage metrics until source, calculation, date and publication approval exist.
+
+This is a content/data-model clarification only. It does not change the route set, visual direction, page layout, design system or implementation. No requirements or public copy have been changed pending approval.
+
+### 48.4 Verification and boundaries
+
+- Read latest root AGENTS.md, docs/AGENTS.md, handoff summary, public content master, public content/data requirements and stakeholder discussion register.
+- Confirmed active branch feature-gpt head before changes: 8570ab83b8bf3920f43949867cb2f5952985a2f4.
+- The screenshot is committed as a binary WebP reference asset. The discussion register was read back after update.
+- No code, routes, design, design tokens, integrations, backend, deployments, stage, main or live changed.
+- No build, lint, type-check or browser tests run; this was a reference-asset and documentation update only.
+
+### 48.5 Next step
+
+Wait for the user's approval or rejection of the proposed marketplace/data-model clarification in discussion.md. If approved, update the requirements matrix and affected public copy, then proceed with the already approved public-site wireframing stage under the existing design approval gates. If rejected, preserve the current content/data plan and use the screenshot only as contextual reference.
