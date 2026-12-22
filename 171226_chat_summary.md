@@ -2904,26 +2904,44 @@ Await the user's/stakeholder's decision on the reference strategy. No new homepa
 
 
 
-## 58. Homepage design exploration — three concepts generated — 22 December 2026
 
-Reference strategy approved by user. This stage is design-only; no implementation is authorised until the user selects a direction and gives final design approval.
+## 58. Homepage design exploration — three controlled concepts — 22 December 2026
 
-### Design brief
-- Stake is the primary marketplace/property-journey UX reference; PRYPCO Mint informs token/legal explanation research; SmartCrowd informs fee/risk presentation.
-- Preserve approved Territory A brand system, Property Anatomy/Discovery direction and existing approved visual tokens. Inter remains body font; a distinctive headline face may be explored in concepts only, not silently adopted.
-- Three distinct desktop/mobile compositions are required, using the same Renxt facts and honest pre-inventory reality.
-- No fabricated property names, addresses, prices, minimums, yields, holding periods, investment statuses, company credentials, regulatory claims, testimonials, operating claims or financial performance.
-- Property imagery in concepts must be labelled as a non-production placeholder pending approved, rights-cleared Renxt photography.
-- Design must communicate actual product scope without assuming Renxt's legal or token model. No live investment execution CTA while terms and operating model remain unapproved.
+The user approved the Stake / PRYPCO Mint / SmartCrowd reference strategy. Work proceeded to the Section 30 design exploration gate. This is design-only; no implementation is authorised until a direction and final visual are approved.
 
-### Current generation QA
-- Concept 01 (editorial property anatomy / evidence-first): generated desktop + mobile composition. The hero photograph is explicitly labelled as awaiting approval; content focuses on reviewing property details, investment terms, fees and risks; honest no-properties state shown. This is the strongest candidate so far and stays closest to the approved identity.
-- Concept 02 and Concept 03: generated image outputs included invented property names, amounts, yield figures, operating claims and/or regulatory assertions despite the brief. These outputs are rejected and must not be shown to stakeholders as valid Renxt concepts. They are not approved design directions.
-- Because image generation did not reliably honour the no-fabrication constraint, the remaining concepts must be generated as text-accurate wireframe-like mockups using only approved copy and explicitly labelled image placeholders, or created as editable HTML/Figma mockups where text/data can be controlled. Do not use the rejected images.
-- No source code, routes, styles, packages or deployment were changed in this stage.
+### 58.1 Approved brief
+- Stake is the primary marketplace/property journey reference; PRYPCO Mint informs token/legal explanation research; SmartCrowd informs fees/risk presentation.
+- Preserve Territory A, approved Renxt identity and the prior Property Anatomy / Property Discovery decision.
+- Inter remains the body typeface. Any alternative display font is exploratory only and needs separate approval.
+- Three materially different desktop/mobile homepage concepts, all using the same factual and pre-inventory content state.
+- No invented property details, prices, minimums, yields, terms, statuses, performance, testimonials, company credentials, regulatory claims or operating capabilities.
+- Any architectural image frame must be explicitly labelled as a non-production placeholder pending approved, rights-cleared property photography.
 
-### Next action
-Create two materially distinct concepts with strict content control:
-1. Editorial property dossier: asymmetric property-image frame, precise property/evidence annotations, explicit unavailable inventory state, and decision-support navigation.
-2. Investment journey / transparency architecture: strong vertical sequence showing asset → investor interest → fees → risks → review, without claiming a particular legal instrument or operating feature.
-Show both at desktop and mobile. Then run anti-slop audit against Section 30 and recommend one of the three. Wait for user approval before implementation.
+### 58.2 Image-generation rejection and corrective approach
+Initial generative image attempts repeatedly introduced fictional property names, prices, yields, lock-in periods, token ownership and regulatory/operating claims. Those images were rejected and are not stakeholder options. To enforce factual control, the three final concept boards were authored as controlled visual mockups with accurate copy and diagrammatic, labelled image placeholders. Mobile copy was manually reflowed within the device frame.
+
+### 58.3 Three final concepts
+1. **The Property Anatomy** — editorial split hero; asset image placeholder; direct evidence navigation for Property details, Investment terms, Fees and costs, Risks and limitations; explicit no-inventory state; decision sequence. Desktop and mobile shown.
+2. **The Investment Journey** — structured decision-path panel and four information stages: property, investor interest, costs, risks; honest no-opportunity state. Desktop and mobile shown.
+3. **The Discovery Desk** — marketplace-first search/filter surface with a clear empty inventory panel and property image placeholder. Desktop and mobile shown.
+
+### 58.4 Recommendation
+Recommend **Option 01 — The Property Anatomy**. It extends the previously approved direction, makes the asset and investor's actual interest the defining Renxt idea, and provides direct routes to terms, fees and risk without inventing inventory. Option 02's decision-path sequence may inform supporting sections; Option 03 is better applied to the dedicated Properties route than the homepage.
+
+### 58.5 Anti-slop audit and skills
+- Avoided generic property-benefit claims, fabricated listing cards, decorative effects and stock/AI imagery presented as real assets.
+- Used aligned editorial composition, restrained dividers, approved brand palette and clear hierarchy.
+- Reviewed relevant local skills: better-layout, better-typography, better-writing, better-interface and interface-review. One Page Love and Minimal Gallery informed editorial restraint; Stake/PRYPCO Mint/SmartCrowd informed distinct product-information tasks.
+- Checked Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI. No animation, border beam, showcase dependency or package is justified for these static concepts; none was installed.
+
+### 58.6 Deliverables
+- `docs/reference-selection-recommendation.md` now includes all three concepts, recommendation, anti-slop audit, constraints and approval gate.
+- Controlled image boards created in the active runtime:
+  - `/mnt/data/renxt-concept-01-property-anatomy.png`
+  - `/mnt/data/renxt-concept-02-decision-path.png`
+  - `/mnt/data/renxt-concept-03-discovery-desk.png`
+- No application source, route, stylesheet, package, backend or deployment was changed.
+- No build or browser QA was run because this was a design-only deliverable, not an implementation.
+
+### 58.7 Approval gate
+Await user selection or refinement request. Do not implement until the user explicitly approves the final visual direction. Continue on `feature-gpt` only; `stage`, `main` and `live` remain protected.
