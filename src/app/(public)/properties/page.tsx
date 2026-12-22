@@ -2,17 +2,13 @@ import Link from "next/link";
 import { ButtonLink, Container, EmptyState, Notice, PageIntro } from "@/components/ui";
 
 export const metadata = {
-  title: "Explore Properties",
-  description: "Browse property listings approved for publication by Renxt.",
+  title: "Explore Properties | Renxt",
+  description: "Explore property opportunities and review the information available for each Renxt listing.",
 };
 
 const propertyTypes = ["Residential", "Hospitality", "Commercial"];
 
-export default async function PropertiesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string; type?: string }>;
-}) {
+export default async function PropertiesPage({ searchParams }: { searchParams: Promise<{ q?: string; type?: string }> }) {
   const params = await searchParams;
   const query = typeof params.q === "string" ? params.q.trim().slice(0, 120) : "";
   const requestedType = typeof params.type === "string" ? params.type : "";
@@ -20,39 +16,26 @@ export default async function PropertiesPage({
 
   return (
     <Container className="page-main">
-      <PageIntro eyebrow="Marketplace" title="Explore properties">
-        <p>Browse property listings approved for publication by Renxt. Open a listing to review its location, details, supporting information and current status.</p>
+      <PageIntro eyebrow="Property marketplace" title="Explore property opportunities">
+        <p>Browse the public marketplace and review the asset information, contractual interest and supporting documents made available for each property.</p>
       </PageIntro>
-
-      {query || selectedType ? (
-        <Notice title="Your marketplace selection">
-          {query ? <span>You searched for “{query}”. </span> : null}
-          {selectedType ? <span>Property type selected: <strong>{selectedType}</strong>. </span> : null}
-          Live property inventory and search are not connected in this preview, so matching results cannot be displayed yet.
-        </Notice>
-      ) : null}
-
-      <Notice title="Live property inventory is not connected">
-        This preview does not contain approved property records. No example properties, locations, prices or investment figures are being shown as Renxt inventory.
-      </Notice>
-
+      <section className="marketplace-toolbar" aria-label="Property search and filters">
+        <form action="/properties" method="get" className="marketplace-search-form">
+          <label className="field"><span>Search properties</span><input type="search" name="q" defaultValue={query} placeholder="Property name, reference or location" maxLength={120}/></label>
+          <label className="field"><span>Property type</span><select name="type" defaultValue={selectedType}><option value="">All property types</option>{propertyTypes.map((type) => <option key={type} value={type}>{type}</option>)}</select></label>
+          <button className="button" type="submit">Apply search <span aria-hidden="true">→</span></button>
+          {(query || selectedType) ? <Link className="marketplace-clear" href="/properties">Clear filters</Link> : null}
+        </form>
+        {query || selectedType ? <p className="marketplace-selection">Selected filters: {query ? <strong>“{query}”</strong> : null}{query && selectedType ? " · " : null}{selectedType ? <strong>{selectedType}</strong> : null}</p> : null}
+      </section>
+      <Notice title="Live property inventory is not connected">This website preview does not contain approved public property records. Search and filters show the intended marketplace controls but cannot return live results yet.</Notice>
       <section className="page-section page-section--tight">
-        <EmptyState title="Property listings will appear here when connected" icon="⌂" action={<ButtonLink href="/list-your-property" variant="secondary">List your property</ButtonLink>}>
-          Approved and published listings will be available here once Renxt supplies the property records and publication feed. Drafts and submissions still under review do not appear in public results.
+        <EmptyState title="No live property listings are available in this preview" icon="⌂">
+          Approved property opportunities will appear here when Renxt connects the public inventory feed. We will not fill the marketplace with sample properties, invented prices or unverified returns.
         </EmptyState>
       </section>
-
       <section className="page-section page-section--rule">
-        <div className="two-column">
-          <div>
-            <p className="eyebrow">Looking to submit?</p>
-            <h2>Own or represent a property?</h2>
-          </div>
-          <div>
-            <p>Owners and agents can start a submission for Renxt review. The listing becomes public only after it is approved for publication.</p>
-            <Link className="inline-action" href="/list-your-property">See how to list a property ↗</Link>
-          </div>
-        </div>
+        <div className="two-column"><div><p className="eyebrow">For property owners and agents</p><h2>Have a property to submit?</h2></div><div><p>Property owners and authorised agents can put forward property information for Renxt review. Submission does not guarantee approval or publication.</p><Link className="inline-action" href="/list-your-property">Read about property submissions ↗</Link></div></div>
       </section>
     </Container>
   );
