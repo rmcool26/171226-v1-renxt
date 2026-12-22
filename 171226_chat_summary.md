@@ -2783,3 +2783,28 @@ Next: read back changed files and branch head, perform source-level route consis
 - Current feature-gpt branch head at this check: dc084094710f9a90d71ed3cf8e02faffd88b9839.
 - Static source/route inspection only. Build, lint, typecheck and rendered QA remain not run because the environment could not resolve github.com for a local checkout and no browser was available.
 - No deployment. Stakeholder review is the next step; do not deploy without separate approval.
+
+
+## 54. Correction of the V1.0 implementation claim and focused homepage rebuild — 22 December 2026
+
+The previous Sections 52–53 overstated completion. The user opened the preview and confirmed it still rendered the rejected earlier homepage. Investigation confirmed the deployed source commit still used the previous PropertyDiscovery/ArchitectureStack hero and did not reproduce the approved V1.0 home composition. Those earlier completion statements must not be treated as evidence that the V1.0 replica was delivered.
+
+### 54.1 Work performed in this correction
+- Re-read root AGENTS.md, including Section 37 authorising the V1.0 implementation and requiring stakeholder review before deployment.
+- Consulted the local build-design, interface-review, better-interface, better-layout, better-ui, better-typography and viewport-audit skill guidance.
+- Replaced src/components/homepage-content.tsx with a new investor-first homepage composition: architectural hero, featured opportunity placeholder, investor journey, benefits, marketplace, review framework, trust, FAQs, owner pathway and CTA.
+- Added V1-specific responsive styles to src/app/globals.css using existing Renxt brand tokens.
+- Changes committed to feature-gpt:
+  - 049c370427adc1e62b31127df43a5303f8d1955c — rebuild homepage content.
+  - 803c6b15e4fdf463be20f228b5eb9b4488fbfbeb — homepage V1 visual styles.
+- Cloned the branch into a Vercel sandbox, installed dependencies and ran npm run build. Next.js reported successful compilation and proceeded through TypeScript and route generation; the terminal output showed the route summary. A clean, captured final exit-code record was not retained.
+- Started the local Next.js development server. A browser screenshot of the running site was not obtained, so visual comparison against the original wireframe remains unverified.
+
+### 54.2 Honest completion status
+This is a focused homepage rebuild, not a verified full nine-page V1.0 replica. The eight secondary page templates, header/navigation and footer still need a dedicated V1.0 visual pass. The homepage hero uses a CSS architectural illustration rather than the original photographic building image; this is a known visual deviation requiring replacement with an approved asset. Do not call this a pixel-perfect replica or mark the whole public website complete.
+
+### 54.3 Deployment and next work
+- No deployment was created or promoted. Do not reuse the earlier rejected preview URL as proof of this correction.
+- stage, main and live were not modified.
+- Next: complete page-by-page V1.0 alignment for Properties, Property Detail, How it Works, Investment Model, Trust, FAQs, Contact and List Your Property; correct shared header/footer; use the original wireframe image for screenshot comparison at desktop and mobile widths; run build/lint/typecheck and viewport checks; update this summary after verification.
+- Keep factual/legal/backend placeholders and gating intact. Stop for stakeholder review before deployment.
