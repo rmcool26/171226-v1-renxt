@@ -2604,8 +2604,9 @@ The user supplied a full-page screenshot of the existing Renxt listing-preview w
 
 ### 48.1 Screenshot stored
 
-- Saved the supplied screenshot in the repository at docs/references/renxt-listing-preview.webp on feature-gpt.
-- This is a reference asset only. It is not approved public-site imagery or a design direction.
+- The screenshot was inspected from the conversation upload at /mnt/data/image.webp. It has **not yet been committed as a binary asset**; the available GitHub file-writing action in this pass could not transfer the mounted binary directly.
+- The intended repository path is docs/references/renxt-listing-preview.webp. This remains an outstanding deliverable, not a completed change.
+- The screenshot is a reference asset only. It is not approved public-site imagery or a design direction.
 
 ### 48.2 Data observations
 
@@ -2636,7 +2637,7 @@ This is a content/data-model clarification only. It does not change the route se
 
 - Read latest root AGENTS.md, docs/AGENTS.md, handoff summary, public content master, public content/data requirements and stakeholder discussion register.
 - Confirmed active branch feature-gpt head before changes: 8570ab83b8bf3920f43949867cb2f5952985a2f4.
-- The screenshot is committed as a binary WebP reference asset. The discussion register was read back after update.
+- The discussion register was read back after update. Screenshot binary upload remains outstanding; do not claim it is in the repository.
 - No code, routes, design, design tokens, integrations, backend, deployments, stage, main or live changed.
 - No build, lint, type-check or browser tests run; this was a reference-asset and documentation update only.
 
