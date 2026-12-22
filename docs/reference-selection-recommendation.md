@@ -250,3 +250,125 @@ This is a design-lead recommendation, not final visual approval. The earlier thr
 - SmartCrowd fee information: https://help-center.smartcrowd.ae/en/articles/7990467-what-are-smartcrowd-fees
 - Minimal Gallery AI: https://minimal.gallery/tag/ai/
 - Framer AI gallery: https://www.framer.com/community/gallery/categories/ai/
+
+---
+
+## 8. Fresh reference review and design-lead decision — 22 December 2026
+
+**Trigger:** The user requested a candid comparison of the Xapo-inspired implementation, a fresh review of AGENTS.md Section 30, and one decisive website recommendation for stakeholder design approval.
+
+### 8.1 Verdict on the previous Xapo adaptation
+
+The deployed Renxt homepage is **not a replica of Xapo Bank** and should not be presented as one. The Vercel preview HTML was fetched directly and confirms:
+- The hero contains an explicitly reserved photography area saying approved Renxt property photography will appear there.
+- Property discovery is a no-approved-opportunities empty state.
+- The main content is a compact in-page index, contractual-interest explanation, three review rows, four owner-to-investor workflow stages, a secondary owner pathway and a closing CTA.
+- It does not reproduce Xapo's full narrative sequence of product stories, membership/service benefits, security narrative, institutional proof, membership conversion, testimonials, editorial content, support/newsletter and extensive footer.
+
+Xapo's English homepage is a useful premium-finance art-direction reference: compact product navigation, proposition-led visual hero, distinct product stories, service/security content, proof, testimonials, editorial/support content and a detailed footer. It is not the best primary product benchmark for Renxt because it is a private bank, not a property-investment marketplace.
+
+A rendered side-by-side browser screenshot comparison was not possible in the available environment. This review is based on the live reference page extraction and the deployed Renxt HTML response; it is not pixel-level screenshot QA.
+
+### 8.2 Single primary website recommendation
+
+**Recommend Stake as the single primary public website benchmark for the next Renxt homepage design proposal: https://getstake.com/**
+
+Use the Stake Properties page as the closest reference for marketplace and property-detail structure: https://getstake.com/properties
+
+Why this is the best single reference:
+- Its central user is an investor evaluating real-estate opportunities, matching Renxt's primary audience.
+- It leads with property investment rather than a general corporate story.
+- It connects the investor lifecycle across browse, invest, earn and sell.
+- It gives property imagery and property opportunities a prominent role.
+- It provides dedicated sections for investment mechanics, discovery, property/fund categories, investor evidence, trust and risk.
+- Its content hierarchy is more relevant to Renxt than a bank homepage or a generic AI landing-page gallery.
+
+**Borrow:** investor-question order, property-led discovery, visual priority of the asset, a clear lifecycle explanation, property-level information architecture, and a visible route to trust/risk information.
+
+**Do not borrow:** Stake's brand, green identity, copy, SPV/share model, DFSA/CMA status, investment returns, minimums, fees, holding periods, exit windows, property management, testimonials, user counts or operating claims. Stake's own terms describe investment through shares in a property-owning company; its risk material says investors do not directly own the property. Renxt's contractual token rights are not confirmed. Stake is a UX reference, not evidence of Renxt's legal or commercial model.
+
+### 8.3 Supporting references and their exact jobs
+
+1. **Xapo Bank — premium art direction only:** https://www.xapobank.com/en  
+   Retain its disciplined premium-finance presentation as an art-direction influence: confident hero composition, purposeful visual alternation, considered negative space, bespoke imagery, clear content pacing and a substantial footer. Do not make Xapo the page-structure benchmark or translate its banking, membership, protection, credentials, testimonials or financial claims into Renxt content.
+
+2. **PRYPCO Mint — required product/category research reference:** https://prypco.com/mint  
+   Use its tokenisation education, buy/earn/sell explanation, property-level journey and document expectations as research inputs. The current public page also promotes gold, specific returns, DLD relationships, token ownership, marketplace trading and other product/legal claims. None of these should be presented as Renxt facts. Its help article describes the level of property detail and documents it makes available (listing price, valuation, token price/count, brochure, valuation report, whitepaper, investment memorandum and projections); these are PRYPCO-specific and must not be copied as a claim that Renxt already supplies them.
+
+3. **SmartCrowd — fee and risk information design:** https://www.smartcrowd.ae/smartcrowd-investment-fees-and-costs/ and https://www.smartcrowd.ae/key-risks/  
+   Study how it separates fees by investment stage and groups risk disclosures into readable topics such as variable income, valuation, liquidity, conflicts and legal interests. Do not reuse its rates, SPV/client-money model, DFSA statements or any other commercial/legal claims.
+
+4. **One Page Love:** https://onepagelove.com/  
+   Use as a craft source for purposeful section composition and typography, not as the product benchmark.
+
+5. **Minimal Gallery AI:** https://minimal.gallery/tag/ai/  
+   Use selectively for contemporary layout and presentation ideas. Prefer relevant finance/real-estate examples; reject visual novelty that does not clarify an investment decision.
+
+6. **Awwwards AI-powered projects:** https://www.awwwards.com/awwwards/collections/ai-powered-web-projects/  
+   Treat as experimental interaction/craft inspiration. The collection is not a marketplace or investment UX reference; do not use it to justify unnecessary animation or spectacle.
+
+7. **Framer AI gallery:** https://www.framer.com/community/gallery/categories/ai/  
+   Use for product explanation and demonstration patterns where an actual interface helps explain a capability. Avoid generic SaaS hero/card templates.
+
+### 8.4 Homepage page plan before design
+
+Each section has one investor question and one job. This is the proposed full-page sequence for the next visual proposal, not permission to implement:
+
+| Order | Section | Investor question | Design and content direction |
+|---|---|---|---|
+| 1 | Investor proposition / hero | What is Renxt and what can I explore? | Asymmetric, property-led editorial hero. Use an approved Renxt asset if available; otherwise use a fully composed brand/editorial visual that does not pretend to be a live listing. One primary investor action. |
+| 2 | Property discovery | What opportunities can I review now? | Treat discovery as a real marketplace surface. Only approved live listings may appear. If inventory is unavailable, build a designed pre-launch state with a clear next step—not empty card skeletons or “add property here” placeholders. |
+| 3 | Property anatomy | What facts tell me what this asset is? | An editorial asset dossier: location, physical facts, condition/tenancy and valuation only where approved, with source/evidence labels. No fictional sample property or metrics. |
+| 4 | Contractual interest | What does the token legally and economically represent? | Separate asset, contractual instrument, parties, rights and limitations. Publish only confirmed wording; do not imply direct title ownership. |
+| 5 | Documents and due diligence | What evidence can I inspect? | A purposeful document/evidence layout with clear document names and status only when those documents exist and are approved. Do not create fake document downloads. |
+| 6 | Fees, distributions and exit | What can I pay, receive and when can I exit? | A clear lifecycle cost/risk explanation. Exact amounts, frequency, holding period, transferability and exit terms remain withheld until approved. |
+| 7 | Risk and limitations | What could go wrong? | Prominent, plain-language risk hierarchy; no generic “secure/safe/protected” claims or risk minimisation. |
+| 8 | Renxt's confirmed process | What happens between submission and investor review? | Compact process narrative: submission, Renxt publication review, approved publication, investor assessment. Investor journey remains primary; owner submission is not the homepage's lead story. |
+| 9 | Operator and support | Who is responsible and how do I get help? | Show only verified company identity, responsible parties, contact channels and evidence. No invented badges, licences, partner logos or metrics. |
+| 10 | Learn / FAQs | Where can I resolve remaining questions? | Curated educational content and a short, useful FAQ only where answers are approved. Avoid filler and duplicated sections. |
+| 11 | Closing investor action | What should I do next? | A single route to the marketplace or a relevant education page; do not repeat the same CTA in multiple decorative bands. |
+| 12 | Footer | Where are the legal and company details? | Complete, well-structured navigation and legal destinations. Legal documents must be approved before production publication. |
+
+### 8.5 Section 30 anti-slop audit of the current preview
+
+| Location | Issue and why it weakens the page | Severity | Replacement |
+|---|---|---|---|
+| Hero visual | A labelled reserved-image frame is visibly unfinished and makes the page look like a wireframe. | Critical | A fully art-directed, rights-cleared architectural visual or an original editorial composition. Never imply it is an available property. |
+| Hero copy | “Property investment, with the details in view” is broad and could fit many investment brands; the visual does not make Renxt's asset/contractual-interest distinction memorable. | High | Make the asset and the specific investor task the organising idea; test precise headline options in visual design. |
+| In-page index | The four-number index adds navigation chrome without advancing the investor decision. | Medium | Remove it or replace it with a meaningful investor-context element. |
+| Property discovery | The empty state is factually honest but has little visual or editorial value as a showcase section. | High | Design a complete pre-launch marketplace state with a strong explanation of publication review and a clear path to learn how opportunities are assessed. No fake property cards. |
+| Contractual-interest panel | The three numbered rows are a generic repeated list and remain abstract. | High | Use a distinct asset-versus-contractual-interest diagram, with parties/rights/limitations only when approved. |
+| Evidence rows | Three near-identical text rows create repetitive card/list rhythm and do not demonstrate a real document experience. | High | Show a differentiated evidence hierarchy and source/status treatment using only real approved material. |
+| Process section | The four steps begin with owner submission and over-weight supply-side operations on an investor-first homepage. | High | Lead with investor discovery and review; keep owner submission as a secondary pathway. |
+| Owner section | Appropriate as a secondary route, but its current presentation competes visually with the primary narrative. | Medium | Keep it concise and subordinate in the page hierarchy. |
+| Closing CTA | Repeats the same Properties action without adding a new reason or decision. | Medium | Use one decisive final action and avoid repetitive CTA bands. |
+| Footer | Too sparse to support the depth of a premium investment marketplace. | Medium | Organise investor learning, marketplace, company/support and legal destinations. Populate only verified routes and documents. |
+
+### 8.6 Design-system recommendation
+
+- Keep the approved Renxt Territory A identity: Pine #244B40, Ink #172723, Paper #F5F3EC, limited Clay #82442F, and the existing Sage token. No palette change is proposed.
+- Keep Inter for body copy. Use Inter Display for the current approved display role. In the next three visual options, test one more distinctive headline face as a design exploration only; do not adopt a new font until separately approved.
+- Break the generic centered-hero / two-buttons / three-cards template with an asymmetric, asset-led editorial hero followed by a more information-dense property dossier and a contrasting evidence/risk layout.
+- Real assets required for a truly property-led execution: approved Renxt property photography, approved property facts, official/approved valuation and due-diligence documents, approved contractual terms, verified operator identity and support details. Existing competitor images, screenshots and generated/stock imagery are not Renxt production assets.
+- No new gradient, glassmorphism, floating 3D, decorative blob, logo strip, fake dashboard, testimonial, stat or animation is recommended.
+
+### 8.7 Static completeness versus production readiness
+
+The next implementation can be a complete, static front-end with finished sections, routes, imagery and responsive states; it must not contain editorial placeholders such as “add banner image here”, skeleton property cards, dead controls or fake form success. However, a static build cannot make live investment operations production-ready. Approved property inventory, contractual rights, fee/distribution/exit terms, counsel-approved legal documents, company credentials, support details and any real transaction/onboarding integrations must be supplied and verified. Until then, the public site must use polished, truthful pre-launch states rather than invented content.
+
+### 8.8 Skills and external design resources checked
+
+- Project-local better-layout: page hierarchy, asymmetric composition, responsive structure and content growth.
+- Project-local better-typography: hierarchy, type roles, readable measures and mobile wrapping.
+- Project-local better-writing: investor vocabulary, specific copy and honest empty states.
+- Project-local variant: three genuinely different visual directions on a named axis, not color-only variants.
+- Project-local interface-review: critique the current implementation and its rendered surface; a full browser screenshot review remains unavailable.
+- Project-local viewport-audit and better-accessibility: required for the implementation/QA stage, not claimed as completed here.
+- Transitions.dev, Libraries.dev/Border Beam, Stageshow, Taste Skill and AI for UI remain optional technique references. No new library, package, border effect or animation is justified for the current research stage.
+- One Page Love, Minimal Gallery AI, Awwwards AI projects and Framer AI gallery were checked as Section 30 inspiration inputs. None supersedes Stake as the relevant marketplace benchmark.
+
+### 8.9 Decision and approval gate
+
+**Design-lead recommendation:** Stake is the single primary site to use as the next Renxt homepage benchmark. Retain Xapo only as a premium art-direction reference. Use PRYPCO Mint for product/category education and SmartCrowd for fee/risk presentation.
+
+This recommendation supersedes Xapo as the primary reference for the next homepage proposal, but it is not final visual approval. Next authorised stage: produce three materially different, high-fidelity desktop and mobile homepage directions, using a new structural axis per Section 30, with accurate Renxt copy and no invented listings or claims. Recommend one direction with trade-offs, show the three visual proposals, and stop for explicit final design approval before implementation. No application source, routes, styles, dependencies or deployment are changed by this research update.
