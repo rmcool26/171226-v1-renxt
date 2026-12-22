@@ -341,3 +341,23 @@ Next: user reviews the refined concept and explicitly approves it or requests ch
 ## 17. Public Website V1.0 implementation decision — 22 December 2026
 
 The user rejected the Digital Editorial Dossier and approved V1.0 as the stakeholder baseline. The earlier “Know what you are considering” review referred to the existing code in src/components/homepage-content.tsx and src/app/globals.css; it was not a complete homepage design. V1.0's Home thumbnail shows only the hero, so the homepage is being completed with the investor-first journey in docs/public-website-wireframes.md. Implement the nine public pages and gated legal routes, preserving Renxt's approved identity and approved Property Anatomy / Property Discovery directions where consistent. Do not invent property data, financial terms, legal rights, metrics, contact details or disconnected services. Competitor facts are discussion inputs only. Frontend implementation is approved; deployment is not.
+
+
+## 18. Correction: prior V1.0 implementation was not a replica — 22 December 2026
+
+The user inspected the earlier preview and correctly identified that it still displayed the rejected older homepage. Investigation confirmed the preview deployed the branch commit containing the older PropertyDiscovery/ArchitectureStack homepage. The previous Sections 52–53 in the chat summary overstated completion and visual fidelity; those claims are superseded.
+
+A focused homepage rebuild was committed on feature-gpt:
+- 049c370427adc1e62b31127df43a5303f8d1955c — new V1-inspired homepage composition.
+- 803c6b15e4fdf463be20f228b5eb9b4488fbfbeb — responsive homepage styling using Renxt brand tokens.
+
+The homepage now includes a left-aligned investor-first hero, architectural visual with a non-live featured-opportunity card, investor journey, benefits, marketplace empty state, review framework, trust, FAQs, owner/agent CTA and final discovery CTA. No live listing data, returns, prices, legal rights, regulatory badges or operating services have been fabricated.
+
+**Known deviations / incomplete work**
+- The hero's architectural illustration is CSS-generated and is not the photographic building image shown in the wireframe.
+- The other eight public page templates and shared shell have not yet received a verified V1.0 visual rebuild.
+- A successful source compile was reported by Next.js in the sandbox; the final exit status was not captured as a formal test record.
+- No rendered browser screenshot comparison was obtained. Visual fidelity is therefore unverified.
+- No deployment was made. The prior rejected preview URL must not be represented as the corrected result.
+
+Continue implementation against the approved V1.0 screenshot and root AGENTS.md Section 37. Preserve all legal, data and disconnected-service guardrails. Do not deploy without separate approval.
