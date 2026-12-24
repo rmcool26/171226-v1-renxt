@@ -1,214 +1,34 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
-const journey = [
-  { number: "01", title: "Browse", copy: "Explore property listings published in the Renxt marketplace." },
-  { number: "02", title: "Review", copy: "Look through the property information and supporting material provided with the listing." },
-  { number: "03", title: "Understand", copy: "Read the contractual interest, costs, limitations and risks set out for the specific opportunity." },
-  { number: "04", title: "Decide", copy: "Take the next step only when the available information and terms are clear to you." },
+const properties=[
+ {name:"Marina waterfront residence",place:"Dubai Marina · Dubai",image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"},
+ {name:"Downtown city apartments",place:"Downtown Dubai · Dubai",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"},
+ {name:"Palm-side contemporary home",place:"Palm Jumeirah · Dubai",image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"}
 ];
-
-const reviewPoints = [
-  { number: "01", title: "The property", copy: "Property identity, location, type, condition and the supporting information made available for review." },
-  { number: "02", title: "The contractual interest", copy: "The instrument, parties, rights and obligations described in the documents for the specific opportunity." },
-  { number: "03", title: "The terms and risks", copy: "Applicable costs, distribution terms, restrictions, exit conditions and material risks." },
+const faqs=[
+ ["What is property tokenization?","Property tokenization represents an interest connected to a real estate asset through digital tokens. The exact rights attached to a token depend on the legal structure and the documents for that property."],
+ ["What does a property token represent?","A token represents the interest described in the relevant property offer documents. Review who issues it, how the interest is recorded, what rights it carries and which restrictions apply."],
+ ["Can I receive rental income?","Where an offer provides for rental distributions, eligible token holders may receive a share under its stated terms. Rental income is not guaranteed and can vary with occupancy, expenses and market conditions."],
+ ["Can I sell my tokens?","Resale may be available for eligible tokens, subject to marketplace rules, holding periods, buyer demand and applicable restrictions. A sale is not guaranteed."]
 ];
-
-const faqs = [
-  {
-    question: "What is Renxt?",
-    answer: "Renxt is a property marketplace. Property owners and authorised agents can submit property information for review. Visitors can explore listings approved for publication and review the information made available for each opportunity.",
-  },
-  {
-    question: "Does a published listing mean the property or investment is legally verified?",
-    answer: "No. Renxt publication approval is a decision about whether a listing may appear in the marketplace. It is not a title guarantee, legal opinion, investment recommendation or confirmation of suitability.",
-  },
-  {
-    question: "Does a token automatically mean I own part of a property?",
-    answer: "No. A token label alone does not establish property ownership or investor rights. The legal and economic interest depends on the contractual instrument and the approved documents for the specific opportunity.",
-  },
-  {
-    question: "Can I invest through the marketplace today?",
-    answer: "There are currently no approved property opportunities published in this website. The marketplace will display an opportunity only when it has been approved for publication.",
-  },
-];
-
-export function RenxtHomepage() {
-  return (
-    <div className="renxt-home renxt-stake-home">
-      <section className="stake-hero" aria-labelledby="renxt-home-title">
-        <div className="container">
-          <div className="stake-hero__copy">
-            <p className="stake-eyebrow"><span /> RENXT · PROPERTY MARKETPLACE</p>
-            <h1 id="renxt-home-title">Know the asset.<br /><em>Understand the interest.</em></h1>
-            <p className="stake-hero__lead">Explore property listings and review the information behind each opportunity — starting with the property, its contractual interest and the documents available to you.</p>
-            <div className="stake-hero__actions">
-              <Link href="/properties" className="stake-button">Explore properties <span aria-hidden="true">↗</span></Link>
-              <Link href="/how-it-works" className="stake-text-link">How it works <span aria-hidden="true">↗</span></Link>
-            </div>
-          </div>
-          <div className="stake-hero__visual">
-            <div className="stake-hero__image-wrap">
-              <Image
-                src="https://images.unsplash.com/photo-1726533765305-4ed7738da1e9?auto=format&fit=crop&w=1600&q=85" unoptimized
-                alt="Contemporary residential buildings along a landscaped street in Dubai"
-                fill
-                priority
-                sizes="(max-width: 900px) 100vw, 58vw"
-                className="stake-hero__image"
-              />
-              <span className="stake-hero__image-caption">Illustrative architecture · Not a Renxt property listing</span>
-            </div>
-            <aside className="stake-hero__record" aria-label="Information to review for each opportunity">
-              <div className="stake-hero__record-head">
-                <span className="stake-hero__record-mark" aria-hidden="true">R</span>
-                <span><small>THE RENXT APPROACH</small><strong>Look beyond the headline.</strong></span>
-              </div>
-              <div className="stake-hero__record-row"><span>01</span><strong>Property information</strong><b>↗</b></div>
-              <div className="stake-hero__record-row"><span>02</span><strong>Contractual interest</strong><b>↗</b></div>
-              <div className="stake-hero__record-row"><span>03</span><strong>Terms and supporting documents</strong><b>↗</b></div>
-            </aside>
-          </div>
-        </div>
-        <div className="container stake-hero__bottom">
-          <span>PROPERTY FIRST</span><i />
-          <span>TERMS IN VIEW</span><i />
-          <span>INFORMED DECISIONS</span>
-        </div>
-      </section>
-
-      <section className="stake-journey" aria-labelledby="stake-journey-title">
-        <div className="container">
-          <div className="stake-section-heading stake-section-heading--split">
-            <div><p className="stake-eyebrow">HOW RENXT WORKS</p><h2 id="stake-journey-title">A clearer way to<br /><em>review an opportunity.</em></h2></div>
-            <p>Each step is about understanding what is published — not assuming an investment outcome. Review the property, read the terms and decide what makes sense for you.</p>
-          </div>
-          <ol className="stake-journey__grid">
-            {journey.map((step) => (
-              <li key={step.number} className="stake-journey__step">
-                <span className="stake-journey__number">{step.number}</span>
-                <div><h3>{step.title}</h3><p>{step.copy}</p></div>
-                <span className="stake-journey__arrow" aria-hidden="true">↗</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="stake-discovery" aria-labelledby="stake-discovery-title">
-        <div className="container stake-discovery__layout">
-          <div className="stake-discovery__image">
-            <Image src="https://images.unsplash.com/photo-1788129114534-703903c7fef0?auto=format&fit=crop&w=1100&q=82" unoptimized alt="Contemporary residential building facade in Dubai" fill sizes="(max-width: 900px) 100vw, 50vw" />
-            <span>Illustrative architecture · Not a Renxt property listing</span>
-          </div>
-          <div className="stake-discovery__content">
-            <p className="stake-eyebrow">PROPERTY DISCOVERY</p>
-            <h2 id="stake-discovery-title">Start with the<br /><em>property itself.</em></h2>
-            <p>Property information should be the starting point. Review what is known about the asset before considering the contractual interest attached to an opportunity.</p>
-            <div className="stake-availability">
-              <span className="stake-availability__label"><i /> MARKETPLACE STATUS</span>
-              <strong>No approved property opportunities are currently published.</strong>
-              <p>When an opportunity is approved for publication, its available property information and supporting material will appear here.</p>
-              <Link href="/properties">Visit the property marketplace <span aria-hidden="true">↗</span></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stake-anatomy" aria-labelledby="stake-anatomy-title">
-        <div className="container">
-          <div className="stake-section-heading stake-section-heading--center">
-            <p className="stake-eyebrow">THE PROPERTY ANATOMY</p>
-            <h2 id="stake-anatomy-title">Two things to understand.<br /><em>One informed decision.</em></h2>
-            <p>The physical property and the contractual interest are related, but they are not the same thing. Review them separately.</p>
-          </div>
-          <div className="stake-anatomy__visual">
-            <div className="stake-anatomy__photo">
-              <Image src="https://images.unsplash.com/photo-1743790490997-c795ac6e1d4a?auto=format&fit=crop&w=1100&q=82" unoptimized alt="Landscaped courtyard surrounded by contemporary residential architecture" fill sizes="(max-width: 900px) 100vw, 55vw" />
-              <span>Illustrative architecture</span>
-            </div>
-            <div className="stake-anatomy__details">
-              <article className="stake-anatomy__item">
-                <span>01 / THE PHYSICAL ASSET</span>
-                <h3>The property</h3>
-                <p>Understand the asset being presented: its identity, location, characteristics and the evidence supplied with the listing.</p>
-                <Link href="/properties">Explore property information <b aria-hidden="true">↗</b></Link>
-              </article>
-              <article className="stake-anatomy__item">
-                <span>02 / THE LEGAL INSTRUMENT</span>
-                <h3>The contractual interest</h3>
-                <p>Understand what the investor interest represents, who the parties are and which rights and obligations the documents describe.</p>
-                <Link href="/investment-model">Understand the investment model <b aria-hidden="true">↗</b></Link>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stake-review" aria-labelledby="stake-review-title">
-        <div className="container">
-          <div className="stake-section-heading stake-section-heading--split">
-            <div><p className="stake-eyebrow">BEFORE YOU DECIDE</p><h2 id="stake-review-title">The details that<br /><em>deserve your attention.</em></h2></div>
-            <p>Look for clear answers in the information and approved documents for each opportunity. If a detail is not available, do not assume it.</p>
-          </div>
-          <div className="stake-review__list">
-            {reviewPoints.map((point) => (
-              <article className="stake-review__row" key={point.number}>
-                <span>{point.number}</span><h3>{point.title}</h3><p>{point.copy}</p>
-                <span className="stake-review__arrow" aria-hidden="true">↗</span>
-              </article>
-            ))}
-          </div>
-          <div className="stake-review__terms">
-            <div><span>FINANCIAL TERMS</span><h3>Fees and distributions</h3><p>Review the applicable fees, deductions and any distribution terms stated for the specific offering. No rate or payment frequency is assumed here.</p></div>
-            <div><span>EXIT CONDITIONS</span><h3>Transfer and liquidity</h3><p>Check whether transfer or exit is permitted, what restrictions apply and whether any exit route is actually available.</p></div>
-            <div><span>RISK DISCLOSURE</span><h3>Risks and limitations</h3><p>Understand that property and investment values can change, and that an investment may not be suitable for every person.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stake-trust" aria-labelledby="stake-trust-title">
-        <div className="container stake-trust__layout">
-          <div className="stake-trust__intro">
-            <p className="stake-eyebrow">CLARITY BEFORE COMMITMENT</p>
-            <h2 id="stake-trust-title">A listing decision<br /><em>is not a promise.</em></h2>
-            <p>Renxt reviews submissions before they are published. That publication decision should never be confused with a title guarantee, legal opinion, investment recommendation or promise of performance.</p>
-            <Link href="/trust" className="stake-trust__link">Understand review and disclosure <span aria-hidden="true">↗</span></Link>
-          </div>
-          <div className="stake-trust__points">
-            <div><span>01</span><p><strong>Publication status</strong>Only listings approved for public display appear in the marketplace.</p></div>
-            <div><span>02</span><p><strong>Information scope</strong>Property facts and supporting material are presented with the source information available for each listing.</p></div>
-            <div><span>03</span><p><strong>Investor responsibility</strong>Review the contractual documents and risk information before taking a consequential step.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="stake-faq" aria-labelledby="stake-faq-title">
-        <div className="container stake-faq__layout">
-          <div><p className="stake-eyebrow">QUESTIONS, ANSWERED</p><h2 id="stake-faq-title">Understand before<br /><em>you move forward.</em></h2><p>Find more detail in the public guidance and supporting pages.</p><Link href="/faqs">Visit all FAQs <span aria-hidden="true">↗</span></Link></div>
-          <div className="stake-faq__list">
-            {faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="stake-owner">
-        <div className="container stake-owner__inner">
-          <div><p className="stake-eyebrow">FOR PROPERTY OWNERS & AUTHORISED AGENTS</p><h2>Have a property to put forward?</h2><p>Submit property information for Renxt review. Submission does not guarantee approval or publication.</p></div>
-          <Link href="/list-your-property" className="stake-button stake-button--light">Property submission <span aria-hidden="true">↗</span></Link>
-        </div>
-      </section>
-
-      <section className="stake-close">
-        <div className="container stake-close__inner">
-          <p className="stake-eyebrow">RENXT · PROPERTY MARKETPLACE</p>
-          <h2>Know the asset.<br /><em>Understand the interest.</em></h2>
-          <p>Start with the property information. Read the terms. Make your decision with care.</p>
-          <Link href="/properties" className="stake-button">Explore properties <span aria-hidden="true">↗</span></Link>
-        </div>
-      </section>
-    </div>
-  );
+function TokenMark(){return <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" opacity=".35"/><path d="M36 7 61 21v30L36 65 11 51V21Z" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="M27 27h18v18H27zM31 32h10M31 37h10M31 42h6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>}
+function Building(){return <svg viewBox="0 0 600 500" role="img" aria-label="Illustration of contemporary residential architecture"><defs><linearGradient id="bld" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#eaf1eb"/><stop offset="1" stopColor="#b6c9bd"/></linearGradient></defs><circle cx="340" cy="245" r="215" fill="#dcece0"/><circle cx="340" cy="245" r="175" fill="#eef5ef"/><path d="M150 430V145l150-55 150 55v285Z" fill="url(#bld)" stroke="#789082" strokeWidth="2"/><path d="m150 145 150-55 150 55-150 52Z" fill="#f9fbf8" stroke="#789082" strokeWidth="2"/><path d="M300 197v233M150 242h300M150 337h300" stroke="#789082" strokeWidth="2"/>{[0,1,2].map(r=>[0,1].map(c=><rect key={r+"-"+c} x={174+c*145} y={162+r*95} width="105" height={r===2?75:64} fill="#38695b" opacity=".9"/>))}<path d="M90 430c20-50 45-65 65-65s42 20 55 65m245 0c20-55 45-70 65-70s40 20 55 70" fill="#7ca184"/></svg>}
+export function RenxtHomepage(){
+ const [market,setMarket]=useState<"buy"|"sell">("buy"); const [faq,setFaq]=useState<number|null>(0);
+ return <div className="mint-home">
+  <div className="mint-ticker"><div className="mint-ticker__track">{Array.from({length:2}).map((_,i)=><span key={i}>REAL ESTATE, REIMAGINED <i/> DIGITAL PROPERTY TOKENS <i/> PROPERTY INFORMATION IN FOCUS <i/> INVEST WITH CLARITY <i/></span>)}</div></div>
+  <section className="mint-hero"><div className="container mint-hero__grid"><div className="mint-hero__copy"><p className="mint-kicker"><b/> THE NEW SHAPE OF PROPERTY INVESTING</p><h1>Real estate.<br/><em>In a new form.</em></h1><p className="mint-lead">Explore property opportunities represented through digital tokens. Understand the asset, the interest behind each token and the terms that shape your investment.</p><div className="mint-actions"><Link href="/properties" className="mint-btn">Explore properties <span>↗</span></Link><Link href="/how-it-works" className="mint-text-link">How tokenization works ↗</Link></div><div className="mint-proof"><span><b>01</b> Explore property</span><span><b>02</b> Understand tokens</span><span><b>03</b> Make an informed choice</span></div></div><div className="mint-hero__visual"><div className="mint-halo"/><div className="mint-building"><Building/></div><div className="mint-token"><div><TokenMark/></div><small>PROPERTY TOKEN</small><strong>RENXT</strong></div><div className="mint-float mint-float--a"><small>DIGITAL INTEREST</small><strong>Property token</strong><span>Linked to a real estate opportunity</span><div className="mint-bars"><i/><i/><i/><i/><i/><i/></div></div><div className="mint-float mint-float--b"><i/> PROPERTY DETAILS <b>Ready to explore</b></div></div></div><div className="mint-scroll">SCROLL TO EXPLORE <i/></div></section>
+  <section className="mint-benefits"><div className="container">{[["◈","Real-world property","Opportunities tied to real estate assets"],["▦","Digital tokens","Property interests represented digitally"],["⌕","Clear information","Review details and terms before deciding"],["↗","Marketplace access","Explore eligible opportunities and listings"]].map(x=><div key={x[1]}><b>{x[0]}</b><p><strong>{x[1]}</strong><small>{x[2]}</small></p></div>)}</div></section>
+  <section className="mint-section mint-intro"><div className="container mint-two-col"><div><p className="mint-kicker">PROPERTY MEETS DIGITAL OWNERSHIP</p><h2>A different way to<br/><em>participate in property.</em></h2></div><div><p>Property tokenization brings real estate and digital technology together. A property interest is represented by digital tokens, making it possible to participate in an opportunity without purchasing an entire property.</p><p>Each opportunity has its own structure. Understanding the property, the token and the rights described in its documents matters as much as the technology behind it.</p><Link className="mint-under" href="/investment-model">Understand the investment model ↗</Link></div></div></section>
+  <section className="mint-section mint-token-section"><div className="container"><div className="mint-heading mint-center"><p className="mint-kicker">START WITH THE BASICS</p><h2>What is <em>tokenization?</em></h2><p>Think of a property as the underlying asset, and a token as a digital representation of an interest connected to it.</p></div><div className="mint-diagram"><article><div className="mint-property-art"><Building/></div><small>THE REAL-WORLD ASSET</small><h3>Property</h3><p>A residential or commercial asset</p></article><div className="mint-connector"><small>REPRESENTED DIGITALLY</small><i/><b>→</b></div><article className="mint-coin-card"><div className="mint-coin"><TokenMark/></div><small>DIGITAL UNITS</small><h3>Tokens</h3><p>Digital records of the relevant interest</p></article><aside><b>01</b><p><strong>One property. Multiple digital units.</strong>The offering documents explain what the tokens represent and the rights and conditions that apply.</p></aside></div></div></section>
+  <section className="mint-section"><div className="container"><div className="mint-heading"><p className="mint-kicker">YOUR JOURNEY</p><h2>Three steps.<br/><em>A clearer way forward.</em></h2><p>From exploring a property to understanding what happens after you invest.</p></div><div className="mint-two-col mint-journey"><div className="mint-steps">{[["01","Explore","Browse property opportunities and review location, features, valuation information and supporting documents."],["02","Invest","Review token pricing, fees, eligibility and contractual terms before choosing whether to proceed."],["03","Manage","View holdings and property updates. Where the offer provides for it, follow rental distributions and eligible resale options."]].map(x=><article key={x[0]}><b>{x[0]}</b><div><h3>{x[1]}</h3><p>{x[2]}</p></div><span>↗</span></article>)}</div><div className="mint-flow"><div className="mint-flow-head"><span>THE PROPERTY JOURNEY</span><b>● DIGITAL FLOW</b></div><div className="mint-flow-nodes"><article><i className="mint-flow-building"/><strong>Property</strong><small>Real-world asset</small></article><span>→</span><article><TokenMark/><strong>Token</strong><small>Digital representation</small></article><span>→</span><article><i className="mint-flow-wallet">R</i><strong>Portfolio</strong><small>Your holdings view</small></article></div><div className="mint-flow-foot">PROPERTY <i/> TOKEN <i/> PORTFOLIO</div></div></div></div></section>
+  <section className="mint-section mint-listings"><div className="container"><div className="mint-listings-head"><div><p className="mint-kicker">DISCOVER OPPORTUNITIES</p><h2>Property is at<br/><em>the heart of it.</em></h2></div><Link className="mint-under" href="/properties">View all properties ↗</Link></div><div className="mint-property-grid">{properties.map((p,i)=><article key={p.name}><div className="mint-property-image"><Image src={p.image} alt="Illustrative residential property" fill unoptimized sizes="(max-width:700px) 100vw,33vw"/><span>ILLUSTRATIVE</span><b>0{i+1}</b></div><div className="mint-property-body"><small>RESIDENTIAL</small><h3>{p.name}</h3><p>{p.place}</p><div><span>Explore property details</span><Link href="/properties" aria-label={"Explore "+p.name}>↗</Link></div></div></article>)}</div><p className="mint-note">Property imagery is illustrative. Availability, pricing and investment terms are shown only on published opportunity pages.</p></div></section>
+  <section className="mint-section"><div className="container mint-two-col mint-market"><div><p className="mint-kicker">A MARKETPLACE FOR PROPERTY TOKENS</p><h2>Your next move,<br/><em>made with clarity.</em></h2><p>Explore opportunities to buy eligible tokens, or review the process for offering tokens for resale. Availability and transaction conditions depend on each listing and marketplace rules.</p><div className="mint-tabs" role="tablist" aria-label="Marketplace actions"><button role="tab" aria-selected={market==="buy"} className={market==="buy"?"active":""} onClick={()=>setMarket("buy")}>Buy tokens</button><button role="tab" aria-selected={market==="sell"} className={market==="sell"?"active":""} onClick={()=>setMarket("sell")}>Sell tokens</button></div><div className="mint-tab-content" role="tabpanel"><small>{market==="buy"?"FOR INVESTORS":"FOR TOKEN HOLDERS"}</small><h3>{market==="buy"?"Find a property that fits your goals.":"Understand your resale options."}</h3><p>{market==="buy"?"Compare property information, token pricing, fees and the terms attached to each opportunity before placing an order.":"Review holding periods, eligibility, pricing rules and buyer demand before listing tokens for sale."}</p><Link className="mint-under" href="/properties">{market==="buy"?"Explore properties":"View marketplace guidance"} ↗</Link></div></div><div className="mint-market-screen"><header><span>RENXT MARKETPLACE</span><b>● PREVIEW</b></header><h3>{market==="buy"?"Available opportunities":"Your token holdings"}</h3><p>{market==="buy"?"Explore property listings":"Manage eligible tokens"}</p>{[0,1].map((n)=><div className="mint-screen-row" key={n}><div><Building/></div><span><strong>{market==="buy"?(n?"City-view apartments":"Waterfront residence"):(n?"Resale eligibility":"Property token")}</strong><small>{n?"Downtown Dubai · Residential":"Dubai Marina · Property-linked"}</small></span><b>↗</b></div>)}<footer>PROPERTY INFORMATION <i/> TERMS & DOCUMENTS</footer></div></div></section>
+  <section className="mint-section mint-portfolio"><div className="container mint-two-col"><div className="mint-dashboard"><header><span>RENXT PORTFOLIO</span><b>ILLUSTRATIVE PREVIEW</b></header><small>YOUR PROPERTY OVERVIEW</small><h3>One place to follow your holdings.</h3><div className="mint-metrics"><div>Properties<b>—</b></div><div>Token holdings<b>—</b></div><div>Distributions<b>—</b></div></div><div className="mint-chart"><small>PORTFOLIO ACTIVITY</small><svg viewBox="0 0 520 100" preserveAspectRatio="none"><path d="M0 82 C45 80 50 48 94 58 S150 78 190 48 250 62 292 38 345 55 390 22 450 40 520 8" fill="none" stroke="#00bd78" strokeWidth="3"/></svg></div></div><div><p className="mint-kicker">YOUR PROPERTY, IN VIEW</p><h2>Keep your property<br/><em>interests in focus.</em></h2><p>See the information that matters to your investment in one place: token holdings, property updates, relevant documents and any distributions recorded against your account.</p><ul><li>View property-linked token holdings</li><li>Access available documents and updates</li><li>Review transaction and distribution records</li></ul><Link className="mint-btn" href="/login">Log in to your account ↗</Link></div></div></section>
+  <section className="mint-section"><div className="container mint-two-col mint-faq"><div><p className="mint-kicker">GOOD QUESTIONS COME FIRST</p><h2>A little more<br/><em>about tokens.</em></h2><p>Understand the basics before you explore an opportunity.</p><Link className="mint-under" href="/faqs">Visit all FAQs ↗</Link></div><div className="mint-faq-list">{faqs.map((f,i)=><article key={f[0]}><button aria-expanded={faq===i} onClick={()=>setFaq(faq===i?null:i)}>{f[0]}<b>{faq===i?"−":"+"}</b></button>{faq===i&&<p>{f[1]}</p>}</article>)}</div></div></section>
+  <section className="mint-final"><div className="container"><p className="mint-kicker">RENXT · PROPERTY TOKENIZATION</p><h2>Know the asset.<br/><em>Understand the interest.</em></h2><p>Explore property opportunities and take the time to understand what each token represents.</p><Link href="/properties" className="mint-btn mint-btn-light">Explore properties ↗</Link></div></section>
+ </div>;
 }
