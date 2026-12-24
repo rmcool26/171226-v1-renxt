@@ -53,3 +53,15 @@ GitHub Actions run [50260116752](https://github.com/rmcool26/171226-v1-renxt/act
 
 ## Hydration timing investigation — 18 December 2026
 The follow-up local Chromium run [50260637284](https://github.com/rmcool26/171226-v1-renxt/actions/runs/50260637284) passed all 48 hero combinations, all three interaction checks (category selection, 390px no-overflow and reduced motion), and captured readable desktop/mobile screenshots. It still reported seven React #418 hydration errors. They arose during repeated full-page navigations while the suite waited only for `domcontentloaded`; this is a test-timing hypothesis, not a confirmed root cause. All page navigations now wait for `networkidle` before the next interaction/check. Inspect the next run's error URLs/stacks before treating hydration as resolved.
+
+
+## 2026-12-24 — Fresh tokenization-led homepage implementation
+
+- User requested a fresh start and a close Renxt adaptation of the PRYPCO Mint public website experience.
+- Rebuilt the homepage into a tokenization-led landing page: animated editorial ticker, hero with original architectural and token illustrations, platform highlights, tokenization explainer, three-step journey, illustrative property cards, buy/sell information tabs, portfolio preview, FAQ accordion and final CTA.
+- Updated public navigation, footer and homepage metadata to align with property tokenization.
+- Kept existing routes, account/workspace architecture and brand logo intact. Work is isolated to `feature-gpt`; `stage` remains unchanged.
+- Created original CSS/SVG graphics and motion rather than copying PRYPCO assets, wording, or distinctive artwork. External property photos are clearly labelled illustrative.
+- No PRYPCO performance, regulatory, custody, ownership, liquidity or fee claims are presented as Renxt facts. Portfolio and marketplace mockups are explanatory previews, not connected services.
+- Source reference: https://prypco.com/mint (reviewed 24 Dec 2026).
+- Validation is pending: run lint, typecheck, production build and deployed responsive/browser QA before considering launch.
