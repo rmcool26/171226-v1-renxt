@@ -1,74 +1,8 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-
-const navLinks = [
-  { href: "/properties", label: "Properties" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/investment-model", label: "Investment model" },
-  { href: "/trust", label: "Trust" },
-  { href: "/verify-transaction", label: "Verify transaction" },
-];
-
-export function SiteHeader() {
-  const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        triggerRef.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
-
-  const isHome = pathname === "/";
-
-  return (
-    <header className={isHome ? "site-header site-header--home" : "site-header"}>
-      <div className="container site-header__inner">
-        <Link href="/" className="site-header__brand" aria-label="Renxt home" onClick={() => setMenuOpen(false)}>
-          <Image src="/brand/logo-primary.svg" alt="Renxt" width={165} height={42} priority />
-        </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navLinks.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(item.href + "/");
-            return <Link key={item.href} href={item.href} className={active ? "nav-link is-active" : "nav-link"} aria-current={active ? "page" : undefined}>{item.label}</Link>;
-          })}
-        </nav>
-        <div className="site-header__actions">
-          <Link href="/list-your-property" className="header-owner-link">For property owners</Link>
-          <Link href="/login" className="home-header-login">Log in</Link>
-          <Link href="/properties" className="button button--small">Explore properties <span aria-hidden="true">↗</span></Link>
-        </div>
-        <button ref={triggerRef} className="mobile-menu-trigger" type="button" aria-expanded={menuOpen}
-          aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"}
-          onClick={() => setMenuOpen((open) => !open)}>
-          <span /><span />
-        </button>
-      </div>
-      {menuOpen ? <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-        <div className="container mobile-nav__inner">
-          {navLinks.map((item) => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}<span aria-hidden="true">↗</span></Link>)}
-          <Link href="/list-your-property" onClick={() => setMenuOpen(false)}>For property owners<span aria-hidden="true">↗</span></Link>
-          <Link href="/login" onClick={() => setMenuOpen(false)}>Log in<span aria-hidden="true">↗</span></Link>
-          <Link href="/properties" onClick={() => setMenuOpen(false)}>Explore properties<span aria-hidden="true">↗</span></Link>
-        </div>
-      </nav> : null}
-    </header>
-  );
-}
-
-export function PreviewRibbon() {
-  const pathname = usePathname();
-  if (pathname === "/") return null;
-  return <div className="preview-ribbon"><div className="container preview-ribbon__inner"><span className="preview-ribbon__dot" aria-hidden="true" /><span>Website preview</span><span className="preview-ribbon__divider" aria-hidden="true">/</span><span>Property data and investment services are not connected</span></div></div>;
-}
+import { useEffect,useRef,useState } from "react";
+const navLinks=[{href:"/properties",label:"Properties"},{href:"/how-it-works",label:"How it works"},{href:"/investment-model",label:"Tokenization"},{href:"/faqs",label:"FAQs"}];
+export function SiteHeader(){const pathname=usePathname();const [menuOpen,setMenuOpen]=useState(false);const triggerRef=useRef<HTMLButtonElement>(null);useEffect(()=>{if(!menuOpen)return;function key(e:KeyboardEvent){if(e.key==="Escape"){setMenuOpen(false);triggerRef.current?.focus();}}window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key);},[menuOpen]);const isHome=pathname==="/";return <header className={isHome?"site-header site-header--home mint-site-header":"site-header mint-site-header"}><div className="container site-header__inner"><Link href="/" className="site-header__brand" aria-label="Renxt home" onClick={()=>setMenuOpen(false)}><Image src="/brand/logo-primary.svg" alt="Renxt" width={142} height={38} priority/></Link><nav className="desktop-nav" aria-label="Main navigation">{navLinks.map(item=>{const active=pathname===item.href||pathname.startsWith(item.href+"/");return <Link key={item.href} href={item.href} className={active?"nav-link is-active":"nav-link"} aria-current={active?"page":undefined}>{item.label}</Link>;})}</nav><div className="site-header__actions"><Link href="/login" className="home-header-login">Log in</Link><Link href="/register" className="button button--small">Get started ↗</Link></div><button ref={triggerRef} className="mobile-menu-trigger" type="button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen?"Close menu":"Open menu"} onClick={()=>setMenuOpen(v=>!v)}><span/><span/></button></div>{menuOpen&&<nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation"><div className="container mobile-nav__inner">{navLinks.map(item=><Link key={item.href} href={item.href} onClick={()=>setMenuOpen(false)}>{item.label} ↗</Link>)}<Link href="/login" onClick={()=>setMenuOpen(false)}>Log in ↗</Link><Link href="/register" onClick={()=>setMenuOpen(false)}>Get started ↗</Link></div></nav>}</header>}
+export function PreviewRibbon(){const pathname=usePathname();if(pathname==="/")return null;return <div className="preview-ribbon"><div className="container preview-ribbon__inner"><span className="preview-ribbon__dot"/><span>Website preview</span><span className="preview-ribbon__divider">/</span><span>Account, property and transaction services are preview-only</span></div></div>}
